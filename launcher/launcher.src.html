@@ -237,7 +237,7 @@ const L = (() => {
             <div class="acts">${main}<button class="btn ghost" onclick="L.news('${p.id}')">What's new</button><span class="sp"></span>
               <div class="menu"><button class="btn ghost" onclick="this.parentElement.classList.toggle('open')" title="More">•••</button><div class="dd">
                 ${i ? `<button onclick="L.shortcut('${p.id}')">Add desktop and Start menu shortcuts</button><button onclick="L.folder('${p.id}')">Open program folder</button>` : ''}
-                ${other ? (i ? '<hr>' : '') + other : ''}<button onclick="L.url('https://github.com/${REPO}/releases/tag/${esc(p.windows.tag || '')}')">Download page on GitHub</button>
+                ${other ? (i ? '<hr>' : '') + other : ''}<button onclick="L.url('https://github.com/${REPO}/tree/main/downloads/${esc(p.id)}')">Files on GitHub</button>
                 ${i ? `<hr><button class="danger" onclick="L.remove('${p.id}')">Remove from this computer</button>` : ''}
               </div></div></div></div>`;
     }

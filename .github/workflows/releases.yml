@@ -1,0 +1,25 @@
+name: Copy new versions to Releases
+on:
+  push:
+    branches: [main]
+    paths: [programs.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  releases:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create a release for each program version that does not have one
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          jq -c '.programs[] + {kind: "program"}, (.launcher + {id: "launcher", name: "Sam'"'"'s Programs Launcher", windows: {file: .launcher.file}, other: []})' programs.json | while read -r p; do
+            id=$(jq -r .id <<<"$p"); v=$(jq -r .version <<<"$p"); name=$(jq -r .name <<<"$p"); tag="$id-v$v"
+            if gh release view "$tag" >/dev/null 2>&1; then echo "$tag exists"; continue; fi
+            files="downloads/$id/$(jq -r .windows.file <<<"$p")"
+            for f in $(jq -r '.other[]?.file' <<<"$p"); do files="$files downloads/$id/$f"; done
+            jq -r '.history[0].items[] | "- " + .' <<<"$p" > notes.md
+            gh release create "$tag" $files --title "$name v$v" --notes-file notes.md --target "$(jq -r .commit programs.json)"
+          done
