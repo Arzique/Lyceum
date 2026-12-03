@@ -1,0 +1,228 @@
+{
+  "title": "Sam's Math & Engineering Programs",
+  "repo": "Arzique/Sams-Math-and-Engineering-Programs",
+  "programs": [
+    {
+      "id": "calcmaster",
+      "name": "CalcMaster",
+      "version": "3.0",
+      "color": "#a78bfa",
+      "icon": "assets/icons/calcmaster.png",
+      "tagline": "Pre-Calculus, Calculus I, Calculus II and Calculus III in one program.",
+      "description": "Pick a subject on the start screen. Every subject has its full course notes, worked example banks with hidden solutions, search, flashcards and randomized checked practice. Calculus III adds Tests 1 to 4, a cumulative final, a quiz mode, an arcade and a 3D lab.",
+      "file": "CalcMaster.exe",
+      "other": [],
+      "history": [
+        {
+          "v": "3.0",
+          "date": "12/2/2026",
+          "items": [
+            "Now CalcMaster: one program for Pre-Calculus, Calculus I, Calculus II and Calculus III, with a start screen to pick the subject and a switch button in the header",
+            "Library for every subject with the full Obsidian vault notes: hub, unit and topic pages, linked the same way as the vault, plus the Alpha to Omega symbol reference",
+            "New Calculus III library written from the MAT224 lecture notes and formula sheets: 12 units, 55 topic pages, 428 worked problems and 7 reference pages",
+            "Worked example banks with each solution hidden until you open it, search across the notes, and spaced-repetition flashcards built from every page",
+            "106 new randomized checked problem types for Pre-Calculus, Calculus I and Calculus II",
+            "Formula sheet tab follows the subject you are studying; Calculus III sections link to their full notes and back"
+          ]
+        },
+        {
+          "v": "2.4",
+          "date": "12/1/2026",
+          "items": [
+            "Fixed answers like e^xy being marked wrong: the grader now reads exponents the same way the typeset preview shows them (e^xy is e^(xy), e^xsin(y) is e^x sin(y))"
+          ]
+        },
+        {
+          "v": "2.3",
+          "date": "12/1/2026",
+          "items": [
+            "Fixed correct answers being marked wrong: potential functions written with + C or as f = ..., and answers typed with x², ½, 161° or sqrt14",
+            "My answers: every Check is saved per problem part, with the time and a check or x for each entry, and any attempt can be put back in the box",
+            "Fixed answer boxes sometimes still showing numbers that had been deleted"
+          ]
+        },
+        {
+          "v": "2.2",
+          "date": "12/1/2026",
+          "items": [
+            "Study together: host any sample test, randomized test or practice set with a 6-character code; anyone who enters it joins",
+            "Follow along mode with progress dots, room chat and Lead mode (everyone follows the host and sees the hints and solutions opened)",
+            "Pair exam mode for two people with alternating solver and checker",
+            "Share button on every problem: a code a friend can open, offline, for the identical problem"
+          ]
+        },
+        {
+          "v": "2.1",
+          "date": "12/1/2026",
+          "items": [
+            "Test 4 tab is now Sample Test 4A (12 problems, answers matching the key) plus new randomized versions",
+            "Formula sheet for Test 4, transcribed from the instructor’s sheet",
+            "New Final exam tab: a cumulative set from Tests 1 to 4 plus Stokes and the Divergence Theorem, with all four formula sheets",
+            "Potential functions are accepted with any added constant; plane equations in any equivalent form"
+          ]
+        },
+        {
+          "v": "2.0",
+          "date": "November 2026",
+          "items": [
+            "Full rework with the Study Hub",
+            "Tests 1 to 3 from the sample tests with randomized versions",
+            "Chapter 16 sections, 3D Lab and My mix"
+          ]
+        },
+        {
+          "v": "1.0",
+          "date": "Fall 2026",
+          "items": [
+            "First version"
+          ]
+        }
+      ],
+      "date": "12/2/2026"
+    },
+    {
+      "id": "physicsmaster",
+      "name": "PhysicsMaster Pro",
+      "version": "3.3",
+      "color": "#2dd4bf",
+      "icon": "assets/icons/physicsmaster.png",
+      "tagline": "Physics I practice, exam prep by standard and a companion to Shankar.",
+      "description": "Exam prep for standards p01 to p17 with every past exam problem and new versions, timed mock exams, lessons, a section-by-section companion to Shankar's Fundamentals of Physics, physics games and Study together.",
+      "file": "PhysicsMasterPro.exe",
+      "other": [
+        {
+          "label": "Android app (.apk)",
+          "file": "PhysicsMaster.apk"
+        },
+        {
+          "label": "Browser version (.html)",
+          "file": "PhysicsMaster_Pro.html"
+        }
+      ],
+      "history": [
+        {
+          "v": "3.3",
+          "date": "12/2/2026",
+          "items": [
+            "Two new exam standards: p16 Bernoulli (narrowing pipes, Torricelli tank jets, Venturi meters) and p17 Heat (metal in water, melting ice, heating ice through its melting point)",
+            "Both are in the standards list, mock exams, Study together sessions and status tracking, with solutions in the Given, Req'd, algebra and numbers layout"
+          ]
+        },
+        {
+          "v": "3.2",
+          "date": "12/2/2026",
+          "items": [
+            "Book companion: a study page for every section of Shankar, Fundamentals of Physics (24 chapters, 150 pages) with the key ideas, equations, what you should be able to do and common traps",
+            "Each page gives the book and PDF page, links to the matching practice and lesson, and can be marked \"got it\"; search across all notes",
+            "Learn modules now list the book sections that cover them; SHM and Fluids now point to the right chapters (17 and 20)"
+          ]
+        },
+        {
+          "v": "3.1",
+          "date": "12/1/2026",
+          "items": [
+            "Study together: host a session with a 6-character code; anyone who enters it joins and gets the same problems with the same numbers",
+            "Follow along mode with progress dots, room chat, Ask the room about #n and an optional Lead mode where everyone follows the host",
+            "Pair exam mode for two people: problems alternate, the solver types and the checker sees it live and presses Check",
+            "Share codes: any practice or exam prep problem gets a code a friend can open, offline, to get the identical problem"
+          ]
+        },
+        {
+          "v": "3.0",
+          "date": "12/1/2026",
+          "items": [
+            "Exam prep by standard (p01 to p15): all 39 problems from Exams 1 to 5 with answers matching the keys and solutions in your instructor’s two-page layout",
+            "New versions of 41 exam problem types, a Complete / Fix / Retry tracker and timed, printable mock exams",
+            "Arcade: five touch physics games (Launch, Lander, Momentum Pool, Orbit, Loop & Jump) on Windows and Android",
+            "Android app (first released 11/30 as 1.0, now numbered with the desktop app): phone layout, works offline, back button, print to PDF"
+          ]
+        },
+        {
+          "v": "2.1",
+          "date": "11/11/2026",
+          "items": [
+            "Useful equations panel and Given / Required panel on Practice",
+            "My mix: practice any set of modules",
+            "Printable reference sheet generator"
+          ]
+        },
+        {
+          "v": "2.0",
+          "date": "November 2026",
+          "items": [
+            "Full rework with the Study Hub: home dashboard, timed quiz, search, spaced-repetition flashcards, step-by-step practice",
+            "Mechanics Lab and the sim calculator"
+          ]
+        },
+        {
+          "v": "1.0",
+          "date": "Fall 2026",
+          "items": [
+            "First version"
+          ]
+        }
+      ],
+      "date": "12/2/2026"
+    },
+    {
+      "id": "staticsmaster",
+      "name": "StaticsMaster Studio",
+      "version": "2.2",
+      "color": "#fbbf24",
+      "icon": "assets/icons/staticsmaster.png",
+      "tagline": "Engineering Mechanics I: Statics, from force vectors to trusses.",
+      "description": "Book-level practice for every class outcome with drawings of the actual objects: resultants, moments, equilibrium in 2D and 3D, centroids, and the methods of joints and sections, plus a test prep mode weighted toward the emphasized outcomes.",
+      "file": "StaticsMasterStudio.exe",
+      "other": [],
+      "history": [
+        {
+          "v": "2.2",
+          "date": "11/17/2026",
+          "items": [
+            "Drawings of the actual objects in 30 practice problems",
+            "13 book-level problems for resultants, equilibrium, centroids, method of joints and method of sections",
+            "Test prep option that weights the emphasized outcomes"
+          ]
+        },
+        {
+          "v": "2.1",
+          "date": "11/16/2026",
+          "items": [
+            "Statics book content: chapter overviews, in-depth modules for every class outcome, 79 new problem generators, fixed book-style sets and 71 new flashcards"
+          ]
+        },
+        {
+          "v": "2.0",
+          "date": "11/11/2026",
+          "items": [
+            "Full rework with the Study Hub, Useful equations, My mix, reference sheets and Given / Required"
+          ]
+        },
+        {
+          "v": "1.0",
+          "date": "Fall 2026",
+          "items": [
+            "First version"
+          ]
+        }
+      ],
+      "date": "11/17/2026"
+    }
+  ],
+  "launcher": {
+    "version": "1.0",
+    "file": "SamsProgramsLauncher.exe",
+    "history": [
+      {
+        "v": "1.0",
+        "date": "12/2/2026",
+        "items": [
+          "First version: install, update, open and remove CalcMaster, PhysicsMaster Pro and StaticsMaster Studio from GitHub",
+          "Downloads are checked against their SHA-256 hashes before anything is replaced",
+          "Desktop and Start menu shortcuts, an install folder setting, and one-click launcher updates"
+        ]
+      }
+    ],
+    "notes": []
+  }
+}

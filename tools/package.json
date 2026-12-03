@@ -1,0 +1,1 @@
+{ "name": "spp-tools", "private": true, "dependencies": { "resedit": "^2.0.0" } }

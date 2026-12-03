@@ -1,0 +1,5 @@
+*.exe
+*.apk
+build/
+node_modules/
+__pycache__/

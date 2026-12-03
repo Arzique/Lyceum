@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sam's Programs Launcher</title>
+<style>
+/*FONTS*/
+:root{--bg:#0b0a17;--panel:#12101f;--line:#24213d;--mut:#94a3b8;--txt:#e2e8f0;--acc:#818cf8}
+*{box-sizing:border-box}
+html,body{margin:0;background:radial-gradient(900px 500px at 10% -10%,#221a4d 0,transparent 60%),var(--bg);color:var(--txt);font-family:"IBM Plex Sans",system-ui,sans-serif;min-height:100vh}
+button{font-family:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 26px 40px}
+header{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header img{width:54px;height:54px}
+header h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.01em;color:#fff}
+header p{margin:2px 0 0;color:var(--mut);font-size:13px}
+.sp{flex:1}
+.btn{font-size:13px;font-weight:600;border-radius:10px;padding:8px 14px;border:1px solid #34305a;background:#1a1730;color:var(--txt);cursor:pointer;white-space:nowrap;transition:border-color .12s,background .12s}
+.btn:hover:not(:disabled){border-color:#8b82f0;background:#211d3d}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.pri{background:linear-gradient(180deg,#6d5cf0,#5644d6);border-color:#7f70ff;color:#fff}
+.btn.pri:hover:not(:disabled){background:linear-gradient(180deg,#7b6cf5,#5f4ee0)}
+.btn.ok{background:#0f2a1d;border-color:#166534;color:#bbf7d0}
+.btn.warn{background:#2c1d06;border-color:#92400e;color:#fde68a}
+.btn.sm{padding:5px 10px;font-size:12px;border-radius:8px}
+.btn.ghost{background:transparent}
+.banner{margin:18px 0 0;border:1px solid #4c3d99;background:#17123a;border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;font-size:13.5px}
+.banner.err{border-color:#7f1d1d;background:#250d10;color:#fecaca}
+.banner.hidden{display:none}
+.bar{display:flex;align-items:center;gap:10px;margin:22px 0 12px;flex-wrap:wrap}
+.bar h2{margin:0;font-size:15px;font-weight:600;color:#cbd5e1}
+.muted{color:var(--mut);font-size:12.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.card{position:relative;background:linear-gradient(180deg,#15122a,#100e1e);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--c)}
+.top{display:flex;gap:14px;align-items:flex-start}
+.top img{width:64px;height:64px;flex:none;border-radius:14px}
+.top h3{margin:0;font-size:19px;color:#fff;font-weight:700}
+.top .tag{font-size:13px;color:var(--mut);margin-top:3px;line-height:1.4}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:11px;border-radius:999px;padding:2px 9px;border:1px solid #2e2a4f;color:#cbd5e1;background:#1a1730;font-family:"JetBrains Mono",monospace}
+.chip.up{border-color:#92400e;color:#fde68a;background:#2c1d06}
+.chip.ok{border-color:#166534;color:#bbf7d0;background:#0f2a1d}
+.chip.no{color:var(--mut)}
+.desc{font-size:13px;color:#cbd5e1;line-height:1.5;margin:0}
+.acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:auto}
+.prog{height:8px;border-radius:6px;background:#1e1b36;overflow:hidden;display:none}
+.prog.on{display:block}
+.prog>div{height:100%;width:0;background:linear-gradient(90deg,var(--c),#fff);transition:width .25s}
+.pmsg{font-size:12px;color:var(--mut);min-height:16px}
+.pmsg.err{color:#fca5a5}
+.menu{position:relative}
+.menu .dd{position:absolute;right:0;bottom:calc(100% + 6px);background:#17142b;border:1px solid #34305a;border-radius:10px;padding:5px;min-width:230px;display:none;z-index:5;box-shadow:0 10px 30px #0008}
+.menu.open .dd{display:block}
+.dd button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--txt);font-size:13px;padding:7px 10px;border-radius:7px;cursor:pointer}
+.dd button:hover{background:#25204a}
+.dd hr{border:0;border-top:1px solid #2a2745;margin:4px 2px}
+.dd .danger{color:#fca5a5}
+.modal{position:fixed;inset:0;background:#05040bcc;display:none;align-items:center;justify-content:center;z-index:20;padding:24px}
+.modal.on{display:flex}
+.mbox{background:#12101f;border:1px solid #34305a;border-radius:16px;max-width:680px;width:100%;max-height:85vh;overflow:auto;padding:20px 22px}
+.mbox h3{margin:0 0 4px;color:#fff;font-size:20px}
+.mbox h4{margin:16px 0 4px;color:#e9d5ff;font-size:14px}
+.mbox h4 small{color:var(--mut);font-weight:400;margin-left:6px}
+.mbox ul{margin:4px 0 0 18px;padding:0;font-size:13.5px;line-height:1.5;color:#cbd5e1}
+.mbox .row{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.mbox label{font-size:13px;color:#cbd5e1;display:block;margin:10px 0 4px}
+.mbox code{font-family:"JetBrains Mono",monospace;font-size:12px;background:#1a1730;border:1px solid #2a2745;border-radius:6px;padding:3px 7px;word-break:break-all}
+footer{margin-top:26px;display:flex;gap:14px;flex-wrap:wrap;color:#64748b;font-size:12px}
+footer a{color:#a5b4fc;cursor:pointer;text-decoration:underline}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid #6d5cf0;border-top-color:transparent;border-radius:50%;animation:sp 0.8s linear infinite;vertical-align:-2px}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="/*ICON_launcher*/" alt="">
+    <div><h1>Sam's Math &amp; Engineering Programs</h1><p>Install, update and open the study programs · Launcher <span id="lver"></span></p></div>
+    <span class="sp"></span>
+    <button class="btn" id="b-check" onclick="L.refresh(true)">Check for updates</button>
+    <button class="btn" onclick="L.settings()">Settings</button>
+  </header>
+  <div id="banner" class="banner hidden"></div>
+  <div class="bar"><h2>Programs</h2><span class="muted" id="status"></span><span class="sp"></span><button class="btn pri hidden" id="b-all" style="display:none" onclick="L.updateAll()">Update all</button></div>
+  <div class="grid" id="grid"></div>
+  <footer><span>Programs are downloaded from <a onclick="L.openRepo()">github.com/Arzique/Sams-Math-and-Engineering-Programs</a> and checked against their SHA-256 hashes before they are installed.</span><span>Your progress in each program is kept when it updates or is removed.</span></footer>
+</div>
+<div class="modal" id="modal" onclick="if(event.target===this)L.close()"><div class="mbox" id="mbox"></div></div>
+<!--NEUTRALINO-->
+<script>
+/* =====================================================================
+ * Launcher for Sam's Math & Engineering Programs.
+ * Reads programs.json from the GitHub repository, then installs,
+ * updates, opens and removes each program. Windows only; in a browser
+ * it runs against a simulated system so the interface can be tested.
+ * ===================================================================== */
+const LAUNCHER_VERSION = '/*LVER*/';
+const REPO = 'Arzique/Sams-Math-and-Engineering-Programs';
+const MANIFEST_URLS = [`https://raw.githubusercontent.com/${REPO}/main/programs.json`, `https://cdn.jsdelivr.net/gh/${REPO}@main/programs.json`];
+const ICONS = /*ICONS*/;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const vcmp = (a, b) => { const x = String(a || '0').split('.').map(Number), y = String(b || '0').split('.').map(Number); for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d > 0 ? 1 : -1; } return 0; };
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+const fmtMB = (n) => (n / 1048576).toFixed(1) + ' MB';
+
+/* ---------------- system layer ---------------- */
+const REAL = !!(window.NL_PORT && window.Neutralino);
+const SYS = REAL ? (() => {
+    const N = Neutralino, waiters = {};
+    N.events.on('spawnedProcess', (e) => { const d = e.detail, w = waiters[d.id]; if (!w) return; if (d.action === 'stdOut') w.out += d.data; if (d.action === 'stdErr') w.err += d.data; if (d.action === 'exit') { delete waiters[d.id]; w.done({ code: Number(d.data), out: w.out, err: w.err }); } });
+    const q = (p) => `"${p}"`;
+    return {
+        real: true,
+        async base() { const d = await N.storage.getData('base').catch(() => null); if (d) return d; return (await N.os.getEnv('LOCALAPPDATA')) + '\\SamsPrograms'; },
+        setBase: (p) => N.storage.setData('base', p),
+        getData: async (k) => { try { return JSON.parse(await N.storage.getData(k)); } catch (e) { return null; } },
+        setData: (k, v) => N.storage.setData(k, JSON.stringify(v)),
+        async exists(p) { try { await N.filesystem.getStats(p); return true; } catch (e) { return false; } },
+        async size(p) { try { return (await N.filesystem.getStats(p)).size; } catch (e) { return 0; } },
+        async mkdir(p) { const parts = p.split('\\'); let cur = parts.shift(); for (const s of parts) { cur += '\\' + s; if (!(await this.exists(cur))) { try { await N.filesystem.createDirectory(cur); } catch (e) { } } } },
+        async remove(p) { if (await this.exists(p)) await N.filesystem.remove(p); },
+        move: (a, b) => N.filesystem.move(a, b),
+        write: (p, s) => N.filesystem.writeFile(p, s),
+        exec: (cmd) => N.os.execCommand(cmd),
+        run(cmd) { return new Promise(async (res) => { const p = await N.os.spawnProcess(cmd); waiters[p.id] = { out: '', err: '', done: res }; }); },
+        async download(url, dest, onBytes) {
+            await this.remove(dest);
+            let fin = null; const job = this.run(`curl.exe -L --fail --silent --show-error --retry 2 -o ${q(dest)} ${q(url)}`).then(r => fin = r);
+            while (!fin) { await sleep(250); onBytes(await this.size(dest)); }
+            await job;
+            if (fin.code === 0) return;
+            // curl.exe ships with Windows 10 (1803) and later; fall back to PowerShell otherwise
+            if (fin.code === 9009 || /not recognized/i.test(fin.err)) {
+                fin = null; const ps = this.run(`powershell -NoProfile -ExecutionPolicy Bypass -Command "$ProgressPreference='SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol='Tls12'; Invoke-WebRequest -UseBasicParsing -Uri '${url}' -OutFile '${dest}'"`).then(r => fin = r);
+                while (!fin) { await sleep(400); onBytes(await this.size(dest)); }
+                await ps; if (fin.code === 0) return;
+            }
+            throw new Error('Download failed (' + (fin.err || 'code ' + fin.code).trim().split('\n').pop() + '). Check the internet connection.');
+        },
+        async sha256(p) { const r = await N.os.execCommand(`certutil -hashfile ${q(p)} SHA256`); const m = r.stdOut.replace(/ /g, '').match(/\b[0-9a-fA-F]{64}\b/); return m ? m[0].toLowerCase() : ''; },
+        async running(exe) { const r = await N.os.execCommand(`tasklist /FI "IMAGENAME eq ${exe}" /NH`); return r.stdOut.toLowerCase().includes(exe.toLowerCase()); },
+        open: (p) => N.os.execCommand(`start "" ${q(p)}`, { background: true }),
+        openFolder: (p) => N.os.execCommand(`explorer ${q(p)}`, { background: true }),
+        openUrl: (u) => N.os.open(u),
+        async fetchText(url) {
+            try { const r = await fetch(url + '?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) return await r.text(); } catch (e) { }
+            const r = await N.os.execCommand(`curl.exe -L --fail --silent ${q(url)}`); if (r.exitCode === 0 && r.stdOut.trim()) return r.stdOut; throw new Error('offline');
+        },
+        async shortcut(name, target, dir) {
+            const ps = `$w=New-Object -ComObject WScript.Shell; foreach($f in @([Environment]::GetFolderPath('Desktop'),[Environment]::GetFolderPath('Programs'))){ $s=$w.CreateShortcut((Join-Path $f '${name}.lnk')); $s.TargetPath='${target}'; $s.WorkingDirectory='${dir}'; $s.Save() }`;
+            const r = await N.os.execCommand(`powershell -NoProfile -ExecutionPolicy Bypass -Command "${ps}"`); if (r.exitCode !== 0) throw new Error(r.stdErr || 'could not create the shortcut');
+        },
+        async unshortcut(name) { await N.os.execCommand(`powershell -NoProfile -ExecutionPolicy Bypass -Command "foreach($f in @([Environment]::GetFolderPath('Desktop'),[Environment]::GetFolderPath('Programs'))){ Remove-Item -ErrorAction SilentlyContinue (Join-Path $f '${name}.lnk') }"`); },
+        async pickFolder(start) { return await N.os.showFolderDialog('Choose where to install the programs', { defaultPath: start }).catch(() => ''); },
+        selfPath: () => (window.NL_ARGS && window.NL_ARGS[0]) || '',
+        async replaceSelf(newExe) {
+            const cur = this.selfPath(), dir = (await this.base()) + '\\launcher', script = dir + '\\update.cmd';
+            await this.write(script, `@echo off\r\ntimeout /t 2 /nobreak >nul\r\nmove /y "${newExe}" "${cur}" >nul\r\nstart "" "${cur}"\r\ndel "%~f0"\r\n`);
+            await N.os.execCommand(`start "" /min cmd /c "${script}"`, { background: true });
+            await N.app.exit();
+        },
+        exit: () => N.app.exit()
+    };
+})() : (() => {
+    /* browser simulation: lets the interface be previewed and tested */
+    const files = {}, store = {};
+    return {
+        real: false,
+        base: async () => store.base || 'C:\\Users\\you\\AppData\\Local\\SamsPrograms', setBase: async (p) => { store.base = p; },
+        getData: async (k) => store[k] ? JSON.parse(store[k]) : null, setData: async (k, v) => { store[k] = JSON.stringify(v); },
+        exists: async (p) => p in files || Object.keys(files).some(f => f.startsWith(p + '\\')), size: async (p) => files[p] ? files[p].size : 0,
+        mkdir: async () => { }, remove: async (p) => { Object.keys(files).forEach(f => { if (f === p || f.startsWith(p + '\\')) delete files[f]; }); },
+        move: async (a, b) => { files[b] = files[a]; delete files[a]; }, write: async (p, s) => { files[p] = { size: s.length }; },
+        async download(url, dest, onBytes) { const tot = (window.__simSize && window.__simSize(url)) || 5e6; files[dest] = { size: 0, url }; for (let i = 1; i <= 8; i++) { await sleep(60); files[dest].size = tot * i / 8; onBytes(files[dest].size); } },
+        sha256: async (p) => (window.__simHash && window.__simHash(files[p] && files[p].url)) || '',
+        running: async () => false, open: async (p) => { window.__opened = p; }, openFolder: async () => { }, openUrl: async (u) => window.open(u, '_blank'),
+        fetchText: async (url) => { if (window.__simManifest) return window.__simManifest; const r = await fetch(url); return r.text(); },
+        shortcut: async () => { }, unshortcut: async () => { }, pickFolder: async () => 'D:\\Programs', selfPath: () => 'Launcher.exe', replaceSelf: async () => { window.__selfUpdated = true; }, exit: async () => { }
+    };
+})();
+
+/* ---------------- launcher ---------------- */
+const L = (() => {
+    let M = null, inst = {}, base = '', busy = {}, offline = false;
+    const P = (id) => M.programs.find(p => p.id === id);
+    const pdir = (p) => `${base}\\${p.id}`, ppath = (p) => `${pdir(p)}\\${p.windows.file}`;
+    function state(p) {
+        const i = inst[p.id];
+        if (busy[p.id]) return 'busy';
+        if (!i) return 'none';
+        return vcmp(p.version, i.version) > 0 ? 'update' : 'ok';
+    }
+    async function init() {
+        $('lver').textContent = 'v' + LAUNCHER_VERSION;
+        if (REAL) { try { Neutralino.init(); } catch (e) { } }
+        base = await SYS.base();
+        inst = (await SYS.getData('installed')) || {};
+        // forget programs whose files were deleted outside the launcher
+        for (const [id, i] of Object.entries(inst)) if (!(await SYS.exists(i.path))) delete inst[id];
+        await SYS.setData('installed', inst);
+        M = await SYS.getData('manifest');
+        if (M) render();
+        await refresh(false);
+        document.addEventListener('click', (e) => { if (!e.target.closest('.menu')) document.querySelectorAll('.menu.open').forEach(m => m.classList.remove('open')); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+    }
+    async function refresh(manual) {
+        const b = $('b-check'); b.disabled = true; b.innerHTML = '<span class="spin"></span> Checking';
+        let txt = null;
+        for (const u of MANIFEST_URLS) { try { txt = await SYS.fetchText(u); JSON.parse(txt); break; } catch (e) { txt = null; } }
+        b.disabled = false; b.textContent = 'Check for updates';
+        if (txt) { M = JSON.parse(txt); offline = false; await SYS.setData('manifest', M); }
+        else offline = true;
+        if (!M) { banner('err', 'Could not reach GitHub to get the list of programs. Check the internet connection, then press Check for updates.'); $('grid').innerHTML = ''; return; }
+        render();
+        const lu = M.launcher && vcmp(M.launcher.version, LAUNCHER_VERSION) > 0;
+        if (offline) banner('err', 'Offline: showing the list from the last check. Installed programs still open normally.');
+        else if (lu) banner('', `<span><b>Launcher v${esc(M.launcher.version)}</b> is available. ${esc((M.launcher.notes || [])[0] || '')}</span><span class="sp"></span><button class="btn sm pri" onclick="L.selfUpdate()">Update launcher</button>`);
+        else banner(null);
+        if (manual && !offline && !lu) { const n = M.programs.filter(p => state(p) === 'update').length; $('status').textContent = n ? `${n} update${n > 1 ? 's' : ''} available` : `Everything is up to date · checked ${new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`; }
+    }
+    function banner(kind, html) { const b = $('banner'); if (kind === null) { b.className = 'banner hidden'; return; } b.className = 'banner' + (kind === 'err' ? ' err' : ''); b.innerHTML = html; }
+    function icon(p) { return ICONS[p.id] || (p.icon ? `https://raw.githubusercontent.com/${REPO}/main/${p.icon}` : ICONS.launcher); }
+    function card(p) {
+        const s = state(p), i = inst[p.id];
+        const chip = s === 'none' ? `<span class="chip no">Not installed</span>` : s === 'update' ? `<span class="chip up">Update: v${esc(i.version)} → v${esc(p.version)}</span>` : s === 'ok' ? `<span class="chip ok">Installed · up to date</span>` : `<span class="chip">Working…</span>`;
+        const main = s === 'none' ? `<button class="btn pri" onclick="L.install('${p.id}')">Install</button>` : s === 'update' ? `<button class="btn warn" onclick="L.install('${p.id}')">Update to v${esc(p.version)}</button><button class="btn" onclick="L.open('${p.id}')">Open v${esc(i.version)}</button>` : s === 'ok' ? `<button class="btn pri" onclick="L.open('${p.id}')">Open</button>` : `<button class="btn" disabled>Working…</button>`;
+        const other = (p.other || []).map(o => `<button onclick="L.url('${esc(o.url)}')">${esc(o.label)}</button>`).join('');
+        return `<div class="card" id="c-${p.id}" style="--c:${esc(p.color || '#818cf8')}">
+            <div class="top"><img src="${icon(p)}" alt=""><div><h3>${esc(p.name)}</h3><div class="tag">${esc(p.tagline || '')}</div></div></div>
+            <div class="chips"><span class="chip">v${esc(p.version)} · ${esc(p.date)}</span>${chip}<span class="chip">${fmtMB(p.windows.size)}</span></div>
+            <p class="desc">${esc(p.description || '')}</p>
+            <div class="prog" id="pg-${p.id}"><div></div></div><div class="pmsg" id="pm-${p.id}"></div>
+            <div class="acts">${main}<button class="btn ghost" onclick="L.news('${p.id}')">What's new</button><span class="sp"></span>
+              <div class="menu"><button class="btn ghost" onclick="this.parentElement.classList.toggle('open')" title="More">•••</button><div class="dd">
+                ${i ? `<button onclick="L.shortcut('${p.id}')">Add desktop and Start menu shortcuts</button><button onclick="L.folder('${p.id}')">Open program folder</button>` : ''}
+                ${other ? (i ? '<hr>' : '') + other : ''}<button onclick="L.url('https://github.com/${REPO}/releases/tag/${esc(p.windows.tag || '')}')">Download page on GitHub</button>
+                ${i ? `<hr><button class="danger" onclick="L.remove('${p.id}')">Remove from this computer</button>` : ''}
+              </div></div></div></div>`;
+    }
+    function render() {
+        if (!M) return;
+        $('grid').innerHTML = M.programs.map(card).join('');
+        const ups = M.programs.filter(p => state(p) === 'update').length, n = Object.keys(inst).filter(id => P(id)).length;
+        $('b-all').style.display = ups > 1 ? '' : 'none';
+        $('status').textContent = `${n} of ${M.programs.length} installed${ups ? ` · ${ups} update${ups > 1 ? 's' : ''} available` : ''}`;
+    }
+    const msg = (id, t, err) => { const e = $('pm-' + id); if (e) { e.textContent = t; e.className = 'pmsg' + (err ? ' err' : ''); } };
+    const prog = (id, f) => { const e = $('pg-' + id); if (!e) return; e.classList.toggle('on', f !== null); if (f !== null) e.firstElementChild.style.width = Math.round(f * 100) + '%'; };
+    async function install(id) {
+        const p = P(id); if (!p || busy[id]) return;
+        busy[id] = true; render(); prog(id, 0);
+        // an update goes where the program already is; a new install goes in the install folder
+        const old = inst[id] && inst[id].path, dir = old ? old.replace(/\\[^\\]+$/, '') : pdir(p), dest = `${dir}\\${p.windows.file}`, part = dest + '.download';
+        try {
+            await SYS.mkdir(dir);
+            msg(id, `Downloading ${fmtMB(p.windows.size)}…`);
+            await SYS.download(p.windows.url, part, (b) => { prog(id, Math.min(1, b / p.windows.size)); msg(id, `Downloading ${fmtMB(b)} of ${fmtMB(p.windows.size)}`); });
+            msg(id, 'Checking the file…');
+            const h = await SYS.sha256(part);
+            if (p.windows.sha256 && h !== p.windows.sha256.toLowerCase()) { await SYS.remove(part); throw new Error('The download did not match the published file (hash mismatch). Nothing was changed; try again.'); }
+            if (await SYS.running(p.windows.file)) {
+                msg(id, `Close ${p.name} to finish the update…`, true);
+                while (await SYS.running(p.windows.file)) await sleep(1000);
+            }
+            await SYS.remove(dest);
+            if (old && old !== dest) await SYS.remove(old);
+            await SYS.move(part, dest);
+            inst[id] = { version: p.version, path: dest, date: new Date().toLocaleDateString() };
+            await SYS.setData('installed', inst);
+            busy[id] = false; render(); msg(id, `Installed v${p.version}.`);
+        } catch (e) {
+            busy[id] = false; render(); msg(id, e.message || String(e), true);
+            try { await SYS.remove(part); } catch (x) { }
+        }
+    }
+    async function updateAll() { for (const p of M.programs.filter(p => state(p) === 'update')) await install(p.id); }
+    async function open(id) { const i = inst[id]; if (!i) return; await SYS.open(i.path); msg(id, `Opening ${P(id).name}…`); setTimeout(() => msg(id, ''), 2500); }
+    async function remove(id) {
+        const p = P(id), i = inst[id]; if (!i) return;
+        modal(`<h3>Remove ${esc(p.name)}?</h3><p class="muted">This deletes the program file from <code>${esc(i.path)}</code> and its shortcuts. Your progress is stored separately and comes back if you install it again.</p><div class="row"><button class="btn" onclick="L.close()">Cancel</button><button class="btn warn" onclick="L.doRemove('${id}')">Remove</button></div>`);
+    }
+    async function doRemove(id) {
+        close(); const p = P(id), i = inst[id];
+        try {
+            if (await SYS.running(p.windows.file)) { msg(id, `Close ${p.name} first, then remove it.`, true); return; }
+            await SYS.remove(i.path); await SYS.unshortcut(p.name).catch(() => { });
+            delete inst[id]; await SYS.setData('installed', inst); render(); msg(id, 'Removed.');
+        } catch (e) { msg(id, e.message || String(e), true); }
+    }
+    async function shortcut(id) { const p = P(id), i = inst[id]; try { await SYS.shortcut(p.name, i.path, i.path.replace(/\\[^\\]+$/, '')); msg(id, 'Shortcuts added to the desktop and the Start menu.'); } catch (e) { msg(id, e.message, true); } }
+    function news(id) {
+        const p = P(id);
+        modal(`<h3>${esc(p.name)}</h3><p class="muted">${esc(p.tagline || '')}</p>${(p.history || []).map(h => `<h4>v${esc(h.v)}<small>${esc(h.date)}</small></h4><ul>${(h.items || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}<div class="row"><button class="btn" onclick="L.close()">Close</button></div>`);
+    }
+    async function settings() {
+        modal(`<h3>Settings</h3><label>Programs are installed in</label><code id="s-base">${esc(base)}</code>
+            <div class="row" style="justify-content:flex-start"><button class="btn sm" onclick="L.pickBase()">Change folder…</button><button class="btn sm" onclick="L.openBase()">Open folder</button></div>
+            <p class="muted">Changing the folder applies to new installs and updates. Programs already installed stay where they are until they update.</p>
+            <label>About</label><p class="muted" style="margin:0">Launcher v${LAUNCHER_VERSION}. The program list comes from <code>programs.json</code> in the GitHub repository, so new programs and versions show up here without updating the launcher.</p>
+            <div class="row"><button class="btn" onclick="L.close()">Close</button></div>`);
+    }
+    async function pickBase() { const f = await SYS.pickFolder(base); if (f) { base = f.replace(/[\\/]+$/, '').replace(/\//g, '\\'); await SYS.setBase(base); const e = $('s-base'); if (e) e.textContent = base; } }
+    async function selfUpdate() {
+        const u = M.launcher; banner('', `<span class="spin"></span> Downloading Launcher v${esc(u.version)}…`);
+        try {
+            const dir = base + '\\launcher', dest = dir + '\\Launcher.new.exe'; await SYS.mkdir(dir);
+            await SYS.download(u.url, dest, (b) => banner('', `<span class="spin"></span> Downloading Launcher v${esc(u.version)}: ${fmtMB(b)} of ${fmtMB(u.size)}`));
+            if (u.sha256 && (await SYS.sha256(dest)) !== u.sha256.toLowerCase()) throw new Error('The download did not match the published file.');
+            banner('', 'Restarting the launcher…'); await SYS.replaceSelf(dest);
+        } catch (e) { banner('err', 'Launcher update failed: ' + esc(e.message || e)); }
+    }
+    function modal(html) { $('mbox').innerHTML = html; $('modal').classList.add('on'); }
+    function close() { $('modal').classList.remove('on'); }
+    return {
+        init, refresh, install, updateAll, open, remove, doRemove, shortcut, news, settings, pickBase, selfUpdate, close,
+        openBase: () => SYS.openFolder(base), folder: (id) => SYS.openFolder(inst[id] ? inst[id].path.replace(/\\[^\\]+$/, '') : pdir(P(id))), url: (u) => SYS.openUrl(u), openRepo: () => SYS.openUrl(`https://github.com/${REPO}`),
+        _state: () => ({ M, inst, base })
+    };
+})();
+window.addEventListener('load', () => L.init());
+</script>
+</body>
+</html>
