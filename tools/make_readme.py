@@ -9,7 +9,7 @@ readme = f'''<img src="assets/banner.png" alt="Sam's Math & Engineering Programs
 
 # Sam's Math & Engineering Programs
 
-Study programs I built for my college math, physics and engineering classes. Each one works offline once it is downloaded.
+Study programs for college math, physics and engineering courses: calculus from precalculus through Calculus III, physics, and engineering mechanics. Each one works offline once it is downloaded, and the notes follow the standard textbooks (Stewart for calculus, Shankar for physics, Meriam & Kraige for mechanics).
 
 ## The easy way: the launcher
 
@@ -32,8 +32,6 @@ Every version is also kept on the [Releases page]({R}/releases) and in the histo
 ## Installing without the launcher
 
 - **Windows:** download the .exe and double-click it. Windows may say "Windows protected your PC"; choose **More info**, then **Run anyway**. Programs installed through the launcher skip that warning.
-- **Android (PhysicsMaster):** open the .apk on the phone and allow installs from that app when asked. New versions install over old ones and keep your progress.
-- **Any computer (PhysicsMaster):** open the .html file in a web browser.
 
 Your progress is saved separately from the program file, so updating, moving or reinstalling a program keeps it.
 
