@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "commit": "23b346f278d0eba1b50d7074d66fc76400e22a6c",
+  "commit": "14595f8e77628d9a0824bfcdb1a53163765f82bd",
   "title": "Sam's Math & Engineering Programs",
   "repo": "Arzique/Sams-Math-and-Engineering-Programs",
   "updated": "2026-12-02",
@@ -8,19 +8,31 @@
     {
       "id": "calcmaster",
       "name": "CalcMaster",
-      "version": "3.0",
+      "version": "3.1",
       "color": "#a78bfa",
       "icon": "assets/icons/calcmaster.png",
-      "tagline": "Pre-Calculus, Calculus I, Calculus II and Calculus III in one program.",
-      "description": "Pick a subject on the start screen. Every subject has its full course notes, worked example banks with hidden solutions, search, flashcards and randomized checked practice. Calculus III adds Tests 1 to 4, a cumulative final, a quiz mode, an arcade and a 3D lab.",
+      "tagline": "Pre-Calculus, Calculus I, Calculus II and Calculus III in one program, following Stewart.",
+      "description": "Pick a subject on the start screen. Every subject has full course notes that follow Stewart section by section, worked example banks with hidden solutions, search, flashcards and randomized checked practice, plus optional units for the sections many courses skip. Calculus III adds sample and randomized tests, build-your-own tests from any chapters, a quiz mode, an arcade, a 3D lab and Study together.",
       "history": [
+        {
+          "v": "3.1",
+          "date": "12/2/2026",
+          "items": [
+            "Notes now follow Stewart, Calculus: Early Transcendentals (8th ed.): every page shows its Stewart section, and 37 topic pages gained the book material they were missing",
+            "Optional units with notes, worked examples and practice: Pre-Calculus review of inequalities, lines, conics and sigma notation; Calculus I precise limits, rates in the sciences, growth and decay, graphing with technology; Calculus II differential equations and more applications of integration",
+            "Calculus III: Build your own test from any chapters, tests or sections; the sample tests stay the default for each test",
+            "Alpha to Omega is now Symbols & Notation",
+            "Course codes, terms and class-specific references removed so any student can use it",
+            "15 new practice types for the optional units, 121 in all for Pre-Calculus through Calculus II"
+          ]
+        },
         {
           "v": "3.0",
           "date": "12/2/2026",
           "items": [
             "Now CalcMaster: one program for Pre-Calculus, Calculus I, Calculus II and Calculus III, with a start screen to pick the subject and a switch button in the header",
-            "Library for every subject with the full Obsidian vault notes: hub, unit and topic pages, linked the same way as the vault, plus the Alpha to Omega symbol reference",
-            "New Calculus III library written from the MAT224 lecture notes and formula sheets: 12 units, 55 topic pages, 428 worked problems and 7 reference pages",
+            "Library for every subject with full course notes: hub, unit and topic pages, all linked, plus a symbols reference",
+            "New Calculus III library following Stewart Chapters 12 to 16: 12 units, 55 topic pages, 428 worked problems and 7 reference pages",
             "Worked example banks with each solution hidden until you open it, search across the notes, and spaced-repetition flashcards built from every page",
             "106 new randomized checked problem types for Pre-Calculus, Calculus I and Calculus II",
             "Formula sheet tab follows the subject you are studying; Calculus III sections link to their full notes and back"
@@ -56,8 +68,8 @@
           "v": "2.1",
           "date": "12/1/2026",
           "items": [
-            "Test 4 tab is now Sample Test 4A (12 problems, answers matching the key) plus new randomized versions",
-            "Formula sheet for Test 4, transcribed from the instructor’s sheet",
+            "Test 4 tab is now a 12-problem sample test plus new randomized versions",
+            "Formula sheet for Test 4",
             "New Final exam tab: a cumulative set from Tests 1 to 4 plus Stokes and the Divergence Theorem, with all four formula sheets",
             "Potential functions are accepted with any added constant; plane equations in any equivalent form"
           ]
@@ -82,23 +94,33 @@
       "date": "12/2/2026",
       "windows": {
         "file": "CalcMaster.exe",
-        "tag": "calcmaster-v3.0",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/23b346f278d0eba1b50d7074d66fc76400e22a6c/downloads/calcmaster/CalcMaster.exe",
+        "tag": "calcmaster-v3.1",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/14595f8e77628d9a0824bfcdb1a53163765f82bd/downloads/calcmaster/CalcMaster.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/calcmaster/CalcMaster.exe",
-        "sha256": "ebf4abe10a787987854c8c979c76a9b47500c340c990bb84c7467aabc7560f86",
-        "size": 6816768
+        "sha256": "2c2d82b9e9ff790ee664e1dd8eda139f933afea54e4a330e0fccece4a9e7b256",
+        "size": 6979584
       },
       "other": []
     },
     {
       "id": "physicsmaster",
       "name": "PhysicsMaster Pro",
-      "version": "3.3",
+      "version": "3.4",
       "color": "#2dd4bf",
       "icon": "assets/icons/physicsmaster.png",
-      "tagline": "Physics I practice, exam prep by standard and a companion to Shankar.",
-      "description": "Exam prep for standards p01 to p17 with every past exam problem and new versions, timed mock exams, lessons, a section-by-section companion to Shankar's Fundamentals of Physics, physics games and Study together.",
+      "tagline": "Physics 1 with lessons, exam prep by standard and a companion to Shankar. Physics 2 coming soon.",
+      "description": "Choose your course on the start screen: Physics 1 now, Physics 2 coming soon. Exam prep for standards p01 to p17 with five past exams and new versions of every problem type, timed mock exams, lessons, a section-by-section companion to Shankar's Fundamentals of Physics, physics games and Study together.",
       "history": [
+        {
+          "v": "3.4",
+          "date": "12/2/2026",
+          "items": [
+            "Start screen to choose the course: Physics 1 now, with Physics 2 (electricity, magnetism and optics) coming soon",
+            "Class-specific names, dates and instructor references removed so any student can use it; exam prep describes the five past exams generically",
+            "Study together updated to work across CalcMaster, PhysicsMaster Pro and MechanicsMaster (everyone in a session needs this version or later)",
+            "Now a Windows program only, like the others: the Android and browser versions are retired"
+          ]
+        },
         {
           "v": "3.3",
           "date": "12/2/2026",
@@ -130,10 +152,10 @@
           "v": "3.0",
           "date": "12/1/2026",
           "items": [
-            "Exam prep by standard (p01 to p15): all 39 problems from Exams 1 to 5 with answers matching the keys and solutions in your instructor’s two-page layout",
+            "Exam prep by standard (p01 to p15): all 39 problems from five past exams with checked answers and solutions in a two-page exam layout",
             "New versions of 41 exam problem types, a Complete / Fix / Retry tracker and timed, printable mock exams",
-            "Arcade: five touch physics games (Launch, Lander, Momentum Pool, Orbit, Loop & Jump) on Windows and Android",
-            "Android app (first released 11/30 as 1.0, now numbered with the desktop app): phone layout, works offline, back button, print to PDF"
+            "Arcade: five touch physics games (Launch, Lander, Momentum Pool, Orbit, Loop & Jump)",
+            "A phone version, since retired so the program ships as one Windows app like the others"
           ]
         },
         {
@@ -164,56 +186,47 @@
       "date": "12/2/2026",
       "windows": {
         "file": "PhysicsMasterPro.exe",
-        "tag": "physicsmaster-v3.3",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/23b346f278d0eba1b50d7074d66fc76400e22a6c/downloads/physicsmaster/PhysicsMasterPro.exe",
+        "tag": "physicsmaster-v3.4",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/14595f8e77628d9a0824bfcdb1a53163765f82bd/downloads/physicsmaster/PhysicsMasterPro.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/physicsmaster/PhysicsMasterPro.exe",
-        "sha256": "18632af089bedf69d1aae6f2257541b02ad54bf506ed33bf4e2ed276d3d5ff86",
-        "size": 4342272
+        "sha256": "5942a14596717bd1eb859db3a2f1e5e329444070213f8f1cbf2f948fda7c3201",
+        "size": 4350976
       },
-      "other": [
-        {
-          "label": "Android app (.apk)",
-          "file": "PhysicsMaster.apk",
-          "tag": "physicsmaster-v3.3",
-          "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/23b346f278d0eba1b50d7074d66fc76400e22a6c/downloads/physicsmaster/PhysicsMaster.apk",
-          "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/physicsmaster/PhysicsMaster.apk",
-          "sha256": "4d806c7fd4e6669e75eda3ef7ba6d0b1885b766d5db42da42b7c2ecfa0146e65",
-          "size": 930652
-        },
-        {
-          "label": "Browser version (.html)",
-          "file": "PhysicsMaster_Pro.html",
-          "tag": "physicsmaster-v3.3",
-          "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/23b346f278d0eba1b50d7074d66fc76400e22a6c/downloads/physicsmaster/PhysicsMaster_Pro.html",
-          "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/physicsmaster/PhysicsMaster_Pro.html",
-          "sha256": "aab9a773530d226567d11365bb6350eb92dcbe05b274850d123460aaab51a361",
-          "size": 1065213
-        }
-      ]
+      "other": []
     },
     {
       "id": "staticsmaster",
-      "name": "StaticsMaster Studio",
-      "version": "2.2",
-      "color": "#fbbf24",
+      "name": "MechanicsMaster",
+      "version": "3.0",
+      "color": "#38bdf8",
       "icon": "assets/icons/staticsmaster.png",
-      "tagline": "Engineering Mechanics I: Statics, from force vectors to trusses.",
-      "description": "Book-level practice for every class outcome with drawings of the actual objects: resultants, moments, equilibrium in 2D and 3D, centroids, and the methods of joints and sections, plus a test prep mode weighted toward the emphasized outcomes.",
+      "tagline": "Engineering Mechanics: Statics now, Dynamics coming soon.",
+      "description": "Choose your course on the start screen: Statics now, Dynamics coming soon. Book-level practice for every Statics outcome with drawings of the actual objects: resultants, moments, equilibrium in 2D and 3D, centroids, trusses, frames, beams and friction, plus a truss solver, drag-and-drop FBDs, games and Study together.",
       "history": [
+        {
+          "v": "3.0",
+          "date": "12/2/2026",
+          "items": [
+            "StaticsMaster Studio is now MechanicsMaster: Engineering Mechanics, with Statics on the start screen and Dynamics coming soon",
+            "Study together: share codes and hosted sessions, the same as CalcMaster and PhysicsMaster Pro",
+            "Removed the design-project module and Project Studio",
+            "Class-specific references removed so any student can use it"
+          ]
+        },
         {
           "v": "2.2",
           "date": "11/17/2026",
           "items": [
             "Drawings of the actual objects in 30 practice problems",
             "13 book-level problems for resultants, equilibrium, centroids, method of joints and method of sections",
-            "Test prep option that weights the emphasized outcomes"
+            "Test prep option that weights the core outcomes"
           ]
         },
         {
           "v": "2.1",
           "date": "11/16/2026",
           "items": [
-            "Statics book content: chapter overviews, in-depth modules for every class outcome, 79 new problem generators, fixed book-style sets and 71 new flashcards"
+            "Statics book content: chapter overviews, in-depth modules for every course outcome, 79 new problem generators, fixed book-style sets and 71 new flashcards"
           ]
         },
         {
@@ -231,14 +244,14 @@
           ]
         }
       ],
-      "date": "11/17/2026",
+      "date": "12/2/2026",
       "windows": {
-        "file": "StaticsMasterStudio.exe",
-        "tag": "staticsmaster-v2.2",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/23b346f278d0eba1b50d7074d66fc76400e22a6c/downloads/staticsmaster/StaticsMasterStudio.exe",
-        "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/staticsmaster/StaticsMasterStudio.exe",
-        "sha256": "503a15a5d0265d54becbb6b378cf5c278d9325b959f7999d3269ea8d10d87ad2",
-        "size": 4403712
+        "file": "MechanicsMaster.exe",
+        "tag": "staticsmaster-v3.0",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/14595f8e77628d9a0824bfcdb1a53163765f82bd/downloads/staticsmaster/MechanicsMaster.exe",
+        "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/staticsmaster/MechanicsMaster.exe",
+        "sha256": "cb402fdc2cbadeed44a8506d9ede7ce9e6ad701ce8cfb0932f959edbba6a7f62",
+        "size": 4543488
       },
       "other": []
     }
@@ -247,14 +260,14 @@
     "version": "1.0",
     "date": "12/2/2026",
     "notes": [
-      "First version: install, update, open and remove CalcMaster, PhysicsMaster Pro and StaticsMaster Studio from GitHub"
+      "First version: install, update, open and remove CalcMaster, PhysicsMaster Pro and MechanicsMaster from GitHub"
     ],
     "history": [
       {
         "v": "1.0",
         "date": "12/2/2026",
         "items": [
-          "First version: install, update, open and remove CalcMaster, PhysicsMaster Pro and StaticsMaster Studio from GitHub",
+          "First version: install, update, open and remove CalcMaster, PhysicsMaster Pro and MechanicsMaster from GitHub",
           "Downloads are checked against their SHA-256 hashes before anything is replaced",
           "Desktop and Start menu shortcuts, an install folder setting, and one-click launcher updates"
         ]
@@ -262,7 +275,7 @@
     ],
     "file": "SamsProgramsLauncher.exe",
     "tag": "launcher-v1.0",
-    "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/23b346f278d0eba1b50d7074d66fc76400e22a6c/downloads/launcher/SamsProgramsLauncher.exe",
+    "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/14595f8e77628d9a0824bfcdb1a53163765f82bd/downloads/launcher/SamsProgramsLauncher.exe",
     "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/launcher/SamsProgramsLauncher.exe",
     "sha256": "a812e47b659938df08ceb33a5f51bf3d347223f263f40b43d527a8d052834a11",
     "size": 3256320
