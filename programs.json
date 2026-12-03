@@ -1,5 +1,6 @@
 {
   "schema": 1,
+  "commit": "23b346f278d0eba1b50d7074d66fc76400e22a6c",
   "title": "Sam's Math & Engineering Programs",
   "repo": "Arzique/Sams-Math-and-Engineering-Programs",
   "updated": "2026-12-02",
@@ -82,7 +83,8 @@
       "windows": {
         "file": "CalcMaster.exe",
         "tag": "calcmaster-v3.0",
-        "url": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/releases/download/calcmaster-v3.0/CalcMaster.exe",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/23b346f278d0eba1b50d7074d66fc76400e22a6c/downloads/calcmaster/CalcMaster.exe",
+        "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/calcmaster/CalcMaster.exe",
         "sha256": "ebf4abe10a787987854c8c979c76a9b47500c340c990bb84c7467aabc7560f86",
         "size": 6816768
       },
@@ -163,7 +165,8 @@
       "windows": {
         "file": "PhysicsMasterPro.exe",
         "tag": "physicsmaster-v3.3",
-        "url": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/releases/download/physicsmaster-v3.3/PhysicsMasterPro.exe",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/23b346f278d0eba1b50d7074d66fc76400e22a6c/downloads/physicsmaster/PhysicsMasterPro.exe",
+        "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/physicsmaster/PhysicsMasterPro.exe",
         "sha256": "18632af089bedf69d1aae6f2257541b02ad54bf506ed33bf4e2ed276d3d5ff86",
         "size": 4342272
       },
@@ -172,7 +175,8 @@
           "label": "Android app (.apk)",
           "file": "PhysicsMaster.apk",
           "tag": "physicsmaster-v3.3",
-          "url": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/releases/download/physicsmaster-v3.3/PhysicsMaster.apk",
+          "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/23b346f278d0eba1b50d7074d66fc76400e22a6c/downloads/physicsmaster/PhysicsMaster.apk",
+          "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/physicsmaster/PhysicsMaster.apk",
           "sha256": "4d806c7fd4e6669e75eda3ef7ba6d0b1885b766d5db42da42b7c2ecfa0146e65",
           "size": 930652
         },
@@ -180,7 +184,8 @@
           "label": "Browser version (.html)",
           "file": "PhysicsMaster_Pro.html",
           "tag": "physicsmaster-v3.3",
-          "url": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/releases/download/physicsmaster-v3.3/PhysicsMaster_Pro.html",
+          "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/23b346f278d0eba1b50d7074d66fc76400e22a6c/downloads/physicsmaster/PhysicsMaster_Pro.html",
+          "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/physicsmaster/PhysicsMaster_Pro.html",
           "sha256": "aab9a773530d226567d11365bb6350eb92dcbe05b274850d123460aaab51a361",
           "size": 1065213
         }
@@ -230,7 +235,8 @@
       "windows": {
         "file": "StaticsMasterStudio.exe",
         "tag": "staticsmaster-v2.2",
-        "url": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/releases/download/staticsmaster-v2.2/StaticsMasterStudio.exe",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/23b346f278d0eba1b50d7074d66fc76400e22a6c/downloads/staticsmaster/StaticsMasterStudio.exe",
+        "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/staticsmaster/StaticsMasterStudio.exe",
         "sha256": "503a15a5d0265d54becbb6b378cf5c278d9325b959f7999d3269ea8d10d87ad2",
         "size": 4403712
       },
@@ -256,8 +262,9 @@
     ],
     "file": "SamsProgramsLauncher.exe",
     "tag": "launcher-v1.0",
-    "url": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/releases/download/launcher-v1.0/SamsProgramsLauncher.exe",
-    "sha256": "af111954270e3737fb141122e1c6a4550d1b84dab92f9cf7920a60e71c470441",
-    "size": 3256832
+    "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/23b346f278d0eba1b50d7074d66fc76400e22a6c/downloads/launcher/SamsProgramsLauncher.exe",
+    "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/launcher/SamsProgramsLauncher.exe",
+    "sha256": "a812e47b659938df08ceb33a5f51bf3d347223f263f40b43d527a8d052834a11",
+    "size": 3256320
   }
 }

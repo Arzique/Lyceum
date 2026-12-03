@@ -1,30 +1,33 @@
 # Publishing a new version
 
-The launcher reads `programs.json` from the `main` branch on every start and on **Check for updates**. A program shows **Update** when the version in `programs.json` is higher than the version installed on that computer.
+The launcher reads `programs.json` from the `main` branch when it starts and on **Check for updates**. A program shows **Update** when the version in `programs.json` is higher than the version installed on that computer.
 
-1. **Build the program.** Bump its version and history in the program's own version list and build the `.exe` (and `.apk` / `.html` for PhysicsMaster). Set the Windows icon and version info:
+1. **Build the program** and set its Windows icon and version info:
 
    ```
    node tools/seticon.js raw.exe CalcMaster.exe assets/icons/calcmaster.ico CalcMaster 3.1 CalcMaster
    ```
 
-2. **Update `programs.src.json`.** Change `version` and add the new entry at the top of `history` (`v`, `date`, `items`). The first history entry's date is shown as the program's date.
+2. **Update `programs.src.json`:** change `version` and add the new entry at the top of `history` (`v`, `date`, `items`). The first entry's date is shown as the program's date.
 
-3. **Create the release.** Tag it `<id>-v<version>` (for example `calcmaster-v3.1`) and attach the files with exactly the names in `programs.src.json` (`file`, and each `other[].file`).
+3. **Commit the files.** Replace the file(s) in `downloads/<id>/` (same names as `file` and `other[].file`), then commit and push. Note the commit hash.
 
-4. **Regenerate the manifest** from a folder holding the current release files for every program, and push:
+4. **Regenerate and push the manifest and README:**
 
    ```
-   python tools/make_manifest.py <folder>
+   python tools/make_manifest.py <commit hash from step 3>
+   python tools/make_readme.py
    git add programs.json programs.src.json README.md && git commit -m "CalcMaster v3.1" && git push
    ```
 
-   `make_manifest.py` records each file's size and SHA-256. If the uploaded file and the manifest disagree, the launcher refuses the download and changes nothing, so always regenerate after the final build.
+   Download URLs are pinned to the commit from step 3, so each URL always returns exactly the file whose size and SHA-256 are recorded. If they disagree, the launcher refuses the download and changes nothing.
+
+5. The **Copy new versions to Releases** workflow then creates a release tagged `<id>-v<version>` with the same files.
 
 ## Launcher updates
 
-Bump `launcher.version` and its history in `programs.src.json`, run `python tools/build_launcher.py <dir>`, build with `neu build --embed-resources` in that folder, set the icon with `tools/seticon.js` and `assets/icons/launcher.ico`, release it as `launcher-v<version>` with the file `SamsProgramsLauncher.exe`, then regenerate `programs.json`. Running launchers offer the update in a banner, replace their own `.exe` and restart.
+Bump `launcher.version` and its history in `programs.src.json`, run `python tools/build_launcher.py <dir>`, build with `neu build --embed-resources` in that folder, set the icon with `tools/seticon.js` and `assets/icons/launcher.ico`, save it as `downloads/launcher/SamsProgramsLauncher.exe`, and follow steps 3 and 4. Running launchers offer the update in a banner, replace their own `.exe` and restart.
 
 ## Adding a new program
 
-Add an entry to `programs.src.json` with a new `id`, `name`, `version`, `color`, `icon` (a 256 px PNG in `assets/icons`), `tagline`, `description`, `file`, `other` and `history`. Existing launchers pick it up automatically; an icon bundled into the launcher is only used for the first three programs, and others load their icon from the repository.
+Add an entry to `programs.src.json` with a new `id`, `name`, `version`, `color`, `icon` (a 256 px PNG in `assets/icons`), `tagline`, `description`, `file`, `other` and `history`, and put its files in `downloads/<id>/`. Existing launchers pick it up automatically and load its icon from the repository.
