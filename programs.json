@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "commit": "14595f8e77628d9a0824bfcdb1a53163765f82bd",
+  "commit": "ad84dcbc72db4d14ff113d0fa18586ae8c8f33f5",
   "title": "Sam's Math & Engineering Programs",
   "repo": "Arzique/Sams-Math-and-Engineering-Programs",
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "programs": [
     {
       "id": "calcmaster",
@@ -95,7 +95,7 @@
       "windows": {
         "file": "CalcMaster.exe",
         "tag": "calcmaster-v3.1",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/14595f8e77628d9a0824bfcdb1a53163765f82bd/downloads/calcmaster/CalcMaster.exe",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/ad84dcbc72db4d14ff113d0fa18586ae8c8f33f5/downloads/calcmaster/CalcMaster.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/calcmaster/CalcMaster.exe",
         "sha256": "2c2d82b9e9ff790ee664e1dd8eda139f933afea54e4a330e0fccece4a9e7b256",
         "size": 6979584
@@ -105,12 +105,20 @@
     {
       "id": "physicsmaster",
       "name": "PhysicsMaster Pro",
-      "version": "3.4",
+      "version": "3.5",
       "color": "#2dd4bf",
       "icon": "assets/icons/physicsmaster.png",
       "tagline": "Physics 1 with lessons, exam prep by standard and a companion to Shankar. Physics 2 coming soon.",
-      "description": "Choose your course on the start screen: Physics 1 now, Physics 2 coming soon. Exam prep for standards p01 to p17 with five past exams and new versions of every problem type, timed mock exams, lessons, a section-by-section companion to Shankar's Fundamentals of Physics, physics games and Study together.",
+      "description": "Choose your course on the start screen: Physics 1 now, Physics 2 coming soon. Exam prep for standards p01 to p17 with six past exams and new versions of every problem type, timed mock exams, lessons, a section-by-section companion to Shankar's Fundamentals of Physics, physics games and Study together.",
       "history": [
+        {
+          "v": "3.5",
+          "date": "12/3/2026",
+          "items": [
+            "Past exam 6 added: all ten problems (p01, p03, p05, p06, p08, p09 and p13 to p16) with worked solutions and the answer key",
+            "Ten new problem types from it for practice and mock exams: reaction-time drop, projectile position after a time, acceleration from a free-body diagram, friction on a slowing box, friction stopping distance, spring launch down a ramp, torque from a leaning branch, masses on a light bar, three unknowns on a plate, pressurized water tower"
+          ]
+        },
         {
           "v": "3.4",
           "date": "12/2/2026",
@@ -183,14 +191,14 @@
           ]
         }
       ],
-      "date": "12/2/2026",
+      "date": "12/3/2026",
       "windows": {
         "file": "PhysicsMasterPro.exe",
-        "tag": "physicsmaster-v3.4",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/14595f8e77628d9a0824bfcdb1a53163765f82bd/downloads/physicsmaster/PhysicsMasterPro.exe",
+        "tag": "physicsmaster-v3.5",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/ad84dcbc72db4d14ff113d0fa18586ae8c8f33f5/downloads/physicsmaster/PhysicsMasterPro.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/physicsmaster/PhysicsMasterPro.exe",
-        "sha256": "5942a14596717bd1eb859db3a2f1e5e329444070213f8f1cbf2f948fda7c3201",
-        "size": 4350976
+        "sha256": "d94cab12c444ae47aabccda849d77da2b592eb6099b137b7ad66fc912e2a3ea3",
+        "size": 4367360
       },
       "other": []
     },
@@ -248,7 +256,7 @@
       "windows": {
         "file": "MechanicsMaster.exe",
         "tag": "staticsmaster-v3.0",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/14595f8e77628d9a0824bfcdb1a53163765f82bd/downloads/staticsmaster/MechanicsMaster.exe",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/ad84dcbc72db4d14ff113d0fa18586ae8c8f33f5/downloads/staticsmaster/MechanicsMaster.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/staticsmaster/MechanicsMaster.exe",
         "sha256": "cb402fdc2cbadeed44a8506d9ede7ce9e6ad701ce8cfb0932f959edbba6a7f62",
         "size": 4543488
@@ -275,7 +283,7 @@
     ],
     "file": "SamsProgramsLauncher.exe",
     "tag": "launcher-v1.0",
-    "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/14595f8e77628d9a0824bfcdb1a53163765f82bd/downloads/launcher/SamsProgramsLauncher.exe",
+    "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/ad84dcbc72db4d14ff113d0fa18586ae8c8f33f5/downloads/launcher/SamsProgramsLauncher.exe",
     "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/launcher/SamsProgramsLauncher.exe",
     "sha256": "a812e47b659938df08ceb33a5f51bf3d347223f263f40b43d527a8d052834a11",
     "size": 3256320
