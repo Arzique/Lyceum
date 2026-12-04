@@ -95,14 +95,24 @@
     {
       "id": "physicsmaster",
       "name": "PhysicsMaster Pro",
-      "version": "3.5",
+      "version": "3.6",
       "color": "#2dd4bf",
       "icon": "assets/icons/physicsmaster.png",
       "tagline": "Physics 1 with lessons, exam prep by standard and a companion to Shankar. Physics 2 coming soon.",
-      "description": "Choose your course on the start screen: Physics 1 now, Physics 2 coming soon. Exam prep for standards p01 to p17 with six past exams and new versions of every problem type, timed mock exams, lessons, a section-by-section companion to Shankar's Fundamentals of Physics, physics games and Study together.",
+      "description": "Choose your course on the start screen: Physics 1 now, Physics 2 coming soon. Exam prep for standards p01 to p17 with six past exams and new versions of every problem type, timed mock exams, 109 randomized problems modeled on the book's end-of-chapter exercises, lessons including Heat & Thermodynamics, a section-by-section companion to Shankar's Fundamentals of Physics, physics games and Study together.",
       "file": "PhysicsMasterPro.exe",
       "other": [],
       "history": [
+        {
+          "v": "3.6",
+          "date": "12/3/2026",
+          "items": [
+            "Book exercises: 109 new randomized problem types modeled on the end-of-book exercises in Shankar (problem sets 1 to 11), each labeled with the exercise it follows and solved in the six-step layout",
+            "New Heat & Thermodynamics module (Chapters 21 to 24) with a lesson, flashcards and 17 practice types: calorimetry with phase changes, conduction, ideal gases, first-law processes, entropy and Carnot engines",
+            "Practice has a Book exercises choice that mixes them across all chapters, and every chapter in the Book companion lists its exercises with a button that opens each one",
+            "Calculus-based problems from the book: velocity and position polynomials, variable forces, the rocket equation, angular momentum from r × p"
+          ]
+        },
         {
           "v": "3.5",
           "date": "12/3/2026",
