@@ -95,14 +95,22 @@
     {
       "id": "physicsmaster",
       "name": "PhysicsMaster Pro",
-      "version": "3.4",
+      "version": "3.5",
       "color": "#2dd4bf",
       "icon": "assets/icons/physicsmaster.png",
       "tagline": "Physics 1 with lessons, exam prep by standard and a companion to Shankar. Physics 2 coming soon.",
-      "description": "Choose your course on the start screen: Physics 1 now, Physics 2 coming soon. Exam prep for standards p01 to p17 with five past exams and new versions of every problem type, timed mock exams, lessons, a section-by-section companion to Shankar's Fundamentals of Physics, physics games and Study together.",
+      "description": "Choose your course on the start screen: Physics 1 now, Physics 2 coming soon. Exam prep for standards p01 to p17 with six past exams and new versions of every problem type, timed mock exams, lessons, a section-by-section companion to Shankar's Fundamentals of Physics, physics games and Study together.",
       "file": "PhysicsMasterPro.exe",
       "other": [],
       "history": [
+        {
+          "v": "3.5",
+          "date": "12/3/2026",
+          "items": [
+            "Past exam 6 added: all ten problems (p01, p03, p05, p06, p08, p09 and p13 to p16) with worked solutions and the answer key",
+            "Ten new problem types from it for practice and mock exams: reaction-time drop, projectile position after a time, acceleration from a free-body diagram, friction on a slowing box, friction stopping distance, spring launch down a ramp, torque from a leaning branch, masses on a light bar, three unknowns on a plate, pressurized water tower"
+          ]
+        },
         {
           "v": "3.4",
           "date": "12/2/2026",
@@ -175,7 +183,7 @@
           ]
         }
       ],
-      "date": "12/2/2026"
+      "date": "12/3/2026"
     },
     {
       "id": "staticsmaster",
