@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "commit": "ad84dcbc72db4d14ff113d0fa18586ae8c8f33f5",
+  "commit": "92973cab1cf078d0187da2e8ae4d4e6537dbb860",
   "title": "Sam's Math & Engineering Programs",
   "repo": "Arzique/Sams-Math-and-Engineering-Programs",
   "updated": "2026-12-03",
@@ -95,7 +95,7 @@
       "windows": {
         "file": "CalcMaster.exe",
         "tag": "calcmaster-v3.1",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/ad84dcbc72db4d14ff113d0fa18586ae8c8f33f5/downloads/calcmaster/CalcMaster.exe",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/92973cab1cf078d0187da2e8ae4d4e6537dbb860/downloads/calcmaster/CalcMaster.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/calcmaster/CalcMaster.exe",
         "sha256": "2c2d82b9e9ff790ee664e1dd8eda139f933afea54e4a330e0fccece4a9e7b256",
         "size": 6979584
@@ -105,12 +105,22 @@
     {
       "id": "physicsmaster",
       "name": "PhysicsMaster Pro",
-      "version": "3.5",
+      "version": "3.6",
       "color": "#2dd4bf",
       "icon": "assets/icons/physicsmaster.png",
       "tagline": "Physics 1 with lessons, exam prep by standard and a companion to Shankar. Physics 2 coming soon.",
-      "description": "Choose your course on the start screen: Physics 1 now, Physics 2 coming soon. Exam prep for standards p01 to p17 with six past exams and new versions of every problem type, timed mock exams, lessons, a section-by-section companion to Shankar's Fundamentals of Physics, physics games and Study together.",
+      "description": "Choose your course on the start screen: Physics 1 now, Physics 2 coming soon. Exam prep for standards p01 to p17 with six past exams and new versions of every problem type, timed mock exams, 109 randomized problems modeled on the book's end-of-chapter exercises, lessons including Heat & Thermodynamics, a section-by-section companion to Shankar's Fundamentals of Physics, physics games and Study together.",
       "history": [
+        {
+          "v": "3.6",
+          "date": "12/3/2026",
+          "items": [
+            "Book exercises: 109 new randomized problem types modeled on the end-of-book exercises in Shankar (problem sets 1 to 11), each labeled with the exercise it follows and solved in the six-step layout",
+            "New Heat & Thermodynamics module (Chapters 21 to 24) with a lesson, flashcards and 17 practice types: calorimetry with phase changes, conduction, ideal gases, first-law processes, entropy and Carnot engines",
+            "Practice has a Book exercises choice that mixes them across all chapters, and every chapter in the Book companion lists its exercises with a button that opens each one",
+            "Calculus-based problems from the book: velocity and position polynomials, variable forces, the rocket equation, angular momentum from r × p"
+          ]
+        },
         {
           "v": "3.5",
           "date": "12/3/2026",
@@ -194,11 +204,11 @@
       "date": "12/3/2026",
       "windows": {
         "file": "PhysicsMasterPro.exe",
-        "tag": "physicsmaster-v3.5",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/ad84dcbc72db4d14ff113d0fa18586ae8c8f33f5/downloads/physicsmaster/PhysicsMasterPro.exe",
+        "tag": "physicsmaster-v3.6",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/92973cab1cf078d0187da2e8ae4d4e6537dbb860/downloads/physicsmaster/PhysicsMasterPro.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/physicsmaster/PhysicsMasterPro.exe",
-        "sha256": "d94cab12c444ae47aabccda849d77da2b592eb6099b137b7ad66fc912e2a3ea3",
-        "size": 4367360
+        "sha256": "98db29ebe8535f37f80af1dd1fae3955e542d6d7521fb8555fe024c2f2dc4131",
+        "size": 4588544
       },
       "other": []
     },
@@ -256,7 +266,7 @@
       "windows": {
         "file": "MechanicsMaster.exe",
         "tag": "staticsmaster-v3.0",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/ad84dcbc72db4d14ff113d0fa18586ae8c8f33f5/downloads/staticsmaster/MechanicsMaster.exe",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/92973cab1cf078d0187da2e8ae4d4e6537dbb860/downloads/staticsmaster/MechanicsMaster.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/staticsmaster/MechanicsMaster.exe",
         "sha256": "cb402fdc2cbadeed44a8506d9ede7ce9e6ad701ce8cfb0932f959edbba6a7f62",
         "size": 4543488
@@ -283,7 +293,7 @@
     ],
     "file": "SamsProgramsLauncher.exe",
     "tag": "launcher-v1.0",
-    "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/ad84dcbc72db4d14ff113d0fa18586ae8c8f33f5/downloads/launcher/SamsProgramsLauncher.exe",
+    "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/92973cab1cf078d0187da2e8ae4d4e6537dbb860/downloads/launcher/SamsProgramsLauncher.exe",
     "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/launcher/SamsProgramsLauncher.exe",
     "sha256": "a812e47b659938df08ceb33a5f51bf3d347223f263f40b43d527a8d052834a11",
     "size": 3256320

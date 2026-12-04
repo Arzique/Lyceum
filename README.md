@@ -19,7 +19,7 @@ The launcher lists every program here and lets you choose which ones to install,
 | | Program | Version | Updated | What it is | Download |
 |---|---|---|---|---|---|
 | <img src="assets/icons/calcmaster.png" width="40"> | **CalcMaster** | v3.1 | 12/2/2026 | Pre-Calculus, Calculus I, Calculus II and Calculus III in one program, following Stewart. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/calcmaster/CalcMaster.exe) 6.7 MB |
-| <img src="assets/icons/physicsmaster.png" width="40"> | **PhysicsMaster Pro** | v3.5 | 12/3/2026 | Physics 1 with lessons, exam prep by standard and a companion to Shankar. Physics 2 coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/physicsmaster/PhysicsMasterPro.exe) 4.2 MB |
+| <img src="assets/icons/physicsmaster.png" width="40"> | **PhysicsMaster Pro** | v3.6 | 12/3/2026 | Physics 1 with lessons, exam prep by standard and a companion to Shankar. Physics 2 coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/physicsmaster/PhysicsMasterPro.exe) 4.4 MB |
 | <img src="assets/icons/staticsmaster.png" width="40"> | **MechanicsMaster** | v3.0 | 12/2/2026 | Engineering Mechanics: Statics now, Dynamics coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/staticsmaster/MechanicsMaster.exe) 4.3 MB |
 
 Every version is also kept on the [Releases page](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/releases) and in the history of the [`downloads`](downloads) folder.
@@ -40,9 +40,11 @@ Your progress is saved separately from the program file, so updating, moving or 
 - Course codes, terms and class-specific references removed so any student can use it
 - 15 new practice types for the optional units, 121 in all for Pre-Calculus through Calculus II
 
-### PhysicsMaster Pro v3.5 (12/3/2026)
-- Past exam 6 added: all ten problems (p01, p03, p05, p06, p08, p09 and p13 to p16) with worked solutions and the answer key
-- Ten new problem types from it for practice and mock exams: reaction-time drop, projectile position after a time, acceleration from a free-body diagram, friction on a slowing box, friction stopping distance, spring launch down a ramp, torque from a leaning branch, masses on a light bar, three unknowns on a plate, pressurized water tower
+### PhysicsMaster Pro v3.6 (12/3/2026)
+- Book exercises: 109 new randomized problem types modeled on the end-of-book exercises in Shankar (problem sets 1 to 11), each labeled with the exercise it follows and solved in the six-step layout
+- New Heat & Thermodynamics module (Chapters 21 to 24) with a lesson, flashcards and 17 practice types: calorimetry with phase changes, conduction, ideal gases, first-law processes, entropy and Carnot engines
+- Practice has a Book exercises choice that mixes them across all chapters, and every chapter in the Book companion lists its exercises with a button that opens each one
+- Calculus-based problems from the book: velocity and position polynomials, variable forces, the rocket equation, angular momentum from r × p
 
 ### MechanicsMaster v3.0 (12/2/2026)
 - StaticsMaster Studio is now MechanicsMaster: Engineering Mechanics, with Statics on the start screen and Dynamics coming soon
