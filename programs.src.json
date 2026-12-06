@@ -95,7 +95,7 @@
     {
       "id": "physicsmaster",
       "name": "PhysicsMaster Pro",
-      "version": "3.6",
+      "version": "3.7",
       "color": "#2dd4bf",
       "icon": "assets/icons/physicsmaster.png",
       "tagline": "Physics 1 with lessons, exam prep by standard and a companion to Shankar. Physics 2 coming soon.",
@@ -103,6 +103,13 @@
       "file": "PhysicsMasterPro.exe",
       "other": [],
       "history": [
+        {
+          "v": "3.7",
+          "date": "12/5/2026",
+          "items": [
+            "Study together can now host Exam 6 with its real numbers (the past-exam list stopped at Exam 5)"
+          ]
+        },
         {
           "v": "3.6",
           "date": "12/3/2026",
@@ -193,7 +200,7 @@
           ]
         }
       ],
-      "date": "12/3/2026"
+      "date": "12/5/2026"
     },
     {
       "id": "staticsmaster",
@@ -248,6 +255,31 @@
         }
       ],
       "date": "12/2/2026"
+    },
+    {
+      "id": "chemmaster",
+      "name": "ChemMaster",
+      "version": "1.0",
+      "color": "#fb7185",
+      "icon": "assets/icons/chemmaster.png",
+      "tagline": "Organic Chemistry I: drawn-structure practice, a timed practice exam, notes and flashcards. General Chemistry and Organic Chemistry II coming soon.",
+      "description": "Choose your course on the start screen: Organic Chemistry I now, General Chemistry and Organic Chemistry II coming soon. A general chemistry toolbox plus ten chapters (structure and bonding, naming, isomers and stereochemistry, acids and bases, SN1/SN2, E1/E2, alkene and alkyne additions, alcohols and ethers, spectroscopy, radicals) with more than 2,400 four-choice questions with drawn structures and explanations, a timed practice exam scored by chapter, chapter notes, flashcards, reference tables and Study together.",
+      "file": "ChemMaster.exe",
+      "other": [],
+      "history": [
+        {
+          "v": "1.0",
+          "date": "12/5/2026",
+          "items": [
+            "First release: Organic Chemistry I, organized like a standard first-semester course and its standardized final exam (a general chemistry toolbox plus chapters 1 to 10)",
+            "About 70 question types and more than 2,000 four-choice questions with drawn structures, each with a short explanation; structures and answers are computed so they always agree",
+            "Practice by chapter or topic, a timed practice exam with a score by chapter, flashcards, chapter notes and reference tables (pKa, IR, NMR, reagents)",
+            "Study together: share a question code or host a session, like the other programs",
+            "Start screen with General Chemistry and Organic Chemistry II coming soon"
+          ]
+        }
+      ],
+      "date": "12/5/2026"
     }
   ],
   "launcher": {

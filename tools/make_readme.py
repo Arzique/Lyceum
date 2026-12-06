@@ -9,7 +9,7 @@ readme = f'''<img src="assets/banner.png" alt="Sam's Math & Engineering Programs
 
 # Sam's Math & Engineering Programs
 
-Study programs for college math, physics and engineering courses: calculus from precalculus through Calculus III, physics, and engineering mechanics. Each one works offline once it is downloaded, and the notes follow the standard textbooks (Stewart for calculus, Shankar for physics, Meriam & Kraige for mechanics).
+Study programs for college math, science and engineering courses: calculus from precalculus through Calculus III, physics, organic chemistry, and engineering mechanics. Each one works offline once it is downloaded, and the notes follow the standard textbooks (Stewart for calculus, Shankar for physics, Meriam & Kraige for mechanics) or, for organic chemistry, the topic outline of a standard first-semester course.
 
 ## The easy way: the launcher
 
