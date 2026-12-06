@@ -5,7 +5,7 @@
     {
       "id": "calcmaster",
       "name": "CalcMaster",
-      "version": "3.1",
+      "version": "3.2",
       "color": "#a78bfa",
       "icon": "assets/icons/calcmaster.png",
       "tagline": "Pre-Calculus, Calculus I, Calculus II and Calculus III in one program, following Stewart.",
@@ -13,6 +13,15 @@
       "file": "CalcMaster.exe",
       "other": [],
       "history": [
+        {
+          "v": "3.2",
+          "date": "12/6/2026",
+          "items": [
+            "Calculus III final exam: the Final exam tab now gives a 26-problem, 200-point review set with one problem for each learning outcome on a typical final exam review (Chapters 12 to 16), with new numbers every time",
+            "New library pages: Calculus III Final Exam Review (every outcome linked to its notes with a Practice button) and Calculus III Final Exam Formula Sheet (the full sheet plus what it leaves out)",
+            "Three new practice types: a sphere’s center and radius by completing the square; derivatives and integrals of vector functions; normal vector, parallel plane and perpendicular line"
+          ]
+        },
         {
           "v": "3.1",
           "date": "12/2/2026",
@@ -90,7 +99,7 @@
           ]
         }
       ],
-      "date": "12/2/2026"
+      "date": "12/6/2026"
     },
     {
       "id": "physicsmaster",
