@@ -21,7 +21,7 @@ The launcher lists every program here and lets you choose which ones to install,
 | <img src="assets/icons/calcmaster.png" width="40"> | **CalcMaster** | v3.1 | 12/2/2026 | Pre-Calculus, Calculus I, Calculus II and Calculus III in one program, following Stewart. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/calcmaster/CalcMaster.exe) 6.7 MB |
 | <img src="assets/icons/physicsmaster.png" width="40"> | **PhysicsMaster Pro** | v3.7 | 12/5/2026 | Physics 1 with lessons, exam prep by standard and a companion to Shankar. Physics 2 coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/physicsmaster/PhysicsMasterPro.exe) 4.4 MB |
 | <img src="assets/icons/staticsmaster.png" width="40"> | **MechanicsMaster** | v3.0 | 12/2/2026 | Engineering Mechanics: Statics now, Dynamics coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/staticsmaster/MechanicsMaster.exe) 4.3 MB |
-| <img src="assets/icons/chemmaster.png" width="40"> | **ChemMaster** | v1.1 | 12/6/2026 | Organic Chemistry I: drawn-structure practice, a timed practice exam, games and drills, notes and flashcards. General Chemistry and Organic Chemistry II coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/chemmaster/ChemMaster.exe) 7.0 MB |
+| <img src="assets/icons/chemmaster.png" width="40"> | **ChemMaster** | v1.2 | 12/6/2026 | Organic Chemistry I: drawn-structure practice, a timed practice exam, games and drills, notes and flashcards. General Chemistry and Organic Chemistry II coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/chemmaster/ChemMaster.exe) 7.0 MB |
 
 Every version is also kept on the [Releases page](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/releases) and in the history of the [`downloads`](downloads) folder.
 
@@ -50,10 +50,11 @@ Your progress is saved separately from the program file, so updating, moving or 
 - Removed the design-project module and Project Studio
 - Class-specific references removed so any student can use it
 
-### ChemMaster v1.1 (12/6/2026)
-- New Activities tab with eight games and drills: Daily challenge (the same ten questions for everyone each day), Reaction Rush (90 seconds, three lives, high scores), Synthesis puzzles (choose each reagent in a two- or three-step route), Tap the atoms (find chirality centers, the most acidic H, sp or sp2 carbons, the Markovnikov carbon), Name it (type IUPAC names), Spectra lab (read a drawn 1H NMR spectrum), Rank it (order compounds by acidity, boiling point, stability or reactivity) and Match-up
-- Review my mistakes: every question you miss in practice, exams and games comes back until you answer it correctly
-- Home shows your weakest topics and today’s daily challenge score
+### ChemMaster v1.2 (12/6/2026)
+- Same layout as PhysicsMaster Pro and MechanicsMaster: grouped Learn, Practice and Tools menus, a side panel and search, help and settings buttons
+- New home page: greeting with your stats, Next up, Upcoming tests (add a test date and see what to cover each day) and Progress by chapter with Notes, Practice and Cards for every chapter
+- Course Map: every chapter one click away in a grid, with Practice this chapter, Reference sheet and Chapter flashcards
+- Side panel and Molar mass tool: formula weight and degrees of unsaturation for any formula, plus pKa, IR, NMR and electronegativity tables
 
 Full history for each program is in **What's new** in the launcher and inside each app (click the version number).
 

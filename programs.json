@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "commit": "b039f788a757015d2d650a1858c6a7918a4c6f96",
+  "commit": "0c9920e4ad9d41c214d5dfb5839313c8c2c9e6da",
   "title": "Sam's Math & Engineering Programs",
   "repo": "Arzique/Sams-Math-and-Engineering-Programs",
   "updated": "2026-12-06",
@@ -95,7 +95,7 @@
       "windows": {
         "file": "CalcMaster.exe",
         "tag": "calcmaster-v3.1",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/b039f788a757015d2d650a1858c6a7918a4c6f96/downloads/calcmaster/CalcMaster.exe",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/0c9920e4ad9d41c214d5dfb5839313c8c2c9e6da/downloads/calcmaster/CalcMaster.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/calcmaster/CalcMaster.exe",
         "sha256": "2c2d82b9e9ff790ee664e1dd8eda139f933afea54e4a330e0fccece4a9e7b256",
         "size": 6979584
@@ -212,7 +212,7 @@
       "windows": {
         "file": "PhysicsMasterPro.exe",
         "tag": "physicsmaster-v3.7",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/b039f788a757015d2d650a1858c6a7918a4c6f96/downloads/physicsmaster/PhysicsMasterPro.exe",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/0c9920e4ad9d41c214d5dfb5839313c8c2c9e6da/downloads/physicsmaster/PhysicsMasterPro.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/physicsmaster/PhysicsMasterPro.exe",
         "sha256": "9662a6b4c078b3e200b0f7e4c350ad0a80ccf9ea3f15700c17dc63c952fea606",
         "size": 4590592
@@ -273,7 +273,7 @@
       "windows": {
         "file": "MechanicsMaster.exe",
         "tag": "staticsmaster-v3.0",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/b039f788a757015d2d650a1858c6a7918a4c6f96/downloads/staticsmaster/MechanicsMaster.exe",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/0c9920e4ad9d41c214d5dfb5839313c8c2c9e6da/downloads/staticsmaster/MechanicsMaster.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/staticsmaster/MechanicsMaster.exe",
         "sha256": "cb402fdc2cbadeed44a8506d9ede7ce9e6ad701ce8cfb0932f959edbba6a7f62",
         "size": 4543488
@@ -283,12 +283,22 @@
     {
       "id": "chemmaster",
       "name": "ChemMaster",
-      "version": "1.1",
+      "version": "1.2",
       "color": "#fb7185",
       "icon": "assets/icons/chemmaster.png",
       "tagline": "Organic Chemistry I: drawn-structure practice, a timed practice exam, games and drills, notes and flashcards. General Chemistry and Organic Chemistry II coming soon.",
       "description": "Choose your course on the start screen: Organic Chemistry I now, General Chemistry and Organic Chemistry II coming soon. A general chemistry toolbox plus ten chapters (structure and bonding, naming, isomers and stereochemistry, acids and bases, SN1/SN2, E1/E2, alkene and alkyne additions, alcohols and ethers, spectroscopy, radicals) with more than 2,400 four-choice questions with drawn structures and explanations, a timed practice exam scored by chapter, eight activities (daily challenge, Reaction Rush, synthesis puzzles, tap the atoms, name it, a spectra lab, rank it, match-up), a review queue for missed questions, chapter notes, flashcards, reference tables and Study together.",
       "history": [
+        {
+          "v": "1.2",
+          "date": "12/6/2026",
+          "items": [
+            "Same layout as PhysicsMaster Pro and MechanicsMaster: grouped Learn, Practice and Tools menus, a side panel and search, help and settings buttons",
+            "New home page: greeting with your stats, Next up, Upcoming tests (add a test date and see what to cover each day) and Progress by chapter with Notes, Practice and Cards for every chapter",
+            "Course Map: every chapter one click away in a grid, with Practice this chapter, Reference sheet and Chapter flashcards",
+            "Side panel and Molar mass tool: formula weight and degrees of unsaturation for any formula, plus pKa, IR, NMR and electronegativity tables"
+          ]
+        },
         {
           "v": "1.1",
           "date": "12/6/2026",
@@ -313,11 +323,11 @@
       "date": "12/6/2026",
       "windows": {
         "file": "ChemMaster.exe",
-        "tag": "chemmaster-v1.1",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/b039f788a757015d2d650a1858c6a7918a4c6f96/downloads/chemmaster/ChemMaster.exe",
+        "tag": "chemmaster-v1.2",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/0c9920e4ad9d41c214d5dfb5839313c8c2c9e6da/downloads/chemmaster/ChemMaster.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/chemmaster/ChemMaster.exe",
-        "sha256": "d9bebda14acd02b0577a3095926c0950ff3ba29b1d9f6abfb4b972959cc26532",
-        "size": 7300608
+        "sha256": "2b65c3066c000e4ba032fa2ce84e94e78bbe67ad636157db2c47408a72b23285",
+        "size": 7323648
       },
       "other": []
     }
@@ -341,7 +351,7 @@
     ],
     "file": "SamsProgramsLauncher.exe",
     "tag": "launcher-v1.0",
-    "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/b039f788a757015d2d650a1858c6a7918a4c6f96/downloads/launcher/SamsProgramsLauncher.exe",
+    "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/0c9920e4ad9d41c214d5dfb5839313c8c2c9e6da/downloads/launcher/SamsProgramsLauncher.exe",
     "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/launcher/SamsProgramsLauncher.exe",
     "sha256": "a812e47b659938df08ceb33a5f51bf3d347223f263f40b43d527a8d052834a11",
     "size": 3256320
