@@ -268,14 +268,24 @@
     {
       "id": "chemmaster",
       "name": "ChemMaster",
-      "version": "1.2",
+      "version": "1.3",
       "color": "#fb7185",
       "icon": "assets/icons/chemmaster.png",
       "tagline": "Organic Chemistry I: drawn-structure practice, a timed practice exam, games and drills, notes and flashcards. General Chemistry and Organic Chemistry II coming soon.",
-      "description": "Choose your course on the start screen: Organic Chemistry I now, General Chemistry and Organic Chemistry II coming soon. A general chemistry toolbox plus ten chapters (structure and bonding, naming, isomers and stereochemistry, acids and bases, SN1/SN2, E1/E2, alkene and alkyne additions, alcohols and ethers, spectroscopy, radicals) with more than 2,400 four-choice questions with drawn structures and explanations, a timed practice exam scored by chapter, eight activities (daily challenge, Reaction Rush, synthesis puzzles, tap the atoms, name it, a spectra lab, rank it, match-up), a review queue for missed questions, chapter notes, flashcards, reference tables and Study together.",
+      "description": "Choose your course on the start screen: Organic Chemistry I now, General Chemistry and Organic Chemistry II coming soon. A general chemistry toolbox plus ten chapters (structure and bonding, naming, isomers and stereochemistry, acids and bases, SN1/SN2, E1/E2, alkene and alkyne additions, alcohols and ethers, spectroscopy, radicals) with more than 2,800 four-choice questions with drawn structures and explanations, including a Challenge level of harder multi-concept questions, a timed practice exam scored by chapter, eight activities (daily challenge, Reaction Rush, synthesis puzzles, tap the atoms, name it, a spectra lab, rank it, match-up), a review queue for missed questions, chapter notes, flashcards, reference tables and Study together.",
       "file": "ChemMaster.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.3",
+          "date": "12/6/2026",
+          "items": [
+            "Challenge level: about 420 harder questions in 10 new types, marked with a red Challenge tag",
+            "New challenge types: three chirality centers, stereoisomer counts with meso, E/Z and pseudoasymmetric centers, full stereochemical names, substituent effects on acidity, SN1 and E1 with carbocation rearrangements, stereospecific E2 (E or Z from one diastereomer), multistep sequences forward and backward, structure from IR plus 1H and 13C NMR for larger aromatic compounds, and counting halogenation products with stereoisomers",
+            "Level filter in Practice (All, Standard, Challenge), a Difficulty option in the practice exam, a Challenge only mode in Reaction Rush and a Challenge mode card in Activities",
+            "Course Map chapters with challenge questions get a Challenge questions button, and the home page suggests the challenge set once you pass 75%"
+          ]
+        },
         {
           "v": "1.2",
           "date": "12/6/2026",
