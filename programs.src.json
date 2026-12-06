@@ -259,7 +259,7 @@
     {
       "id": "chemmaster",
       "name": "ChemMaster",
-      "version": "1.1",
+      "version": "1.2",
       "color": "#fb7185",
       "icon": "assets/icons/chemmaster.png",
       "tagline": "Organic Chemistry I: drawn-structure practice, a timed practice exam, games and drills, notes and flashcards. General Chemistry and Organic Chemistry II coming soon.",
@@ -267,6 +267,16 @@
       "file": "ChemMaster.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.2",
+          "date": "12/6/2026",
+          "items": [
+            "Same layout as PhysicsMaster Pro and MechanicsMaster: grouped Learn, Practice and Tools menus, a side panel and search, help and settings buttons",
+            "New home page: greeting with your stats, Next up, Upcoming tests (add a test date and see what to cover each day) and Progress by chapter with Notes, Practice and Cards for every chapter",
+            "Course Map: every chapter one click away in a grid, with Practice this chapter, Reference sheet and Chapter flashcards",
+            "Side panel and Molar mass tool: formula weight and degrees of unsaturation for any formula, plus pKa, IR, NMR and electronegativity tables"
+          ]
+        },
         {
           "v": "1.1",
           "date": "12/6/2026",
