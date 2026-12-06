@@ -21,7 +21,7 @@ The launcher lists every program here and lets you choose which ones to install,
 | <img src="assets/icons/calcmaster.png" width="40"> | **CalcMaster** | v3.1 | 12/2/2026 | Pre-Calculus, Calculus I, Calculus II and Calculus III in one program, following Stewart. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/calcmaster/CalcMaster.exe) 6.7 MB |
 | <img src="assets/icons/physicsmaster.png" width="40"> | **PhysicsMaster Pro** | v3.7 | 12/5/2026 | Physics 1 with lessons, exam prep by standard and a companion to Shankar. Physics 2 coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/physicsmaster/PhysicsMasterPro.exe) 4.4 MB |
 | <img src="assets/icons/staticsmaster.png" width="40"> | **MechanicsMaster** | v3.0 | 12/2/2026 | Engineering Mechanics: Statics now, Dynamics coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/staticsmaster/MechanicsMaster.exe) 4.3 MB |
-| <img src="assets/icons/chemmaster.png" width="40"> | **ChemMaster** | v1.0 | 12/5/2026 | Organic Chemistry I: drawn-structure practice, a timed practice exam, notes and flashcards. General Chemistry and Organic Chemistry II coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/chemmaster/ChemMaster.exe) 6.5 MB |
+| <img src="assets/icons/chemmaster.png" width="40"> | **ChemMaster** | v1.1 | 12/6/2026 | Organic Chemistry I: drawn-structure practice, a timed practice exam, games and drills, notes and flashcards. General Chemistry and Organic Chemistry II coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/chemmaster/ChemMaster.exe) 7.0 MB |
 
 Every version is also kept on the [Releases page](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/releases) and in the history of the [`downloads`](downloads) folder.
 
@@ -50,12 +50,10 @@ Your progress is saved separately from the program file, so updating, moving or 
 - Removed the design-project module and Project Studio
 - Class-specific references removed so any student can use it
 
-### ChemMaster v1.0 (12/5/2026)
-- First release: Organic Chemistry I, organized like a standard first-semester course and its standardized final exam (a general chemistry toolbox plus chapters 1 to 10)
-- About 70 question types and more than 2,000 four-choice questions with drawn structures, each with a short explanation; structures and answers are computed so they always agree
-- Practice by chapter or topic, a timed practice exam with a score by chapter, flashcards, chapter notes and reference tables (pKa, IR, NMR, reagents)
-- Study together: share a question code or host a session, like the other programs
-- Start screen with General Chemistry and Organic Chemistry II coming soon
+### ChemMaster v1.1 (12/6/2026)
+- New Activities tab with eight games and drills: Daily challenge (the same ten questions for everyone each day), Reaction Rush (90 seconds, three lives, high scores), Synthesis puzzles (choose each reagent in a two- or three-step route), Tap the atoms (find chirality centers, the most acidic H, sp or sp2 carbons, the Markovnikov carbon), Name it (type IUPAC names), Spectra lab (read a drawn 1H NMR spectrum), Rank it (order compounds by acidity, boiling point, stability or reactivity) and Match-up
+- Review my mistakes: every question you miss in practice, exams and games comes back until you answer it correctly
+- Home shows your weakest topics and today’s daily challenge score
 
 Full history for each program is in **What's new** in the launcher and inside each app (click the version number).
 
