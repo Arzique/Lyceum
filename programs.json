@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "commit": "0c9920e4ad9d41c214d5dfb5839313c8c2c9e6da",
+  "commit": "6b3e989df52ab9a22a9be7bd67f35fd062b2f4ad",
   "title": "Sam's Math & Engineering Programs",
   "repo": "Arzique/Sams-Math-and-Engineering-Programs",
   "updated": "2026-12-06",
@@ -8,12 +8,21 @@
     {
       "id": "calcmaster",
       "name": "CalcMaster",
-      "version": "3.1",
+      "version": "3.2",
       "color": "#a78bfa",
       "icon": "assets/icons/calcmaster.png",
       "tagline": "Pre-Calculus, Calculus I, Calculus II and Calculus III in one program, following Stewart.",
       "description": "Pick a subject on the start screen. Every subject has full course notes that follow Stewart section by section, worked example banks with hidden solutions, search, flashcards and randomized checked practice, plus optional units for the sections many courses skip. Calculus III adds sample and randomized tests, build-your-own tests from any chapters, a quiz mode, an arcade, a 3D lab and Study together.",
       "history": [
+        {
+          "v": "3.2",
+          "date": "12/6/2026",
+          "items": [
+            "Calculus III final exam: the Final exam tab now gives a 26-problem, 200-point review set with one problem for each learning outcome on a typical final exam review (Chapters 12 to 16), with new numbers every time",
+            "New library pages: Calculus III Final Exam Review (every outcome linked to its notes with a Practice button) and Calculus III Final Exam Formula Sheet (the full sheet plus what it leaves out)",
+            "Three new practice types: a sphere’s center and radius by completing the square; derivatives and integrals of vector functions; normal vector, parallel plane and perpendicular line"
+          ]
+        },
         {
           "v": "3.1",
           "date": "12/2/2026",
@@ -91,14 +100,14 @@
           ]
         }
       ],
-      "date": "12/2/2026",
+      "date": "12/6/2026",
       "windows": {
         "file": "CalcMaster.exe",
-        "tag": "calcmaster-v3.1",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/0c9920e4ad9d41c214d5dfb5839313c8c2c9e6da/downloads/calcmaster/CalcMaster.exe",
+        "tag": "calcmaster-v3.2",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/6b3e989df52ab9a22a9be7bd67f35fd062b2f4ad/downloads/calcmaster/CalcMaster.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/calcmaster/CalcMaster.exe",
-        "sha256": "2c2d82b9e9ff790ee664e1dd8eda139f933afea54e4a330e0fccece4a9e7b256",
-        "size": 6979584
+        "sha256": "51b4167744c490a2841be49b9e7af51e9c168c4ea577e3d484d9de087854f482",
+        "size": 7070720
       },
       "other": []
     },
@@ -212,7 +221,7 @@
       "windows": {
         "file": "PhysicsMasterPro.exe",
         "tag": "physicsmaster-v3.7",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/0c9920e4ad9d41c214d5dfb5839313c8c2c9e6da/downloads/physicsmaster/PhysicsMasterPro.exe",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/6b3e989df52ab9a22a9be7bd67f35fd062b2f4ad/downloads/physicsmaster/PhysicsMasterPro.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/physicsmaster/PhysicsMasterPro.exe",
         "sha256": "9662a6b4c078b3e200b0f7e4c350ad0a80ccf9ea3f15700c17dc63c952fea606",
         "size": 4590592
@@ -273,7 +282,7 @@
       "windows": {
         "file": "MechanicsMaster.exe",
         "tag": "staticsmaster-v3.0",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/0c9920e4ad9d41c214d5dfb5839313c8c2c9e6da/downloads/staticsmaster/MechanicsMaster.exe",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/6b3e989df52ab9a22a9be7bd67f35fd062b2f4ad/downloads/staticsmaster/MechanicsMaster.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/staticsmaster/MechanicsMaster.exe",
         "sha256": "cb402fdc2cbadeed44a8506d9ede7ce9e6ad701ce8cfb0932f959edbba6a7f62",
         "size": 4543488
@@ -324,7 +333,7 @@
       "windows": {
         "file": "ChemMaster.exe",
         "tag": "chemmaster-v1.2",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/0c9920e4ad9d41c214d5dfb5839313c8c2c9e6da/downloads/chemmaster/ChemMaster.exe",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/6b3e989df52ab9a22a9be7bd67f35fd062b2f4ad/downloads/chemmaster/ChemMaster.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/chemmaster/ChemMaster.exe",
         "sha256": "2b65c3066c000e4ba032fa2ce84e94e78bbe67ad636157db2c47408a72b23285",
         "size": 7323648
@@ -351,7 +360,7 @@
     ],
     "file": "SamsProgramsLauncher.exe",
     "tag": "launcher-v1.0",
-    "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/0c9920e4ad9d41c214d5dfb5839313c8c2c9e6da/downloads/launcher/SamsProgramsLauncher.exe",
+    "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/6b3e989df52ab9a22a9be7bd67f35fd062b2f4ad/downloads/launcher/SamsProgramsLauncher.exe",
     "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/launcher/SamsProgramsLauncher.exe",
     "sha256": "a812e47b659938df08ceb33a5f51bf3d347223f263f40b43d527a8d052834a11",
     "size": 3256320
