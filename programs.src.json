@@ -259,14 +259,23 @@
     {
       "id": "chemmaster",
       "name": "ChemMaster",
-      "version": "1.0",
+      "version": "1.1",
       "color": "#fb7185",
       "icon": "assets/icons/chemmaster.png",
-      "tagline": "Organic Chemistry I: drawn-structure practice, a timed practice exam, notes and flashcards. General Chemistry and Organic Chemistry II coming soon.",
-      "description": "Choose your course on the start screen: Organic Chemistry I now, General Chemistry and Organic Chemistry II coming soon. A general chemistry toolbox plus ten chapters (structure and bonding, naming, isomers and stereochemistry, acids and bases, SN1/SN2, E1/E2, alkene and alkyne additions, alcohols and ethers, spectroscopy, radicals) with more than 2,400 four-choice questions with drawn structures and explanations, a timed practice exam scored by chapter, chapter notes, flashcards, reference tables and Study together.",
+      "tagline": "Organic Chemistry I: drawn-structure practice, a timed practice exam, games and drills, notes and flashcards. General Chemistry and Organic Chemistry II coming soon.",
+      "description": "Choose your course on the start screen: Organic Chemistry I now, General Chemistry and Organic Chemistry II coming soon. A general chemistry toolbox plus ten chapters (structure and bonding, naming, isomers and stereochemistry, acids and bases, SN1/SN2, E1/E2, alkene and alkyne additions, alcohols and ethers, spectroscopy, radicals) with more than 2,400 four-choice questions with drawn structures and explanations, a timed practice exam scored by chapter, eight activities (daily challenge, Reaction Rush, synthesis puzzles, tap the atoms, name it, a spectra lab, rank it, match-up), a review queue for missed questions, chapter notes, flashcards, reference tables and Study together.",
       "file": "ChemMaster.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.1",
+          "date": "12/6/2026",
+          "items": [
+            "New Activities tab with eight games and drills: Daily challenge (the same ten questions for everyone each day), Reaction Rush (90 seconds, three lives, high scores), Synthesis puzzles (choose each reagent in a two- or three-step route), Tap the atoms (find chirality centers, the most acidic H, sp or sp2 carbons, the Markovnikov carbon), Name it (type IUPAC names), Spectra lab (read a drawn 1H NMR spectrum), Rank it (order compounds by acidity, boiling point, stability or reactivity) and Match-up",
+            "Review my mistakes: every question you miss in practice, exams and games comes back until you answer it correctly",
+            "Home shows your weakest topics and today’s daily challenge score"
+          ]
+        },
         {
           "v": "1.0",
           "date": "12/5/2026",
@@ -279,7 +288,7 @@
           ]
         }
       ],
-      "date": "12/5/2026"
+      "date": "12/6/2026"
     }
   ],
   "launcher": {
