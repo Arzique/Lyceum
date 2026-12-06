@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "commit": "92973cab1cf078d0187da2e8ae4d4e6537dbb860",
+  "commit": "dbb484c27fb2797fa690049d653fe6338b474366",
   "title": "Sam's Math & Engineering Programs",
   "repo": "Arzique/Sams-Math-and-Engineering-Programs",
-  "updated": "2026-12-03",
+  "updated": "2026-12-05",
   "programs": [
     {
       "id": "calcmaster",
@@ -95,7 +95,7 @@
       "windows": {
         "file": "CalcMaster.exe",
         "tag": "calcmaster-v3.1",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/92973cab1cf078d0187da2e8ae4d4e6537dbb860/downloads/calcmaster/CalcMaster.exe",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/dbb484c27fb2797fa690049d653fe6338b474366/downloads/calcmaster/CalcMaster.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/calcmaster/CalcMaster.exe",
         "sha256": "2c2d82b9e9ff790ee664e1dd8eda139f933afea54e4a330e0fccece4a9e7b256",
         "size": 6979584
@@ -105,12 +105,19 @@
     {
       "id": "physicsmaster",
       "name": "PhysicsMaster Pro",
-      "version": "3.6",
+      "version": "3.7",
       "color": "#2dd4bf",
       "icon": "assets/icons/physicsmaster.png",
       "tagline": "Physics 1 with lessons, exam prep by standard and a companion to Shankar. Physics 2 coming soon.",
       "description": "Choose your course on the start screen: Physics 1 now, Physics 2 coming soon. Exam prep for standards p01 to p17 with six past exams and new versions of every problem type, timed mock exams, 109 randomized problems modeled on the book's end-of-chapter exercises, lessons including Heat & Thermodynamics, a section-by-section companion to Shankar's Fundamentals of Physics, physics games and Study together.",
       "history": [
+        {
+          "v": "3.7",
+          "date": "12/5/2026",
+          "items": [
+            "Study together can now host Exam 6 with its real numbers (the past-exam list stopped at Exam 5)"
+          ]
+        },
         {
           "v": "3.6",
           "date": "12/3/2026",
@@ -201,14 +208,14 @@
           ]
         }
       ],
-      "date": "12/3/2026",
+      "date": "12/5/2026",
       "windows": {
         "file": "PhysicsMasterPro.exe",
-        "tag": "physicsmaster-v3.6",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/92973cab1cf078d0187da2e8ae4d4e6537dbb860/downloads/physicsmaster/PhysicsMasterPro.exe",
+        "tag": "physicsmaster-v3.7",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/dbb484c27fb2797fa690049d653fe6338b474366/downloads/physicsmaster/PhysicsMasterPro.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/physicsmaster/PhysicsMasterPro.exe",
-        "sha256": "98db29ebe8535f37f80af1dd1fae3955e542d6d7521fb8555fe024c2f2dc4131",
-        "size": 4588544
+        "sha256": "9662a6b4c078b3e200b0f7e4c350ad0a80ccf9ea3f15700c17dc63c952fea606",
+        "size": 4590592
       },
       "other": []
     },
@@ -266,10 +273,42 @@
       "windows": {
         "file": "MechanicsMaster.exe",
         "tag": "staticsmaster-v3.0",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/92973cab1cf078d0187da2e8ae4d4e6537dbb860/downloads/staticsmaster/MechanicsMaster.exe",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/dbb484c27fb2797fa690049d653fe6338b474366/downloads/staticsmaster/MechanicsMaster.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/staticsmaster/MechanicsMaster.exe",
         "sha256": "cb402fdc2cbadeed44a8506d9ede7ce9e6ad701ce8cfb0932f959edbba6a7f62",
         "size": 4543488
+      },
+      "other": []
+    },
+    {
+      "id": "chemmaster",
+      "name": "ChemMaster",
+      "version": "1.0",
+      "color": "#fb7185",
+      "icon": "assets/icons/chemmaster.png",
+      "tagline": "Organic Chemistry I: drawn-structure practice, a timed practice exam, notes and flashcards. General Chemistry and Organic Chemistry II coming soon.",
+      "description": "Choose your course on the start screen: Organic Chemistry I now, General Chemistry and Organic Chemistry II coming soon. A general chemistry toolbox plus ten chapters (structure and bonding, naming, isomers and stereochemistry, acids and bases, SN1/SN2, E1/E2, alkene and alkyne additions, alcohols and ethers, spectroscopy, radicals) with more than 2,400 four-choice questions with drawn structures and explanations, a timed practice exam scored by chapter, chapter notes, flashcards, reference tables and Study together.",
+      "history": [
+        {
+          "v": "1.0",
+          "date": "12/5/2026",
+          "items": [
+            "First release: Organic Chemistry I, organized like a standard first-semester course and its standardized final exam (a general chemistry toolbox plus chapters 1 to 10)",
+            "About 70 question types and more than 2,000 four-choice questions with drawn structures, each with a short explanation; structures and answers are computed so they always agree",
+            "Practice by chapter or topic, a timed practice exam with a score by chapter, flashcards, chapter notes and reference tables (pKa, IR, NMR, reagents)",
+            "Study together: share a question code or host a session, like the other programs",
+            "Start screen with General Chemistry and Organic Chemistry II coming soon"
+          ]
+        }
+      ],
+      "date": "12/5/2026",
+      "windows": {
+        "file": "ChemMaster.exe",
+        "tag": "chemmaster-v1.0",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/dbb484c27fb2797fa690049d653fe6338b474366/downloads/chemmaster/ChemMaster.exe",
+        "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/chemmaster/ChemMaster.exe",
+        "sha256": "af02341108c98486f1a53d062e1c297e9d8fdb4b8050d8369ba75fe0accdc284",
+        "size": 6823424
       },
       "other": []
     }
@@ -293,7 +332,7 @@
     ],
     "file": "SamsProgramsLauncher.exe",
     "tag": "launcher-v1.0",
-    "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/92973cab1cf078d0187da2e8ae4d4e6537dbb860/downloads/launcher/SamsProgramsLauncher.exe",
+    "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/dbb484c27fb2797fa690049d653fe6338b474366/downloads/launcher/SamsProgramsLauncher.exe",
     "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/launcher/SamsProgramsLauncher.exe",
     "sha256": "a812e47b659938df08ceb33a5f51bf3d347223f263f40b43d527a8d052834a11",
     "size": 3256320

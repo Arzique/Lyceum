@@ -2,7 +2,7 @@
 
 # Sam's Math & Engineering Programs
 
-Study programs for college math, physics and engineering courses: calculus from precalculus through Calculus III, physics, and engineering mechanics. Each one works offline once it is downloaded, and the notes follow the standard textbooks (Stewart for calculus, Shankar for physics, Meriam & Kraige for mechanics).
+Study programs for college math, science and engineering courses: calculus from precalculus through Calculus III, physics, organic chemistry, and engineering mechanics. Each one works offline once it is downloaded, and the notes follow the standard textbooks (Stewart for calculus, Shankar for physics, Meriam & Kraige for mechanics) or, for organic chemistry, the topic outline of a standard first-semester course.
 
 ## The easy way: the launcher
 
@@ -19,8 +19,9 @@ The launcher lists every program here and lets you choose which ones to install,
 | | Program | Version | Updated | What it is | Download |
 |---|---|---|---|---|---|
 | <img src="assets/icons/calcmaster.png" width="40"> | **CalcMaster** | v3.1 | 12/2/2026 | Pre-Calculus, Calculus I, Calculus II and Calculus III in one program, following Stewart. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/calcmaster/CalcMaster.exe) 6.7 MB |
-| <img src="assets/icons/physicsmaster.png" width="40"> | **PhysicsMaster Pro** | v3.6 | 12/3/2026 | Physics 1 with lessons, exam prep by standard and a companion to Shankar. Physics 2 coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/physicsmaster/PhysicsMasterPro.exe) 4.4 MB |
+| <img src="assets/icons/physicsmaster.png" width="40"> | **PhysicsMaster Pro** | v3.7 | 12/5/2026 | Physics 1 with lessons, exam prep by standard and a companion to Shankar. Physics 2 coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/physicsmaster/PhysicsMasterPro.exe) 4.4 MB |
 | <img src="assets/icons/staticsmaster.png" width="40"> | **MechanicsMaster** | v3.0 | 12/2/2026 | Engineering Mechanics: Statics now, Dynamics coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/staticsmaster/MechanicsMaster.exe) 4.3 MB |
+| <img src="assets/icons/chemmaster.png" width="40"> | **ChemMaster** | v1.0 | 12/5/2026 | Organic Chemistry I: drawn-structure practice, a timed practice exam, notes and flashcards. General Chemistry and Organic Chemistry II coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/chemmaster/ChemMaster.exe) 6.5 MB |
 
 Every version is also kept on the [Releases page](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/releases) and in the history of the [`downloads`](downloads) folder.
 
@@ -40,17 +41,21 @@ Your progress is saved separately from the program file, so updating, moving or 
 - Course codes, terms and class-specific references removed so any student can use it
 - 15 new practice types for the optional units, 121 in all for Pre-Calculus through Calculus II
 
-### PhysicsMaster Pro v3.6 (12/3/2026)
-- Book exercises: 109 new randomized problem types modeled on the end-of-book exercises in Shankar (problem sets 1 to 11), each labeled with the exercise it follows and solved in the six-step layout
-- New Heat & Thermodynamics module (Chapters 21 to 24) with a lesson, flashcards and 17 practice types: calorimetry with phase changes, conduction, ideal gases, first-law processes, entropy and Carnot engines
-- Practice has a Book exercises choice that mixes them across all chapters, and every chapter in the Book companion lists its exercises with a button that opens each one
-- Calculus-based problems from the book: velocity and position polynomials, variable forces, the rocket equation, angular momentum from r × p
+### PhysicsMaster Pro v3.7 (12/5/2026)
+- Study together can now host Exam 6 with its real numbers (the past-exam list stopped at Exam 5)
 
 ### MechanicsMaster v3.0 (12/2/2026)
 - StaticsMaster Studio is now MechanicsMaster: Engineering Mechanics, with Statics on the start screen and Dynamics coming soon
 - Study together: share codes and hosted sessions, the same as CalcMaster and PhysicsMaster Pro
 - Removed the design-project module and Project Studio
 - Class-specific references removed so any student can use it
+
+### ChemMaster v1.0 (12/5/2026)
+- First release: Organic Chemistry I, organized like a standard first-semester course and its standardized final exam (a general chemistry toolbox plus chapters 1 to 10)
+- About 70 question types and more than 2,000 four-choice questions with drawn structures, each with a short explanation; structures and answers are computed so they always agree
+- Practice by chapter or topic, a timed practice exam with a score by chapter, flashcards, chapter notes and reference tables (pKa, IR, NMR, reagents)
+- Study together: share a question code or host a session, like the other programs
+- Start screen with General Chemistry and Organic Chemistry II coming soon
 
 Full history for each program is in **What's new** in the launcher and inside each app (click the version number).
 
