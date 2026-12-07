@@ -1,18 +1,27 @@
 {
-  "title": "Sam's Math & Engineering Programs",
+  "title": "Lyceum: STEM Study Suite",
   "repo": "Arzique/Sams-Math-and-Engineering-Programs",
   "programs": [
     {
       "id": "calcmaster",
-      "name": "CalcMaster",
-      "version": "3.2",
+      "name": "Euler",
+      "version": "4.0",
       "color": "#a78bfa",
       "icon": "assets/icons/calcmaster.png",
-      "tagline": "Pre-Calculus, Calculus I, Calculus II and Calculus III in one program, following Stewart.",
-      "description": "Pick a subject on the start screen. Every subject has full course notes that follow Stewart section by section, worked example banks with hidden solutions, search, flashcards and randomized checked practice, plus optional units for the sections many courses skip. Calculus III adds sample and randomized tests, build-your-own tests from any chapters, a quiz mode, an arcade, a 3D lab and Study together.",
-      "file": "CalcMaster.exe",
+      "tagline": "Mathematics from Pre-Calculus through Calculus III, following Stewart. Differential Equations, College Algebra, Introductory Statistics and Fundamental Concepts of Math coming soon.",
+      "description": "Pick a subject on the start screen: Pre-Calculus, Calculus I, Calculus II or Calculus III, with Differential Equations, College Algebra, Introductory Statistics and Fundamental Concepts of Math coming soon. Every subject has full course notes that follow Stewart section by section, worked example banks, a Home page with progress by unit, a Course Map with key ideas, formulas, a worked example and common mistakes for every unit, sample and randomized tests plus a final, guided step-by-step practice, timed quizzes, arcade games, spaced-repetition flashcards, formula sheets by test, an equation solver, a 3D lab and Study together.",
+      "file": "Euler.exe",
       "other": [],
       "history": [
+        {
+          "v": "4.0",
+          "date": "12/7/2026",
+          "items": [
+            "CalcMaster is now Euler, a general math app. Pre-Calculus, Calculus I, II and III are here now; Differential Equations, College Algebra, Introductory Statistics and Fundamental Concepts of Math are on the start screen as coming soon",
+            "Pre-Calculus, Calculus I and Calculus II now have every Calculus III feature: Home with progress by unit, a Course Map with key ideas, formulas, a worked example and common mistakes for every unit, Tests (four per course plus a final) in sample and randomized versions, guided Practice, timed Quizzes, Arcade games, Flashcards with spaced review, formula sheets by test, the Solver, the 3D Lab and Study together",
+            "Fix: plain numbers typed into answer boxes (2.5, 10) no longer disappear when you click away"
+          ]
+        },
         {
           "v": "3.2",
           "date": "12/6/2026",
@@ -99,19 +108,26 @@
           ]
         }
       ],
-      "date": "12/6/2026"
+      "date": "12/7/2026"
     },
     {
       "id": "physicsmaster",
-      "name": "PhysicsMaster Pro",
-      "version": "3.7",
+      "name": "Newton",
+      "version": "3.8",
       "color": "#2dd4bf",
       "icon": "assets/icons/physicsmaster.png",
       "tagline": "Physics 1 with lessons, exam prep by standard and a companion to Shankar. Physics 2 coming soon.",
       "description": "Choose your course on the start screen: Physics 1 now, Physics 2 coming soon. Exam prep for standards p01 to p17 with six past exams and new versions of every problem type, timed mock exams, 109 randomized problems modeled on the book's end-of-chapter exercises, lessons including Heat & Thermodynamics, a section-by-section companion to Shankar's Fundamentals of Physics, physics games and Study together.",
-      "file": "PhysicsMasterPro.exe",
+      "file": "Newton.exe",
       "other": [],
       "history": [
+        {
+          "v": "3.8",
+          "date": "12/7/2026",
+          "items": [
+            "PhysicsMaster Pro is now Newton, part of the Lyceum STEM Study Suite. Your progress carries over"
+          ]
+        },
         {
           "v": "3.7",
           "date": "12/5/2026",
@@ -209,19 +225,26 @@
           ]
         }
       ],
-      "date": "12/5/2026"
+      "date": "12/7/2026"
     },
     {
       "id": "staticsmaster",
-      "name": "MechanicsMaster",
-      "version": "3.0",
+      "name": "Varignon",
+      "version": "3.1",
       "color": "#38bdf8",
       "icon": "assets/icons/staticsmaster.png",
       "tagline": "Engineering Mechanics: Statics now, Dynamics coming soon.",
       "description": "Choose your course on the start screen: Statics now, Dynamics coming soon. Book-level practice for every Statics outcome with drawings of the actual objects: resultants, moments, equilibrium in 2D and 3D, centroids, trusses, frames, beams and friction, plus a truss solver, drag-and-drop FBDs, games and Study together.",
-      "file": "MechanicsMaster.exe",
+      "file": "Varignon.exe",
       "other": [],
       "history": [
+        {
+          "v": "3.1",
+          "date": "12/7/2026",
+          "items": [
+            "MechanicsMaster is now Varignon, part of the Lyceum STEM Study Suite. Your progress carries over"
+          ]
+        },
         {
           "v": "3.0",
           "date": "12/2/2026",
@@ -263,19 +286,31 @@
           ]
         }
       ],
-      "date": "12/2/2026"
+      "date": "12/7/2026"
     },
     {
       "id": "chemmaster",
-      "name": "ChemMaster",
-      "version": "1.3",
+      "name": "Kekulé",
+      "version": "1.4",
       "color": "#fb7185",
       "icon": "assets/icons/chemmaster.png",
       "tagline": "Organic Chemistry I: drawn-structure practice, a timed practice exam, games and drills, notes and flashcards. General Chemistry and Organic Chemistry II coming soon.",
-      "description": "Choose your course on the start screen: Organic Chemistry I now, General Chemistry and Organic Chemistry II coming soon. A general chemistry toolbox plus ten chapters (structure and bonding, naming, isomers and stereochemistry, acids and bases, SN1/SN2, E1/E2, alkene and alkyne additions, alcohols and ethers, spectroscopy, radicals) with more than 2,800 four-choice questions with drawn structures and explanations, including a Challenge level of harder multi-concept questions, a timed practice exam scored by chapter, eight activities (daily challenge, Reaction Rush, synthesis puzzles, tap the atoms, name it, a spectra lab, rank it, match-up), a review queue for missed questions, chapter notes, flashcards, reference tables and Study together.",
-      "file": "ChemMaster.exe",
+      "description": "Choose your course on the start screen: Organic Chemistry I now, General Chemistry and Organic Chemistry II coming soon. A general chemistry toolbox plus ten chapters (structure and bonding, naming, isomers and stereochemistry, acids and bases, SN1/SN2, E1/E2, alkene and alkyne additions, alcohols and ethers, spectroscopy, radicals) with about 3,800 questions with drawn structures, hints and explanations, in many formats (multiple choice, tap the atom, select all, put in order, matching, fill in a reaction scheme, typed answers, spectrum reading), including a Challenge level, a timed practice exam scored by chapter, eight activities (daily challenge, Reaction Rush, synthesis puzzles, tap the atoms, name it, a spectra lab, rank it, match-up), a review queue for missed questions, chapter notes, flashcards, reference tables and Study together.",
+      "file": "Kekule.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.4",
+          "date": "12/7/2026",
+          "items": [
+            "New question formats mixed into Practice and the practice exam: tap the atom, select all that apply, put in order, matching, fill in a reaction scheme, typed answers and spectrum reading (27 new question types, about 1,400 questions)",
+            "Harder answer choices: wrong options now share the right formula or come from the realistic mistake (wrong regiochemistry, wrong face, stopping a step early, same-size molecules for boiling point and solubility)",
+            "Systematic (IUPAC) names throughout, with the common name in parentheses only where it is widely used",
+            "A Hint button on most questions, and explanations rewritten to say why this answer is right and the others are wrong, with drawn intermediates and highlighted atoms where it helps",
+            "ChemMaster is now Kekulé, part of the Lyceum STEM Study Suite. Your progress carries over",
+            "Fixes: Lindlar and Na/NH3 products now show cis and trans correctly; two mass-spectrum questions had two correct answers; cyclobutane-1,3-diols are no longer called meso"
+          ]
+        },
         {
           "v": "1.3",
           "date": "12/6/2026",
@@ -317,13 +352,21 @@
           ]
         }
       ],
-      "date": "12/6/2026"
+      "date": "12/7/2026"
     }
   ],
   "launcher": {
-    "version": "1.0",
-    "file": "SamsProgramsLauncher.exe",
+    "version": "2.0",
+    "file": "Lyceum.exe",
     "history": [
+      {
+        "v": "2.0",
+        "date": "12/7/2026",
+        "items": [
+          "The launcher is now Lyceum, for the Lyceum STEM Study Suite: Euler (math), Newton (physics), Varignon (engineering mechanics) and Kekulé (chemistry)",
+          "Renamed programs update in place and keep your progress; existing desktop and Start menu shortcuts move to the new names"
+        ]
+      },
       {
         "v": "1.0",
         "date": "12/2/2026",
@@ -334,6 +377,8 @@
         ]
       }
     ],
-    "notes": []
+    "notes": [
+      "Lyceum: the launcher and every program have new names. Progress carries over."
+    ]
   }
 }

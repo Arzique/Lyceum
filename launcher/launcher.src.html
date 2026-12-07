@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sam's Programs Launcher</title>
+<title>Lyceum</title>
 <style>
 /*FONTS*/
 :root{--bg:#0b0a17;--panel:#12101f;--line:#24213d;--mut:#94a3b8;--txt:#e2e8f0;--acc:#818cf8}
@@ -77,7 +77,7 @@ footer a{color:#a5b4fc;cursor:pointer;text-decoration:underline}
 <div class="wrap">
   <header>
     <img src="/*ICON_launcher*/" alt="">
-    <div><h1>Sam's Math &amp; Engineering Programs</h1><p>Install, update and open the study programs · Launcher <span id="lver"></span></p></div>
+    <div><h1>Lyceum</h1><p>STEM Study Suite · install, update and open Euler, Newton, Varignon and Kekulé · <span id="lver"></span></p></div>
     <span class="sp"></span>
     <button class="btn" id="b-check" onclick="L.refresh(true)">Check for updates</button>
     <button class="btn" onclick="L.settings()">Settings</button>
@@ -85,20 +85,20 @@ footer a{color:#a5b4fc;cursor:pointer;text-decoration:underline}
   <div id="banner" class="banner hidden"></div>
   <div class="bar"><h2>Programs</h2><span class="muted" id="status"></span><span class="sp"></span><button class="btn pri hidden" id="b-all" style="display:none" onclick="L.updateAll()">Update all</button></div>
   <div class="grid" id="grid"></div>
-  <footer><span>Programs are downloaded from <a onclick="L.openRepo()">github.com/Arzique/Sams-Math-and-Engineering-Programs</a> and checked against their SHA-256 hashes before they are installed.</span><span>Your progress in each program is kept when it updates or is removed.</span></footer>
+  <footer><span>Programs are downloaded from <a onclick="L.openRepo()">the Lyceum repository on GitHub</a> and checked against their SHA-256 hashes before they are installed.</span><span>Your progress in each program is kept when it updates or is removed.</span></footer>
 </div>
 <div class="modal" id="modal" onclick="if(event.target===this)L.close()"><div class="mbox" id="mbox"></div></div>
 <!--NEUTRALINO-->
 <script>
 /* =====================================================================
- * Launcher for Sam's Math & Engineering Programs.
+ * Lyceum: launcher for the STEM Study Suite.
  * Reads programs.json from the GitHub repository, then installs,
  * updates, opens and removes each program. Windows only; in a browser
  * it runs against a simulated system so the interface can be tested.
  * ===================================================================== */
 const LAUNCHER_VERSION = '/*LVER*/';
-const REPO = 'Arzique/Sams-Math-and-Engineering-Programs';
-const MANIFEST_URLS = [`https://raw.githubusercontent.com/${REPO}/main/programs.json`, `https://cdn.jsdelivr.net/gh/${REPO}@main/programs.json`];
+const REPO = 'Arzique/Sams-Math-and-Engineering-Programs', REPO_NEXT = 'Arzique/Lyceum';  // the repo may be renamed to Lyceum; GitHub redirects the old name
+const MANIFEST_URLS = [`https://raw.githubusercontent.com/${REPO}/main/programs.json`, `https://raw.githubusercontent.com/${REPO_NEXT}/main/programs.json`, `https://cdn.jsdelivr.net/gh/${REPO}@main/programs.json`];
 const ICONS = /*ICONS*/;
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -153,6 +153,7 @@ const SYS = REAL ? (() => {
             const ps = `$w=New-Object -ComObject WScript.Shell; foreach($f in @([Environment]::GetFolderPath('Desktop'),[Environment]::GetFolderPath('Programs'))){ $s=$w.CreateShortcut((Join-Path $f '${name}.lnk')); $s.TargetPath='${target}'; $s.WorkingDirectory='${dir}'; $s.Save() }`;
             const r = await N.os.execCommand(`powershell -NoProfile -ExecutionPolicy Bypass -Command "${ps}"`); if (r.exitCode !== 0) throw new Error(r.stdErr || 'could not create the shortcut');
         },
+        async hasShortcut(name) { const r = await N.os.execCommand(`powershell -NoProfile -ExecutionPolicy Bypass -Command "Test-Path (Join-Path ([Environment]::GetFolderPath('Desktop')) '${name}.lnk')"`); return /True/.test(r.stdOut); },
         async unshortcut(name) { await N.os.execCommand(`powershell -NoProfile -ExecutionPolicy Bypass -Command "foreach($f in @([Environment]::GetFolderPath('Desktop'),[Environment]::GetFolderPath('Programs'))){ Remove-Item -ErrorAction SilentlyContinue (Join-Path $f '${name}.lnk') }"`); },
         async pickFolder(start) { return await N.os.showFolderDialog('Choose where to install the programs', { defaultPath: start }).catch(() => ''); },
         selfPath: () => (window.NL_ARGS && window.NL_ARGS[0]) || '',
@@ -178,11 +179,12 @@ const SYS = REAL ? (() => {
         sha256: async (p) => (window.__simHash && window.__simHash(files[p] && files[p].url)) || '',
         running: async () => false, open: async (p) => { window.__opened = p; }, openFolder: async () => { }, openUrl: async (u) => window.open(u, '_blank'),
         fetchText: async (url) => { if (window.__simManifest) return window.__simManifest; const r = await fetch(url); return r.text(); },
-        shortcut: async () => { }, unshortcut: async () => { }, pickFolder: async () => 'D:\\Programs', selfPath: () => 'Launcher.exe', replaceSelf: async () => { window.__selfUpdated = true; }, exit: async () => { }
+        shortcut: async () => { }, hasShortcut: async () => false, unshortcut: async () => { }, pickFolder: async () => 'D:\\Programs', selfPath: () => 'Launcher.exe', replaceSelf: async () => { window.__selfUpdated = true; }, exit: async () => { }
     };
 })();
 
 /* ---------------- launcher ---------------- */
+const OLD_NAMES = { calcmaster: 'CalcMaster', physicsmaster: 'PhysicsMaster Pro', staticsmaster: 'MechanicsMaster', chemmaster: 'ChemMaster' };
 const L = (() => {
     let M = null, inst = {}, base = '', busy = {}, offline = false;
     const P = (id) => M.programs.find(p => p.id === id);
@@ -269,7 +271,9 @@ const L = (() => {
             await SYS.remove(dest);
             if (old && old !== dest) await SYS.remove(old);
             await SYS.move(part, dest);
-            inst[id] = { version: p.version, path: dest, date: new Date().toLocaleDateString() };
+            const oldName = (inst[id] && inst[id].name) || OLD_NAMES[id];
+            if (old && oldName && oldName !== p.name) { try { const had = await SYS.hasShortcut(oldName); await SYS.unshortcut(oldName); if (had) await SYS.shortcut(p.name, dest, dir); } catch (x) { } }
+            inst[id] = { version: p.version, path: dest, name: p.name, date: new Date().toLocaleDateString() };
             await SYS.setData('installed', inst);
             busy[id] = false; render(); msg(id, `Installed v${p.version}.`);
         } catch (e) {

@@ -15,7 +15,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          jq -c '.programs[] + {kind: "program"}, (.launcher + {id: "launcher", name: "Sam'"'"'s Programs Launcher", windows: {file: .launcher.file}, other: []})' programs.json | while read -r p; do
+          jq -c '.programs[] + {kind: "program"}, (.launcher + {id: "launcher", name: "Lyceum", windows: {file: .launcher.file}, other: []})' programs.json | while read -r p; do
             id=$(jq -r .id <<<"$p"); v=$(jq -r .version <<<"$p"); name=$(jq -r .name <<<"$p"); tag="$id-v$v"
             if gh release view "$tag" >/dev/null 2>&1; then echo "$tag exists"; continue; fi
             files="downloads/$id/$(jq -r .windows.file <<<"$p")"
