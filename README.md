@@ -20,7 +20,7 @@ The launcher lists every program here and lets you choose which ones to install,
 |---|---|---|---|---|---|
 | <img src="assets/icons/calcmaster.png" width="40"> | **Euler** | v4.0 | 12/7/2026 | Mathematics from Pre-Calculus through Calculus III, following Stewart. Differential Equations, College Algebra, Introductory Statistics and Fundamental Concepts of Math coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/calcmaster/Euler.exe) 6.8 MB |
 | <img src="assets/icons/physicsmaster.png" width="40"> | **Newton** | v3.8 | 12/7/2026 | Physics 1 with lessons, exam prep by standard and a companion to Shankar. Physics 2 coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/physicsmaster/Newton.exe) 4.4 MB |
-| <img src="assets/icons/staticsmaster.png" width="40"> | **Varignon** | v3.1 | 12/7/2026 | Engineering Mechanics: Statics now, Dynamics coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/staticsmaster/Varignon.exe) 4.3 MB |
+| <img src="assets/icons/staticsmaster.png" width="40"> | **Varignon** | v4.0 | 12/7/2026 | Engineering Mechanics: Statics now, Dynamics coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/staticsmaster/Varignon.exe) 4.6 MB |
 | <img src="assets/icons/chemmaster.png" width="40"> | **Kekulé** | v1.4 | 12/7/2026 | Organic Chemistry I: drawn-structure practice, a timed practice exam, games and drills, notes and flashcards. General Chemistry and Organic Chemistry II coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/chemmaster/Kekule.exe) 9.2 MB |
 
 Every version is also kept on the [Releases page](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/releases) and in the history of the [`downloads`](downloads) folder.
@@ -41,8 +41,16 @@ Your progress is saved separately from the program file, so updating, moving or 
 ### Newton v3.8 (12/7/2026)
 - PhysicsMaster Pro is now Newton, part of the Lyceum STEM Study Suite. Your progress carries over
 
-### Varignon v3.1 (12/7/2026)
-- MechanicsMaster is now Varignon, part of the Lyceum STEM Study Suite. Your progress carries over
+### Varignon v4.0 (12/7/2026)
+- Library: 272 cross-linked, searchable pages with a note for every article in the book, every lesson in full, worked examples for each module, the exam standards with the past exams solved, reference tables, step-by-step procedures and a 100-term glossary
+- Book companion for Meriam & Kraige: a study page for every article from Chapter 1 to Appendix A with key ideas, equations, what you should be able to do, common traps and the book page
+- Exam prep by standard (s01 to s14): every problem from five past exams rebuilt with new numbers each time, solutions in the Given, Required, equations and numbers layout, a formula sheet per standard, status tracking and mock exams
+- 38 new problem types so every module has at least four, including space trusses, screws, bearings and clutches, cables, Pappus, fluid statics, wedges, 3D resultants and area moments of inertia
+- Challenge level in Practice (All, Standard, Challenge) with 10 multi-step problems
+- A Hint button: the hint for each answer box stays hidden until you ask, then the setup opens
+- Two new Arcade games: tap the zero-force members of a loaded truss, and match each support to its reactions
+- Cleaner numbers: true minus signs and no trailing .0
+- Fix: Quiz was listed twice on the help screen
 
 ### Kekulé v1.4 (12/7/2026)
 - New question formats mixed into Practice and the practice exam: tap the atom, select all that apply, put in order, matching, fill in a reaction scheme, typed answers and spectrum reading (27 new question types, about 1,400 questions)
