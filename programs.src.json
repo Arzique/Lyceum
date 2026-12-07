@@ -230,14 +230,29 @@
     {
       "id": "staticsmaster",
       "name": "Varignon",
-      "version": "3.1",
+      "version": "4.0",
       "color": "#38bdf8",
       "icon": "assets/icons/staticsmaster.png",
       "tagline": "Engineering Mechanics: Statics now, Dynamics coming soon.",
-      "description": "Choose your course on the start screen: Statics now, Dynamics coming soon. Book-level practice for every Statics outcome with drawings of the actual objects: resultants, moments, equilibrium in 2D and 3D, centroids, trusses, frames, beams and friction, plus a truss solver, drag-and-drop FBDs, games and Study together.",
+      "description": "Choose your course on the start screen: Statics now, Dynamics coming soon. A 272-page searchable library, a book companion for every Meriam & Kraige article, exam prep by standard built from five real exams with mock exams, 169 practice types with hints and a challenge level, plus a truss solver, drag-and-drop FBDs, games and Study together.",
       "file": "Varignon.exe",
       "other": [],
       "history": [
+        {
+          "v": "4.0",
+          "date": "12/7/2026",
+          "items": [
+            "Library: 272 cross-linked, searchable pages with a note for every article in the book, every lesson in full, worked examples for each module, the exam standards with the past exams solved, reference tables, step-by-step procedures and a 100-term glossary",
+            "Book companion for Meriam & Kraige: a study page for every article from Chapter 1 to Appendix A with key ideas, equations, what you should be able to do, common traps and the book page",
+            "Exam prep by standard (s01 to s14): every problem from five past exams rebuilt with new numbers each time, solutions in the Given, Required, equations and numbers layout, a formula sheet per standard, status tracking and mock exams",
+            "38 new problem types so every module has at least four, including space trusses, screws, bearings and clutches, cables, Pappus, fluid statics, wedges, 3D resultants and area moments of inertia",
+            "Challenge level in Practice (All, Standard, Challenge) with 10 multi-step problems",
+            "A Hint button: the hint for each answer box stays hidden until you ask, then the setup opens",
+            "Two new Arcade games: tap the zero-force members of a loaded truss, and match each support to its reactions",
+            "Cleaner numbers: true minus signs and no trailing .0",
+            "Fix: Quiz was listed twice on the help screen"
+          ]
+        },
         {
           "v": "3.1",
           "date": "12/7/2026",
