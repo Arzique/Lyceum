@@ -6,7 +6,7 @@
       "id": "calcmaster",
       "name": "Euler",
       "subject": "Mathematics",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "color": "#a78bfa",
       "icon": "assets/icons/calcmaster.png",
       "tagline": "Mathematics from Pre-Calculus through Calculus III, following Stewart. Differential Equations, College Algebra, Introductory Statistics and Fundamental Concepts of Math coming soon.",
@@ -14,6 +14,15 @@
       "file": "Euler.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.0.4",
+          "date": "12/8/2026",
+          "items": [
+            "Your look and light or dark mode now reach every screen, including the subject picker, flashcards and the 3D lab panels; graphs keep a dark board in light mode so they stay readable",
+            "The sidebar stays visible next to Study together, and narrow windows get a slim icon sidebar instead of hiding it",
+            "Exit button in the top bar leaves the section you are in and goes back to Home"
+          ]
+        },
         {
           "v": "1.0.3",
           "date": "12/8/2026",
@@ -185,7 +194,7 @@
       "id": "physicsmaster",
       "name": "Newton",
       "subject": "Physics",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "color": "#2dd4bf",
       "icon": "assets/icons/physicsmaster.png",
       "tagline": "Physics 1 with lessons, exam prep by standard and a companion to Shankar. Physics 2 coming soon.",
@@ -193,6 +202,15 @@
       "file": "Newton.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.0.4",
+          "date": "12/8/2026",
+          "items": [
+            "Your look and light or dark mode now reach every screen, including the Book companion and Exam prep; diagrams keep a dark board in light mode so they stay readable",
+            "The sidebar stays visible next to full-window screens like the book and Study together, and narrow windows get a slim icon sidebar instead of hiding it",
+            "Exit button in the top bar leaves the section you are in and goes back to Home; Esc closes the book, library or exam prep"
+          ]
+        },
         {
           "v": "1.0.3",
           "date": "12/8/2026",
@@ -348,7 +366,7 @@
       "id": "staticsmaster",
       "name": "Varignon",
       "subject": "Engineering Mechanics",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "color": "#38bdf8",
       "icon": "assets/icons/staticsmaster.png",
       "tagline": "Engineering Mechanics: Statics now, Dynamics coming soon.",
@@ -356,6 +374,15 @@
       "file": "Varignon.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.0.5",
+          "date": "12/8/2026",
+          "items": [
+            "Your look and light or dark mode now reach every screen, including the Book companion, the Library and Exam prep; diagrams keep a dark board in light mode so they stay readable",
+            "The sidebar stays visible next to full-window screens like the book and Study together, and narrow windows get a slim icon sidebar instead of hiding it",
+            "Exit button in the top bar leaves the section you are in and goes back to Home; Esc closes the book, library or exam prep"
+          ]
+        },
         {
           "v": "1.0.4",
           "date": "12/8/2026",
@@ -480,7 +507,7 @@
       "id": "chemmaster",
       "name": "Kekulé",
       "subject": "Chemistry",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "color": "#fb7185",
       "icon": "assets/icons/chemmaster.png",
       "tagline": "Organic Chemistry I: drawn-structure practice, a timed practice exam, games and drills, notes and flashcards. General Chemistry and Organic Chemistry II coming soon.",
@@ -488,6 +515,15 @@
       "file": "Kekule.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.0.4",
+          "date": "12/8/2026",
+          "items": [
+            "Your look and light or dark mode now reach every screen, including the course map and question figures; diagrams keep a dark board in light mode so they stay readable",
+            "The sidebar stays visible next to Study together, and narrow windows get a slim icon sidebar instead of hiding it",
+            "Exit button in the top bar leaves the section you are in and goes back to Home"
+          ]
+        },
         {
           "v": "1.0.3",
           "date": "12/8/2026",

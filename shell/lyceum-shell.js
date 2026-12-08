@@ -49,8 +49,12 @@
         let acc = (ap.accents || {})[CFG.id] || (dark ? CFG.accent : (CFG.accentLight || CFG.accent)) || '#818cf8';
         acc = readable(acc, panel);
         const vars = { bg, panel, ink, sidebg: side, line: L.thick && !dark ? ink : mix(panel, ink, dark ? .13 : .12), mut: steps[400], soft: mix(panel, ink, dark ? .07 : .05), acc, onacc: lum(acc) > .45 ? '#0b0d14' : '#ffffff', tint: mix(panel, acc, dark ? .15 : .09), warn: dark ? '#fcd34d' : '#8a5a00', warnbg: dark ? '#2d2410' : '#fff3d6', bad: dark ? '#fca5a5' : '#b91c1c' };
-        vars.hi = dark ? '#ffffff' : ink;
+        vars.hi = dark ? '#ffffff' : ink; vars.tkc = dark ? '100%' : '45%';
         Object.entries(vars).forEach(([k, v]) => s.setProperty('--ly-' + k, v));
+        // the look's dark palette, for diagram boards that stay dark in light mode
+        const [dbg, dpanel, dink] = L.dark, dsteps = { 950: dbg, 900: dpanel };
+        [[800, .12], [700, .2], [600, .32], [500, .46], [400, .6], [300, .74], [200, .86], [100, .94], [50, 1]].forEach(([k, t]) => dsteps[k] = mix(dpanel, dink, t));
+        Object.entries(dsteps).forEach(([k, v]) => { s.setProperty('--d' + k, v); s.setProperty('--d' + k + 'r', hex(v).join(' ')); });
         s.setProperty('--ly-body', L.body || "'IBM Plex Sans',system-ui,'Segoe UI',sans-serif");
         s.setProperty('--ly-head', L.head || "'Space Grotesk','IBM Plex Sans',system-ui,sans-serif");
         s.setProperty('--ly-r', (L.r ? L.r[0] : 12) + 'px'); s.setProperty('--ly-r2', (L.r ? L.r[1] : 8) + 'px');
@@ -61,6 +65,89 @@
         call(AD.onTheme, { dark, acc, look: ap.look });
     }
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (appearance().mode === 'system') applyTheme(); });
+
+    /* ---------------- deep theme ----------------
+     * The build rewrites the slate colors in the page's own <style> blocks. Many screens (the book, exam prep,
+     * the library, the course picker, dialogs) add their CSS and inline styles from scripts, often in other dark
+     * navy shades, so they kept their original colors. This pass rewrites those as they appear: dark neutral
+     * surfaces follow the look's palette, dark tinted ones (amber notes, red errors) become a tint of the panel,
+     * and light text follows the ink color. Canvas and large SVG diagrams keep a dark board in light mode. */
+    const SLD = { 950: '#020617', 900: '#0f172a', 800: '#1e293b', 700: '#334155', 600: '#475569', 500: '#64748b', 400: '#94a3b8', 300: '#cbd5e1', 200: '#e2e8f0', 100: '#f1f5f9', 50: '#f8fafc' };
+    const SLL = Object.entries(SLD).map(([k, v]) => [+k, Math.log(lum(v) + .002)]);
+    const nearStep = (L, dark) => { let b = 900, d = 1e9; const x = Math.log(L + .002); SLL.forEach(([k, v]) => { if (dark ? k < 600 : k > 400) return; const e = Math.abs(v - x); if (e < d) { d = e; b = k; } }); return b; };
+    function hs([r, g, b]) { const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 510; if (mx === mn) return [0, 0]; const dd = (mx - mn) / 255, sat = dd / (1 - Math.abs(2 * l - 1)); let h = mx === r ? ((g - b) / (mx - mn)) % 6 : mx === g ? (b - r) / (mx - mn) + 2 : (r - g) / (mx - mn) + 4; h *= 60; if (h < 0) h += 360; return [h, sat]; }
+    function swapColor(c, text, alpha) {
+        const L = lum(toHex(c)), [h, sat] = hs(c), neutral = sat < .25 || (h >= 200 && h <= 255 && sat < .6);
+        if (!text) {
+            if (L >= .03) return null;
+            if (neutral) { const k = nearStep(L, true); return alpha == null ? `var(--s${k})` : `rgb(var(--s${k}r) / ${alpha})`; }
+            if (alpha != null) return null;
+            const m = Math.max(...c, 1); return `color-mix(in srgb, ${toHex(c.map(v => v * 255 / m))} ${Math.round(m / 2.55)}%, var(--s900))`;
+        }
+        if (alpha != null) return null;
+        if (L > .9) return 'var(--ly-hi,#fff)';
+        if (neutral && L > .3) return `var(--s${nearStep(L, false)})`;
+        if (!neutral && sat > .3 && L > .12) return `color-mix(in srgb, ${toHex(c)} var(--ly-tkc,100%), var(--ly-ink))`;
+        return null;
+    }
+    const COLRE = /#([0-9a-f]{6}|[0-9a-f]{3})(?![0-9a-f\w])|rgba?\(\s*(\d{1,3})\s*[, ]\s*(\d{1,3})\s*[, ]\s*(\d{1,3})\s*(?:[,/]\s*([\d.]+%?|var\(--tw-[\w-]+,\s*1\))\s*)?\)/gi;
+    function themeValue(prop, val, hasBg) {
+        const text = prop === 'color';
+        if (text && hasBg) return val;
+        if (!text && !/^(background|background-color|background-image|border|border-(top|right|bottom|left)|border-color|border-(top|right|bottom|left)-color|outline|outline-color|box-shadow|--[\w-]+)$/i.test(prop)) return val;
+        return val.replace(COLRE, (m, hx, r, g, b, a) => {
+            const c = hx ? hex(hx) : [+r, +g, +b];
+            if (a && a[0] === 'v') { if (text) return m; a = null; }   // Tailwind utilities: text-white and friends sit on their own colored buttons
+            if (a != null && /%$/.test(a)) a = parseFloat(a) / 100;
+            const out = swapColor(c, text, a != null ? +a : null); return out || m;
+        });
+    }
+    const DECL = /(^|[;{\s])([-a-zA-Z]+)(\s*:\s*)([^;{}]+)/g;
+    function themeBlock(body) {
+        // text on its own colored background keeps its color, unless that background now follows the look
+        let bg = null, themed = false;
+        const out = body.replace(DECL, (m, pre, prop, sep, val) => {
+            const pl = prop.toLowerCase(), v = pl === 'color' ? val : themeValue(pl, val, false);
+            if (/^background(-color)?$/.test(pl)) { bg = val; themed = v !== val || /var\(--s\d/.test(val); }
+            return pre + prop + sep + v;
+        });
+        const hasBg = bg !== null && !themed && !/^\s*(none|transparent)\b/i.test(bg);
+        return out.replace(DECL, (m, pre, prop, sep, val) => prop.toLowerCase() === 'color' ? pre + prop + sep + (hasBg ? val : themeValue('color', val.replace(/^\s*(#fff(fff)?|white)\b/i, '#ffffff'), false)) : m);
+    }
+    const themeCss = (css) => css.replace(/([^{}]*\{)([^{}]*)(\})/g, (m, a, b, c) => a + themeBlock(b) + c);
+    const doneCss = new WeakMap(), seenBoard = new WeakSet();
+    function deepStyle(el) {
+        if (!el || el.tagName !== 'STYLE' || /^ly-/.test(el.id || '')) return;
+        const t = el.textContent; if (!t || doneCss.get(el) === t) return;
+        const out = themeCss(t); doneCss.set(el, out); if (out !== t) el.textContent = out;
+    }
+    function deepInline(root) {
+        const list = root.nodeType === 1 ? [root, ...root.querySelectorAll('[style]')] : [];
+        list.forEach(el => { if (!el.getAttribute || el.closest('#ly-side,#ly-main>#ly-top,.ly-ov,#ly-splash')) return; const st = el.getAttribute('style'); if (!st || !/#|rgb/i.test(st)) return; const out = themeBlock(';' + st).slice(1); if (out !== st) el.setAttribute('style', out); });
+    }
+    function markBoards() {
+        document.querySelectorAll('canvas, svg').forEach(el => {
+            if (seenBoard.has(el)) return;
+            const r = el.getBoundingClientRect(); if (r.width < 90 || r.height < 60) return;
+            seenBoard.add(el);
+            for (let a = el.parentElement, i = 0; a && a !== document.body && i < 4; a = a.parentElement, i++) {
+                const bg = getComputedStyle(a).backgroundColor;
+                if (bg && bg !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(bg)) { const q = a.getBoundingClientRect(); if (q.width * q.height <= 3.2 * r.width * r.height && !a.closest('#ly-side,#ly-top')) a.classList.add('ly-board'); break; }
+            }
+        });
+    }
+    let deepT = null, deepQ = new Set();
+    function deepTheme() {
+        document.querySelectorAll('style').forEach(deepStyle); deepInline(document.body); markBoards();
+        new MutationObserver((ms) => {
+            ms.forEach(m => {
+                if (m.target.tagName === 'STYLE') return deepStyle(m.target);
+                if (m.target.parentNode && m.target.parentNode.tagName === 'STYLE') return deepStyle(m.target.parentNode);
+                m.addedNodes.forEach(n => { if (n.tagName === 'STYLE') deepStyle(n); else if (n.nodeType === 1) deepQ.add(n); });
+            });
+            if (deepQ.size && !deepT) deepT = setTimeout(() => { deepT = null; const q = [...deepQ]; deepQ.clear(); q.forEach(n => { if (n.isConnected) deepInline(n); }); markBoards(); }, 60);
+        }).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+    }
 
     /* ---------------- storage ---------------- */
     const LKEY = 'ly_' + (CFG.id || 'app');
@@ -162,13 +249,13 @@
         const glyph = CFG.icon ? `<img src="${CFG.icon}" alt="">` : esc((CFG.name || '?')[0]);
         side.innerHTML = `<div class="ly-brand"><div class="ly-glyph">${glyph}</div><div><h1>${esc(CFG.name)}</h1><small>${esc(CFG.subject || '')}</small></div></div>
             <button class="ly-course" id="ly-course" title="Course"><span id="ly-coursel">${esc(call(AD.course) || CFG.course || '')}</span>${call(AD.hasCourses) ? '▾' : ''}</button>
-            ${GROUPS.filter(([g]) => g === 'home' || g === 'test' || MODES.some(m => m.group === g)).map(([g, l]) => `<button class="ly-nav" data-g="${g}">${svg(g)}<span>${l}</span>${g === 'test' ? '<span class="ly-badge warn ly-hidden" id="ly-testbadge"></span>' : ''}</button>`).join('')}
+            ${GROUPS.filter(([g]) => g === 'home' || g === 'test' || MODES.some(m => m.group === g)).map(([g, l]) => `<button class="ly-nav" data-g="${g}" title="${l}">${svg(g)}<span>${l}</span>${g === 'test' ? '<span class="ly-badge warn ly-hidden" id="ly-testbadge"></span>' : ''}</button>`).join('')}
             <span class="ly-sp"></span>
-            ${AD.together ? `<button class="ly-nav" id="ly-together">${svg('team')}<span>Study together</span></button>` : ''}
-            <button class="ly-nav" id="ly-setbtn">${svg('set')}<span>Settings</span></button>
+            ${AD.together ? `<button class="ly-nav" id="ly-together" title="Study together">${svg('team')}<span>Study together</span></button>` : ''}
+            <button class="ly-nav" id="ly-setbtn" title="Settings">${svg('set')}<span>Settings</span></button>
             <div class="ly-foot">v${esc(CFG.version)} · part of Lyceum</div>`;
         const main = document.createElement('div'); main.id = 'ly-main';
-        main.innerHTML = `<div id="ly-top"><button class="ly-btn sm ghost" id="ly-menu" aria-label="Menu">${svg('menu')}</button><div id="ly-crumb"></div>
+        main.innerHTML = `<div id="ly-top"><button class="ly-btn sm ghost" id="ly-menu" aria-label="Menu">${svg('menu')}</button><button class="ly-btn sm ly-hidden" id="ly-exit" title="Leave this section and go back to Home (Alt+1)"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>Exit</button><div id="ly-crumb"></div>
             <button class="ly-search" id="ly-searchbtn">${svg('search').replace('<svg', '<svg width="15" height="15" style="stroke:currentColor;fill:none;stroke-width:2"')}<span>Search ${esc(CFG.name)}</span><kbd>Ctrl K</kbd></button>
             <div class="ly-moreacts" id="ly-moreacts"></div>
             <button class="ly-btn sm ghost" id="ly-focusbtn" title="Focus mode (Ctrl+Shift+F)">${svg('focus').replace('<svg', '<svg width="16" height="16" style="stroke:currentColor;fill:none;stroke-width:2;vertical-align:-3px"')} Focus</button></div>
@@ -178,15 +265,42 @@
         document.body.insertBefore(main, document.body.firstChild); document.body.insertBefore(side, main);
         const ex = document.createElement('button'); ex.id = 'ly-exitfocus'; ex.className = 'ly-btn'; ex.textContent = 'Exit focus mode (Esc)'; ex.onclick = () => focusMode(false); document.body.appendChild(ex);
         acts.forEach(a => $('ly-moreacts').appendChild(a));
-        side.querySelectorAll('.ly-nav[data-g]').forEach(b => b.onclick = () => { document.body.classList.remove('ly-sideopen'); openGroup(b.dataset.g); });
+        side.querySelectorAll('.ly-nav[data-g]').forEach(b => b.onclick = () => { document.body.classList.remove('ly-sideopen'); closeOverlays(); openGroup(b.dataset.g); });
+        $('ly-exit').onclick = () => exitSection();
         $('ly-setbtn').onclick = () => settings();
-        if ($('ly-together')) $('ly-together').onclick = () => call(AD.together);
+        if ($('ly-together')) $('ly-together').onclick = () => { if (openOverlays().some(o => o[0] === 'co')) closeOverlays(); else { closeOverlays(); call(AD.together); } };
         $('ly-course').onclick = (e) => { e.stopPropagation(); courseMenu(); };
         $('ly-searchbtn').onclick = () => palette();
         $('ly-focusbtn').onclick = () => focusMode(true);
         $('ly-menu').onclick = () => document.body.classList.toggle('ly-sideopen');
         document.body.classList.add('ly-shell');
+        watchOverlays();
     }
+    /* full-window panels of the programs: id, how to close it, the sidebar section it belongs to */
+    const OVERLAYS = [['bk', 'BK.hide', 'learn'], ['mbk', 'MBK.hide', 'learn'], ['slib', 'SLIB.hide', 'learn'], ['px', 'PX.close', 'test'], ['pg', 'PG.close', 'practice'], ['co', 'CO.hide', null]];
+    const shown = (el) => !!el && getComputedStyle(el).display !== 'none' && getComputedStyle(el).visibility !== 'hidden';
+    function openOverlays() { return OVERLAYS.filter(([id]) => shown($(id))); }
+    function closeOverlays() {
+        openOverlays().forEach(([id, fn]) => {
+            const o = fn.split('.')[0];
+            try { (0, eval)(`typeof ${o} !== 'undefined' && ${o} && typeof ${fn} === 'function' && ${fn}()`); } catch (e) { }
+            const el = $(id); if (shown(el)) { const x = el.querySelector('[aria-label="Close"],[onclick$=".hide()"],[onclick$=".close()"]'); if (x) x.click(); }
+            if (shown(el)) el.classList.remove('open');
+        });
+    }
+    function overlaySync() {
+        const open = openOverlays(), o = open.find(x => x[0] !== 'co'), co = open.some(x => x[0] === 'co');
+        document.body.classList.toggle('ly-ovopen', !!open.length);
+        if ($('ly-together')) $('ly-together').classList.toggle('on', co);
+        markNav(co ? null : o ? o[2] : cur.group);
+    }
+    function watchOverlays() {
+        const mo = new MutationObserver(() => overlaySync());
+        const hook = () => { let n = 0; OVERLAYS.forEach(([id]) => { const el = $(id); if (el && !el.dataset.lyw) { el.dataset.lyw = 1; n++; mo.observe(el, { attributes: true, attributeFilter: ['class', 'style', 'hidden'] }); } }); if (n) overlaySync(); };
+        hook(); new MutationObserver(hook).observe(document.body, { childList: true }); setInterval(hook, 3000);
+    }
+    /* Exit: close any full-window panel and go back to Home */
+    function exitSection() { closeOverlays(); document.body.classList.remove('ly-sideopen'); openToday(); }
     function courseMenu() {
         let m = $('ly-cmenu'); if (m) { m.remove(); return; }
         const list = call(AD.courses) || [];
@@ -207,14 +321,14 @@
     function tabs(list, on) {
         const t = $('ly-tabs');
         t.innerHTML = list.length > 1 ? list.map(x => `<button role="tab" class="${x.id === on ? 'on' : ''}" data-id="${esc(x.id)}" title="${esc(x.desc || '')}">${esc(x.label)}</button>`).join('') : '';
-        t.querySelectorAll('button').forEach(b => b.onclick = () => { const x = list.find(y => y.id === b.dataset.id); if (x) x.run(); });
+        t.querySelectorAll('button').forEach(b => b.onclick = () => { const x = list.find(y => y.id === b.dataset.id); if (x) { closeOverlays(); x.run(); } });
     }
     function animate(el) { if (!el) return; el.classList.remove('ly-enter'); void el.offsetWidth; el.classList.add('ly-enter'); }
     function show(which) {
         ['ly-today', 'ly-testpage', 'ly-content'].forEach(id => $(id).classList.toggle('ly-hidden', id !== which));
         animate($(which)); window.scrollTo({ top: 0 });
     }
-    function markNav(g) { document.querySelectorAll('#ly-side .ly-nav[data-g]').forEach(b => b.classList.toggle('on', b.dataset.g === g)); }
+    function markNav(g) { document.querySelectorAll('#ly-side .ly-nav[data-g]').forEach(b => b.classList.toggle('on', b.dataset.g === g)); const x = $('ly-exit'); if (x) x.classList.toggle('ly-hidden', cur.page === 'today'); }
     function groupTabs(g) {
         refreshModes();
         const list = MODES.filter(m => m.group === g).map(m => ({ id: m.id, label: m.label, desc: m.desc, run: () => openMode(m.id) }));
@@ -514,7 +628,13 @@
         if ((e.ctrlKey || e.metaKey) && k === ',') { e.preventDefault(); settings(); return; }
         if (e.altKey && /^[1-5]$/.test(e.key)) { const g = GROUPS[+e.key - 1]; if (g && document.querySelector(`.ly-nav[data-g="${g[0]}"]`)) { e.preventDefault(); openGroup(g[0]); } return; }
         if (k === 'escape' && $('ly-cmenu')) { $('ly-cmenu').remove(); return; }
-        if (k === 'escape') { if (ovEl) { close(); e.stopImmediatePropagation(); } else if (document.body.classList.contains('ly-focus') && !typing) focusMode(false); }
+        if (k === 'escape') {
+            if (ovEl) { close(); e.stopImmediatePropagation(); return; }
+            if (document.body.classList.contains('ly-focus') && !typing) { focusMode(false); return; }
+            // Esc leaves a full-window panel (book, exam prep, library) unless a dialog of the program is open on top of it
+            const ov = openOverlays().filter(o => o[0] !== 'co' && o[0] !== 'pg');
+            if (ov.length && !typing && !document.querySelector('#av-ov[style*="flex"],#co-share[style*="flex"]')) { e.preventDefault(); e.stopImmediatePropagation(); closeOverlays(); }
+        }
     }
 
     /* ---------------- boot ---------------- */
@@ -523,7 +643,7 @@
         if (CFG.mirror && await mirror(true)) { location.reload(); return; }
         await load();
         if (appearance().classic) { for (let i = 0; i < 100 && AD.ready && !call(AD.ready); i++) await sleep(50); classicBoot(); return; }
-        applyTheme();
+        applyTheme(); deepTheme();
         for (let i = 0; i < 100 && AD.ready && !call(AD.ready); i++) await sleep(50);
         call(AD.init); [700, 1500, 3000].forEach(t => setTimeout(() => call(AD.init), t));
         if (call(AD.startScreen)) call(AD.autoPick);
@@ -546,7 +666,7 @@
     }
     window.LY = {
         palette, settings, close, addItem, delItem, prepare, welcome, backup, restore, toast, refresh,
-        practice: (id) => call(AD.practice, id), review: () => call(AD.reviewDue), quiz: () => call(AD.quiz), mode: openMode, testPage: openTestPage, today: openToday,
+        practice: (id) => call(AD.practice, id), review: () => call(AD.reviewDue), quiz: () => call(AD.quiz), mode: openMode, testPage: openTestPage, today: openToday, exit: exitSection, overlays: () => openOverlays().map(o => o[0]),
         toggleAll: () => { showAll = !showAll; openToday(true); }, oldSettings: () => call(AD.oldSettings), focus: focusMode, summary, applyTheme, _st: () => ST
     };
     // reveal the new layout (the build hides the page behind a loading screen until now)
