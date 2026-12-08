@@ -366,7 +366,7 @@
       "id": "staticsmaster",
       "name": "Varignon",
       "subject": "Engineering Mechanics",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "color": "#38bdf8",
       "icon": "assets/icons/staticsmaster.png",
       "tagline": "Engineering Mechanics: Statics now, Dynamics coming soon.",
@@ -374,6 +374,13 @@
       "file": "Varignon.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.0.6",
+          "date": "12/8/2026",
+          "items": [
+            "Outcomes in Practice and in Add a test now follow the course list: s08 Joints, s09 Sections, s10 Truss, s11 Members, with CORE marked on Resultant, Equilibrium, Truss and Friction"
+          ]
+        },
         {
           "v": "1.0.5",
           "date": "12/8/2026",

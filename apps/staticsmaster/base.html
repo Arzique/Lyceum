@@ -5999,19 +5999,19 @@ const PRAC_OUTCOMES = [
     ['s01', 'Units', 'Units and conversions', ['intro']],
     ['s02', 'Vectors', 'Forces and positions as vectors', ['force2d', 'force3d']],
     ['s03', 'Moments', 'Moment of a force (2D and 3D)', ['moment2d', 'couple', 'moment3d']],
-    ['s04', 'Resultant', 'Resultants and force-couple systems', ['result2d', 'result3d', 'couple']],
+    ['s04', 'Resultant', 'Resultants and force-couple systems', ['result2d', 'result3d', 'couple'], true],
     ['s05', 'FBD', 'Free-body diagrams and counting unknowns', ['fbd']],
-    ['s06', 'Equilibrium', 'Equilibrium of rigid bodies (2D and 3D)', ['eq2d', 'eq3d']],
-    ['s07', 'Centroid', 'Centroids by integration', ['centroids']],
-    ['s08', 'Composite', 'Centroids of composite areas', ['composite']],
-    ['s09', 'Joints', 'Truss forces by the method of joints', ['joints', 'trusses', 'space']],
-    ['s10', 'Sections', 'Truss forces by the method of sections', ['sections']],
-    ['s11', 'Machine', 'Frames and machines', ['frames']],
+    ['s06', 'Equilibrium', 'Equilibrium of rigid bodies (2D and 3D)', ['eq2d', 'eq3d'], true],
+    ['s07', 'Centroid', 'Centroids, composite bodies and Pappus', ['centroids', 'composite', 'pappus']],
+    ['s08', 'Joints', 'Truss forces by the method of joints', ['joints']],
+    ['s09', 'Sections', 'Truss forces by the method of sections', ['sections']],
+    ['s10', 'Truss', 'Plane and space trusses (joints and sections)', ['trusses', 'joints', 'sections', 'space'], true],
+    ['s11', 'Members', 'Frames and machines (multi-force members)', ['frames']],
     ['s12', 'Distributed', 'Distributed loads and their resultants', ['beams', 'cables', 'fluids']],
-    ['s13', 'Effects', 'Internal shear and bending moment', ['internal']],
-    ['s14', 'Friction', 'Dry friction, tipping and belts', ['friction', 'wedges', 'screws', 'bearings', 'belts']]
-].map(([id, short, title, topics]) => ({ id, short, title, topics }));
-const BK_OUT_STD = { Units: 's01', Vectors: 's02', Moments: 's03', Resultant: 's04', FBD: 's05', Equilibrium: 's06', Centroid: 's07', 'Method of Joints': 's09', 'Method of Sections': 's10', Truss: 's09', Members: 's11', Distributed: 's12', Effects: 's13', Friction: 's14' };
+    ['s13', 'Effects', 'Internal effects: shear, bending moment and area moments', ['internal', 'areaI']],
+    ['s14', 'Friction', 'Dry friction, wedges, screws, bearings and belts', ['friction', 'wedges', 'screws', 'bearings', 'belts'], true]
+].map(([id, short, title, topics, core]) => ({ id, short, title: title + (core ? ' (CORE)' : ''), topics, core: !!core }));
+const BK_OUT_STD = { Units: 's01', Vectors: 's02', Moments: 's03', Resultant: 's04', FBD: 's05', Equilibrium: 's06', Centroid: 's07', 'Method of Joints': 's08', 'Method of Sections': 's09', Truss: 's10', Members: 's11', Distributed: 's12', Effects: 's13', Friction: 's14' };
 const pracOutcome = (id) => PRAC_OUTCOMES.find(o => o.id === id);
 function pracPickOutcome(id) { const sel = $('prac-topic-select'); sel.value = id ? 'OUT:' + id : 'ALL'; generatePracticeProblem(); }
 function pracSyncOutcome() { const o = $('prac-out-select'), v = ($('prac-topic-select') || {}).value || ''; if (o) o.value = v.startsWith('OUT:') && pracOutcome(v.slice(4)) ? v.slice(4) : ''; }
@@ -8859,7 +8859,7 @@ const Hub = (() => {
         return `<div class="hb-tests">${up.map(u => `<div class="hb-test"><div class="hb-row"><b>${esc(u.name)}</b><span class="hb-chip ${u.days <= 3 ? 'warn' : ''}">${u.days === 0 ? 'today' : `in ${u.days} day${u.days === 1 ? '' : 's'}`}</span><span class="hb-mini">${u.date}</span><button class="hb-x" title="Remove" onclick="Hub.delTest('${u.id}')">×</button></div>
             <div class="hb-mini">${plan(u)}</div><div class="hb-chips">${u.topics.map(id => `<button class="hb-chip ${accuracy(id) === null ? '' : accuracy(id) >= 0.8 ? 'ok' : 'warn'}" onclick="Hub.go('practice','${id}')" title="${accuracy(id) === null ? 'not practiced' : pct(S.attempts[id].ok, S.attempts[id].n) + '% right'}">${esc(topicLabel(id))}</button>`).join('')}</div>
             <div class="hb-row"><button class="hb-btn hb-sm" onclick="Hub.startQuiz(${JSON.stringify(u.topics).replace(/"/g, '&quot;')})">Quiz on these</button></div></div>`).join('') || '<p class="hb-mini">No test dates yet. Add one and the home page will show what to cover each day.</p>'}
-        <details class="hb-add"><summary>Add a test</summary><div class="hb-form"><input id="hb-tname" class="hb-in" placeholder="Test 2"><input id="hb-tdate" class="hb-in" type="date" min="${today()}">${typeof PRAC_OUTCOMES !== 'undefined' ? `<div class="hb-mini">Outcomes (ticks their modules)</div><div class="hb-chips" id="hb-touts">${PRAC_OUTCOMES.map(o => `<label class="hb-chip hb-pick" title="${esc(o.title)}"><input type="checkbox" value="${o.id}" onchange="Hub.pickOutcome('${o.id}', this.checked)"> ${o.id} ${esc(o.short)}</label>`).join('')}</div><div class="hb-mini">Modules</div>` : ''}<div class="hb-chips" id="hb-ttopics">${topics.map(t => `<label class="hb-chip hb-pick"><input type="checkbox" value="${t.id}"> ${esc(t.label)}</label>`).join('')}</div><div class="hb-row"><button class="hb-btn hb-sm" onclick="Hub.pickAll(true)">all</button><button class="hb-btn hb-sm" onclick="Hub.pickAll(false)">none</button><button class="hb-btn hb-pri" onclick="Hub.addTest()">Save test</button></div></div></details></div>`;
+        <details class="hb-add"><summary>Add a test</summary><div class="hb-form"><input id="hb-tname" class="hb-in" placeholder="Test 2"><input id="hb-tdate" class="hb-in" type="date" min="${today()}">${typeof PRAC_OUTCOMES !== 'undefined' ? `<div class="hb-mini">Outcomes (ticks their modules)</div><div class="hb-chips" id="hb-touts">${PRAC_OUTCOMES.map(o => `<label class="hb-chip hb-pick" title="${esc(o.title)}"><input type="checkbox" value="${o.id}" onchange="Hub.pickOutcome('${o.id}', this.checked)"> ${o.id} ${esc(o.short)}${o.core ? ' (CORE)' : ''}</label>`).join('')}</div><div class="hb-mini">Modules</div>` : ''}<div class="hb-chips" id="hb-ttopics">${topics.map(t => `<label class="hb-chip hb-pick"><input type="checkbox" value="${t.id}"> ${esc(t.label)}</label>`).join('')}</div><div class="hb-row"><button class="hb-btn hb-sm" onclick="Hub.pickAll(true)">all</button><button class="hb-btn hb-sm" onclick="Hub.pickAll(false)">none</button><button class="hb-btn hb-pri" onclick="Hub.addTest()">Save test</button></div></div></details></div>`;
     }
     function addTest() {
         const name = ($('hb-tname').value || 'Test').trim(), date = $('hb-tdate').value, topics = [...document.querySelectorAll('#hb-ttopics input:checked')].map(i => i.value);
