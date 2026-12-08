@@ -3,7 +3,7 @@ import json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 M = json.load(open(os.path.join(ROOT, 'programs.json'), encoding='utf-8')); R = 'https://github.com/' + M['repo']; L = M['launcher']
 mb = lambda n: f"{n/1048576:.1f} MB"
-rows = '\n'.join(f"| <img src=\"{p['icon']}\" width=\"40\"> | **{p['name']}** | v{p['version']} | {p['date']} | {p['tagline']} | [Windows (.exe)]({p['windows']['latest']}) {mb(p['windows']['size'])}" + ''.join(f"<br>[{o['label']}]({o['latest']})" for o in p['other']) + " |" for p in M['programs'])
+rows = '\n'.join(f"| <img src=\"{p['icon']}\" width=\"40\"> | **{p['name']}** | v{p.get('label', p['version'])} | {p['date']} | {p['tagline']} | [Windows (.exe)]({p['windows']['latest']}) {mb(p['windows']['size'])}" + ''.join(f"<br>[{o['label']}]({o['latest']})" for o in p['other']) + " |" for p in M['programs'])
 news = '\n\n'.join(f"### {p['name']} v{p['history'][0]['v']} ({p['history'][0]['date']})\n" + '\n'.join('- ' + x for x in p['history'][0]['items']) for p in M['programs'])
 readme = f'''<img src="assets/banner.png" alt="Lyceum: STEM Study Suite" width="100%">
 
@@ -15,7 +15,7 @@ Study programs for college math, science and engineering, each named for a found
 
 <img src="assets/icons/launcher.png" width="64" align="left">
 
-**[Download the Lyceum launcher v{L['version']}]({L['latest']})** ({mb(L['size'])}, Windows 10 or 11)
+**[Download the Lyceum launcher v{L.get('label', L['version'])}]({L['latest']})** ({mb(L['size'])}, Windows 10 or 11)
 
 The launcher lists every program here and lets you choose which ones to install, open, update or remove. When a new version is published, it shows **Update** on that program, and it updates itself the same way. Every download is checked against the SHA-256 hash listed in [`programs.json`](programs.json) before anything on your computer is replaced.
 

@@ -2,6 +2,8 @@
 
 The launcher reads `programs.json` from the `main` branch when it starts and on **Check for updates**. A program shows **Update** when the version in `programs.json` is higher than the version installed on that computer.
 
+Versions are `1.x.y`: the second number goes up for a bigger release and the third for smaller additions and fixes. `programs.json` also keeps each version in the older two-part form (`1.4.1` is written as `version: "4.1"` with `label: "1.4.1"`) so that launchers older than 1.3.0 still see the update; `tools/make_manifest.py` does this.
+
 1. **Update `programs.src.json`:** change `version` and add the new entry at the top of `history` (`v`, `date`, `items`). The first entry's date is shown as the program's date. The build reads the version and history from here.
 
 2. **Build the program.** Each program's page is `apps/<id>/base.html`; the build wraps it in the shared Lyceum shell (`shell/`: the sidebar, Home, tests and assignments, Ctrl+K, Appearance, backup, focus mode, welcome and What's new), then builds the `.exe`, sets its icon and version info and saves it to `downloads/<id>/`:
