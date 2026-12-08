@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "commit": "c43650c725d6911a556764b3e560d428c0455dd9",
+  "commit": "2685fdc6ddb695996fec6f56b1b1f5d52d40f4c5",
   "title": "Lyceum: STEM Study Suite",
   "repo": "Arzique/Sams-Math-and-Engineering-Programs",
   "updated": "2026-12-08",
@@ -16,7 +16,7 @@
       "description": "Pick a subject on the start screen: Pre-Calculus, Calculus I, Calculus II or Calculus III, with Differential Equations, College Algebra, Introductory Statistics and Fundamental Concepts of Math coming soon. Every subject has full course notes that follow Stewart section by section, worked example banks, a Home page with progress by unit, a Course Map with key ideas, formulas, a worked example and common mistakes for every unit, sample and randomized tests plus a final, guided step-by-step practice, timed quizzes, arcade games, spaced-repetition flashcards, formula sheets by test, an equation solver, a 3D lab and Study together.",
       "history": [
         {
-          "v": "4.1",
+          "v": "1.4.1",
           "date": "12/8/2026",
           "items": [
             "New look: a sidebar with Home, Learn, Practice, Test and Tools, a Home screen that shows your next step, and smooth transitions between screens",
@@ -29,7 +29,7 @@
           ]
         },
         {
-          "v": "4.0",
+          "v": "1.4.0",
           "date": "12/7/2026",
           "items": [
             "CalcMaster is now Euler, a general math app. Pre-Calculus, Calculus I, II and III are here now; Differential Equations, College Algebra, Introductory Statistics and Fundamental Concepts of Math are on the start screen as coming soon",
@@ -38,7 +38,7 @@
           ]
         },
         {
-          "v": "3.2",
+          "v": "1.3.2",
           "date": "12/6/2026",
           "items": [
             "Calculus III final exam: the Final exam tab now gives a 26-problem, 200-point review set with one problem for each learning outcome on a typical final exam review (Chapters 12 to 16), with new numbers every time",
@@ -47,7 +47,7 @@
           ]
         },
         {
-          "v": "3.1",
+          "v": "1.3.1",
           "date": "12/2/2026",
           "items": [
             "Notes now follow Stewart, Calculus: Early Transcendentals (8th ed.): every page shows its Stewart section, and 37 topic pages gained the book material they were missing",
@@ -59,7 +59,7 @@
           ]
         },
         {
-          "v": "3.0",
+          "v": "1.3.0",
           "date": "12/2/2026",
           "items": [
             "Now CalcMaster: one program for Pre-Calculus, Calculus I, Calculus II and Calculus III, with a start screen to pick the subject and a switch button in the header",
@@ -71,14 +71,14 @@
           ]
         },
         {
-          "v": "2.4",
+          "v": "1.2.4",
           "date": "12/1/2026",
           "items": [
             "Fixed answers like e^xy being marked wrong: the grader now reads exponents the same way the typeset preview shows them (e^xy is e^(xy), e^xsin(y) is e^x sin(y))"
           ]
         },
         {
-          "v": "2.3",
+          "v": "1.2.3",
           "date": "12/1/2026",
           "items": [
             "Fixed correct answers being marked wrong: potential functions written with + C or as f = ..., and answers typed with x², ½, 161° or sqrt14",
@@ -87,7 +87,7 @@
           ]
         },
         {
-          "v": "2.2",
+          "v": "1.2.2",
           "date": "12/1/2026",
           "items": [
             "Study together: host any sample test, randomized test or practice set with a 6-character code; anyone who enters it joins",
@@ -97,7 +97,7 @@
           ]
         },
         {
-          "v": "2.1",
+          "v": "1.2.1",
           "date": "12/1/2026",
           "items": [
             "Test 4 tab is now a 12-problem sample test plus new randomized versions",
@@ -107,7 +107,7 @@
           ]
         },
         {
-          "v": "2.0",
+          "v": "1.2.0",
           "date": "November 2026",
           "items": [
             "Full rework with the Study Hub",
@@ -116,7 +116,7 @@
           ]
         },
         {
-          "v": "1.0",
+          "v": "1.1.0",
           "date": "Fall 2026",
           "items": [
             "First version"
@@ -158,12 +158,13 @@
           "ready": false
         }
       ],
+      "label": "1.4.1",
       "windows": {
         "file": "Euler.exe",
-        "tag": "calcmaster-v4.1",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/c43650c725d6911a556764b3e560d428c0455dd9/downloads/calcmaster/Euler.exe",
+        "tag": "calcmaster-v1.4.1",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/2685fdc6ddb695996fec6f56b1b1f5d52d40f4c5/downloads/calcmaster/Euler.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/calcmaster/Euler.exe",
-        "sha256": "34aa3c36c71016ec91ccd68f8a6f546a696b918f5044b6375ccb8dea27d14502",
+        "sha256": "bfc2fddb0ce831e2a965bf1419331094a01fe6ada6f5b3856da5d8462957ba8e",
         "size": 7157248
       },
       "other": []
@@ -179,7 +180,7 @@
       "description": "Choose your course on the start screen: Physics 1 now, Physics 2 coming soon. Exam prep for standards p01 to p17 with six past exams and new versions of every problem type, timed mock exams, 109 randomized problems modeled on the book's end-of-chapter exercises, lessons including Heat & Thermodynamics, a section-by-section companion to Shankar's Fundamentals of Physics, physics games and Study together.",
       "history": [
         {
-          "v": "3.9",
+          "v": "1.3.9",
           "date": "12/8/2026",
           "items": [
             "New look: a sidebar with Home, Learn, Practice, Test and Tools, a Home screen that shows your next step, and smooth transitions between screens",
@@ -192,21 +193,21 @@
           ]
         },
         {
-          "v": "3.8",
+          "v": "1.3.8",
           "date": "12/7/2026",
           "items": [
             "PhysicsMaster Pro is now Newton, part of the Lyceum STEM Study Suite. Your progress carries over"
           ]
         },
         {
-          "v": "3.7",
+          "v": "1.3.7",
           "date": "12/5/2026",
           "items": [
             "Study together can now host Exam 6 with its real numbers (the past-exam list stopped at Exam 5)"
           ]
         },
         {
-          "v": "3.6",
+          "v": "1.3.6",
           "date": "12/3/2026",
           "items": [
             "Book exercises: 109 new randomized problem types modeled on the end-of-book exercises in Shankar (problem sets 1 to 11), each labeled with the exercise it follows and solved in the six-step layout",
@@ -216,7 +217,7 @@
           ]
         },
         {
-          "v": "3.5",
+          "v": "1.3.5",
           "date": "12/3/2026",
           "items": [
             "Past exam 6 added: all ten problems (p01, p03, p05, p06, p08, p09 and p13 to p16) with worked solutions and the answer key",
@@ -224,7 +225,7 @@
           ]
         },
         {
-          "v": "3.4",
+          "v": "1.3.4",
           "date": "12/2/2026",
           "items": [
             "Start screen to choose the course: Physics 1 now, with Physics 2 (electricity, magnetism and optics) coming soon",
@@ -234,7 +235,7 @@
           ]
         },
         {
-          "v": "3.3",
+          "v": "1.3.3",
           "date": "12/2/2026",
           "items": [
             "Two new exam standards: p16 Bernoulli (narrowing pipes, Torricelli tank jets, Venturi meters) and p17 Heat (metal in water, melting ice, heating ice through its melting point)",
@@ -242,7 +243,7 @@
           ]
         },
         {
-          "v": "3.2",
+          "v": "1.3.2",
           "date": "12/2/2026",
           "items": [
             "Book companion: a study page for every section of Shankar, Fundamentals of Physics (24 chapters, 150 pages) with the key ideas, equations, what you should be able to do and common traps",
@@ -251,7 +252,7 @@
           ]
         },
         {
-          "v": "3.1",
+          "v": "1.3.1",
           "date": "12/1/2026",
           "items": [
             "Study together: host a session with a 6-character code; anyone who enters it joins and gets the same problems with the same numbers",
@@ -261,7 +262,7 @@
           ]
         },
         {
-          "v": "3.0",
+          "v": "1.3.0",
           "date": "12/1/2026",
           "items": [
             "Exam prep by standard (p01 to p15): all 39 problems from five past exams with checked answers and solutions in a two-page exam layout",
@@ -271,7 +272,7 @@
           ]
         },
         {
-          "v": "2.1",
+          "v": "1.2.1",
           "date": "11/11/2026",
           "items": [
             "Useful equations panel and Given / Required panel on Practice",
@@ -280,7 +281,7 @@
           ]
         },
         {
-          "v": "2.0",
+          "v": "1.2.0",
           "date": "November 2026",
           "items": [
             "Full rework with the Study Hub: home dashboard, timed quiz, search, spaced-repetition flashcards, step-by-step practice",
@@ -288,7 +289,7 @@
           ]
         },
         {
-          "v": "1.0",
+          "v": "1.1.0",
           "date": "Fall 2026",
           "items": [
             "First version"
@@ -306,12 +307,13 @@
           "ready": false
         }
       ],
+      "label": "1.3.9",
       "windows": {
         "file": "Newton.exe",
-        "tag": "physicsmaster-v3.9",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/c43650c725d6911a556764b3e560d428c0455dd9/downloads/physicsmaster/Newton.exe",
+        "tag": "physicsmaster-v1.3.9",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/2685fdc6ddb695996fec6f56b1b1f5d52d40f4c5/downloads/physicsmaster/Newton.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/physicsmaster/Newton.exe",
-        "sha256": "92b894943b0fa229dc4718da94d8dc2b0ea168c49e6b371b0f0775d0a5737a49",
+        "sha256": "3edd32252f899f7b467dd3a614dc190deb6926e79ccf9efdf93f3eb3196a921f",
         "size": 4659712
       },
       "other": []
@@ -327,7 +329,7 @@
       "description": "Choose your course on the start screen: Statics now, Dynamics coming soon. A 272-page searchable library, a book companion for every Meriam & Kraige article, exam prep by standard built from five real exams with mock exams, 169 practice types with hints and a challenge level, plus a truss solver, drag-and-drop FBDs, games and Study together.",
       "history": [
         {
-          "v": "4.1",
+          "v": "1.4.1",
           "date": "12/8/2026",
           "items": [
             "New look: a sidebar with Home, Learn, Practice, Test and Tools, a Home screen that shows your next step, and smooth transitions between screens",
@@ -340,7 +342,7 @@
           ]
         },
         {
-          "v": "4.0",
+          "v": "1.4.0",
           "date": "12/7/2026",
           "items": [
             "Library: 272 cross-linked, searchable pages with a note for every article in the book, every lesson in full, worked examples for each module, the exam standards with the past exams solved, reference tables, step-by-step procedures and a 100-term glossary",
@@ -355,14 +357,14 @@
           ]
         },
         {
-          "v": "3.1",
+          "v": "1.3.1",
           "date": "12/7/2026",
           "items": [
             "MechanicsMaster is now Varignon, part of the Lyceum STEM Study Suite. Your progress carries over"
           ]
         },
         {
-          "v": "3.0",
+          "v": "1.3.0",
           "date": "12/2/2026",
           "items": [
             "StaticsMaster Studio is now MechanicsMaster: Engineering Mechanics, with Statics on the start screen and Dynamics coming soon",
@@ -372,7 +374,7 @@
           ]
         },
         {
-          "v": "2.2",
+          "v": "1.2.2",
           "date": "11/17/2026",
           "items": [
             "Drawings of the actual objects in 30 practice problems",
@@ -381,21 +383,21 @@
           ]
         },
         {
-          "v": "2.1",
+          "v": "1.2.1",
           "date": "11/16/2026",
           "items": [
             "Statics book content: chapter overviews, in-depth modules for every course outcome, 79 new problem generators, fixed book-style sets and 71 new flashcards"
           ]
         },
         {
-          "v": "2.0",
+          "v": "1.2.0",
           "date": "11/11/2026",
           "items": [
             "Full rework with the Study Hub, Useful equations, My mix, reference sheets and Given / Required"
           ]
         },
         {
-          "v": "1.0",
+          "v": "1.1.0",
           "date": "Fall 2026",
           "items": [
             "First version"
@@ -413,12 +415,13 @@
           "ready": false
         }
       ],
+      "label": "1.4.1",
       "windows": {
         "file": "Varignon.exe",
-        "tag": "staticsmaster-v4.1",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/c43650c725d6911a556764b3e560d428c0455dd9/downloads/staticsmaster/Varignon.exe",
+        "tag": "staticsmaster-v1.4.1",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/2685fdc6ddb695996fec6f56b1b1f5d52d40f4c5/downloads/staticsmaster/Varignon.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/staticsmaster/Varignon.exe",
-        "sha256": "c130f4398f91e8f854301eb84224274a61d3ac8641e2478ee898feeca73ee9e6",
+        "sha256": "2ef207c1a54982fec488ff6aeac448f9af9d831fb384d1b14f3f4773ba71597f",
         "size": 4934656
       },
       "other": []
@@ -434,7 +437,7 @@
       "description": "Choose your course on the start screen: Organic Chemistry I now, General Chemistry and Organic Chemistry II coming soon. A general chemistry toolbox plus ten chapters (structure and bonding, naming, isomers and stereochemistry, acids and bases, SN1/SN2, E1/E2, alkene and alkyne additions, alcohols and ethers, spectroscopy, radicals) with about 3,800 questions with drawn structures, hints and explanations, in many formats (multiple choice, tap the atom, select all, put in order, matching, fill in a reaction scheme, typed answers, spectrum reading), including a Challenge level, a timed practice exam scored by chapter, eight activities (daily challenge, Reaction Rush, synthesis puzzles, tap the atoms, name it, a spectra lab, rank it, match-up), a review queue for missed questions, chapter notes, flashcards, reference tables and Study together.",
       "history": [
         {
-          "v": "1.5",
+          "v": "1.1.5",
           "date": "12/8/2026",
           "items": [
             "New look: a sidebar with Home, Learn, Practice, Test and Tools, a Home screen that shows your next step, and smooth transitions between screens",
@@ -447,7 +450,7 @@
           ]
         },
         {
-          "v": "1.4",
+          "v": "1.1.4",
           "date": "12/7/2026",
           "items": [
             "New question formats mixed into Practice and the practice exam: tap the atom, select all that apply, put in order, matching, fill in a reaction scheme, typed answers and spectrum reading (27 new question types, about 1,400 questions)",
@@ -459,7 +462,7 @@
           ]
         },
         {
-          "v": "1.3",
+          "v": "1.1.3",
           "date": "12/6/2026",
           "items": [
             "Challenge level: about 420 harder questions in 10 new types, marked with a red Challenge tag",
@@ -469,7 +472,7 @@
           ]
         },
         {
-          "v": "1.2",
+          "v": "1.1.2",
           "date": "12/6/2026",
           "items": [
             "Same layout as PhysicsMaster Pro and MechanicsMaster: grouped Learn, Practice and Tools menus, a side panel and search, help and settings buttons",
@@ -479,7 +482,7 @@
           ]
         },
         {
-          "v": "1.1",
+          "v": "1.1.1",
           "date": "12/6/2026",
           "items": [
             "New Activities tab with eight games and drills: Daily challenge (the same ten questions for everyone each day), Reaction Rush (90 seconds, three lives, high scores), Synthesis puzzles (choose each reagent in a two- or three-step route), Tap the atoms (find chirality centers, the most acidic H, sp or sp2 carbons, the Markovnikov carbon), Name it (type IUPAC names), Spectra lab (read a drawn 1H NMR spectrum), Rank it (order compounds by acidity, boiling point, stability or reactivity) and Match-up",
@@ -488,7 +491,7 @@
           ]
         },
         {
-          "v": "1.0",
+          "v": "1.1.0",
           "date": "12/5/2026",
           "items": [
             "First release: Organic Chemistry I, organized like a standard first-semester course and its standardized final exam (a general chemistry toolbox plus chapters 1 to 10)",
@@ -514,12 +517,13 @@
           "ready": false
         }
       ],
+      "label": "1.1.5",
       "windows": {
         "file": "Kekule.exe",
-        "tag": "chemmaster-v1.5",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/c43650c725d6911a556764b3e560d428c0455dd9/downloads/chemmaster/Kekule.exe",
+        "tag": "chemmaster-v1.1.5",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/2685fdc6ddb695996fec6f56b1b1f5d52d40f4c5/downloads/chemmaster/Kekule.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/chemmaster/Kekule.exe",
-        "sha256": "82b25fccbce734df8e9dd6534f749d400e13dd32ebf308a5baf783e9b393e5d7",
+        "sha256": "db223423f93c4a2703f93d4b252af1c05b3fc9c78daf9d266aa7e03cf1901c9c",
         "size": 10071040
       },
       "other": []
@@ -527,13 +531,14 @@
   ],
   "launcher": {
     "version": "3.0",
+    "label": "1.3.0",
     "date": "12/8/2026",
     "notes": [
       "New look: a sidebar with Home, Updates and Settings, with dark mode by default and smooth transitions"
     ],
     "history": [
       {
-        "v": "3.0",
+        "v": "1.3.0",
         "date": "12/8/2026",
         "items": [
           "New look: a sidebar with Home, Updates and Settings, with dark mode by default and smooth transitions",
@@ -543,7 +548,7 @@
         ]
       },
       {
-        "v": "2.0",
+        "v": "1.2.0",
         "date": "12/7/2026",
         "items": [
           "The launcher is now Lyceum, for the Lyceum STEM Study Suite: Euler (math), Newton (physics), Varignon (engineering mechanics) and Kekulé (chemistry)",
@@ -551,7 +556,7 @@
         ]
       },
       {
-        "v": "1.0",
+        "v": "1.1.0",
         "date": "12/2/2026",
         "items": [
           "First version: install, update, open and remove CalcMaster, PhysicsMaster Pro and MechanicsMaster from GitHub",
@@ -561,10 +566,10 @@
       }
     ],
     "file": "Lyceum.exe",
-    "tag": "launcher-v3.0",
-    "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/c43650c725d6911a556764b3e560d428c0455dd9/downloads/launcher/Lyceum.exe",
+    "tag": "launcher-v1.3.0",
+    "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/2685fdc6ddb695996fec6f56b1b1f5d52d40f4c5/downloads/launcher/Lyceum.exe",
     "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/launcher/Lyceum.exe",
-    "sha256": "75af65f63f674bda3c33dca9f775e467b31e9c4f7e30966c120978f645b34fbe",
-    "size": 3348992
+    "sha256": "5582b8dc636d412e475a341af614e992283dc77e2386709548fb2390c65bdda6",
+    "size": 3349504
   }
 }
