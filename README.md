@@ -18,10 +18,10 @@ The launcher lists every program here and lets you choose which ones to install,
 
 | | Program | Version | Updated | What it is | Download |
 |---|---|---|---|---|---|
-| <img src="assets/icons/calcmaster.png" width="40"> | **Euler** | v1.0.3 | 12/8/2026 | Mathematics from Pre-Calculus through Calculus III, following Stewart. Differential Equations, College Algebra, Introductory Statistics and Fundamental Concepts of Math coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/calcmaster/Euler.exe) 6.9 MB |
-| <img src="assets/icons/physicsmaster.png" width="40"> | **Newton** | v1.0.3 | 12/8/2026 | Physics 1 with lessons, exam prep by standard and a companion to Shankar. Physics 2 coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/physicsmaster/Newton.exe) 4.5 MB |
-| <img src="assets/icons/staticsmaster.png" width="40"> | **Varignon** | v1.0.4 | 12/8/2026 | Engineering Mechanics: Statics now, Dynamics coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/staticsmaster/Varignon.exe) 4.8 MB |
-| <img src="assets/icons/chemmaster.png" width="40"> | **Kekulé** | v1.0.3 | 12/8/2026 | Organic Chemistry I: drawn-structure practice, a timed practice exam, games and drills, notes and flashcards. General Chemistry and Organic Chemistry II coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/chemmaster/Kekule.exe) 9.7 MB |
+| <img src="assets/icons/calcmaster.png" width="40"> | **Euler** | v1.0.4 | 12/8/2026 | Mathematics from Pre-Calculus through Calculus III, following Stewart. Differential Equations, College Algebra, Introductory Statistics and Fundamental Concepts of Math coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/calcmaster/Euler.exe) 6.9 MB |
+| <img src="assets/icons/physicsmaster.png" width="40"> | **Newton** | v1.0.4 | 12/8/2026 | Physics 1 with lessons, exam prep by standard and a companion to Shankar. Physics 2 coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/physicsmaster/Newton.exe) 4.5 MB |
+| <img src="assets/icons/staticsmaster.png" width="40"> | **Varignon** | v1.0.5 | 12/8/2026 | Engineering Mechanics: Statics now, Dynamics coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/staticsmaster/Varignon.exe) 4.8 MB |
+| <img src="assets/icons/chemmaster.png" width="40"> | **Kekulé** | v1.0.4 | 12/8/2026 | Organic Chemistry I: drawn-structure practice, a timed practice exam, games and drills, notes and flashcards. General Chemistry and Organic Chemistry II coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/chemmaster/Kekule.exe) 9.7 MB |
 
 Every version is also kept on the [Releases page](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/releases) and in the history of the [`downloads`](downloads) folder.
 
@@ -33,20 +33,25 @@ Your progress is saved separately from the program file, so updating, moving or 
 
 ## Latest changes
 
-### Euler v1.0.3 (12/8/2026)
-- Settings > Appearance > Layout: switch to the Classic layout (the original screens and colors, without the sidebar) and back with the New layout button
+### Euler v1.0.4 (12/8/2026)
+- Your look and light or dark mode now reach every screen, including the subject picker, flashcards and the 3D lab panels; graphs keep a dark board in light mode so they stay readable
+- The sidebar stays visible next to Study together, and narrow windows get a slim icon sidebar instead of hiding it
+- Exit button in the top bar leaves the section you are in and goes back to Home
 
-### Newton v1.0.3 (12/8/2026)
-- Settings > Appearance > Layout: switch to the Classic layout (the original screens and colors, without the sidebar) and back with the New layout button
+### Newton v1.0.4 (12/8/2026)
+- Your look and light or dark mode now reach every screen, including the Book companion and Exam prep; diagrams keep a dark board in light mode so they stay readable
+- The sidebar stays visible next to full-window screens like the book and Study together, and narrow windows get a slim icon sidebar instead of hiding it
+- Exit button in the top bar leaves the section you are in and goes back to Home; Esc closes the book, library or exam prep
 
-### Varignon v1.0.4 (12/8/2026)
-- Practice: Useful equations now lists the actual equations used to solve each of the 168 problem types, with a short note only where it helps
-- Practice: a new Outcome picker next to Module practices every problem type for one course outcome (s01 to s14)
-- Adding a test: tick the outcomes it covers and their topics are filled in for you
-- Module formula sheets: the rules of thumb (supports, two-force members, holes, wedges, belts and more) are now written as equations
+### Varignon v1.0.5 (12/8/2026)
+- Your look and light or dark mode now reach every screen, including the Book companion, the Library and Exam prep; diagrams keep a dark board in light mode so they stay readable
+- The sidebar stays visible next to full-window screens like the book and Study together, and narrow windows get a slim icon sidebar instead of hiding it
+- Exit button in the top bar leaves the section you are in and goes back to Home; Esc closes the book, library or exam prep
 
-### Kekulé v1.0.3 (12/8/2026)
-- Settings > Appearance > Layout: switch to the Classic layout (the original screens and colors, without the sidebar) and back with the New layout button
+### Kekulé v1.0.4 (12/8/2026)
+- Your look and light or dark mode now reach every screen, including the course map and question figures; diagrams keep a dark board in light mode so they stay readable
+- The sidebar stays visible next to Study together, and narrow windows get a slim icon sidebar instead of hiding it
+- Exit button in the top bar leaves the section you are in and goes back to Home
 
 Full history for each program is in **What's new** in the launcher and inside each app (click the version number).
 

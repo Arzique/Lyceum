@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "commit": "7a50765d232ff524b7e34e76cc5a3597e0f07fa2",
+  "commit": "71d2fa40b2c031f385f22dfe9c7e3dff962c3a89",
   "title": "Lyceum: STEM Study Suite",
   "repo": "Arzique/Sams-Math-and-Engineering-Programs",
   "updated": "2026-12-08",
@@ -9,12 +9,21 @@
       "id": "calcmaster",
       "name": "Euler",
       "subject": "Mathematics",
-      "version": "6.3",
+      "version": "6.4",
       "color": "#a78bfa",
       "icon": "assets/icons/calcmaster.png",
       "tagline": "Mathematics from Pre-Calculus through Calculus III, following Stewart. Differential Equations, College Algebra, Introductory Statistics and Fundamental Concepts of Math coming soon.",
       "description": "Pick a subject on the start screen: Pre-Calculus, Calculus I, Calculus II or Calculus III, with Differential Equations, College Algebra, Introductory Statistics and Fundamental Concepts of Math coming soon. Every subject has full course notes that follow Stewart section by section, worked example banks, a Home page with progress by unit, a Course Map with key ideas, formulas, a worked example and common mistakes for every unit, sample and randomized tests plus a final, guided step-by-step practice, timed quizzes, arcade games, spaced-repetition flashcards, formula sheets by test, an equation solver, a 3D lab and Study together.",
       "history": [
+        {
+          "v": "1.0.4",
+          "date": "12/8/2026",
+          "items": [
+            "Your look and light or dark mode now reach every screen, including the subject picker, flashcards and the 3D lab panels; graphs keep a dark board in light mode so they stay readable",
+            "The sidebar stays visible next to Study together, and narrow windows get a slim icon sidebar instead of hiding it",
+            "Exit button in the top bar leaves the section you are in and goes back to Home"
+          ]
+        },
         {
           "v": "1.0.3",
           "date": "12/8/2026",
@@ -181,15 +190,15 @@
           "ready": false
         }
       ],
-      "label": "1.6.3",
-      "release": "1.0.3",
+      "label": "1.6.4",
+      "release": "1.0.4",
       "windows": {
         "file": "Euler.exe",
-        "tag": "calcmaster-v1.0.3",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/7a50765d232ff524b7e34e76cc5a3597e0f07fa2/downloads/calcmaster/Euler.exe",
+        "tag": "calcmaster-v1.0.4",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/71d2fa40b2c031f385f22dfe9c7e3dff962c3a89/downloads/calcmaster/Euler.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/calcmaster/Euler.exe",
-        "sha256": "1f0fbd01d11cb335f98d0ab580f910bbc46952c08826a94e433030616d377cdf",
-        "size": 7207936
+        "sha256": "d4e1687da8db9980b695a3223fcb5a1bcd82bdd84a49a192ca1ed80b552581b6",
+        "size": 7222272
       },
       "other": []
     },
@@ -197,12 +206,21 @@
       "id": "physicsmaster",
       "name": "Newton",
       "subject": "Physics",
-      "version": "6.3",
+      "version": "6.4",
       "color": "#2dd4bf",
       "icon": "assets/icons/physicsmaster.png",
       "tagline": "Physics 1 with lessons, exam prep by standard and a companion to Shankar. Physics 2 coming soon.",
       "description": "Choose your course on the start screen: Physics 1 now, Physics 2 coming soon. Exam prep for standards p01 to p17 with six past exams and new versions of every problem type, timed mock exams, 109 randomized problems modeled on the book's end-of-chapter exercises, lessons including Heat & Thermodynamics, a section-by-section companion to Shankar's Fundamentals of Physics, physics games and Study together.",
       "history": [
+        {
+          "v": "1.0.4",
+          "date": "12/8/2026",
+          "items": [
+            "Your look and light or dark mode now reach every screen, including the Book companion and Exam prep; diagrams keep a dark board in light mode so they stay readable",
+            "The sidebar stays visible next to full-window screens like the book and Study together, and narrow windows get a slim icon sidebar instead of hiding it",
+            "Exit button in the top bar leaves the section you are in and goes back to Home; Esc closes the book, library or exam prep"
+          ]
+        },
         {
           "v": "1.0.3",
           "date": "12/8/2026",
@@ -353,15 +371,15 @@
           "ready": false
         }
       ],
-      "label": "1.6.3",
-      "release": "1.0.3",
+      "label": "1.6.4",
+      "release": "1.0.4",
       "windows": {
         "file": "Newton.exe",
-        "tag": "physicsmaster-v1.0.3",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/7a50765d232ff524b7e34e76cc5a3597e0f07fa2/downloads/physicsmaster/Newton.exe",
+        "tag": "physicsmaster-v1.0.4",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/71d2fa40b2c031f385f22dfe9c7e3dff962c3a89/downloads/physicsmaster/Newton.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/physicsmaster/Newton.exe",
-        "sha256": "1ccbfe683f68593abeaa58785c0136ea7d9b2fdb564f4bfdb5c9c986ead9d8a4",
-        "size": 4709888
+        "sha256": "e3b2347d22c5c536716278f4fff3815637f4e154a96356037c8738573313de4b",
+        "size": 4724736
       },
       "other": []
     },
@@ -369,12 +387,21 @@
       "id": "staticsmaster",
       "name": "Varignon",
       "subject": "Engineering Mechanics",
-      "version": "6.4",
+      "version": "6.5",
       "color": "#38bdf8",
       "icon": "assets/icons/staticsmaster.png",
       "tagline": "Engineering Mechanics: Statics now, Dynamics coming soon.",
       "description": "Choose your course on the start screen: Statics now, Dynamics coming soon. A 272-page searchable library, a book companion for every Meriam & Kraige article, exam prep by standard built from five real exams with mock exams, 169 practice types with hints and a challenge level, plus a truss solver, drag-and-drop FBDs, games and Study together.",
       "history": [
+        {
+          "v": "1.0.5",
+          "date": "12/8/2026",
+          "items": [
+            "Your look and light or dark mode now reach every screen, including the Book companion, the Library and Exam prep; diagrams keep a dark board in light mode so they stay readable",
+            "The sidebar stays visible next to full-window screens like the book and Study together, and narrow windows get a slim icon sidebar instead of hiding it",
+            "Exit button in the top bar leaves the section you are in and goes back to Home; Esc closes the book, library or exam prep"
+          ]
+        },
         {
           "v": "1.0.4",
           "date": "12/8/2026",
@@ -494,15 +521,15 @@
           "ready": false
         }
       ],
-      "label": "1.6.4",
-      "release": "1.0.4",
+      "label": "1.6.5",
+      "release": "1.0.5",
       "windows": {
         "file": "Varignon.exe",
-        "tag": "staticsmaster-v1.0.4",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/7a50765d232ff524b7e34e76cc5a3597e0f07fa2/downloads/staticsmaster/Varignon.exe",
+        "tag": "staticsmaster-v1.0.5",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/71d2fa40b2c031f385f22dfe9c7e3dff962c3a89/downloads/staticsmaster/Varignon.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/staticsmaster/Varignon.exe",
-        "sha256": "954b741d65975997e49580ad7b8a472352c8b2e235dd118a8fa1f31aadd7ece9",
-        "size": 5025792
+        "sha256": "ead46b48c19492d97e6e3bc6155d94ff6a1500ca28dead948134e48de2c96227",
+        "size": 5038592
       },
       "other": []
     },
@@ -510,12 +537,21 @@
       "id": "chemmaster",
       "name": "Kekulé",
       "subject": "Chemistry",
-      "version": "6.3",
+      "version": "6.4",
       "color": "#fb7185",
       "icon": "assets/icons/chemmaster.png",
       "tagline": "Organic Chemistry I: drawn-structure practice, a timed practice exam, games and drills, notes and flashcards. General Chemistry and Organic Chemistry II coming soon.",
       "description": "Choose your course on the start screen: Organic Chemistry I now, General Chemistry and Organic Chemistry II coming soon. A general chemistry toolbox plus ten chapters (structure and bonding, naming, isomers and stereochemistry, acids and bases, SN1/SN2, E1/E2, alkene and alkyne additions, alcohols and ethers, spectroscopy, radicals) with about 3,800 questions with drawn structures, hints and explanations, in many formats (multiple choice, tap the atom, select all, put in order, matching, fill in a reaction scheme, typed answers, spectrum reading), including a Challenge level, a timed practice exam scored by chapter, eight activities (daily challenge, Reaction Rush, synthesis puzzles, tap the atoms, name it, a spectra lab, rank it, match-up), a review queue for missed questions, chapter notes, flashcards, reference tables and Study together.",
       "history": [
+        {
+          "v": "1.0.4",
+          "date": "12/8/2026",
+          "items": [
+            "Your look and light or dark mode now reach every screen, including the course map and question figures; diagrams keep a dark board in light mode so they stay readable",
+            "The sidebar stays visible next to Study together, and narrow windows get a slim icon sidebar instead of hiding it",
+            "Exit button in the top bar leaves the section you are in and goes back to Home"
+          ]
+        },
         {
           "v": "1.0.3",
           "date": "12/8/2026",
@@ -619,15 +655,15 @@
           "ready": false
         }
       ],
-      "label": "1.6.3",
-      "release": "1.0.3",
+      "label": "1.6.4",
+      "release": "1.0.4",
       "windows": {
         "file": "Kekule.exe",
-        "tag": "chemmaster-v1.0.3",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/7a50765d232ff524b7e34e76cc5a3597e0f07fa2/downloads/chemmaster/Kekule.exe",
+        "tag": "chemmaster-v1.0.4",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/71d2fa40b2c031f385f22dfe9c7e3dff962c3a89/downloads/chemmaster/Kekule.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/chemmaster/Kekule.exe",
-        "sha256": "8b0fc17f284704c6b3aa65271e13b549d5b166f9b595dcf0623151d06036c91d",
-        "size": 10190336
+        "sha256": "88f72ae4d3edbed0e44aef04bb0d1153a10fdb3d9ddcb5b7678f7eb084edb8aa",
+        "size": 10204160
       },
       "other": []
     }
@@ -678,7 +714,7 @@
     ],
     "file": "Lyceum.exe",
     "tag": "launcher-v1.0.1",
-    "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/7a50765d232ff524b7e34e76cc5a3597e0f07fa2/downloads/launcher/Lyceum.exe",
+    "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/71d2fa40b2c031f385f22dfe9c7e3dff962c3a89/downloads/launcher/Lyceum.exe",
     "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/launcher/Lyceum.exe",
     "sha256": "a3f1591fddde9268dd658c488b2e68a7330e05dd1ff05067197cdfe3c778f2a3",
     "size": 3350016
