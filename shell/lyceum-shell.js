@@ -368,7 +368,8 @@
         const ap = appearance(), L = Object.entries(LOOKS), cacc = (ap.accents || {})[CFG.id] || '';
         const T = [['appearance', 'Appearance'], ['data', 'Progress'], ['keys', 'Shortcuts'], ['about', 'About']];
         const body = {
-            appearance: `<h4>Look</h4><div class="ly-looks">${L.map(([k, l]) => { const p = isDark(ap) ? l.dark : l.light; return `<button class="ly-look ${ap.look === k ? 'on' : ''}" data-look="${k}" style="font-family:${l.head || 'inherit'}"><i style="background:${p[0]};--a:${p[2]}"></i>${esc(l.name)}</button>`; }).join('')}</div>
+            appearance: `<h4>Layout</h4><div class="ly-seg" id="ly-layouts"><button data-classic="0" class="on">New layout</button><button data-classic="1">Classic layout</button></div><p class="ly-mut" style="margin:6px 0 0">Classic is the original ${esc(CFG.name)} screens and colors, without the sidebar. Switch back any time with the New layout button in the bottom corner.</p>
+                <h4>Look</h4><div class="ly-looks">${L.map(([k, l]) => { const p = isDark(ap) ? l.dark : l.light; return `<button class="ly-look ${ap.look === k ? 'on' : ''}" data-look="${k}" style="font-family:${l.head || 'inherit'}"><i style="background:${p[0]};--a:${p[2]}"></i>${esc(l.name)}</button>`; }).join('')}</div>
                 <h4>Mode</h4><div class="ly-seg" id="ly-modes">${[['dark', 'Dark'], ['light', 'Light'], ['system', 'Match Windows']].map(([k, l]) => `<button data-mode="${k}" class="${ap.mode === k ? 'on' : ''}">${l}</button>`).join('')}</div>
                 <h4>${esc(CFG.subject || CFG.name)} color</h4><div class="ly-swatches"><button class="ly-sw ${!cacc ? 'on' : ''}" data-acc="" title="Default" style="background:${CFG.accent}"></button>${SWATCHES.filter(c => c !== CFG.accent).map(c => `<button class="ly-sw ${cacc === c ? 'on' : ''}" data-acc="${c}" title="${c}" style="background:${c}"></button>`).join('')}</div>
                 <h4>Comfort</h4><label class="ly-tog">Larger text<input type="checkbox" id="ly-big" ${ap.big ? 'checked' : ''}></label><label class="ly-tog">Reduce motion (no animations)<input type="checkbox" id="ly-still" ${ap.still ? 'checked' : ''}></label>
@@ -389,7 +390,30 @@
         box.querySelectorAll('[data-acc]').forEach(b => b.onclick = () => { const a = Object.assign({}, appearance().accents); if (b.dataset.acc) a[CFG.id] = b.dataset.acc; else delete a[CFG.id]; setAp({ accents: a }); settings(); });
         const bind = (id, k) => { const e = $(id); if (e) e.onchange = () => setAp({ [k]: e.checked }); };
         bind('ly-big', 'big'); bind('ly-still', 'still');
+        box.querySelectorAll('[data-classic="1"]').forEach(b => b.onclick = () => setLayout(true));
         const sy = $('ly-sync'); if (sy) sy.onchange = () => { const ap2 = appearance(); ST.own = !sy.checked; ST.ap = ap2; save(); if (sy.checked) writeShared(ap2); applyTheme(); };
+    }
+
+    /* ---------------- classic layout: the program's original screens ---------------- */
+    async function setLayout(classic) {
+        const ap = Object.assign(appearance(), { classic }); ST.ap = ap; clearTimeout(saveT);
+        const j = JSON.stringify(ST); try { localStorage.setItem(LKEY, j); } catch (e) { }
+        if (NL()) { try { await Neutralino.storage.setData('lyceum_ui', j); } catch (e) { } }
+        if (!ST.own) await writeShared(ap);
+        if (CFG.mirror) await mirror(false);
+        location.reload();
+    }
+    function classicBoot() {
+        ready();
+        const b = document.createElement('button'); b.id = 'ly-newlayout'; b.textContent = 'New layout';
+        b.title = 'Switch back to the Lyceum layout'; b.onclick = () => setLayout(false);
+        b.style.cssText = `position:fixed;right:14px;bottom:14px;z-index:9500;font:600 12px 'IBM Plex Sans',system-ui,sans-serif;padding:8px 14px;border-radius:999px;border:1px solid ${CFG.accent};background:#0b1222;color:#e2e8f0;cursor:pointer;box-shadow:0 6px 20px rgb(0 0 0 / .4)`;
+        document.body.appendChild(b);
+        writeSummary(); setInterval(writeSummary, 60000);
+        if (CFG.mirror) { setInterval(() => mirror(false), 20000); window.addEventListener('beforeunload', () => mirror(false)); }
+        document.addEventListener('visibilitychange', () => { if (document.hidden) { writeSummary(); if (CFG.mirror) mirror(false); } });
+        if (AD.onRecord) call(AD.onRecord, summarySoon);
+        window.addEventListener('focus', async () => { if (ST.own) return; const n = await readShared(); if (n && !n.classic) location.reload(); });
     }
 
     /* ---------------- backup and restore ---------------- */
@@ -491,7 +515,9 @@
     async function boot() {
         if (window.NL_PORT && window.Neutralino) { try { Neutralino.init(); } catch (e) { } }
         if (CFG.mirror && await mirror(true)) { location.reload(); return; }
-        await load(); applyTheme();
+        await load();
+        if (appearance().classic) { for (let i = 0; i < 100 && AD.ready && !call(AD.ready); i++) await sleep(50); classicBoot(); return; }
+        applyTheme();
         for (let i = 0; i < 100 && AD.ready && !call(AD.ready); i++) await sleep(50);
         call(AD.init); [700, 1500, 3000].forEach(t => setTimeout(() => call(AD.init), t));
         if (call(AD.startScreen)) call(AD.autoPick);
@@ -510,7 +536,7 @@
         window.addEventListener('beforeunload', () => { if (CFG.mirror) mirror(false); });
         if (AD.onRecord) call(AD.onRecord, summarySoon);
         // the launcher can change the shared look while this program is open
-        window.addEventListener('focus', async () => { if (ST.own) return; const n = await readShared(); if (JSON.stringify(n) !== JSON.stringify(shared)) { shared = n; applyTheme(); } });
+        window.addEventListener('focus', async () => { if (ST.own) return; const n = await readShared(); if (n && n.classic) { location.reload(); return; } if (JSON.stringify(n) !== JSON.stringify(shared)) { shared = n; applyTheme(); } });
     }
     window.LY = {
         palette, settings, close, addItem, delItem, prepare, welcome, backup, restore, toast, refresh,
