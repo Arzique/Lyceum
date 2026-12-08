@@ -186,12 +186,14 @@ const MANIFEST_URLS = [`https://raw.githubusercontent.com/${REPO}/main/programs.
 const ICONS = /*ICONS*/;
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-// versions are 1.x.y; programs installed before the renumbering recorded two-part versions (4.0 means 1.4.0)
-const vnorm = (v) => { const s = String(v || '0'); return s.split('.').length === 2 ? '1.' + s : s; };
-const vcmp0 = (a, b) => { const x = String(a || '0').split('.').map(Number), y = String(b || '0').split('.').map(Number); for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d > 0 ? 1 : -1; } return 0; };
-const vcmp = (a, b) => vcmp0(vnorm(a), vnorm(b));
-// the manifest's version is kept in the old two-part form for older launchers; label is the real number
-const fixManifest = (M) => { if (M) { (M.programs || []).forEach(p => { if (p.label) p.version = p.label; }); if (M.launcher && M.launcher.label) M.launcher.version = M.launcher.label; } return M; };
+const vcmp = (a, b) => { const x = String(a || '0').split('.').map(Number), y = String(b || '0').split('.').map(Number); for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d > 0 ? 1 : -1; } return 0; };
+// Versions restarted at 1.0.0 (December 2026) after the programs had reached 4.1. Updates are decided by
+// update keys that keep growing past the old numbers (see tools/make_manifest.py): 1.0.0 -> 6.0.
+const relKey = (v) => { const a = String(v || '0').split('.').map(Number); return `${5 + (a[0] || 0)}.${100 * (a[1] || 0) + (a[2] || 0)}`; };
+// an installed program's key: this launcher records the release; older launchers recorded a two-part key or 1.<key>
+const instKey = (i) => { if (i.release) return relKey(i.release); const v = String(i.version || '0'); return v.split('.').length === 3 && v.startsWith('1.') ? v.slice(2) : v; };
+const iver = (i) => i.release || i.version;
+const fixManifest = (M) => { if (M) [...(M.programs || []), M.launcher].filter(Boolean).forEach(p => { if (p.release) { p.key = relKey(p.release); p.version = p.release; } else p.key = p.version; }); return M; };
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const fmtMB = (n) => (n / 1048576).toFixed(1) + ' MB';
 
@@ -313,7 +315,7 @@ const L = (() => {
         const i = inst[p.id];
         if (busy[p.id]) return 'busy';
         if (!i) return 'none';
-        return vcmp(p.version, i.version) > 0 ? 'update' : 'ok';
+        return vcmp(p.key, instKey(i)) > 0 ? 'update' : 'ok';
     }
     const installed = () => M ? M.programs.filter(p => inst[p.id]) : [];
 
@@ -384,7 +386,7 @@ const L = (() => {
         if (manual && !offline) toastUpd();
     }
     function toastUpd() { const n = M.programs.filter(p => state(p) === 'update').length; if (view.page === 'updates') render(false); else if (n) go('updates'); }
-    const launcherUpdate = () => M && M.launcher && vcmp(M.launcher.version, LAUNCHER_VERSION) > 0;
+    const launcherUpdate = () => M && M.launcher && vcmp(M.launcher.key, relKey(LAUNCHER_VERSION)) > 0;
     function bannerHTML() {
         if (!M) return `<div class="banner err">Could not reach GitHub to get the list of programs. Check the internet connection, then press Check for updates.</div>`;
         if (offline) return `<div class="banner err">Offline: showing the list from the last check. Installed programs still open normally.</div>`;
@@ -411,7 +413,7 @@ const L = (() => {
     function tile(p) {
         const s = state(p), i = inst[p.id], sm = SUM[p.id], ready = (p.courses || []).filter(c => c.ready).map(c => c.name), soon = (p.courses || []).filter(c => !c.ready).map(c => c.name);
         const btn = s === 'none' ? `<button class="btn sm" onclick="event.stopPropagation();L.install('${p.id}')">Install</button>` : s === 'update' ? `<button class="btn sm pri" onclick="event.stopPropagation();L.install('${p.id}')">Update</button>` : s === 'ok' ? `<button class="btn sm" onclick="event.stopPropagation();L.open('${p.id}')">Open</button>` : `<button class="btn sm" disabled><span class="spin"></span></button>`;
-        const chip = s === 'none' ? '<span class="chip">Not installed</span>' : s === 'update' ? `<span class="chip up">v${esc(p.version)} available</span>` : s === 'busy' ? '<span class="chip">Working…</span>' : `<span class="chip ok">v${esc(vnorm(i.version))}</span>`;
+        const chip = s === 'none' ? '<span class="chip">Not installed</span>' : s === 'update' ? `<span class="chip up">v${esc(p.version)} available</span>` : s === 'busy' ? '<span class="chip">Working…</span>' : `<span class="chip ok">v${esc(iver(i))}</span>`;
         return `<div class="tile${view.page === 'subject' && view.id === p.id ? ' on' : ''}" style="${cvars(p)}" onclick="L.go('subject','${p.id}')" title="${esc(p.subject || '')}: ${esc(p.name)}">
             <div class="top"><img src="${icon(p)}" alt=""><div class="nm"><b>${esc(p.subject || p.name)}</b><span>${esc(p.name)}${sm && sm.course ? ' · ' + esc(sm.course) : ''}</span></div></div>
             <div class="cs">${esc(ready.join(', ') || p.tagline || '')}</div>${soon.length ? `<div class="mut" style="font-size:11.5px">${esc(soon.length > 2 ? soon[0] + ' and ' + (soon.length - 1) + ' more' : soon.join(' and '))} coming soon</div>` : ''}
@@ -461,11 +463,11 @@ const L = (() => {
     }
     function subjectHTML(p) {
         const s = state(p), i = inst[p.id], sm = SUM[p.id], hv = (p.history || [])[0];
-        const main = s === 'none' ? `<button class="btn pri" onclick="L.install('${p.id}')">Install ${esc(p.name)}</button>` : s === 'update' ? `<button class="btn" onclick="L.open('${p.id}')">Open v${esc(vnorm(i.version))}</button><button class="btn pri" onclick="L.install('${p.id}')">Update to v${esc(p.version)}</button>` : s === 'ok' ? `<button class="btn pri" onclick="L.open('${p.id}')">Open ${esc(p.name)}</button>` : `<button class="btn" disabled><span class="spin"></span> Working…</button>`;
+        const main = s === 'none' ? `<button class="btn pri" onclick="L.install('${p.id}')">Install ${esc(p.name)}</button>` : s === 'update' ? `<button class="btn" onclick="L.open('${p.id}')">Open v${esc(iver(i))}</button><button class="btn pri" onclick="L.install('${p.id}')">Update to v${esc(p.version)}</button>` : s === 'ok' ? `<button class="btn pri" onclick="L.open('${p.id}')">Open ${esc(p.name)}</button>` : `<button class="btn" disabled><span class="spin"></span> Working…</button>`;
         const tp = sm && sm.topics || {};
         const other = (p.other || []).map(o => `<button class="btn sm" onclick="L.url('${esc(o.url)}')">${esc(o.label)}</button>`).join('');
         return `<div class="crumb"><a onclick="L.go('home')">Home</a> › <b>${esc(p.subject || p.name)}</b></div>${bannerHTML()}
-          <div class="shead" style="${cvars(p)}"><img src="${icon(p)}" alt=""><div style="flex:1;min-width:220px"><span class="eb" style="color:var(--c)">${esc(p.subject || '')}</span><h2>${esc(p.name)}</h2><div class="mut">${i ? `Installed v${esc(vnorm(i.version))}` : 'Not installed'} · v${esc(p.version)} published ${esc(p.date || '')} · ${fmtMB(p.windows.size)}</div></div><div class="acts">${main}</div></div>
+          <div class="shead" style="${cvars(p)}"><img src="${icon(p)}" alt=""><div style="flex:1;min-width:220px"><span class="eb" style="color:var(--c)">${esc(p.subject || '')}</span><h2>${esc(p.name)}</h2><div class="mut">${i ? `Installed v${esc(iver(i))}` : 'Not installed'} · v${esc(p.version)} published ${esc(p.date || '')} · ${fmtMB(p.windows.size)}</div></div><div class="acts">${main}</div></div>
           <div style="${cvars(p)}"><div class="prog" data-pg="${p.id}"><i></i></div><div class="pmsg" data-pm="${p.id}"></div></div>
           <p class="mut" style="margin:0;font-size:13.5px">${esc(p.tagline || '')}</p>
           <div class="grid2" style="${cvars(p)}">
@@ -482,7 +484,7 @@ const L = (() => {
         if (!M) return h;
         const lu = launcherUpdate();
         h += `<div class="card" style="padding:4px 16px"><div class="list"><div class="row"><img src="${ICONS.launcher}" alt="" style="width:34px;height:34px;border-radius:9px"><div class="t"><b>Lyceum</b><span class="mut">The launcher · v${esc(LAUNCHER_VERSION)}${lu ? ` · v${esc(M.launcher.version)} available` : ' · up to date'}</span></div>${lu ? '<button class="btn sm pri" onclick="L.selfUpdate()">Update</button>' : '<span class="chip">Up to date</span>'}</div>
-            ${M.programs.map(p => { const s = state(p), i = inst[p.id]; return `<div class="row" style="${cvars(p)}"><img src="${icon(p)}" alt="" style="width:34px;height:34px;border-radius:9px"><div class="t"><b>${esc(p.name)} <span class="mut" style="font-weight:400">· ${esc(p.subject || '')}</span></b><span class="mut">${s === 'none' ? 'Not installed' : s === 'update' ? `v${esc(vnorm(i.version))} installed · v${esc(p.version)} available` : s === 'busy' ? 'Working…' : `v${esc(vnorm(i.version))} · up to date`}</span><div class="prog" data-pg="${p.id}"><i></i></div><div class="pmsg" data-pm="${p.id}"></div></div>${s === 'update' ? `<button class="btn sm" onclick="L.news('${p.id}')">What's new</button><button class="btn sm pri" onclick="L.install('${p.id}')">Update</button>` : s === 'none' ? `<button class="btn sm" onclick="L.install('${p.id}')">Install</button>` : s === 'ok' ? `<button class="btn sm ghost" onclick="L.news('${p.id}')">What's new</button>` : ''}</div>`; }).join('')}</div></div>`;
+            ${M.programs.map(p => { const s = state(p), i = inst[p.id]; return `<div class="row" style="${cvars(p)}"><img src="${icon(p)}" alt="" style="width:34px;height:34px;border-radius:9px"><div class="t"><b>${esc(p.name)} <span class="mut" style="font-weight:400">· ${esc(p.subject || '')}</span></b><span class="mut">${s === 'none' ? 'Not installed' : s === 'update' ? `v${esc(iver(i))} installed · v${esc(p.version)} available` : s === 'busy' ? 'Working…' : `v${esc(iver(i))} · up to date`}</span><div class="prog" data-pg="${p.id}"><i></i></div><div class="pmsg" data-pm="${p.id}"></div></div>${s === 'update' ? `<button class="btn sm" onclick="L.news('${p.id}')">What's new</button><button class="btn sm pri" onclick="L.install('${p.id}')">Update</button>` : s === 'none' ? `<button class="btn sm" onclick="L.install('${p.id}')">Install</button>` : s === 'ok' ? `<button class="btn sm ghost" onclick="L.news('${p.id}')">What's new</button>` : ''}</div>`; }).join('')}</div></div>`;
         return h;
     }
     function settingsHTML() {
@@ -529,7 +531,7 @@ const L = (() => {
             await SYS.move(part, dest);
             const oldName = (inst[id] && inst[id].name) || OLD_NAMES[id];
             if (old && oldName && oldName !== p.name) { try { const had = await SYS.hasShortcut(oldName); await SYS.unshortcut(oldName); if (had) await SYS.shortcut(p.name, dest, dir); } catch (x) { } }
-            inst[id] = { version: p.version, path: dest, name: p.name, date: new Date().toLocaleDateString() };
+            inst[id] = { version: p.key, release: p.version, path: dest, name: p.name, date: new Date().toLocaleDateString() };
             await SYS.setData('installed', inst);
             busy[id] = false; prog(id, null); msg(id, `Installed v${p.version}.`); render(false);
         } catch (e) {

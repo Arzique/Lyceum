@@ -2,7 +2,7 @@
 
 The launcher reads `programs.json` from the `main` branch when it starts and on **Check for updates**. A program shows **Update** when the version in `programs.json` is higher than the version installed on that computer.
 
-Versions are `1.x.y`: the second number goes up for a bigger release and the third for smaller additions and fixes. `programs.json` also keeps each version in the older two-part form (`1.4.1` is written as `version: "4.1"` with `label: "1.4.1"`) so that launchers older than 1.3.0 still see the update; `tools/make_manifest.py` does this.
+Versions use `major.minor.patch` and restarted at `1.0.0` in December 2026 (earlier releases are listed as `0.x.y`). A normal update raises the patch number. Because older launchers compared the old numbers (up to 4.1), `tools/make_manifest.py` writes three fields for each program: `release` (the real version, read by launchers from 1.0.0 on) and two update keys that keep growing past the old numbers, `version` (`1.0.0` -> `6.0`) and `label` (`1.6.0`). Keep patch numbers under 100.
 
 1. **Update `programs.src.json`:** change `version` and add the new entry at the top of `history` (`v`, `date`, `items`). The first entry's date is shown as the program's date. The build reads the version and history from here.
 
