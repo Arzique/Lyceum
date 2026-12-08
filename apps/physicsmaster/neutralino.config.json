@@ -1,0 +1,41 @@
+{
+  "applicationId": "edu.fhu.sam.physicsmasterpro",
+  "version": "3.8.0",
+  "defaultMode": "window",
+  "port": 0,
+  "documentRoot": "/resources/",
+  "url": "/",
+  "enableServer": true,
+  "enableNativeAPI": true,
+  "tokenSecurity": "one-time",
+  "dataLocation": "system",
+  "logging": {
+    "enabled": false,
+    "writeToLogFile": false
+  },
+  "nativeAllowList": [
+    "storage.*"
+  ],
+  "modes": {
+    "window": {
+      "title": "Newton v3.8",
+      "width": 1500,
+      "height": 950,
+      "minWidth": 420,
+      "minHeight": 500,
+      "center": true,
+      "resizable": true,
+      "enableInspector": false,
+      "icon": "/resources/icon.png",
+      "maximize": false,
+      "exitProcessOnClose": true
+    }
+  },
+  "cli": {
+    "binaryName": "Newton",
+    "resourcesPath": "/resources/",
+    "extensionsPath": "/extensions/",
+    "binaryVersion": "6.4.0",
+    "clientVersion": "6.4.0"
+  }
+}

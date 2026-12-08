@@ -1,0 +1,48 @@
+/* Lyceum shell adapter for Kekulé. */
+(function () {
+    const $ = (id) => document.getElementById(id);
+    const G = (n) => { try { return eval('typeof ' + n + ' !== "undefined" ? ' + n + ' : null'); } catch (e) { return null; } };
+    const has = (n) => { try { return typeof eval(n) !== 'undefined'; } catch (e) { return false; } };
+    const ST = () => (typeof store !== 'undefined' ? store : null);
+    const chs = () => (typeof CH !== 'undefined' ? CH : []);
+    window.LY_AD = {
+        ready: () => typeof window.go === 'function' && has('CH') && has('chStats') && (!has('SP') || !!$('sp-start')),
+        modes: () => {
+            const out = [{ id: 'home', label: 'Overview', group: 'home', desc: 'Progress by chapter, test dates and exam history.' }];
+            document.querySelectorAll('.hb-nav .hb-btn[data-v]').forEach(b => {
+                const v = b.dataset.v; if (v === 'home') return;
+                const g = ((b.closest('.grp') || {}).firstElementChild || {}).textContent || 'Tools';
+                out.push({ id: v, label: b.textContent.trim(), group: g.trim().toLowerCase() });
+            });
+            return out;
+        },
+        go: (id) => window.go(id),
+        watch: (cb) => { const o = window.go; window.go = function (v) { const r = o.apply(this, arguments); try { cb(v); } catch (e) { } return r; }; },
+        header: () => $('app-head'),
+        headerActions: () => [...document.querySelectorAll('#app-head .hd-row2 button')].map(b => { b.className = 'ly-btn sm'; return b; }).concat((() => { const b = document.createElement('button'); b.className = 'ly-btn sm'; b.textContent = 'Molar mass'; b.onclick = () => window.openCalc && openCalc(); return [b]; })()),
+        topics: () => chs().map(c => { const s = chStats(c.n); return { id: 'ch' + c.n, label: (c.n ? c.n + '. ' : '') + c.short, n: s[1], ok: s[0] }; }),
+        due: () => 0,
+        reviewDue: () => window.go('cards'),
+        practice: (id) => { const n = id ? +String(id).replace('ch', '') : 'all'; if (typeof startPractice === 'function') startPractice(n); else window.go('practice'); },
+        notes: (id) => window.go('learn', +String(id).replace('ch', '')),
+        last: () => { const s = ST(); if (!s) return null; const l = s.get('lastch', {}); const best = Object.entries(l).sort((a, b) => b[1] - a[1])[0]; if (!best) return null; const c = chs().find(x => String(x.n) === String(best[0])); if (!c) return null; return { title: 'Continue ' + c.short, detail: c.title, run: () => window.go('learn', c.n) }; },
+        tests: () => { const s = ST(); return s ? s.get('tests', []).map((t, i) => ({ id: 'k' + i + '_' + t.date, name: t.name, date: t.date, topics: (t.chs || []).map(n => 'ch' + n) })) : []; },
+        addTest: (t) => { const s = ST(); const all = chs().map(c => c.n); const list = s.get('tests', []); list.push({ name: t.name, date: t.date, chs: t.topics && t.topics.length ? t.topics.map(x => +x.replace('ch', '')) : all }); s.set('tests', list); if (typeof renderTests === 'function') try { renderTests(); } catch (e) { } },
+        delTest: (id) => { const s = ST(); const i = +String(id).split('_')[0].slice(1); const list = s.get('tests', []); list.splice(i, 1); s.set('tests', list); },
+        quiz: () => window.go('exam'),
+        search: (q) => { if (typeof openSearch !== 'function') return; openSearch(); setTimeout(() => { const i = $('sq'); if (i) { i.value = q; if (typeof runSearch === 'function') runSearch(); } }, 30); },
+        oldSettings: () => window.openSettings && openSettings(),
+        course: () => { const sp = G('SP'); if (sp && sp.cur && window.SP_CONF) { const c = SP_CONF.subjects.find(x => x.id === sp.cur); if (c) return c.name; } return 'Organic Chemistry I'; },
+        together: () => { const c = G('CO'); if (c) c.show(); },
+        pickCourse: () => { const sp = G('SP'); if (sp) sp.start(); },
+        hasCourses: () => !!G('SP'),
+        startScreen: () => { const e = $('sp-start'); return e && !e.classList.contains('hidden') ? e : null; },
+        autoPick: () => {
+            const sp = G('SP'), e = $('sp-start'); if (!sp || !e || e.classList.contains('hidden') || !window.SP_CONF) return false;
+            let last = null; try { last = localStorage.getItem('sp_last_' + SP_CONF.key); } catch (x) { }
+            const ready = SP_CONF.subjects.filter(x => x.ready), id = last && ready.some(x => x.id === last) ? last : ready.length === 1 ? ready[0].id : null;
+            if (id) { sp.pick(id); return true; } return false;
+        },
+        onRecord: (cb) => { if (typeof window.record === 'function') { const o = window.record; window.record = function () { const r = o.apply(this, arguments); try { cb(); } catch (e) { } return r; }; } }
+    };
+})();

@@ -1,100 +1,184 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lyceum</title>
 <style>
 /*FONTS*/
-:root{--bg:#0b0a17;--panel:#12101f;--line:#24213d;--mut:#94a3b8;--txt:#e2e8f0;--acc:#818cf8}
+:root{--bg:#0b0d14;--panel:#12151f;--ink:#e8ebf2;--side:#0f121b;--line:#232838;--mut:#8b93a7;--soft:#181c28;--acc:#a5b4fc;--onacc:#0b0d14;--tint:#1a1d33;--warn:#fcd34d;--warnbg:#2a2210;--bad:#fca5a5;--r:12px;--r2:8px;--body:'IBM Plex Sans',system-ui,'Segoe UI',sans-serif;--head:'Space Grotesk','IBM Plex Sans',system-ui,sans-serif}
 *{box-sizing:border-box}
-html,body{margin:0;background:radial-gradient(900px 500px at 10% -10%,#221a4d 0,transparent 60%),var(--bg);color:var(--txt);font-family:"IBM Plex Sans",system-ui,sans-serif;min-height:100vh}
-button{font-family:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:22px 26px 40px}
-header{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-header img{width:54px;height:54px}
-header h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.01em;color:#fff}
-header p{margin:2px 0 0;color:var(--mut);font-size:13px}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:14px;overflow:hidden}
+html.big{font-size:112.5%}
+html.big body{zoom:1.08}
+button{font-family:inherit;color:inherit}
+h1,h2,h3,h4{font-family:var(--head);margin:0;letter-spacing:-.01em}
+.app{display:flex;height:100vh}
+/* sidebar */
+#side{width:216px;flex:none;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px 12px 14px;gap:4px}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px 16px}
+.brand img{width:34px;height:34px;border-radius:9px}
+.brand h1{font-size:19px;font-weight:700}
+.brand small{display:block;color:var(--mut);font-size:11.5px;margin-top:1px}
+.nav{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;padding:9px 10px;border-radius:var(--r2);font-size:14px;cursor:pointer;color:var(--mut);text-align:left;position:relative;transition:background .15s,color .15s}
+.nav svg{width:17px;height:17px;flex:none}
+.nav:hover{background:var(--soft);color:var(--ink)}
+.nav.on{background:var(--soft);color:var(--ink);font-weight:600}
+.nav.on::before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--acc)}
+.nav .badge{margin-left:auto;min-width:20px;height:20px;border-radius:999px;background:var(--warnbg);color:var(--warn);font:700 11px/20px 'JetBrains Mono',monospace;text-align:center;padding:0 6px}
 .sp{flex:1}
-.btn{font-size:13px;font-weight:600;border-radius:10px;padding:8px 14px;border:1px solid #34305a;background:#1a1730;color:var(--txt);cursor:pointer;white-space:nowrap;transition:border-color .12s,background .12s}
-.btn:hover:not(:disabled){border-color:#8b82f0;background:#211d3d}
+.sfoot{padding:8px 8px 0;color:var(--mut);font-size:11.5px;line-height:1.5}
+.sfoot a{color:var(--acc);cursor:pointer;text-decoration:none}
+.sfoot a:hover{text-decoration:underline}
+/* main */
+#main{flex:1;min-width:0;overflow:auto;scroll-behavior:smooth}
+.page{padding:26px 30px 40px;display:flex;flex-direction:column;gap:18px;max-width:1100px}
+#subjects{width:300px;flex:none;background:var(--side);border-left:1px solid var(--line);overflow:auto;padding:22px 14px;display:flex;flex-direction:column;gap:10px}
+.eb{font:700 11px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.mut{color:var(--mut);font-size:12.5px;line-height:1.5}
+.crumb{color:var(--mut);font-size:13px}.crumb a{cursor:pointer}.crumb a:hover{color:var(--ink)}.crumb b{color:var(--ink);font-weight:600}
+.hrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hrow h2{font-size:26px;font-weight:700}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.btn{font-size:13px;font-weight:600;border-radius:var(--r2);padding:8px 14px;border:1px solid var(--line);background:var(--panel);cursor:pointer;white-space:nowrap;transition:border-color .15s,background .15s,transform .1s}
+.btn:hover:not(:disabled){border-color:var(--mut)}
+.btn:active:not(:disabled){transform:scale(.98)}
 .btn:disabled{opacity:.5;cursor:default}
-.btn.pri{background:linear-gradient(180deg,#6d5cf0,#5644d6);border-color:#7f70ff;color:#fff}
-.btn.pri:hover:not(:disabled){background:linear-gradient(180deg,#7b6cf5,#5f4ee0)}
-.btn.ok{background:#0f2a1d;border-color:#166534;color:#bbf7d0}
-.btn.warn{background:#2c1d06;border-color:#92400e;color:#fde68a}
-.btn.sm{padding:5px 10px;font-size:12px;border-radius:8px}
-.btn.ghost{background:transparent}
-.banner{margin:18px 0 0;border:1px solid #4c3d99;background:#17123a;border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;font-size:13.5px}
-.banner.err{border-color:#7f1d1d;background:#250d10;color:#fecaca}
-.banner.hidden{display:none}
-.bar{display:flex;align-items:center;gap:10px;margin:22px 0 12px;flex-wrap:wrap}
-.bar h2{margin:0;font-size:15px;font-weight:600;color:#cbd5e1}
-.muted{color:var(--mut);font-size:12.5px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
-.card{position:relative;background:linear-gradient(180deg,#15122a,#100e1e);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
-.card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--c)}
-.top{display:flex;gap:14px;align-items:flex-start}
-.top img{width:64px;height:64px;flex:none;border-radius:14px}
-.top h3{margin:0;font-size:19px;color:#fff;font-weight:700}
-.top .tag{font-size:13px;color:var(--mut);margin-top:3px;line-height:1.4}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-size:11px;border-radius:999px;padding:2px 9px;border:1px solid #2e2a4f;color:#cbd5e1;background:#1a1730;font-family:"JetBrains Mono",monospace}
-.chip.up{border-color:#92400e;color:#fde68a;background:#2c1d06}
-.chip.ok{border-color:#166534;color:#bbf7d0;background:#0f2a1d}
-.chip.no{color:var(--mut)}
-.desc{font-size:13px;color:#cbd5e1;line-height:1.5;margin:0}
-.acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:auto}
-.prog{height:8px;border-radius:6px;background:#1e1b36;overflow:hidden;display:none}
+.btn.pri{background:var(--c,var(--acc));border-color:var(--c,var(--acc));color:var(--onc,var(--onacc))}
+.btn.pri:hover:not(:disabled){filter:brightness(1.08)}
+.btn.warn{background:var(--warnbg);border-color:var(--warn);color:var(--warn)}
+.btn.sm{padding:5px 10px;font-size:12px}
+.btn.ghost{background:transparent;border-color:transparent}.btn.ghost:hover{background:var(--soft)}
+.btn.danger{color:var(--bad)}
+.banner{border:1px solid var(--acc);background:var(--tint);border-radius:var(--r);padding:10px 14px;display:flex;gap:12px;align-items:center;font-size:13.5px}
+.banner.err{border-color:var(--bad);color:var(--bad);background:transparent}
+.hidden{display:none!important}
+/* continue */
+.hero{background:var(--tint);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;gap:22px;align-items:center}
+.hero img{width:64px;height:64px;border-radius:14px;flex:none}
+.hero h3{font-size:22px;font-weight:700;margin:4px 0}
+.hero .acts{display:flex;flex-direction:column;gap:8px}
+.bar{height:6px;border-radius:999px;background:var(--soft);overflow:hidden;max-width:380px}
+.bar>i{display:block;height:100%;width:0;background:var(--c,var(--acc));border-radius:inherit;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+/* rows */
+.list{display:flex;flex-direction:column}
+.row{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--c)}
+.row .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.row .t b{font-weight:600;font-size:14px}
+.row .pname{font-size:12px;font-weight:600;color:var(--c);white-space:nowrap}
+.when{font:600 12px 'JetBrains Mono',monospace;color:var(--mut);white-space:nowrap}
+.when.soon{color:var(--warn)}
+.empty{border:1px dashed var(--line);border-radius:var(--r);padding:16px;color:var(--mut);font-size:13px;line-height:1.5}
+/* subject tiles */
+.tile{padding:12px;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;background:var(--panel);display:flex;flex-direction:column;gap:6px;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.tile:hover{border-color:var(--c);transform:translateX(-2px)}
+.tile.on{border-color:var(--c);background:var(--ctint)}
+.tile .top{display:flex;align-items:center;gap:10px}
+.tile img{width:34px;height:34px;border-radius:9px;flex:none}
+.tile .nm{flex:1;min-width:0;display:flex;flex-direction:column}
+.tile .nm b{font-size:14.5px}
+.tile .nm span,.tile .cs{font-size:12px;color:var(--mut)}
+.tile .cs{color:var(--ink)}
+.tile .ft{display:flex;align-items:center;gap:8px}
+.chip{font:600 11px 'JetBrains Mono',monospace;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.chip.up{border-color:var(--warn);color:var(--warn)}
+.chip.ok{color:var(--c)}
+.prog{height:6px;border-radius:999px;background:var(--soft);overflow:hidden;display:none}
 .prog.on{display:block}
-.prog>div{height:100%;width:0;background:linear-gradient(90deg,var(--c),#fff);transition:width .25s}
-.pmsg{font-size:12px;color:var(--mut);min-height:16px}
-.pmsg.err{color:#fca5a5}
-.menu{position:relative}
-.menu .dd{position:absolute;right:0;bottom:calc(100% + 6px);background:#17142b;border:1px solid #34305a;border-radius:10px;padding:5px;min-width:230px;display:none;z-index:5;box-shadow:0 10px 30px #0008}
-.menu.open .dd{display:block}
-.dd button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--txt);font-size:13px;padding:7px 10px;border-radius:7px;cursor:pointer}
-.dd button:hover{background:#25204a}
-.dd hr{border:0;border-top:1px solid #2a2745;margin:4px 2px}
-.dd .danger{color:#fca5a5}
-.modal{position:fixed;inset:0;background:#05040bcc;display:none;align-items:center;justify-content:center;z-index:20;padding:24px}
-.modal.on{display:flex}
-.mbox{background:#12101f;border:1px solid #34305a;border-radius:16px;max-width:680px;width:100%;max-height:85vh;overflow:auto;padding:20px 22px}
-.mbox h3{margin:0 0 4px;color:#fff;font-size:20px}
-.mbox h4{margin:16px 0 4px;color:#e9d5ff;font-size:14px}
+.prog>i{display:block;height:100%;width:0;background:var(--c,var(--acc));transition:width .25s}
+.pmsg{font-size:12px;color:var(--mut);min-height:0}
+.pmsg:empty{display:none}
+.pmsg.err{color:var(--bad)}
+/* subject page */
+.shead{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.shead img{width:76px;height:76px;border-radius:18px}
+.shead h2{font-size:32px;font-weight:700}
+.shead .acts{display:flex;gap:8px;flex-wrap:wrap}
+.courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.course{border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;background:var(--panel);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.course.soon{border-style:dashed;background:transparent;color:var(--mut)}
+.course span{font-size:11px;font-weight:600;color:var(--c)}
+.course.soon span{color:var(--mut)}
+ul.notes{margin:0;padding-left:18px;font-size:13px;line-height:1.6}
+.link{color:var(--c,var(--acc));font-size:12.5px;font-weight:600;cursor:pointer;background:none;border:0;padding:0;text-align:left}
+.link:hover{text-decoration:underline}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:6px 0;border-bottom:1px solid var(--line)}
+.kv:last-child{border-bottom:0}
+.kv span{color:var(--mut)}
+/* settings */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.tabs button{font-size:13px;padding:8px 12px;border:0;background:transparent;color:var(--mut);border-bottom:2px solid transparent;cursor:pointer}
+.tabs button.on{color:var(--ink);font-weight:700;border-bottom-color:var(--acc)}
+.looks{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.look{display:flex;flex-direction:column;gap:8px;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;text-align:left;font-size:12.5px;font-weight:600}
+.look.on{border:2px solid var(--acc);padding:7px}
+.look .pv{display:block;height:58px;border-radius:6px;position:relative;border:1px solid var(--line)}
+.look .pv i{position:absolute;left:8px;height:7px;border-radius:3px}
+.seg{display:inline-flex;gap:4px;padding:3px;border-radius:10px;background:var(--soft)}
+.seg button{font-size:13px;font-weight:600;padding:7px 14px;border-radius:8px;border:0;background:transparent;cursor:pointer;color:var(--mut)}
+.seg button.on{background:var(--panel);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.sw{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sw button{width:22px;height:22px;border-radius:50%;border:2px solid var(--panel);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.sw button.on{box-shadow:0 0 0 2px var(--ink)}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13.5px;padding:8px 0;cursor:pointer}
+.tog input{appearance:none;width:38px;height:22px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;transition:background .2s;flex:none;margin:0}
+.tog input::after{content:"";position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+.tog input:checked{background:var(--acc)}
+.tog input:checked::after{transform:translateX(16px)}
+code{font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:3px 7px;word-break:break-all}
+/* modal */
+.modal{position:fixed;inset:0;background:rgb(0 0 0 / .55);display:none;align-items:center;justify-content:center;z-index:20;padding:24px}
+.modal.on{display:flex;animation:fade .18s ease}
+.mbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;max-width:640px;width:100%;max-height:85vh;overflow:auto;padding:20px 22px;animation:pop .22s cubic-bezier(.2,.8,.2,1)}
+.mbox h3{font-size:20px;margin-bottom:4px}
+.mbox h4{margin:16px 0 4px;font-size:14px}
 .mbox h4 small{color:var(--mut);font-weight:400;margin-left:6px}
-.mbox ul{margin:4px 0 0 18px;padding:0;font-size:13.5px;line-height:1.5;color:#cbd5e1}
-.mbox .row{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
-.mbox label{font-size:13px;color:#cbd5e1;display:block;margin:10px 0 4px}
-.mbox code{font-family:"JetBrains Mono",monospace;font-size:12px;background:#1a1730;border:1px solid #2a2745;border-radius:6px;padding:3px 7px;word-break:break-all}
-footer{margin-top:26px;display:flex;gap:14px;flex-wrap:wrap;color:#64748b;font-size:12px}
-footer a{color:#a5b4fc;cursor:pointer;text-decoration:underline}
-.spin{display:inline-block;width:12px;height:12px;border:2px solid #6d5cf0;border-top-color:transparent;border-radius:50%;animation:sp 0.8s linear infinite;vertical-align:-2px}
+.mbox .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid var(--acc);border-top-color:transparent;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px}
+/* motion */
 @keyframes sp{to{transform:rotate(360deg)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.enter>*{animation:in .32s cubic-bezier(.2,.8,.2,1) both}
+.enter>*:nth-child(2){animation-delay:.04s}.enter>*:nth-child(3){animation-delay:.08s}.enter>*:nth-child(4){animation-delay:.12s}.enter>*:nth-child(5){animation-delay:.16s}.enter>*:nth-child(n+6){animation-delay:.2s}
+#subjects.enter>*{animation-name:fade}
+html.still *,html.still *::before,html.still *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html.sq{--r:4px;--r2:3px}
+@media (max-width:980px){#subjects{display:none}}
+@media (max-width:640px){#side{width:64px}#side .nav span,#side .brand div,.sfoot{display:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <img src="/*ICON_launcher*/" alt="">
-    <div><h1>Lyceum</h1><p>STEM Study Suite · install, update and open Euler, Newton, Varignon and Kekulé · <span id="lver"></span></p></div>
+<div class="app">
+  <aside id="side" aria-label="Sections">
+    <div class="brand"><img src="/*ICON_launcher*/" alt=""><div><h1>Lyceum</h1><small>STEM Study Suite</small></div></div>
+    <button class="nav" data-p="home" onclick="L.go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
+    <button class="nav" data-p="updates" onclick="L.go('updates')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg><span>Updates</span><b class="badge hidden" id="upbadge"></b></button>
+    <button class="nav" data-p="settings" onclick="L.go('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Settings</span></button>
     <span class="sp"></span>
-    <button class="btn" id="b-check" onclick="L.refresh(true)">Check for updates</button>
-    <button class="btn" onclick="L.settings()">Settings</button>
-  </header>
-  <div id="banner" class="banner hidden"></div>
-  <div class="bar"><h2>Programs</h2><span class="muted" id="status"></span><span class="sp"></span><button class="btn pri hidden" id="b-all" style="display:none" onclick="L.updateAll()">Update all</button></div>
-  <div class="grid" id="grid"></div>
-  <footer><span>Programs are downloaded from <a onclick="L.openRepo()">the Lyceum repository on GitHub</a> and checked against their SHA-256 hashes before they are installed.</span><span>Your progress in each program is kept when it updates or is removed.</span></footer>
+    <div class="sfoot"><div id="lver"></div><div id="checked"></div><a onclick="L.refresh(true)" id="b-check">Check for updates</a></div>
+  </aside>
+  <main id="main"><div class="page" id="page"></div></main>
+  <aside id="subjects" aria-label="Your subjects"></aside>
 </div>
-<div class="modal" id="modal" onclick="if(event.target===this)L.close()"><div class="mbox" id="mbox"></div></div>
+<div class="modal" id="modal" onclick="if(event.target===this)L.close()"><div class="mbox" id="mbox" role="dialog" aria-modal="true"></div></div>
 <!--NEUTRALINO-->
 <script>
 /* =====================================================================
- * Lyceum: launcher for the STEM Study Suite.
+ * Lyceum: launcher for the STEM Study Suite (v3, the H4 layout).
  * Reads programs.json from the GitHub repository, then installs,
- * updates, opens and removes each program. Windows only; in a browser
- * it runs against a simulated system so the interface can be tested.
+ * updates, opens and removes each program. Home shows what to study
+ * next across every installed program, read from the summaries the
+ * programs write to %LOCALAPPDATA%\Lyceum\summary\<id>.json, and
+ * Settings > Appearance writes %LOCALAPPDATA%\Lyceum\appearance.json,
+ * which every program follows. Windows only; in a browser it runs
+ * against a simulated system so the interface can be tested.
  * ===================================================================== */
 const LAUNCHER_VERSION = '/*LVER*/';
 const REPO = 'Arzique/Sams-Math-and-Engineering-Programs', REPO_NEXT = 'Arzique/Lyceum';  // the repo may be renamed to Lyceum; GitHub redirects the old name
@@ -124,6 +208,9 @@ const SYS = REAL ? (() => {
         async remove(p) { if (await this.exists(p)) await N.filesystem.remove(p); },
         move: (a, b) => N.filesystem.move(a, b),
         write: (p, s) => N.filesystem.writeFile(p, s),
+        readText: (p) => N.filesystem.readFile(p),
+        writeText: (p, s) => N.filesystem.writeFile(p, s),
+        async lyDir() { return (await N.os.getEnv('LOCALAPPDATA')) + '\\Lyceum'; },
         exec: (cmd) => N.os.execCommand(cmd),
         run(cmd) { return new Promise(async (res) => { const p = await N.os.spawnProcess(cmd); waiters[p.id] = { out: '', err: '', done: res }; }); },
         async download(url, dest, onBytes) {
@@ -179,82 +266,246 @@ const SYS = REAL ? (() => {
         sha256: async (p) => (window.__simHash && window.__simHash(files[p] && files[p].url)) || '',
         running: async () => false, open: async (p) => { window.__opened = p; }, openFolder: async () => { }, openUrl: async (u) => window.open(u, '_blank'),
         fetchText: async (url) => { if (window.__simManifest) return window.__simManifest; const r = await fetch(url); return r.text(); },
+        lyDir: async () => 'C:\\Users\\you\\AppData\\Local\\Lyceum',
+        async readText(p) {
+            const f = window.__simFiles || {}; if (p in f) return f[p];
+            const m = p.match(/summary\\(\w+)\.json$/); if (m) { const v = localStorage.getItem('ly_summary_' + m[1]); if (v) return v; }
+            if (/appearance\.json$/.test(p)) { const v = localStorage.getItem('ly_shared_appearance'); if (v) return v; }
+            throw new Error('not found');
+        },
+        writeText: async (p, s) => { if (/appearance\.json$/.test(p)) localStorage.setItem('ly_shared_appearance', s); (window.__simFiles = window.__simFiles || {})[p] = s; },
         shortcut: async () => { }, hasShortcut: async () => false, unshortcut: async () => { }, pickFolder: async () => 'D:\\Programs', selfPath: () => 'Launcher.exe', replaceSelf: async () => { window.__selfUpdated = true; }, exit: async () => { }
     };
 })();
 
+/* ---------------- looks (shared with the programs' shell) ---------------- */
+/*LOOKS*/
+const SWATCHES = ['#a78bfa', '#2dd4bf', '#38bdf8', '#fb7185', '#fbbf24', '#34d399', '#f472b6', '#818cf8'];
+const LIGHT_ACC = { calcmaster: '#6b4fd8', physicsmaster: '#0f7a70', staticsmaster: '#0a63a0', chemmaster: '#b4234a' };
+const hex = (h) => { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+const toHex = (a) => '#' + a.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
+const mix = (a, b, t) => { const x = hex(a), y = hex(b); return toHex(x.map((v, i) => v + (y[i] - v) * t)); };
+const lum = (h) => { const [r, g, b] = hex(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * r + .7152 * g + .0722 * b; };
+const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+function readable(acc, bg) { let c = acc; for (let i = 0; i < 12 && contrast(c, bg) < 4.5; i++) c = mix(c, lum(bg) > .5 ? '#000000' : '#ffffff', .12); return c; }
+const DEF_AP = { look: 'lyceum', mode: 'dark', big: false, still: false, accents: {} };
+
+/* ---------------- dates ---------------- */
+const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const daysTo = (date) => Math.round((new Date(date + 'T00:00') - new Date(todayStr() + 'T00:00')) / 864e5);
+const when = (date) => { const n = daysTo(date); return n < 0 ? `${-n} day${n === -1 ? '' : 's'} ago` : n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `In ${n} days`; };
+const fmtDate = (date) => new Date(date + 'T00:00').toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
+
 /* ---------------- launcher ---------------- */
 const OLD_NAMES = { calcmaster: 'CalcMaster', physicsmaster: 'PhysicsMaster Pro', staticsmaster: 'MechanicsMaster', chemmaster: 'ChemMaster' };
 const L = (() => {
-    let M = null, inst = {}, base = '', busy = {}, offline = false;
-    const P = (id) => M.programs.find(p => p.id === id);
-    const pdir = (p) => `${base}\\${p.id}`, ppath = (p) => `${pdir(p)}\\${p.windows.file}`;
+    let M = null, inst = {}, base = '', busy = {}, offline = false, checkedAt = null, SUM = {}, AP = Object.assign({}, DEF_AP), dark = true;
+    let view = { page: 'home' }, setTab = 'appearance';
+    const msgs = {}, progs = {};
+    const P = (id) => M && M.programs.find(p => p.id === id);
+    const pdir = (p) => `${base}\\${p.id}`;
     function state(p) {
         const i = inst[p.id];
         if (busy[p.id]) return 'busy';
         if (!i) return 'none';
         return vcmp(p.version, i.version) > 0 ? 'update' : 'ok';
     }
+    const installed = () => M ? M.programs.filter(p => inst[p.id]) : [];
+
+    /* ---------- appearance ---------- */
+    const isDark = () => AP.mode === 'system' ? matchMedia('(prefers-color-scheme: dark)').matches : AP.mode !== 'light';
+    function color(p) {
+        const LK = LOOKS[AP.look] || LOOKS.lyceum, panel = (isDark() ? LK.dark : LK.light)[1];
+        const c = (AP.accents || {})[p.id] || (isDark() ? p.color : (LIGHT_ACC[p.id] || p.color)) || '#818cf8';
+        return readable(c, panel);
+    }
+    function cvars(p) { const c = color(p), LK = LOOKS[AP.look] || LOOKS.lyceum, panel = (isDark() ? LK.dark : LK.light)[1]; return `--c:${c};--onc:${lum(c) > .45 ? '#0b0d14' : '#ffffff'};--ctint:${mix(panel, c, isDark() ? .15 : .09)}`; }
+    function applyTheme() {
+        dark = isDark();
+        const LK = LOOKS[AP.look] || LOOKS.lyceum, [bg, panel, ink, side] = dark ? LK.dark : LK.light, r = document.documentElement, s = r.style;
+        const acc = readable(dark ? '#a5b4fc' : '#4f46e5', panel);
+        const v = { bg, panel, ink, side, line: LK.thick && !dark ? ink : mix(panel, ink, dark ? .13 : .12), mut: mix(panel, ink, .6), soft: mix(panel, ink, dark ? .07 : .05), acc, onacc: lum(acc) > .45 ? '#0b0d14' : '#ffffff', tint: mix(panel, acc, dark ? .15 : .09), warn: dark ? '#fcd34d' : '#8a5a00', warnbg: dark ? '#2a2210' : '#fff4d6', bad: dark ? '#fca5a5' : '#b42318' };
+        Object.entries(v).forEach(([k, x]) => s.setProperty('--' + k, x));
+        s.setProperty('--body', LK.body || "'IBM Plex Sans',system-ui,'Segoe UI',sans-serif");
+        s.setProperty('--head', LK.head || "'Space Grotesk','IBM Plex Sans',system-ui,sans-serif");
+        if (LK.r) { s.setProperty('--r', LK.r[0] + 'px'); s.setProperty('--r2', LK.r[1] + 'px'); } else { s.removeProperty('--r'); s.removeProperty('--r2'); }
+        r.classList.toggle('dark', dark); r.classList.toggle('sq', !!LK.sq); r.classList.toggle('big', !!AP.big); r.classList.toggle('still', !!AP.still);
+        r.style.colorScheme = dark ? 'dark' : 'light';
+    }
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (AP.mode === 'system') { applyTheme(); render(); } });
+    async function readAp() { try { const d = await SYS.lyDir(); AP = Object.assign({}, DEF_AP, JSON.parse(await SYS.readText(d + '\\appearance.json'))); } catch (e) { AP = Object.assign({}, DEF_AP); } }
+    async function setAp(patch) {
+        AP = Object.assign({}, AP, patch); applyTheme(); render(false);
+        try { const d = await SYS.lyDir(); await SYS.mkdir(d); await SYS.writeText(d + '\\appearance.json', JSON.stringify(AP, null, 1)); } catch (e) { }
+    }
+
+    /* ---------- progress summaries written by the programs ---------- */
+    async function readSummaries() {
+        if (!M) return;
+        const d = await SYS.lyDir().catch(() => ''), out = {};
+        for (const p of M.programs) { try { const s = JSON.parse(await SYS.readText(`${d}\\summary\\${p.id}.json`)); if (s && s.id === p.id) out[p.id] = s; } catch (e) { } }
+        const changed = JSON.stringify(out) !== JSON.stringify(SUM); SUM = out; return changed;
+    }
+
+    /* ---------- start-up and the program list ---------- */
     async function init() {
-        $('lver').textContent = 'v' + LAUNCHER_VERSION;
+        $('lver').textContent = 'Lyceum v' + LAUNCHER_VERSION;
         if (REAL) { try { Neutralino.init(); } catch (e) { } }
+        await readAp(); applyTheme();
         base = await SYS.base();
         inst = (await SYS.getData('installed')) || {};
         // forget programs whose files were deleted outside the launcher
         for (const [id, i] of Object.entries(inst)) if (!(await SYS.exists(i.path))) delete inst[id];
         await SYS.setData('installed', inst);
         M = await SYS.getData('manifest');
-        if (M) render();
+        if (M) { await readSummaries(); render(); }
         await refresh(false);
-        document.addEventListener('click', (e) => { if (!e.target.closest('.menu')) document.querySelectorAll('.menu.open').forEach(m => m.classList.remove('open')); });
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+        // programs update their summaries while they run; pick the changes up
+        const again = async () => { if (await readSummaries()) render(false); };
+        window.addEventListener('focus', async () => { const before = JSON.stringify(AP); await readAp(); if (JSON.stringify(AP) !== before) { applyTheme(); render(false); } again(); });
+        setInterval(again, 30000);
     }
     async function refresh(manual) {
-        const b = $('b-check'); b.disabled = true; b.innerHTML = '<span class="spin"></span> Checking';
+        const b = $('b-check'); b.innerHTML = '<span class="spin"></span> Checking…';
         let txt = null;
         for (const u of MANIFEST_URLS) { try { txt = await SYS.fetchText(u); JSON.parse(txt); break; } catch (e) { txt = null; } }
-        b.disabled = false; b.textContent = 'Check for updates';
-        if (txt) { M = JSON.parse(txt); offline = false; await SYS.setData('manifest', M); }
+        b.textContent = 'Check for updates';
+        if (txt) { M = JSON.parse(txt); offline = false; checkedAt = new Date(); await SYS.setData('manifest', M); }
         else offline = true;
-        if (!M) { banner('err', 'Could not reach GitHub to get the list of programs. Check the internet connection, then press Check for updates.'); $('grid').innerHTML = ''; return; }
-        render();
-        const lu = M.launcher && vcmp(M.launcher.version, LAUNCHER_VERSION) > 0;
-        if (offline) banner('err', 'Offline: showing the list from the last check. Installed programs still open normally.');
-        else if (lu) banner('', `<span><b>Launcher v${esc(M.launcher.version)}</b> is available. ${esc((M.launcher.notes || [])[0] || '')}</span><span class="sp"></span><button class="btn sm pri" onclick="L.selfUpdate()">Update launcher</button>`);
-        else banner(null);
-        if (manual && !offline && !lu) { const n = M.programs.filter(p => state(p) === 'update').length; $('status').textContent = n ? `${n} update${n > 1 ? 's' : ''} available` : `Everything is up to date · checked ${new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`; }
+        $('checked').textContent = checkedAt ? 'Checked at ' + checkedAt.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : offline ? 'Offline' : '';
+        if (M) await readSummaries();
+        render(manual ? false : undefined);
+        if (manual && !offline) toastUpd();
     }
-    function banner(kind, html) { const b = $('banner'); if (kind === null) { b.className = 'banner hidden'; return; } b.className = 'banner' + (kind === 'err' ? ' err' : ''); b.innerHTML = html; }
+    function toastUpd() { const n = M.programs.filter(p => state(p) === 'update').length; if (view.page === 'updates') render(false); else if (n) go('updates'); }
+    const launcherUpdate = () => M && M.launcher && vcmp(M.launcher.version, LAUNCHER_VERSION) > 0;
+    function bannerHTML() {
+        if (!M) return `<div class="banner err">Could not reach GitHub to get the list of programs. Check the internet connection, then press Check for updates.</div>`;
+        if (offline) return `<div class="banner err">Offline: showing the list from the last check. Installed programs still open normally.</div>`;
+        if (launcherUpdate()) return `<div class="banner" id="lbanner"><span><b>Lyceum v${esc(M.launcher.version)}</b> is available. ${esc((M.launcher.notes || [])[0] || '')}</span><span class="sp"></span><button class="btn sm pri" onclick="L.selfUpdate()">Update Lyceum</button></div>`;
+        return '';
+    }
     function icon(p) { return ICONS[p.id] || (p.icon ? `https://raw.githubusercontent.com/${REPO}/main/${p.icon}` : ICONS.launcher); }
-    function card(p) {
-        const s = state(p), i = inst[p.id];
-        const chip = s === 'none' ? `<span class="chip no">Not installed</span>` : s === 'update' ? `<span class="chip up">Update: v${esc(i.version)} → v${esc(p.version)}</span>` : s === 'ok' ? `<span class="chip ok">Installed · up to date</span>` : `<span class="chip">Working…</span>`;
-        const main = s === 'none' ? `<button class="btn pri" onclick="L.install('${p.id}')">Install</button>` : s === 'update' ? `<button class="btn warn" onclick="L.install('${p.id}')">Update to v${esc(p.version)}</button><button class="btn" onclick="L.open('${p.id}')">Open v${esc(i.version)}</button>` : s === 'ok' ? `<button class="btn pri" onclick="L.open('${p.id}')">Open</button>` : `<button class="btn" disabled>Working…</button>`;
-        const other = (p.other || []).map(o => `<button onclick="L.url('${esc(o.url)}')">${esc(o.label)}</button>`).join('');
-        return `<div class="card" id="c-${p.id}" style="--c:${esc(p.color || '#818cf8')}">
-            <div class="top"><img src="${icon(p)}" alt=""><div><h3>${esc(p.name)}</h3><div class="tag">${esc(p.tagline || '')}</div></div></div>
-            <div class="chips"><span class="chip">v${esc(p.version)} · ${esc(p.date)}</span>${chip}<span class="chip">${fmtMB(p.windows.size)}</span></div>
-            <p class="desc">${esc(p.description || '')}</p>
-            <div class="prog" id="pg-${p.id}"><div></div></div><div class="pmsg" id="pm-${p.id}"></div>
-            <div class="acts">${main}<button class="btn ghost" onclick="L.news('${p.id}')">What's new</button><span class="sp"></span>
-              <div class="menu"><button class="btn ghost" onclick="this.parentElement.classList.toggle('open')" title="More">•••</button><div class="dd">
-                ${i ? `<button onclick="L.shortcut('${p.id}')">Add desktop and Start menu shortcuts</button><button onclick="L.folder('${p.id}')">Open program folder</button>` : ''}
-                ${other ? (i ? '<hr>' : '') + other : ''}<button onclick="L.url('https://github.com/${REPO}/tree/main/downloads/${esc(p.id)}')">Files on GitHub</button>
-                ${i ? `<hr><button class="danger" onclick="L.remove('${p.id}')">Remove from this computer</button>` : ''}
-              </div></div></div></div>`;
+
+    /* ---------- pages ---------- */
+    function go(page, id) { view = { page, id }; render(); $('main').scrollTop = 0; }
+    function render(anim) {
+        if (anim === undefined) anim = true;
+        document.querySelectorAll('.nav').forEach(n => n.classList.toggle('on', n.dataset.p === (view.page === 'subject' ? 'home' : view.page)));
+        const ups = M ? M.programs.filter(p => state(p) === 'update').length + (launcherUpdate() ? 1 : 0) : 0, ub = $('upbadge');
+        ub.textContent = ups; ub.classList.toggle('hidden', !ups);
+        const pg = $('page');
+        pg.innerHTML = view.page === 'settings' ? settingsHTML() : view.page === 'updates' ? updatesHTML() : view.page === 'subject' && P(view.id) ? subjectHTML(P(view.id)) : homeHTML();
+        $('subjects').innerHTML = M ? `<span class="eb" style="padding:0 2px">Your subjects</span>` + M.programs.map(tile).join('') + `<span class="sp"></span><span class="mut" style="padding:0 2px">Programs come from the Lyceum repository on GitHub and are checked against their SHA-256 hashes before they install. Progress is kept through updates.</span>` : '';
+        if (anim) { for (const el of [pg]) { el.classList.remove('enter'); void el.offsetWidth; el.classList.add('enter'); } }
+        requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll('.bar>i[data-w]').forEach(i => i.style.width = i.dataset.w + '%')));
+        Object.keys(msgs).forEach(id => paintMsg(id)); Object.keys(progs).forEach(id => paintProg(id));
     }
-    function render() {
-        if (!M) return;
-        $('grid').innerHTML = M.programs.map(card).join('');
-        const ups = M.programs.filter(p => state(p) === 'update').length, n = Object.keys(inst).filter(id => P(id)).length;
-        $('b-all').style.display = ups > 1 ? '' : 'none';
-        $('status').textContent = `${n} of ${M.programs.length} installed${ups ? ` · ${ups} update${ups > 1 ? 's' : ''} available` : ''}`;
+    const bar = (pct) => `<div class="bar"><i data-w="${Math.max(0, Math.min(100, Math.round(pct || 0)))}"></i></div>`;
+    function tile(p) {
+        const s = state(p), i = inst[p.id], sm = SUM[p.id], ready = (p.courses || []).filter(c => c.ready).map(c => c.name), soon = (p.courses || []).filter(c => !c.ready).map(c => c.name);
+        const btn = s === 'none' ? `<button class="btn sm" onclick="event.stopPropagation();L.install('${p.id}')">Install</button>` : s === 'update' ? `<button class="btn sm pri" onclick="event.stopPropagation();L.install('${p.id}')">Update</button>` : s === 'ok' ? `<button class="btn sm" onclick="event.stopPropagation();L.open('${p.id}')">Open</button>` : `<button class="btn sm" disabled><span class="spin"></span></button>`;
+        const chip = s === 'none' ? '<span class="chip">Not installed</span>' : s === 'update' ? `<span class="chip up">v${esc(p.version)} available</span>` : s === 'busy' ? '<span class="chip">Working…</span>' : `<span class="chip ok">v${esc(i.version)}</span>`;
+        return `<div class="tile${view.page === 'subject' && view.id === p.id ? ' on' : ''}" style="${cvars(p)}" onclick="L.go('subject','${p.id}')" title="${esc(p.subject || '')}: ${esc(p.name)}">
+            <div class="top"><img src="${icon(p)}" alt=""><div class="nm"><b>${esc(p.subject || p.name)}</b><span>${esc(p.name)}${sm && sm.course ? ' · ' + esc(sm.course) : ''}</span></div></div>
+            <div class="cs">${esc(ready.join(', ') || p.tagline || '')}</div>${soon.length ? `<div class="mut" style="font-size:11.5px">${esc(soon.length > 2 ? soon[0] + ' and ' + (soon.length - 1) + ' more' : soon.join(' and '))} coming soon</div>` : ''}
+            <div class="prog" data-pg="${p.id}"><i></i></div><div class="pmsg" data-pm="${p.id}"></div>
+            <div class="ft">${chip}<span class="sp"></span>${btn}</div></div>`;
     }
-    const msg = (id, t, err) => { const e = $('pm-' + id); if (e) { e.textContent = t; e.className = 'pmsg' + (err ? ' err' : ''); } };
-    const prog = (id, f) => { const e = $('pg-' + id); if (!e) return; e.classList.toggle('on', f !== null); if (f !== null) e.firstElementChild.style.width = Math.round(f * 100) + '%'; };
+    function greeting() { const h = new Date().getHours(); return h < 5 ? 'Good evening' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; }
+    function homeHTML() {
+        const date = new Date().toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
+        let h = `<div class="hrow"><h2>${greeting()}</h2><span class="mut">${esc(date)}</span></div>${bannerHTML()}`;
+        if (!M) return h;
+        const ins = installed();
+        // Continue: the program used most recently
+        const recent = ins.filter(p => SUM[p.id]).sort((a, b) => String(SUM[b.id].updatedAt).localeCompare(String(SUM[a.id].updatedAt)))[0];
+        if (recent) {
+            const s = SUM[recent.id], st = s.continue || s.next || { title: 'Open ' + recent.name, detail: '' }, tp = s.topics || {};
+            h += `<div class="hero" style="${cvars(recent)}"><img src="${icon(recent)}" alt=""><div style="flex:1;min-width:0"><span class="eb" style="color:var(--c)">Continue · ${esc(recent.subject || recent.name)}</span><h3>${esc(st.title)}</h3><div class="mut">${esc(recent.name)}${s.course ? ' · ' + esc(s.course) : ''}${st.detail ? ' · ' + esc(st.detail) : ''}</div>
+                ${tp.total ? `<div style="padding-top:8px">${bar(100 * (tp.started || 0) / tp.total)}</div><div class="mut" style="margin-top:4px">${tp.started || 0} of ${tp.total} topics started${tp.avg != null ? ` · ${tp.avg}% right on average` : ''}</div>` : ''}</div>
+                <div class="acts"><button class="btn pri" onclick="L.open('${recent.id}')">Continue</button><button class="btn" onclick="L.go('subject','${recent.id}')">${esc(recent.subject || 'Details')}</button></div></div>`;
+        } else if (ins.length) {
+            const p = ins[0];
+            h += `<div class="hero" style="${cvars(p)}"><img src="${icon(p)}" alt=""><div style="flex:1"><span class="eb" style="color:var(--c)">Ready · ${esc(p.subject || '')}</span><h3>Open ${esc(p.name)} to pick up where you left off</h3><div class="mut">Once you study in a program, your next step, tests and flashcards show up here.</div></div><div class="acts"><button class="btn pri" onclick="L.open('${p.id}')">Open ${esc(p.name)}</button></div></div>`;
+        } else {
+            h += `<div class="hero"><img src="${ICONS.launcher}" alt=""><div style="flex:1"><span class="eb" style="color:var(--acc)">Welcome to Lyceum</span><h3>Install a subject to get started</h3><div class="mut">Each subject is its own program: Euler for math, Newton for physics, Varignon for engineering mechanics and Kekulé for chemistry. Pick one on the right, or install them all.</div></div><div class="acts"><button class="btn pri" onclick="L.installAll()">Install all</button></div></div>`;
+        }
+        // Coming up: tests and assignments from every program
+        const items = [];
+        ins.forEach(p => ((SUM[p.id] || {}).upcoming || []).forEach(u => { if (u && u.date && daysTo(u.date) >= 0) items.push(Object.assign({ p }, u)); }));
+        items.sort((a, b) => a.date.localeCompare(b.date));
+        h += `<div class="hrow" style="margin-bottom:-8px"><span class="eb">Coming up</span><span class="sp"></span>${items.length ? `<span class="mut">${items.length} test${items.length === 1 ? '' : 's'} and assignment${items.length === 1 ? '' : 's'}</span>` : ''}</div>`;
+        h += items.length ? `<div class="card" style="padding:4px 16px"><div class="list">${items.slice(0, 8).map(u => { const n = daysTo(u.date); return `<div class="row" style="${cvars(u.p)}"><span class="dot"></span><div class="t"><b>${esc(u.name)}</b><span class="mut">${u.type === 'assignment' ? 'Assignment' : 'Test'} · ${esc(u.p.subject || u.p.name)}${u.notes ? ' · ' + esc(u.notes) : ''}${u.type !== 'assignment' && u.ready != null ? ` · ${u.ready}% ready` : ''}</span></div><span class="pname">${esc(u.p.name)}</span><span class="when${n <= 3 ? ' soon' : ''}" title="${esc(fmtDate(u.date))}">${esc(fmtDate(u.date))} · ${esc(when(u.date))}</span><button class="btn sm" onclick="L.open('${u.p.id}')">${u.type === 'assignment' ? 'Open' : 'Prepare'}</button></div>`; }).join('')}</div></div>`
+            : `<div class="empty">No tests or assignments yet. In any program, go to <b>Test</b> and add the date of a test or assignment; it shows up here with a countdown and how ready you are.</div>`;
+        // Up next across every subject
+        const next = [];
+        M.programs.forEach(p => {
+            const s = state(p), sm = SUM[p.id];
+            if (s === 'update') next.push({ p, a: `Update ${p.name} to v${p.version}`, d: `${p.subject || ''} · your progress is kept`, b: 'Update', run: `L.install('${p.id}')` });
+            if (!inst[p.id]) return;
+            if (!sm) { next.push({ p, a: `Open ${p.name}`, d: `${p.subject || ''} · your next step shows up here after you study`, b: 'Open', run: `L.open('${p.id}')` }); return; }
+            if (sm.due) next.push({ p, a: `Review ${sm.due} flashcard${sm.due === 1 ? '' : 's'}`, d: `${p.subject || ''}${sm.course ? ' · ' + sm.course : ''} · about ${Math.max(1, Math.round(sm.due / 3))} min`, b: 'Review', run: `L.open('${p.id}')` });
+            if (sm.next) next.push({ p, a: sm.next.title, d: `${p.subject || ''}${sm.course ? ' · ' + sm.course : ''}${sm.next.detail ? ' · ' + sm.next.detail : ''}`, b: 'Start', run: `L.open('${p.id}')` });
+            const w = (sm.weak || [])[0]; if (w && (!sm.next || !String(sm.next.title).includes(w.label))) next.push({ p, a: `Practice ${w.label}`, d: `${p.subject || ''} · ${w.pct}% right so far`, b: 'Practice', run: `L.open('${p.id}')` });
+        });
+        M.programs.filter(p => !inst[p.id]).forEach(p => next.push({ p, a: `Add ${p.subject || p.name}`, d: `Install ${p.name}: ${(p.courses || []).filter(c => c.ready).map(c => c.name).join(', ')}`, b: 'Install', run: `L.install('${p.id}')`, ghost: 1 }));
+        h += `<div class="hrow" style="margin-bottom:-8px"><span class="eb">Up next across your subjects</span></div><div class="card" style="padding:4px 16px"><div class="list">${next.slice(0, 8).map(x => `<div class="row" style="${cvars(x.p)}"><span class="dot"${x.ghost ? ' style="background:transparent;border:2px solid var(--c)"' : ''}></span><div class="t"><b>${esc(x.a)}</b><span class="mut">${esc(x.d)}</span></div><span class="pname">${esc(x.p.name)}</span><button class="btn sm" onclick="${x.run}">${x.b}</button></div>`).join('')}</div></div>`;
+        return h;
+    }
+    function subjectHTML(p) {
+        const s = state(p), i = inst[p.id], sm = SUM[p.id], hv = (p.history || [])[0];
+        const main = s === 'none' ? `<button class="btn pri" onclick="L.install('${p.id}')">Install ${esc(p.name)}</button>` : s === 'update' ? `<button class="btn" onclick="L.open('${p.id}')">Open v${esc(i.version)}</button><button class="btn pri" onclick="L.install('${p.id}')">Update to v${esc(p.version)}</button>` : s === 'ok' ? `<button class="btn pri" onclick="L.open('${p.id}')">Open ${esc(p.name)}</button>` : `<button class="btn" disabled><span class="spin"></span> Working…</button>`;
+        const tp = sm && sm.topics || {};
+        const other = (p.other || []).map(o => `<button class="btn sm" onclick="L.url('${esc(o.url)}')">${esc(o.label)}</button>`).join('');
+        return `<div class="crumb"><a onclick="L.go('home')">Home</a> › <b>${esc(p.subject || p.name)}</b></div>${bannerHTML()}
+          <div class="shead" style="${cvars(p)}"><img src="${icon(p)}" alt=""><div style="flex:1;min-width:220px"><span class="eb" style="color:var(--c)">${esc(p.subject || '')}</span><h2>${esc(p.name)}</h2><div class="mut">${i ? `Installed v${esc(i.version)}` : 'Not installed'} · v${esc(p.version)} published ${esc(p.date || '')} · ${fmtMB(p.windows.size)}</div></div><div class="acts">${main}</div></div>
+          <div style="${cvars(p)}"><div class="prog" data-pg="${p.id}"><i></i></div><div class="pmsg" data-pm="${p.id}"></div></div>
+          <p class="mut" style="margin:0;font-size:13.5px">${esc(p.tagline || '')}</p>
+          <div class="grid2" style="${cvars(p)}">
+            <div class="card"><span class="eb" style="color:var(--c)">What's new in v${esc(hv ? hv.v : p.version)}</span>${hv ? `<ul class="notes">${hv.items.slice(0, 6).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}<button class="link" onclick="L.news('${p.id}')">All versions ›</button></div>
+            <div class="card"><span class="eb">Your progress</span>${sm ? `<div class="kv"><span>Course</span><b>${esc(sm.course || '')}</b></div><div class="kv"><span>Topics started</span><b>${tp.started || 0} of ${tp.total || 0}</b></div><div class="kv"><span>Right on average</span><b>${tp.avg != null ? tp.avg + '%' : 'Not yet'}</b></div><div class="kv"><span>Flashcards due</span><b>${sm.due || 0}</b></div>${(sm.weak || []).length ? `<div class="kv"><span>Weakest topics</span><b style="text-align:right">${sm.weak.slice(0, 3).map(w => esc(w.label) + ' ' + w.pct + '%').join('<br>')}</b></div>` : ''}${(sm.upcoming || []).filter(u => daysTo(u.date) >= 0).slice(0, 3).map(u => `<div class="kv"><span>${u.type === 'assignment' ? 'Assignment' : 'Test'}: ${esc(u.name)}</span><b>${esc(fmtDate(u.date))}</b></div>`).join('')}` : `<div class="mut">${i ? `Open ${esc(p.name)} and study for a bit; your progress, tests and next step show up here.` : `Install ${esc(p.name)} to start.`}</div>`}</div>
+          </div>
+          <span class="eb" style="margin-bottom:-8px">Courses</span>
+          <div class="courses" style="${cvars(p)}">${(p.courses || []).map(c => `<div class="course${c.ready ? '' : ' soon'}"><b style="font-weight:600">${esc(c.name)}</b><span>${c.ready ? 'Available' : 'Coming soon'}</span></div>`).join('')}</div>
+          <div class="card"><span class="eb">Manage</span><p class="mut" style="margin:0">${esc(p.description || '')}</p><div style="display:flex;gap:8px;flex-wrap:wrap">${i ? `<button class="btn sm" onclick="L.shortcut('${p.id}')">Add desktop and Start menu shortcuts</button><button class="btn sm" onclick="L.folder('${p.id}')">Open program folder</button>` : ''}${other}<button class="btn sm" onclick="L.url('https://github.com/${REPO}/tree/main/downloads/${esc(p.id)}')">Files on GitHub</button>${i ? `<button class="btn sm danger" onclick="L.remove('${p.id}')">Remove from this computer</button>` : ''}</div></div>`;
+    }
+    function updatesHTML() {
+        let h = `<div class="hrow"><h2>Updates</h2><span class="sp"></span><button class="btn" onclick="L.refresh(true)">Check for updates</button>${M && M.programs.filter(p => state(p) === 'update').length > 1 ? '<button class="btn pri" onclick="L.updateAll()">Update all</button>' : ''}</div>`;
+        h += `<div class="mut">${checkedAt ? 'Last checked at ' + checkedAt.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + '. ' : ''}Lyceum checks GitHub each time it starts. Updates keep your progress.</div>${bannerHTML()}`;
+        if (!M) return h;
+        const lu = launcherUpdate();
+        h += `<div class="card" style="padding:4px 16px"><div class="list"><div class="row"><img src="${ICONS.launcher}" alt="" style="width:34px;height:34px;border-radius:9px"><div class="t"><b>Lyceum</b><span class="mut">The launcher · v${esc(LAUNCHER_VERSION)}${lu ? ` · v${esc(M.launcher.version)} available` : ' · up to date'}</span></div>${lu ? '<button class="btn sm pri" onclick="L.selfUpdate()">Update</button>' : '<span class="chip">Up to date</span>'}</div>
+            ${M.programs.map(p => { const s = state(p), i = inst[p.id]; return `<div class="row" style="${cvars(p)}"><img src="${icon(p)}" alt="" style="width:34px;height:34px;border-radius:9px"><div class="t"><b>${esc(p.name)} <span class="mut" style="font-weight:400">· ${esc(p.subject || '')}</span></b><span class="mut">${s === 'none' ? 'Not installed' : s === 'update' ? `v${esc(i.version)} installed · v${esc(p.version)} available` : s === 'busy' ? 'Working…' : `v${esc(i.version)} · up to date`}</span><div class="prog" data-pg="${p.id}"><i></i></div><div class="pmsg" data-pm="${p.id}"></div></div>${s === 'update' ? `<button class="btn sm" onclick="L.news('${p.id}')">What's new</button><button class="btn sm pri" onclick="L.install('${p.id}')">Update</button>` : s === 'none' ? `<button class="btn sm" onclick="L.install('${p.id}')">Install</button>` : s === 'ok' ? `<button class="btn sm ghost" onclick="L.news('${p.id}')">What's new</button>` : ''}</div>`; }).join('')}</div></div>`;
+        return h;
+    }
+    function settingsHTML() {
+        const tabs = [['appearance', 'Appearance'], ['location', 'Install location'], ['about', 'About']];
+        let h = `<div class="hrow"><h2>Settings</h2></div><div class="tabs">${tabs.map(([k, l]) => `<button class="${setTab === k ? 'on' : ''}" onclick="L.setTab('${k}')">${l}</button>`).join('')}</div>`;
+        if (setTab === 'appearance') {
+            const d = isDark();
+            h += `<div style="display:flex;flex-direction:column;gap:8px"><b>Look</b><span class="mut">Fonts, corners and colors for Lyceum and every program.</span><div class="looks">${Object.entries(LOOKS).map(([k, L2]) => { const [bg, panel, ink] = d ? L2.dark : L2.light; return `<button class="look${AP.look === k ? ' on' : ''}" onclick="L.ap({look:'${k}'})" style="font-family:${esc(L2.head || 'inherit')}"><span class="pv" style="background:${bg}"><i style="top:9px;width:42%;background:${ink}"></i><i style="top:23px;width:68%;background:${mix(panel, ink, .35)}"></i><i style="top:37px;width:30%;background:var(--acc)"></i></span>${esc(L2.name)}</button>`; }).join('')}</div></div>
+              <div class="hrow"><b>Mode</b><div class="seg">${[['dark', 'Dark'], ['light', 'Light'], ['system', 'Match Windows']].map(([k, l]) => `<button class="${AP.mode === k ? 'on' : ''}" onclick="L.ap({mode:'${k}'})">${l}</button>`).join('')}</div></div>
+              <div class="grid2"><div class="card"><b>Subject colors</b>${M ? M.programs.map(p => { const cur = (AP.accents || {})[p.id]; return `<div style="${cvars(p)};padding:8px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px"><div style="display:flex;align-items:center;gap:10px"><img src="${icon(p)}" alt="" style="width:24px;height:24px;border-radius:6px"><b style="font-size:13px">${esc(p.subject || '')} · ${esc(p.name)}</b></div><div class="sw">${SWATCHES.map(c => `<button title="${c}" style="background:${c}" class="${(cur || p.color) === c ? 'on' : ''}" onclick="L.accent('${p.id}','${c}')"></button>`).join('')}${cur ? `<button class="link" style="width:auto;height:auto;box-shadow:none;border:0;background:none" onclick="L.accent('${p.id}',null)">Reset</button>` : ''}</div></div>`; }).join('') : ''}</div>
+              <div class="card"><b>Comfort</b><label class="tog">Larger text<input type="checkbox" ${AP.big ? 'checked' : ''} onchange="L.ap({big:this.checked})"></label><label class="tog">Reduce motion (no animations)<input type="checkbox" ${AP.still ? 'checked' : ''} onchange="L.ap({still:this.checked})"></label>
+                <span class="mut">Every program follows these settings. A program can keep its own look instead: turn off "Use these settings in every Lyceum program" in that program's Settings.</span></div></div>`;
+        } else if (setTab === 'location') {
+            h += `<div class="card"><b>Programs are installed in</b><code id="s-base">${esc(base)}</code><div style="display:flex;gap:8px"><button class="btn sm" onclick="L.pickBase()">Change folder…</button><button class="btn sm" onclick="L.openBase()">Open folder</button></div><span class="mut">Changing the folder applies to new installs and updates. Programs already installed stay where they are until they update.</span></div>`;
+        } else {
+            h += `<div class="card"><b>Lyceum v${esc(LAUNCHER_VERSION)}</b><span class="mut">The STEM Study Suite: Euler (mathematics), Newton (physics), Varignon (engineering mechanics) and Kekulé (chemistry). The program list comes from <code>programs.json</code> in the GitHub repository, so new programs and versions show up here without updating Lyceum.</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" onclick="L.openRepo()">Open the repository</button><button class="btn sm" onclick="L.launcherNews()">What's new in Lyceum</button></div></div>`;
+        }
+        return h;
+    }
+
+    /* ---------- install, update, open, remove ---------- */
+    function paintMsg(id) { const m = msgs[id]; document.querySelectorAll(`[data-pm="${id}"]`).forEach(e => { e.textContent = m ? m.t : ''; e.className = 'pmsg' + (m && m.err ? ' err' : ''); }); }
+    function paintProg(id) { const f = progs[id]; document.querySelectorAll(`[data-pg="${id}"]`).forEach(e => { e.classList.toggle('on', f != null); if (f != null) e.firstElementChild.style.width = Math.round(f * 100) + '%'; }); }
+    const msg = (id, t, err) => { if (t) msgs[id] = { t, err }; else delete msgs[id]; paintMsg(id); };
+    const prog = (id, f) => { if (f === null) delete progs[id]; else progs[id] = f; paintProg(id); };
     async function install(id) {
         const p = P(id); if (!p || busy[id]) return;
-        busy[id] = true; render(); prog(id, 0);
+        busy[id] = true; render(false); prog(id, 0);
         // an update goes where the program already is; a new install goes in the install folder
         const old = inst[id] && inst[id].path, dir = old ? old.replace(/\\[^\\]+$/, '') : pdir(p), dest = `${dir}\\${p.windows.file}`, part = dest + '.download';
         try {
@@ -275,54 +526,50 @@ const L = (() => {
             if (old && oldName && oldName !== p.name) { try { const had = await SYS.hasShortcut(oldName); await SYS.unshortcut(oldName); if (had) await SYS.shortcut(p.name, dest, dir); } catch (x) { } }
             inst[id] = { version: p.version, path: dest, name: p.name, date: new Date().toLocaleDateString() };
             await SYS.setData('installed', inst);
-            busy[id] = false; render(); msg(id, `Installed v${p.version}.`);
+            busy[id] = false; prog(id, null); msg(id, `Installed v${p.version}.`); render(false);
         } catch (e) {
-            busy[id] = false; render(); msg(id, e.message || String(e), true);
+            busy[id] = false; prog(id, null); msg(id, e.message || String(e), true); render(false);
             try { await SYS.remove(part); } catch (x) { }
         }
     }
     async function updateAll() { for (const p of M.programs.filter(p => state(p) === 'update')) await install(p.id); }
-    async function open(id) { const i = inst[id]; if (!i) return; await SYS.open(i.path); msg(id, `Opening ${P(id).name}…`); setTimeout(() => msg(id, ''), 2500); }
-    async function remove(id) {
+    async function installAll() { for (const p of M.programs.filter(p => state(p) !== 'ok')) await install(p.id); }
+    async function open(id) { const i = inst[id]; if (!i) return go('subject', id); await SYS.open(i.path); msg(id, `Opening ${P(id).name}…`); setTimeout(() => msg(id, ''), 2500); }
+    function remove(id) {
         const p = P(id), i = inst[id]; if (!i) return;
-        modal(`<h3>Remove ${esc(p.name)}?</h3><p class="muted">This deletes the program file from <code>${esc(i.path)}</code> and its shortcuts. Your progress is stored separately and comes back if you install it again.</p><div class="row"><button class="btn" onclick="L.close()">Cancel</button><button class="btn warn" onclick="L.doRemove('${id}')">Remove</button></div>`);
+        modal(`<h3>Remove ${esc(p.name)}?</h3><p class="mut">This deletes the program file from <code>${esc(i.path)}</code> and its shortcuts. Your progress is stored separately and comes back if you install it again.</p><div class="acts"><button class="btn" onclick="L.close()">Cancel</button><button class="btn warn" onclick="L.doRemove('${id}')">Remove</button></div>`);
     }
     async function doRemove(id) {
         close(); const p = P(id), i = inst[id];
         try {
             if (await SYS.running(p.windows.file)) { msg(id, `Close ${p.name} first, then remove it.`, true); return; }
             await SYS.remove(i.path); await SYS.unshortcut(p.name).catch(() => { });
-            delete inst[id]; await SYS.setData('installed', inst); render(); msg(id, 'Removed.');
+            delete inst[id]; await SYS.setData('installed', inst); msg(id, 'Removed.'); render(false);
         } catch (e) { msg(id, e.message || String(e), true); }
     }
     async function shortcut(id) { const p = P(id), i = inst[id]; try { await SYS.shortcut(p.name, i.path, i.path.replace(/\\[^\\]+$/, '')); msg(id, 'Shortcuts added to the desktop and the Start menu.'); } catch (e) { msg(id, e.message, true); } }
-    function news(id) {
-        const p = P(id);
-        modal(`<h3>${esc(p.name)}</h3><p class="muted">${esc(p.tagline || '')}</p>${(p.history || []).map(h => `<h4>v${esc(h.v)}<small>${esc(h.date)}</small></h4><ul>${(h.items || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}<div class="row"><button class="btn" onclick="L.close()">Close</button></div>`);
-    }
-    async function settings() {
-        modal(`<h3>Settings</h3><label>Programs are installed in</label><code id="s-base">${esc(base)}</code>
-            <div class="row" style="justify-content:flex-start"><button class="btn sm" onclick="L.pickBase()">Change folder…</button><button class="btn sm" onclick="L.openBase()">Open folder</button></div>
-            <p class="muted">Changing the folder applies to new installs and updates. Programs already installed stay where they are until they update.</p>
-            <label>About</label><p class="muted" style="margin:0">Launcher v${LAUNCHER_VERSION}. The program list comes from <code>programs.json</code> in the GitHub repository, so new programs and versions show up here without updating the launcher.</p>
-            <div class="row"><button class="btn" onclick="L.close()">Close</button></div>`);
-    }
+    function historyModal(title, sub, hist) { modal(`<h3>${esc(title)}</h3><p class="mut">${esc(sub || '')}</p>${(hist || []).map(h => `<h4>v${esc(h.v)}<small>${esc(h.date)}</small></h4><ul class="notes">${(h.items || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}<div class="acts"><button class="btn" onclick="L.close()">Close</button></div>`); }
+    function news(id) { const p = P(id); historyModal(p.name, p.tagline, p.history); }
     async function pickBase() { const f = await SYS.pickFolder(base); if (f) { base = f.replace(/[\\/]+$/, '').replace(/\//g, '\\'); await SYS.setBase(base); const e = $('s-base'); if (e) e.textContent = base; } }
+    function lban(html, err) { const b = $('lbanner'); if (b) { b.className = 'banner' + (err ? ' err' : ''); b.innerHTML = html; } }
     async function selfUpdate() {
-        const u = M.launcher; banner('', `<span class="spin"></span> Downloading Launcher v${esc(u.version)}…`);
+        const u = M.launcher; lban(`<span class="spin"></span> Downloading Lyceum v${esc(u.version)}…`);
         try {
             const dir = base + '\\launcher', dest = dir + '\\Launcher.new.exe'; await SYS.mkdir(dir);
-            await SYS.download(u.url, dest, (b) => banner('', `<span class="spin"></span> Downloading Launcher v${esc(u.version)}: ${fmtMB(b)} of ${fmtMB(u.size)}`));
+            await SYS.download(u.url, dest, (b) => lban(`<span class="spin"></span> Downloading Lyceum v${esc(u.version)}: ${fmtMB(b)} of ${fmtMB(u.size)}`));
             if (u.sha256 && (await SYS.sha256(dest)) !== u.sha256.toLowerCase()) throw new Error('The download did not match the published file.');
-            banner('', 'Restarting the launcher…'); await SYS.replaceSelf(dest);
-        } catch (e) { banner('err', 'Launcher update failed: ' + esc(e.message || e)); }
+            lban('Restarting Lyceum…'); await SYS.replaceSelf(dest);
+        } catch (e) { lban('Lyceum update failed: ' + esc(e.message || e), true); }
     }
     function modal(html) { $('mbox').innerHTML = html; $('modal').classList.add('on'); }
     function close() { $('modal').classList.remove('on'); }
     return {
-        init, refresh, install, updateAll, open, remove, doRemove, shortcut, news, settings, pickBase, selfUpdate, close,
+        init, refresh, install, installAll, updateAll, open, remove, doRemove, shortcut, news, pickBase, selfUpdate, close, go,
+        setTab: (t) => { setTab = t; render(false); }, ap: (p) => setAp(p),
+        accent: (id, c) => { const a = Object.assign({}, AP.accents || {}); if (c) a[id] = c; else delete a[id]; setAp({ accents: a }); },
+        launcherNews: () => historyModal('Lyceum', 'The launcher for the STEM Study Suite', M && M.launcher && M.launcher.history),
         openBase: () => SYS.openFolder(base), folder: (id) => SYS.openFolder(inst[id] ? inst[id].path.replace(/\\[^\\]+$/, '') : pdir(P(id))), url: (u) => SYS.openUrl(u), openRepo: () => SYS.openUrl(`https://github.com/${REPO}`),
-        _state: () => ({ M, inst, base })
+        _state: () => ({ M, inst, base, SUM, AP, view })
     };
 })();
 window.addEventListener('load', () => L.init());

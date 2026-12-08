@@ -5,7 +5,8 @@
     {
       "id": "calcmaster",
       "name": "Euler",
-      "version": "4.0",
+      "subject": "Mathematics",
+      "version": "4.1",
       "color": "#a78bfa",
       "icon": "assets/icons/calcmaster.png",
       "tagline": "Mathematics from Pre-Calculus through Calculus III, following Stewart. Differential Equations, College Algebra, Introductory Statistics and Fundamental Concepts of Math coming soon.",
@@ -13,6 +14,19 @@
       "file": "Euler.exe",
       "other": [],
       "history": [
+        {
+          "v": "4.1",
+          "date": "12/8/2026",
+          "items": [
+            "New look: a sidebar with Home, Learn, Practice, Test and Tools, a Home screen that shows your next step, and smooth transitions between screens",
+            "Settings > Appearance: six looks, dark (default), light or match Windows, your own subject color, larger text and reduce motion. Lyceum apps share these settings unless you set this one on its own",
+            "Weak-topic tracking: topics below 70% are flagged, with a readiness score for each upcoming test and a Practice weak topics button",
+            "Tests and assignments: add the date of a test or assignment to see a countdown and how ready you are; the Lyceum launcher lists them across your subjects",
+            "Ctrl+K quick search across modes, topics, notes and actions, plus keyboard shortcuts (Alt+1 to 5 for the sidebar, Ctrl+, for settings, Ctrl+Shift+F for focus mode)",
+            "Focus mode hides everything but the problem; back up and restore your progress to a file from Settings > Progress",
+            "A short welcome the first time you open the app, and What's new after each update"
+          ]
+        },
         {
           "v": "4.0",
           "date": "12/7/2026",
@@ -108,12 +122,47 @@
           ]
         }
       ],
-      "date": "12/7/2026"
+      "date": "12/8/2026",
+      "courses": [
+        {
+          "name": "Pre-Calculus",
+          "ready": true
+        },
+        {
+          "name": "Calculus I",
+          "ready": true
+        },
+        {
+          "name": "Calculus II",
+          "ready": true
+        },
+        {
+          "name": "Calculus III",
+          "ready": true
+        },
+        {
+          "name": "Differential Equations",
+          "ready": false
+        },
+        {
+          "name": "College Algebra",
+          "ready": false
+        },
+        {
+          "name": "Introductory Statistics",
+          "ready": false
+        },
+        {
+          "name": "Fundamental Concepts of Math",
+          "ready": false
+        }
+      ]
     },
     {
       "id": "physicsmaster",
       "name": "Newton",
-      "version": "3.8",
+      "subject": "Physics",
+      "version": "3.9",
       "color": "#2dd4bf",
       "icon": "assets/icons/physicsmaster.png",
       "tagline": "Physics 1 with lessons, exam prep by standard and a companion to Shankar. Physics 2 coming soon.",
@@ -121,6 +170,19 @@
       "file": "Newton.exe",
       "other": [],
       "history": [
+        {
+          "v": "3.9",
+          "date": "12/8/2026",
+          "items": [
+            "New look: a sidebar with Home, Learn, Practice, Test and Tools, a Home screen that shows your next step, and smooth transitions between screens",
+            "Settings > Appearance: six looks, dark (default), light or match Windows, your own subject color, larger text and reduce motion. Lyceum apps share these settings unless you set this one on its own",
+            "Weak-topic tracking: topics below 70% are flagged, with a readiness score for each upcoming test and a Practice weak topics button",
+            "Tests and assignments: add the date of a test or assignment to see a countdown and how ready you are; the Lyceum launcher lists them across your subjects",
+            "Ctrl+K quick search across modes, topics, notes and actions, plus keyboard shortcuts (Alt+1 to 5 for the sidebar, Ctrl+, for settings, Ctrl+Shift+F for focus mode)",
+            "Focus mode hides everything but the problem; back up and restore your progress to a file from Settings > Progress",
+            "A short welcome the first time you open the app, and What's new after each update"
+          ]
+        },
         {
           "v": "3.8",
           "date": "12/7/2026",
@@ -225,12 +287,23 @@
           ]
         }
       ],
-      "date": "12/7/2026"
+      "date": "12/8/2026",
+      "courses": [
+        {
+          "name": "Physics 1",
+          "ready": true
+        },
+        {
+          "name": "Physics 2",
+          "ready": false
+        }
+      ]
     },
     {
       "id": "staticsmaster",
       "name": "Varignon",
-      "version": "4.0",
+      "subject": "Engineering Mechanics",
+      "version": "4.1",
       "color": "#38bdf8",
       "icon": "assets/icons/staticsmaster.png",
       "tagline": "Engineering Mechanics: Statics now, Dynamics coming soon.",
@@ -238,6 +311,19 @@
       "file": "Varignon.exe",
       "other": [],
       "history": [
+        {
+          "v": "4.1",
+          "date": "12/8/2026",
+          "items": [
+            "New look: a sidebar with Home, Learn, Practice, Test and Tools, a Home screen that shows your next step, and smooth transitions between screens",
+            "Settings > Appearance: six looks, dark (default), light or match Windows, your own subject color, larger text and reduce motion. Lyceum apps share these settings unless you set this one on its own",
+            "Weak-topic tracking: topics below 70% are flagged, with a readiness score for each upcoming test and a Practice weak topics button",
+            "Tests and assignments: add the date of a test or assignment to see a countdown and how ready you are; the Lyceum launcher lists them across your subjects",
+            "Ctrl+K quick search across modes, topics, notes and actions, plus keyboard shortcuts (Alt+1 to 5 for the sidebar, Ctrl+, for settings, Ctrl+Shift+F for focus mode)",
+            "Focus mode hides everything but the problem; back up and restore your progress to a file from Settings > Progress",
+            "A short welcome the first time you open the app, and What's new after each update"
+          ]
+        },
         {
           "v": "4.0",
           "date": "12/7/2026",
@@ -301,12 +387,23 @@
           ]
         }
       ],
-      "date": "12/7/2026"
+      "date": "12/8/2026",
+      "courses": [
+        {
+          "name": "Statics",
+          "ready": true
+        },
+        {
+          "name": "Dynamics",
+          "ready": false
+        }
+      ]
     },
     {
       "id": "chemmaster",
       "name": "Kekulé",
-      "version": "1.4",
+      "subject": "Chemistry",
+      "version": "1.5",
       "color": "#fb7185",
       "icon": "assets/icons/chemmaster.png",
       "tagline": "Organic Chemistry I: drawn-structure practice, a timed practice exam, games and drills, notes and flashcards. General Chemistry and Organic Chemistry II coming soon.",
@@ -314,6 +411,19 @@
       "file": "Kekule.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.5",
+          "date": "12/8/2026",
+          "items": [
+            "New look: a sidebar with Home, Learn, Practice, Test and Tools, a Home screen that shows your next step, and smooth transitions between screens",
+            "Settings > Appearance: six looks, dark (default), light or match Windows, your own subject color, larger text and reduce motion. Lyceum apps share these settings unless you set this one on its own",
+            "Weak-topic tracking: topics below 70% are flagged, with a readiness score for each upcoming test and a Practice weak topics button",
+            "Tests and assignments: add the date of a test or assignment to see a countdown and how ready you are; the Lyceum launcher lists them across your subjects",
+            "Ctrl+K quick search across modes, topics, notes and actions, plus keyboard shortcuts (Alt+1 to 5 for the sidebar, Ctrl+, for settings, Ctrl+Shift+F for focus mode)",
+            "Focus mode hides everything but the problem; back up and restore your progress to a file from Settings > Progress",
+            "A short welcome the first time you open the app, and What's new after each update"
+          ]
+        },
         {
           "v": "1.4",
           "date": "12/7/2026",
@@ -367,13 +477,37 @@
           ]
         }
       ],
-      "date": "12/7/2026"
+      "date": "12/8/2026",
+      "courses": [
+        {
+          "name": "Organic Chemistry I",
+          "ready": true
+        },
+        {
+          "name": "General Chemistry",
+          "ready": false
+        },
+        {
+          "name": "Organic Chemistry II",
+          "ready": false
+        }
+      ]
     }
   ],
   "launcher": {
-    "version": "2.0",
+    "version": "3.0",
     "file": "Lyceum.exe",
     "history": [
+      {
+        "v": "3.0",
+        "date": "12/8/2026",
+        "items": [
+          "New look: a sidebar with Home, Updates and Settings, with dark mode by default and smooth transitions",
+          "Home shows Continue for the app you used last, Up next across all of your subjects, and your upcoming tests and assignments from every app",
+          "Each subject has its own page with what's new, its courses, shortcuts and remove",
+          "Settings > Appearance sets the look, light or dark mode, subject colors, larger text and reduce motion for the launcher and every app"
+        ]
+      },
       {
         "v": "2.0",
         "date": "12/7/2026",

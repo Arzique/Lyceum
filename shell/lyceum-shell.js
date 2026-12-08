@@ -1,0 +1,502 @@
+/* =====================================================================
+ * Lyceum shell v1: the shared frame for every Lyceum program.
+ * Sidebar (Home, Learn, Practice, Test, Tools), a Today page, a test and
+ * assignment planner, Ctrl+K search, Appearance settings (look, light or
+ * dark, subject color), focus mode, backup and restore, a first-run
+ * welcome, "What's new" after updates, and a progress summary that the
+ * Lyceum launcher reads. Each program supplies an adapter (window.LY_AD)
+ * and its settings (window.LY_CFG); the build injects both.
+ * ===================================================================== */
+(function () {
+    'use strict';
+    const CFG = window.LY_CFG || {}, AD = window.LY_AD || {};
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+    const NL = () => !!(window.NL_PORT && window.Neutralino && Neutralino.storage);
+    const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+    const daysTo = (date) => Math.round((new Date(date + 'T00:00') - new Date(todayStr() + 'T00:00')) / 864e5);
+    const when = (date) => { const n = daysTo(date); return n < 0 ? `${-n} day${n === -1 ? '' : 's'} ago` : n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `In ${n} days`; };
+    const fmtDate = (date) => new Date(date + 'T00:00').toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
+    const call = (fn, ...a) => { try { return typeof fn === 'function' ? fn(...a) : undefined; } catch (e) { console.warn('[lyceum]', e); } };
+
+    /* ---------------- looks and themes ---------------- */
+    const LOOKS = {
+        lyceum: { name: 'Lyceum', dark: ['#0b0d14', '#12151f', '#e8ebf2', '#0f121b'], light: ['#f4f5f8', '#ffffff', '#16181d', '#f9fafb'] },
+        blueprint: { name: 'Blueprint', dark: ['#0a2342', '#0f2f55', '#eef5ff', '#0b2848'], light: ['#eef4fb', '#ffffff', '#0c2a4d', '#e4eef9'], head: "'JetBrains Mono',Consolas,monospace", sq: 1 },
+        academy: { name: 'Academy', dark: ['#17130f', '#201b16', '#f3ece0', '#1b1612'], light: ['#f5f0e6', '#fffdf8', '#2a2420', '#efe8da'], head: "Georgia,Cambria,'Times New Roman',serif" },
+        windows: { name: 'Windows 11', dark: ['#202020', '#2b2b2b', '#f3f3f3', '#1c1c1c'], light: ['#f3f3f3', '#ffffff', '#1b1b1b', '#ebebeb'], body: "'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif", head: "'Segoe UI Variable Display','Segoe UI',system-ui,sans-serif", r: [8, 4] },
+        console: { name: 'Lab console', dark: ['#07090a', '#0c1011', '#d9f3e7', '#090c0d'], light: ['#f3f6f5', '#ffffff', '#0d1a17', '#e9efed'], body: "'JetBrains Mono',Consolas,monospace", head: "'JetBrains Mono',Consolas,monospace", sq: 1 },
+        swiss: { name: 'Swiss', dark: ['#0e0e0e', '#171717', '#ffffff', '#0e0e0e'], light: ['#ffffff', '#ffffff', '#111111', '#ffffff'], head: "'Arial Black','Segoe UI Black','Segoe UI',sans-serif", sq: 1, thick: 1 }
+    };
+    const SWATCHES = ['#a78bfa', '#2dd4bf', '#38bdf8', '#fb7185', '#fbbf24', '#34d399', '#f472b6', '#818cf8'];
+    const hex = (h) => { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+    const toHex = (a) => '#' + a.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
+    const mix = (a, b, t) => { const x = hex(a), y = hex(b); return toHex(x.map((v, i) => v + (y[i] - v) * t)); };
+    const lum = (h) => { const [r, g, b] = hex(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * r + .7152 * g + .0722 * b; };
+    const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+    function readable(acc, bg) { let c = acc; for (let i = 0; i < 12 && contrast(c, bg) < 4.5; i++) c = mix(c, lum(bg) > .5 ? '#000000' : '#ffffff', .12); return c; }
+
+    let ST = {}, AP = null, shared = null, saveT = null, cur = { group: 'home', mode: null, page: 'today' }, MODES = [];
+    const DEF_AP = { look: 'lyceum', mode: 'dark', big: false, still: false, accents: {} };
+    function appearance() { return Object.assign({}, DEF_AP, ST.own ? (ST.ap || {}) : (shared || ST.ap || {})); }
+    function isDark(ap) { return ap.mode === 'system' ? matchMedia('(prefers-color-scheme: dark)').matches : ap.mode !== 'light'; }
+    function applyTheme() {
+        const ap = appearance(), L = LOOKS[ap.look] || LOOKS.lyceum, dark = isDark(ap), [bg, panel, ink, side] = dark ? L.dark : L.light;
+        const root = document.documentElement, s = root.style, steps = { 950: bg, 900: panel };
+        [[800, .12], [700, .2], [600, .32], [500, .46], [400, .6], [300, .74], [200, .86], [100, .94], [50, 1]].forEach(([k, t]) => steps[k] = mix(panel, ink, t));
+        Object.entries(steps).forEach(([k, v]) => { s.setProperty('--s' + k, v); s.setProperty('--s' + k + 'r', hex(v).join(' ')); });
+        let acc = (ap.accents || {})[CFG.id] || (dark ? CFG.accent : (CFG.accentLight || CFG.accent)) || '#818cf8';
+        acc = readable(acc, panel);
+        const vars = { bg, panel, ink, sidebg: side, line: L.thick && !dark ? ink : mix(panel, ink, dark ? .13 : .12), mut: steps[400], soft: mix(panel, ink, dark ? .07 : .05), acc, onacc: lum(acc) > .45 ? '#0b0d14' : '#ffffff', tint: mix(panel, acc, dark ? .15 : .09), warn: dark ? '#fcd34d' : '#8a5a00', warnbg: dark ? '#2d2410' : '#fff3d6', bad: dark ? '#fca5a5' : '#b91c1c' };
+        vars.hi = dark ? '#ffffff' : ink;
+        Object.entries(vars).forEach(([k, v]) => s.setProperty('--ly-' + k, v));
+        s.setProperty('--ly-body', L.body || "'IBM Plex Sans',system-ui,'Segoe UI',sans-serif");
+        s.setProperty('--ly-head', L.head || "'Space Grotesk','IBM Plex Sans',system-ui,sans-serif");
+        s.setProperty('--ly-r', (L.r ? L.r[0] : 12) + 'px'); s.setProperty('--ly-r2', (L.r ? L.r[1] : 8) + 'px');
+        root.classList.add('ly-on'); root.classList.toggle('ly-dark', dark); root.classList.toggle('ly-light', !dark);
+        root.classList.toggle('ly-sq', !!L.sq); root.classList.toggle('ly-thick', !!L.thick);
+        root.classList.toggle('ly-big', !!ap.big); root.classList.toggle('ly-still', !!ap.still);
+        root.style.colorScheme = dark ? 'dark' : 'light';
+        call(AD.onTheme, { dark, acc, look: ap.look });
+    }
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (appearance().mode === 'system') applyTheme(); });
+
+    /* ---------------- storage ---------------- */
+    const LKEY = 'ly_' + (CFG.id || 'app');
+    async function load() {
+        try { ST = JSON.parse(localStorage.getItem(LKEY) || '{}') || {}; } catch (e) { ST = {}; }
+        if (NL()) { try { const d = await Neutralino.storage.getData('lyceum_ui'); if (d) ST = JSON.parse(d) || ST; } catch (e) { } }
+        ST.assign = ST.assign || []; ST.last = ST.last || {};
+        shared = await readShared();
+    }
+    function save() {
+        clearTimeout(saveT);
+        saveT = setTimeout(() => { const j = JSON.stringify(ST); try { localStorage.setItem(LKEY, j); } catch (e) { } if (NL()) Neutralino.storage.setData('lyceum_ui', j).catch(() => { }); summarySoon(); }, 200);
+    }
+    let LAD = null;
+    async function lyDir() {
+        if (LAD !== null) return LAD;
+        try { const la = await Neutralino.os.getEnv('LOCALAPPDATA'); LAD = la ? la + '\\Lyceum' : ''; } catch (e) { LAD = ''; }
+        if (LAD) for (const d of [LAD, LAD + '\\summary']) { try { await Neutralino.filesystem.createDirectory(d); } catch (e) { } }
+        return LAD;
+    }
+    async function readShared() {
+        if (!NL()) { try { return JSON.parse(localStorage.getItem('ly_shared_appearance') || 'null'); } catch (e) { return null; } }
+        try { const d = await lyDir(); if (!d) return null; return JSON.parse(await Neutralino.filesystem.readFile(d + '\\appearance.json')); } catch (e) { return null; }
+    }
+    async function writeShared(ap) {
+        shared = ap;
+        if (!NL()) { try { localStorage.setItem('ly_shared_appearance', JSON.stringify(ap)); } catch (e) { } return; }
+        try { const d = await lyDir(); if (d) await Neutralino.filesystem.writeFile(d + '\\appearance.json', JSON.stringify(ap, null, 1)); } catch (e) { }
+    }
+    function setAp(patch) {
+        const ap = Object.assign(appearance(), patch);
+        if (ST.own) { ST.ap = ap; save(); } else { ST.ap = ap; save(); writeShared(ap); }
+        applyTheme();
+    }
+    /* keep a program's localStorage in Neutralino storage, so progress survives restarts */
+    async function mirror(restore) {
+        const pre = CFG.mirror; if (!pre || !NL()) return false;
+        if (restore) {
+            const has = Object.keys(localStorage).some(k => k.startsWith(pre));
+            if (has) return false;
+            try { const d = JSON.parse(await Neutralino.storage.getData('ls_mirror') || 'null'); if (!d) return false; Object.entries(d).forEach(([k, v]) => localStorage.setItem(k, v)); return Object.keys(d).length > 0; } catch (e) { return false; }
+        }
+        const o = {}; Object.keys(localStorage).filter(k => k.startsWith(pre)).forEach(k => o[k] = localStorage.getItem(k));
+        try { await Neutralino.storage.setData('ls_mirror', JSON.stringify(o)); } catch (e) { }
+        return true;
+    }
+
+    /* ---------------- data from the program ---------------- */
+    const topics = () => (call(AD.topics) || []).map(t => Object.assign({ n: 0, ok: 0 }, t));
+    const acc = (t) => t.n ? t.ok / t.n : null;
+    function weak(list = topics()) { return list.filter(t => t.n >= 3 && t.ok / t.n < 0.7).sort((a, b) => a.ok / a.n - b.ok / b.n); }
+    function plan() {
+        const tests = (call(AD.tests) || []).map(t => ({ id: t.id, name: t.name, date: t.date, topics: t.topics || [], type: 'test', native: true }));
+        const as = (ST.assign || []).map(a => Object.assign({ type: 'assignment' }, a));
+        return tests.concat(as).filter(x => x.date && daysTo(x.date) >= -1).sort((a, b) => a.date.localeCompare(b.date));
+    }
+    function readiness(item, list = topics()) {
+        const ids = new Set(item.topics || []), sel = ids.size ? list.filter(t => ids.has(t.id)) : list;
+        if (!sel.length) return null;
+        return Math.round(100 * sel.reduce((s, t) => s + (t.n ? Math.min(1, t.ok / Math.max(3, t.n)) : 0), 0) / sel.length);
+    }
+    function nextStep() {
+        const c = call(AD.next); if (c) return c;
+        const list = topics(), w = weak(list), due = call(AD.due) || 0, last = call(AD.last);
+        const p = plan().find(x => x.type === 'test' && daysTo(x.date) >= 0 && daysTo(x.date) <= 7);
+        if (p) { const r = readiness(p, list), wt = w.find(t => !p.topics.length || p.topics.includes(t.id)); if (wt) return { eb: `Next step · ${p.name} ${when(p.date).toLowerCase()}`, title: `Practice ${wt.label}`, detail: `${Math.round(100 * acc(wt))}% correct so far · one of your weakest topics for this test`, run: () => call(AD.practice, wt.id) }; }
+        if (w.length) return { eb: 'Next step', title: `Practice ${w[0].label}`, detail: `${Math.round(100 * acc(w[0]))}% correct over ${w[0].n} tries · your weakest topic right now`, run: () => call(AD.practice, w[0].id) };
+        if (due > 0) return { eb: 'Next step', title: `Review ${due} flashcard${due > 1 ? 's' : ''}`, detail: 'They are due today, about ' + Math.max(1, Math.round(due / 3)) + ' min', run: () => call(AD.reviewDue) };
+        if (last) return { eb: 'Continue', title: last.title, detail: last.detail || 'Pick up where you left off', run: last.run };
+        const fresh = list.find(t => !t.n); if (fresh) return { eb: 'Next step', title: `Start ${fresh.label}`, detail: 'You have not practiced this topic yet', run: () => call(AD.practice, fresh.id) };
+        return { eb: 'Next step', title: 'Mixed practice', detail: 'Problems from everything you have studied', run: () => call(AD.practice) };
+    }
+
+    /* ---------------- frame ---------------- */
+    const ICONS = {
+        home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>', learn: '<path d="M4 5h6a2 2 0 012 2v13a2 2 0 00-2-2H4z"/><path d="M20 5h-6a2 2 0 00-2 2v13a2 2 0 012-2h6z"/>',
+        practice: '<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>', test: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 13l2 2 4-4"/>',
+        tools: '<path d="M14 7a4 4 0 01-5 5l-5 5 3 3 5-5a4 4 0 005-5l-2 2-3-3z"/>', set: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+        team: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c3 0 5 2 5 5"/>', focus: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+        search: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/>', menu: '<path d="M4 7h16M4 12h16M4 17h16"/>'
+    };
+    const svg = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>`;
+    const GROUPS = [['home', 'Home'], ['learn', 'Learn'], ['practice', 'Practice'], ['test', 'Test'], ['tools', 'Tools']];
+    function groupOf(id) { const m = MODES.find(x => x.id === id); return m ? m.group : null; }
+    function refreshModes() {
+        MODES = (call(AD.modes) || []).map(m => Object.assign({}, m, { group: (CFG.testModes || []).includes(m.id) ? 'test' : (m.group || 'tools') })).filter(m => !(CFG.hideModes || []).includes(m.id));
+        const cl = $('ly-coursel'); if (cl) cl.textContent = call(AD.course) || CFG.course || '';
+        return MODES;
+    }
+    function build() {
+        refreshModes();
+        const old = call(AD.header); if (old) old.classList.add('ly-oldhead');
+        const acts = (call(AD.headerActions) || []).filter(Boolean);
+        const content = document.createElement('div'); content.id = 'ly-content';
+        [...document.body.childNodes].forEach(n => { if (n.nodeType === 1 && /^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(n.tagName)) return; content.appendChild(n); });
+        const side = document.createElement('aside'); side.id = 'ly-side'; side.setAttribute('aria-label', 'Sections');
+        const glyph = CFG.icon ? `<img src="${CFG.icon}" alt="">` : esc((CFG.name || '?')[0]);
+        side.innerHTML = `<div class="ly-brand"><div class="ly-glyph">${glyph}</div><div><h1>${esc(CFG.name)}</h1><small>${esc(CFG.subject || '')}</small></div></div>
+            <button class="ly-course" id="ly-course" title="Course"><span id="ly-coursel">${esc(call(AD.course) || CFG.course || '')}</span>${call(AD.hasCourses) ? '▾' : ''}</button>
+            ${GROUPS.filter(([g]) => g === 'home' || g === 'test' || MODES.some(m => m.group === g)).map(([g, l]) => `<button class="ly-nav" data-g="${g}">${svg(g)}<span>${l}</span>${g === 'test' ? '<span class="ly-badge warn ly-hidden" id="ly-testbadge"></span>' : ''}</button>`).join('')}
+            <span class="ly-sp"></span>
+            ${AD.together ? `<button class="ly-nav" id="ly-together">${svg('team')}<span>Study together</span></button>` : ''}
+            <button class="ly-nav" id="ly-setbtn">${svg('set')}<span>Settings</span></button>
+            <div class="ly-foot">v${esc(CFG.version)} · part of Lyceum</div>`;
+        const main = document.createElement('div'); main.id = 'ly-main';
+        main.innerHTML = `<div id="ly-top"><button class="ly-btn sm ghost" id="ly-menu" aria-label="Menu">${svg('menu')}</button><div id="ly-crumb"></div>
+            <button class="ly-search" id="ly-searchbtn">${svg('search').replace('<svg', '<svg width="15" height="15" style="stroke:currentColor;fill:none;stroke-width:2"')}<span>Search ${esc(CFG.name)}</span><kbd>Ctrl K</kbd></button>
+            <div class="ly-moreacts" id="ly-moreacts"></div>
+            <button class="ly-btn sm ghost" id="ly-focusbtn" title="Focus mode (Ctrl+Shift+F)">${svg('focus').replace('<svg', '<svg width="16" height="16" style="stroke:currentColor;fill:none;stroke-width:2;vertical-align:-3px"')} Focus</button></div>
+            <div id="ly-tabs" role="tablist"></div>
+            <div id="ly-today" class="ly-page ly-hidden"></div><div id="ly-testpage" class="ly-page ly-hidden"></div>`;
+        main.appendChild(content);
+        document.body.insertBefore(main, document.body.firstChild); document.body.insertBefore(side, main);
+        const ex = document.createElement('button'); ex.id = 'ly-exitfocus'; ex.className = 'ly-btn'; ex.textContent = 'Exit focus mode (Esc)'; ex.onclick = () => focusMode(false); document.body.appendChild(ex);
+        acts.forEach(a => $('ly-moreacts').appendChild(a));
+        side.querySelectorAll('.ly-nav[data-g]').forEach(b => b.onclick = () => { document.body.classList.remove('ly-sideopen'); openGroup(b.dataset.g); });
+        $('ly-setbtn').onclick = () => settings();
+        if ($('ly-together')) $('ly-together').onclick = () => call(AD.together);
+        $('ly-course').onclick = () => call(AD.pickCourse);
+        $('ly-searchbtn').onclick = () => palette();
+        $('ly-focusbtn').onclick = () => focusMode(true);
+        $('ly-menu').onclick = () => document.body.classList.toggle('ly-sideopen');
+        document.body.classList.add('ly-shell');
+    }
+    function crumb(parts) { $('ly-crumb').innerHTML = [esc(call(AD.course) || CFG.course || CFG.name)].concat(parts.map((p, i) => i === parts.length - 1 ? `<b>${esc(p)}</b>` : esc(p))).join(' &rsaquo; '); }
+    function tabs(list, on) {
+        const t = $('ly-tabs');
+        t.innerHTML = list.length > 1 ? list.map(x => `<button role="tab" class="${x.id === on ? 'on' : ''}" data-id="${esc(x.id)}" title="${esc(x.desc || '')}">${esc(x.label)}</button>`).join('') : '';
+        t.querySelectorAll('button').forEach(b => b.onclick = () => { const x = list.find(y => y.id === b.dataset.id); if (x) x.run(); });
+    }
+    function animate(el) { if (!el) return; el.classList.remove('ly-enter'); void el.offsetWidth; el.classList.add('ly-enter'); }
+    function show(which) {
+        ['ly-today', 'ly-testpage', 'ly-content'].forEach(id => $(id).classList.toggle('ly-hidden', id !== which));
+        animate($(which)); window.scrollTo({ top: 0 });
+    }
+    function markNav(g) { document.querySelectorAll('#ly-side .ly-nav[data-g]').forEach(b => b.classList.toggle('on', b.dataset.g === g)); }
+    function groupTabs(g) {
+        refreshModes();
+        const list = MODES.filter(m => m.group === g).map(m => ({ id: m.id, label: m.label, desc: m.desc, run: () => openMode(m.id) }));
+        if (g === 'home') list.unshift({ id: '__today', label: 'Today', run: () => openToday() });
+        if (g === 'test') list.unshift({ id: '__plan', label: 'Plan', run: () => openTestPage() });
+        return list;
+    }
+    function openGroup(g) {
+        refreshModes();
+        if (g === 'home') return openToday();
+        if (g === 'test' && !ST.last.test) return openTestPage();
+        const last = ST.last[g], first = MODES.find(m => m.group === g);
+        if (last === '__plan') return openTestPage();
+        const id = MODES.some(m => m.id === last && m.group === g) ? last : first && first.id;
+        if (id) openMode(id); else if (g === 'test') openTestPage();
+    }
+    let navigating = false;
+    function openMode(id) {
+        const g = groupOf(id) || 'tools', m = MODES.find(x => x.id === id);
+        if (m && m.overlay) { call(AD.go, id); return; }
+        cur = { group: g, mode: id, page: 'mode' }; ST.last[g] = id; ST.lastMode = id; save();
+        markNav(g); tabs(groupTabs(g), id); crumb([GROUPS.find(x => x[0] === g)[1], m ? m.label : id]);
+        navigating = true; try { call(AD.go, id); } finally { navigating = false; }
+        show('ly-content');
+    }
+    /* called when the program changes its own view (a button inside it) */
+    function sync(id) {
+        if (navigating || !id) return;
+        if (id === CFG.homeMode) { refreshModes(); openToday(true); return; }
+        const g = groupOf(id); if (!g) return;
+        cur = { group: g, mode: id, page: 'mode' }; ST.last[g] = id; save();
+        markNav(g); tabs(groupTabs(g), id); const m = MODES.find(x => x.id === id); crumb([GROUPS.find(x => x[0] === g)[1], m ? m.label : id]);
+        if ($('ly-content').classList.contains('ly-hidden')) show('ly-content'); else animate($('ly-content'));
+    }
+
+    /* ---------------- Today ---------------- */
+    const bar = (p) => `<div class="ly-bar"><i data-w="${Math.max(0, Math.min(100, p || 0))}"></i></div>`;
+    function fillBars(root) { requestAnimationFrame(() => requestAnimationFrame(() => root.querySelectorAll('.ly-bar>i[data-w]').forEach(i => i.style.width = i.dataset.w + '%'))); }
+    let showAll = false;
+    function openToday(quiet) {
+        cur = { group: 'home', mode: '__today', page: 'today' }; markNav('home'); tabs(groupTabs('home'), '__today'); crumb(['Home']);
+        const el = $('ly-today'), list = topics(), ns = nextStep(), due = call(AD.due) || 0, pl = plan(), w = weak(list);
+        const nt = pl.find(x => daysTo(x.date) >= 0), r = nt && nt.type === 'test' ? readiness(nt, list) : null;
+        const greet = (() => { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; })();
+        const up = [];
+        w.slice(0, 2).forEach(t => up.push({ t: `Practice ${t.label}`, d: `${Math.round(100 * acc(t))}% correct so far`, b: 'Practice', run: `LY.practice('${esc(t.id)}')` }));
+        if (due) up.push({ t: `Review ${due} flashcard${due > 1 ? 's' : ''}`, d: 'Spaced review keeps them fresh', b: 'Review', run: 'LY.review()' });
+        pl.slice(0, 2).forEach(x => up.push({ t: `${x.type === 'test' ? 'Prepare for' : 'Finish'} ${x.name}`, d: `${x.type === 'test' ? 'Test' : 'Assignment'} · ${fmtDate(x.date)} · ${when(x.date)}`, b: 'Open', run: x.type === 'test' ? 'LY.testPage()' : 'LY.testPage()' }));
+        const fresh = list.find(t => !t.n); if (up.length < 4 && fresh) up.push({ t: `Start ${fresh.label}`, d: 'Not practiced yet', b: 'Start', run: `LY.practice('${esc(fresh.id)}')` });
+        const shown = showAll ? list : list.slice(0, 12);
+        el.innerHTML = `<div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><h2 class="ly-h">${greet}</h2><span class="ly-mut">${new Date().toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' })}</span></div>
+            <div class="ly-hero"><div><span class="ly-eb acc">${esc(ns.eb || 'Next step')}</span><h3 class="ly-h" style="font-size:22px">${esc(ns.title)}</h3><span class="ly-mut">${esc(ns.detail || '')}</span></div><button class="ly-btn pri" id="ly-nextgo">Start</button><button class="ly-btn" onclick="LY.palette()">Choose something else</button></div>
+            <div class="ly-grid3">
+              <div class="ly-card"><span class="ly-eb">Flashcards due</span><div class="ly-num">${due}</div><span class="ly-mut">${due ? 'About ' + Math.max(1, Math.round(due / 3)) + ' minutes' : 'Nothing due right now'}</span>${AD.reviewDue ? `<div><button class="ly-btn sm" onclick="LY.review()">${due ? 'Review now' : 'Open flashcards'}</button></div>` : ''}</div>
+              <div class="ly-card"><span class="ly-eb">${nt ? (nt.type === 'test' ? 'Next test' : 'Next assignment') : 'Upcoming'}</span>${nt ? `<div class="ly-num" style="font-size:22px">${esc(nt.name)}</div><span class="ly-mut">${fmtDate(nt.date)} · ${when(nt.date)}</span>${r !== null ? `${bar(r)}<span class="ly-mut">${r}% ready, from your practice on its topics</span>` : ''}` : `<div class="ly-mut">No tests or assignments yet. Add one so ${esc(CFG.name)} and the Lyceum launcher can remind you.</div>`}<div><button class="ly-btn sm" onclick="LY.addItem()">Add a test or assignment</button></div></div>
+              <div class="ly-card" style="grid-row:span 2"><span class="ly-eb">Up next</span><div>${up.length ? up.slice(0, 5).map(u => `<div class="ly-row"><div><b>${esc(u.t)}</b><span class="ly-mut">${esc(u.d)}</span></div><button class="ly-btn sm" onclick="${u.run}">${u.b}</button></div>`).join('') : '<div class="ly-empty">Practice a few problems and suggestions show up here.</div>'}</div></div>
+              <div class="ly-card" style="grid-column:span 2"><div style="display:flex;align-items:center;gap:8px"><span class="ly-eb">Topics</span><span class="ly-mut" style="margin-left:auto">Bar = share of your answers that were right</span></div>
+                <div class="ly-units">${shown.map(t => { const a = acc(t); return `<button class="ly-unit" onclick="LY.practice('${esc(t.id)}')" title="Practice ${esc(t.label)}"><span class="ly-mut" style="font-size:11.5px">${a === null ? 'Not started' : Math.round(100 * a) + '% · ' + t.n + ' tries'}</span><b>${esc(t.label)}</b>${bar(a === null ? 0 : 100 * a)}</button>`; }).join('') || '<div class="ly-empty">No topics found.</div>'}</div>
+                ${list.length > 12 ? `<div><button class="ly-btn sm ghost" onclick="LY.toggleAll()">${showAll ? 'Show fewer' : `Show all ${list.length} topics`}</button></div>` : ''}</div>
+            </div>
+            ${CFG.homeMode ? `<div class="ly-mut">The full dashboard with streaks, history and study plans is under <a href="#" onclick="LY.mode('${esc(CFG.homeMode)}');return false" style="color:var(--ly-acc)">Home › Overview</a>.</div>` : ''}`;
+        $('ly-nextgo').onclick = () => call(ns.run);
+        if (!quiet || $('ly-today').classList.contains('ly-hidden')) show('ly-today'); fillBars(el);
+    }
+
+    /* ---------------- Test page and planner ---------------- */
+    function planHTML(pl) {
+        return pl.length ? pl.map(x => { const r = x.type === 'test' ? readiness(x) : null, n = daysTo(x.date); return `<div class="ly-row"><span class="ly-dot" style="background:${x.type === 'test' ? 'var(--ly-acc)' : 'var(--ly-warn)'}"></span><div><b>${esc(x.name)}</b><span class="ly-mut">${x.type === 'test' ? 'Test' : 'Assignment'} · ${fmtDate(x.date)} · <span style="${n <= 2 ? 'color:var(--ly-warn);font-weight:600' : ''}">${when(x.date)}</span>${r !== null ? ` · ${r}% ready` : ''}${x.notes ? ' · ' + esc(x.notes) : ''}</span></div>${x.type === 'test' && AD.practice ? `<button class="ly-btn sm" onclick="LY.prepare('${esc(x.id)}')">Prepare</button>` : ''}<button class="ly-btn sm ghost" title="Remove" aria-label="Remove ${esc(x.name)}" onclick="LY.delItem('${esc(x.id)}','${x.type}')">✕</button></div>`; }).join('') : '<div class="ly-empty">Nothing scheduled. Add your next test or assignment and it shows up here, on Today and in the Lyceum launcher.</div>';
+    }
+    function openTestPage() {
+        cur = { group: 'test', mode: '__plan', page: 'test' }; ST.last.test = '__plan'; save(); markNav('test'); tabs(groupTabs('test'), '__plan'); crumb(['Test', 'Plan']);
+        const el = $('ly-testpage'), list = topics(), w = weak(list).slice(0, 6), tm = MODES.filter(m => m.group === 'test');
+        el.innerHTML = `<div style="display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap"><div style="flex:1;min-width:260px"><h2 class="ly-h">Tests and assignments</h2><span class="ly-mut">Add your real dates. ${esc(CFG.name)} works out how ready you are and what to practice first, and the Lyceum launcher shows what is coming up.</span></div><button class="ly-btn pri" onclick="LY.addItem()">Add a test or assignment</button></div>
+            <div class="ly-card">${planHTML(plan())}</div>
+            <div class="ly-grid2">
+              <div class="ly-card"><span class="ly-eb">Weakest topics</span>${w.length ? w.map(t => `<div class="ly-row"><div><b>${esc(t.label)}</b><span class="ly-mut">${Math.round(100 * acc(t))}% correct · ${t.n} tries</span>${bar(100 * acc(t))}</div><button class="ly-btn sm" onclick="LY.practice('${esc(t.id)}')">Practice</button></div>`).join('') : '<div class="ly-empty">Topics where you get under 70% right (after 3 tries) show up here.</div>'}</div>
+              <div class="ly-card"><span class="ly-eb">Take a test</span>${tm.map(m => `<div class="ly-row"><div><b>${esc(m.label)}</b><span class="ly-mut">${esc(m.desc || '')}</span></div><button class="ly-btn sm" onclick="LY.mode('${esc(m.id)}')">Open</button></div>`).join('')}${AD.quiz && !tm.some(m => /quiz/i.test(m.id)) ? `<div class="ly-row"><div><b>Timed quiz</b><span class="ly-mut">A timed set with the solutions hidden until the end.</span></div><button class="ly-btn sm" onclick="LY.quiz()">Start</button></div>` : ''}${!tm.length && !AD.quiz ? '<div class="ly-empty">Practice problems are under Practice.</div>' : ''}</div>
+            </div>`;
+        show('ly-testpage'); fillBars(el);
+    }
+    function addItem() {
+        const tl = topics(), canTopics = !!AD.addTest && tl.length;
+        modal(`<h3>Add a test or assignment</h3><p class="ly-mut" style="margin:0 0 10px">It shows on Today, under Test, and in the Lyceum launcher.</p>
+            <div class="ly-seg" id="ly-itype"><button class="on" data-t="test">Test</button><button data-t="assignment">Assignment</button></div>
+            <div style="display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-top:12px"><label class="ly-mut">Name<input class="ly-input" id="ly-iname" style="width:100%" placeholder="Test 2"></label><label class="ly-mut">Date<input class="ly-input" id="ly-idate" type="date" style="width:100%" min="${todayStr()}"></label></div>
+            <label class="ly-mut" style="display:block;margin-top:10px">Notes (optional)<input class="ly-input" id="ly-inotes" style="width:100%" placeholder="Chapters, problem numbers, room…"></label>
+            ${canTopics ? `<details style="margin-top:10px" id="ly-itopwrap"><summary class="ly-mut" style="cursor:pointer">Topics it covers (all if none are picked)</summary><div style="max-height:180px;overflow:auto;margin-top:6px;display:grid;grid-template-columns:1fr 1fr;gap:2px 12px">${tl.map(t => `<label style="font-size:13px;display:flex;gap:6px;align-items:center"><input type="checkbox" value="${esc(t.id)}">${esc(t.label)}</label>`).join('')}</div></details>` : ''}
+            <div class="ly-acts"><button class="ly-btn" onclick="LY.close()">Cancel</button><button class="ly-btn pri" id="ly-isave">Add</button></div>`);
+        let type = 'test';
+        document.querySelectorAll('#ly-itype button').forEach(b => b.onclick = () => { type = b.dataset.t; document.querySelectorAll('#ly-itype button').forEach(x => x.classList.toggle('on', x === b)); const w = $('ly-itopwrap'); if (w) w.style.display = type === 'test' ? '' : 'none'; $('ly-iname').placeholder = type === 'test' ? 'Test 2' : 'Homework 5'; });
+        $('ly-iname').focus();
+        $('ly-isave').onclick = () => {
+            const name = $('ly-iname').value.trim() || (type === 'test' ? 'Test' : 'Assignment'), date = $('ly-idate').value, notes = $('ly-inotes').value.trim();
+            if (!date) { $('ly-idate').focus(); return; }
+            const tp = [...document.querySelectorAll('#ly-itopwrap input:checked')].map(i => i.value);
+            if (type === 'test' && AD.addTest) call(AD.addTest, { name, date, topics: tp, notes });
+            else ST.assign.push({ id: 'a' + Date.now(), name, date, notes, type, topics: tp });
+            save(); close(); toast(`${type === 'test' ? 'Test' : 'Assignment'} added`); refresh();
+        };
+    }
+    function delItem(id, type) {
+        if (type === 'test' && AD.delTest && !(ST.assign || []).some(a => a.id === id)) call(AD.delTest, id);
+        else ST.assign = ST.assign.filter(a => a.id !== id);
+        save(); refresh();
+    }
+    function prepare(id) { const x = plan().find(p => p.id === id); const w = weak().find(t => !x || !x.topics.length || x.topics.includes(t.id)); call(AD.practice, w ? w.id : (x && x.topics[0])); }
+    function refresh() { if (cur.page === 'today') openToday(true); else if (cur.page === 'test') openTestPage(); summarySoon(); updateBadge(); }
+    function updateBadge() { const b = $('ly-testbadge'); if (!b) return; const soon = plan().filter(x => daysTo(x.date) >= 0 && daysTo(x.date) <= 3).length; b.textContent = soon; b.classList.toggle('ly-hidden', !soon); }
+
+    /* ---------------- overlays ---------------- */
+    let ovEl = null;
+    function modal(html, cls = '') { close(); ovEl = document.createElement('div'); ovEl.className = 'ly-ov'; ovEl.innerHTML = `<div class="ly-box ${cls}" role="dialog" aria-modal="true">${html}</div>`; ovEl.addEventListener('mousedown', (e) => { if (e.target === ovEl) close(); }); document.body.appendChild(ovEl); return ovEl.firstElementChild; }
+    function close() { if (ovEl) { ovEl.remove(); ovEl = null; } }
+    let toastT = null;
+    function toast(t) { let e = $('ly-toast'); if (e) e.remove(); e = document.createElement('div'); e.id = 'ly-toast'; e.textContent = t; document.body.appendChild(e); clearTimeout(toastT); toastT = setTimeout(() => e.remove(), 2600); }
+
+    /* ---------------- Ctrl+K ---------------- */
+    function palItems() {
+        refreshModes();
+        const out = [{ l: 'Today', s: 'Home', run: openToday }, { l: 'Tests and assignments', s: 'Test', run: openTestPage }, { l: 'Add a test or assignment', s: 'Action', run: addItem }];
+        MODES.forEach(m => out.push({ l: m.label, s: (GROUPS.find(g => g[0] === m.group) || [, ''])[1], run: () => openMode(m.id) }));
+        topics().forEach(t => out.push({ l: `Practice: ${t.label}`, s: 'Topic', run: () => call(AD.practice, t.id) }));
+        if (AD.notes) topics().forEach(t => out.push({ l: `Notes: ${t.label}`, s: 'Topic', run: () => call(AD.notes, t.id) }));
+        out.push({ l: 'Settings', s: 'Action', run: settings }, { l: 'Switch light and dark mode', s: 'Action', run: () => setAp({ mode: isDark(appearance()) ? 'light' : 'dark' }) }, { l: 'Focus mode', s: 'Action', run: () => focusMode(true) }, { l: 'Back up progress', s: 'Action', run: backup }, { l: 'Restore progress from a backup', s: 'Action', run: restore }, { l: "What's new", s: 'Action', run: () => whatsNew(true) });
+        if (call(AD.hasCourses)) out.push({ l: 'Switch course', s: 'Action', run: () => call(AD.pickCourse) });
+        return out;
+    }
+    function palette() {
+        const items = palItems(); let idx = 0, hits = items;
+        const box = modal(`<input id="ly-palin" placeholder="Search sections, topics and actions…" autocomplete="off" aria-label="Search"><ul id="ly-pallist" role="listbox"></ul><div class="ly-palhint">↑↓ choose · Enter open · Esc close${AD.search ? ' · searching notes too' : ''}</div>`, 'ly-pal');
+        const inp = $('ly-palin'), ul = $('ly-pallist');
+        const render = () => {
+            const q = inp.value.trim().toLowerCase();
+            hits = q ? items.filter(i => i.l.toLowerCase().includes(q)).sort((a, b) => a.l.toLowerCase().indexOf(q) - b.l.toLowerCase().indexOf(q)).slice(0, 40) : items.slice(0, 14);
+            if (q && AD.search) hits = hits.concat([{ l: `Search the notes for “${inp.value.trim()}”`, s: 'Notes', run: () => call(AD.search, inp.value.trim()) }]);
+            idx = Math.min(idx, Math.max(0, hits.length - 1));
+            ul.innerHTML = hits.map((h, i) => `<li role="option" class="${i === idx ? 'on' : ''}" data-i="${i}">${esc(h.l)}<small>${esc(h.s)}</small></li>`).join('') || '<li>No matches</li>';
+            ul.querySelectorAll('li[data-i]').forEach(li => li.onclick = () => go(+li.dataset.i));
+            const on = ul.querySelector('li.on'); if (on) on.scrollIntoView({ block: 'nearest' });
+        };
+        const go = (i) => { const h = hits[i]; close(); if (h) setTimeout(() => call(h.run), 0); };
+        inp.addEventListener('input', () => { idx = 0; render(); });
+        inp.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') { idx = (idx + 1) % Math.max(1, hits.length); render(); e.preventDefault(); } else if (e.key === 'ArrowUp') { idx = (idx - 1 + hits.length) % Math.max(1, hits.length); render(); e.preventDefault(); } else if (e.key === 'Enter') { go(idx); e.preventDefault(); } });
+        render(); inp.focus(); return box;
+    }
+
+    /* ---------------- settings ---------------- */
+    let setTab = 'appearance';
+    function settings(tab) {
+        if (tab) setTab = tab;
+        const ap = appearance(), L = Object.entries(LOOKS), cacc = (ap.accents || {})[CFG.id] || '';
+        const T = [['appearance', 'Appearance'], ['data', 'Progress'], ['keys', 'Shortcuts'], ['about', 'About']];
+        const body = {
+            appearance: `<h4>Look</h4><div class="ly-looks">${L.map(([k, l]) => { const p = isDark(ap) ? l.dark : l.light; return `<button class="ly-look ${ap.look === k ? 'on' : ''}" data-look="${k}" style="font-family:${l.head || 'inherit'}"><i style="background:${p[0]};--a:${p[2]}"></i>${esc(l.name)}</button>`; }).join('')}</div>
+                <h4>Mode</h4><div class="ly-seg" id="ly-modes">${[['dark', 'Dark'], ['light', 'Light'], ['system', 'Match Windows']].map(([k, l]) => `<button data-mode="${k}" class="${ap.mode === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+                <h4>${esc(CFG.subject || CFG.name)} color</h4><div class="ly-swatches"><button class="ly-sw ${!cacc ? 'on' : ''}" data-acc="" title="Default" style="background:${CFG.accent}"></button>${SWATCHES.filter(c => c !== CFG.accent).map(c => `<button class="ly-sw ${cacc === c ? 'on' : ''}" data-acc="${c}" title="${c}" style="background:${c}"></button>`).join('')}</div>
+                <h4>Comfort</h4><label class="ly-tog">Larger text<input type="checkbox" id="ly-big" ${ap.big ? 'checked' : ''}></label><label class="ly-tog">Reduce motion (no animations)<input type="checkbox" id="ly-still" ${ap.still ? 'checked' : ''}></label>
+                <label class="ly-tog">Use these settings in every Lyceum program<input type="checkbox" id="ly-sync" ${!ST.own ? 'checked' : ''}></label>
+                ${AD.oldSettings ? `<div class="ly-acts" style="justify-content:flex-start"><button class="ly-btn sm" onclick="LY.close();LY.oldSettings()">More ${esc(CFG.name)} settings</button></div>` : ''}`,
+            data: `<h4>Back up and restore</h4><p class="ly-mut">A backup is one file with all of your ${esc(CFG.name)} progress: answers, flashcards, tests and settings. Restore it on another computer, or after reinstalling.</p>
+                <div class="ly-acts" style="justify-content:flex-start"><button class="ly-btn pri" onclick="LY.backup()">Back up progress…</button><button class="ly-btn" onclick="LY.restore()">Restore from a backup…</button></div>
+                ${ST.lastBackup ? `<p class="ly-mut">Last backup: ${new Date(ST.lastBackup).toLocaleString()}</p>` : ''}
+                <h4>Welcome tour</h4><div class="ly-acts" style="justify-content:flex-start"><button class="ly-btn sm" onclick="LY.close();LY.welcome()">Show the welcome again</button></div>`,
+            keys: `<h4>Keyboard shortcuts</h4>${[['Ctrl K', 'Search sections, topics and actions'], ['Alt 1 to 5', 'Home, Learn, Practice, Test, Tools'], ['Ctrl Shift F', 'Focus mode on or off'], ['Ctrl ,', 'Settings'], ['Esc', 'Close a window or leave focus mode']].map(([k, d]) => `<div class="ly-row"><div><b>${d}</b></div><span class="ly-kbd">${k}</span></div>`).join('')}${CFG.moreKeys ? `<p class="ly-mut">${esc(CFG.moreKeys)}</p>` : ''}`,
+            about: `<p><b>${esc(CFG.name)} v${esc(CFG.version)}</b> · ${esc(CFG.subject || '')}</p><p class="ly-mut">Part of Lyceum, the STEM study suite. Updates come through the Lyceum launcher.</p>${(CFG.history || []).slice(0, 3).map(h => `<h4>v${esc(h.v)} <span class="ly-mut" style="font-weight:400">${esc(h.date || '')}</span></h4><ul>${(h.items || []).map(i => `<li>${esc(i)}</li>`).join('')}</ul>`).join('')}`
+        };
+        const box = modal(`<div style="display:flex;align-items:center;gap:10px"><h3 style="flex:1">Settings</h3><button class="ly-btn sm ghost" onclick="LY.close()" aria-label="Close">✕</button></div>
+            <div class="ly-seg" style="margin:8px 0 4px">${T.map(([k, l]) => `<button data-tab="${k}" class="${setTab === k ? 'on' : ''}">${l}</button>`).join('')}</div><div id="ly-setbody">${body[setTab]}</div>`);
+        box.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => settings(b.dataset.tab));
+        box.querySelectorAll('[data-look]').forEach(b => b.onclick = () => { setAp({ look: b.dataset.look }); settings(); });
+        box.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { setAp({ mode: b.dataset.mode }); settings(); });
+        box.querySelectorAll('[data-acc]').forEach(b => b.onclick = () => { const a = Object.assign({}, appearance().accents); if (b.dataset.acc) a[CFG.id] = b.dataset.acc; else delete a[CFG.id]; setAp({ accents: a }); settings(); });
+        const bind = (id, k) => { const e = $(id); if (e) e.onchange = () => setAp({ [k]: e.checked }); };
+        bind('ly-big', 'big'); bind('ly-still', 'still');
+        const sy = $('ly-sync'); if (sy) sy.onchange = () => { const ap2 = appearance(); ST.own = !sy.checked; ST.ap = ap2; save(); if (sy.checked) writeShared(ap2); applyTheme(); };
+    }
+
+    /* ---------------- backup and restore ---------------- */
+    async function collect() {
+        const o = { lyceumBackup: 1, app: CFG.id, name: CFG.name, version: CFG.version, at: new Date().toISOString(), storage: {}, local: {} };
+        if (NL()) { try { const keys = await Neutralino.storage.getKeys(); for (const k of keys) { try { o.storage[k] = await Neutralino.storage.getData(k); } catch (e) { } } } catch (e) { } }
+        try { Object.keys(localStorage).forEach(k => o.local[k] = localStorage.getItem(k)); } catch (e) { }
+        return o;
+    }
+    async function backup() {
+        const o = await collect(), json = JSON.stringify(o), fname = `${CFG.name}-backup-${todayStr()}.json`;
+        try {
+            if (NL() && Neutralino.os.showSaveDialog) {
+                const p = await Neutralino.os.showSaveDialog(`Save your ${CFG.name} backup`, { defaultPath: fname, filters: [{ name: 'Lyceum backup', extensions: ['json'] }] });
+                if (!p) return; await Neutralino.filesystem.writeFile(/\.json$/i.test(p) ? p : p + '.json', json);
+            } else { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([json], { type: 'application/json' })); a.download = fname; document.body.appendChild(a); a.click(); a.remove(); }
+            ST.lastBackup = Date.now(); save(); toast('Backup saved');
+        } catch (e) { toast('Could not save the backup: ' + (e.message || e)); }
+    }
+    async function restore() {
+        let txt = null;
+        try {
+            if (NL() && Neutralino.os.showOpenDialog) { const p = await Neutralino.os.showOpenDialog(`Choose a ${CFG.name} backup`, { filters: [{ name: 'Lyceum backup', extensions: ['json'] }] }); if (!p || !p.length) return; txt = await Neutralino.filesystem.readFile(p[0]); }
+            else txt = await new Promise((res) => { const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json'; i.onchange = () => { const f = i.files[0]; if (!f) return res(null); f.text().then(res); }; i.click(); });
+        } catch (e) { toast('Could not open the file'); return; }
+        if (!txt) return;
+        let o = null; try { o = JSON.parse(txt); } catch (e) { }
+        if (!o || !o.lyceumBackup) { modal(`<h3>That is not a Lyceum backup</h3><p class="ly-mut">Choose a file made with Back up progress.</p><div class="ly-acts"><button class="ly-btn" onclick="LY.close()">OK</button></div>`); return; }
+        if (o.app !== CFG.id) { modal(`<h3>This backup is from ${esc(o.name || o.app)}</h3><p class="ly-mut">Open ${esc(o.name || 'that program')} to restore it.</p><div class="ly-acts"><button class="ly-btn" onclick="LY.close()">OK</button></div>`); return; }
+        modal(`<h3>Restore this backup?</h3><p class="ly-mut">From ${new Date(o.at).toLocaleString()} (v${esc(o.version)}). It replaces the progress on this computer, then ${esc(CFG.name)} restarts.</p><div class="ly-acts"><button class="ly-btn" onclick="LY.close()">Cancel</button><button class="ly-btn pri" id="ly-rgo">Restore</button></div>`);
+        $('ly-rgo').onclick = async () => {
+            if (NL()) for (const [k, v] of Object.entries(o.storage || {})) { try { await Neutralino.storage.setData(k, v); } catch (e) { } }
+            try { Object.entries(o.local || {}).forEach(([k, v]) => localStorage.setItem(k, v)); } catch (e) { }
+            if (CFG.mirror) await mirror(false);
+            location.reload();
+        };
+    }
+
+    /* ---------------- welcome and what's new ---------------- */
+    function welcome() {
+        let step = 0;
+        const steps = () => [
+            `<h3>Welcome to ${esc(CFG.name)}</h3><p class="ly-mut">${esc(CFG.tagline || '')}</p><p style="font-size:14px;line-height:1.6">Everything is in five places on the left:</p><ul><li><b>Home</b>: your next step, flashcards due, upcoming tests and how each topic is going.</li><li><b>Learn</b>: notes, worked examples and formulas.</li><li><b>Practice</b>: problems, quizzes, flashcards and games.</li><li><b>Test</b>: your tests and assignments, readiness and practice tests.</li><li><b>Tools</b>: solvers, labs and references.</li></ul><p class="ly-mut">Press Ctrl K anywhere to search.</p>`,
+            `<h3>Pick a look</h3><p class="ly-mut">You can change this any time in Settings. It applies to every Lyceum program.</p><div class="ly-looks">${Object.entries(LOOKS).map(([k, l]) => { const p = isDark(appearance()) ? l.dark : l.light; return `<button class="ly-look ${appearance().look === k ? 'on' : ''}" data-look="${k}" style="font-family:${l.head || 'inherit'}"><i style="background:${p[0]};--a:${p[2]}"></i>${esc(l.name)}</button>`; }).join('')}</div><h4>Mode</h4><div class="ly-seg">${[['dark', 'Dark'], ['light', 'Light'], ['system', 'Match Windows']].map(([k, l]) => `<button data-mode="${k}" class="${appearance().mode === k ? 'on' : ''}">${l}</button>`).join('')}</div>`,
+            `<h3>Your tests and assignments</h3><p class="ly-mut">Add the dates you know. ${esc(CFG.name)} shows a countdown and how ready you are, and the Lyceum launcher lists them across all of your subjects.</p><div class="ly-acts" style="justify-content:flex-start"><button class="ly-btn" onclick="LY.close();LY.addItem()">Add one now</button></div>${AD.pickCourse ? `<h4>Course</h4><p class="ly-mut">You are on ${esc(call(AD.course) || '')}. Switch any time from the box under the ${esc(CFG.name)} name.</p>` : ''}`
+        ];
+        const draw = () => {
+            const s = steps(), box = modal(`<div class="ly-steps">${s.map((x, i) => `<i class="${i <= step ? 'on' : ''}"></i>`).join('')}</div>${s[step]}<div class="ly-acts"><button class="ly-btn ghost" id="ly-wskip">${step < s.length - 1 ? 'Skip' : 'Close'}</button>${step ? '<button class="ly-btn" id="ly-wback">Back</button>' : ''}<button class="ly-btn pri" id="ly-wnext">${step < s.length - 1 ? 'Next' : 'Start studying'}</button></div>`);
+            box.querySelectorAll('[data-look]').forEach(b => b.onclick = () => { setAp({ look: b.dataset.look }); draw(); });
+            box.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { setAp({ mode: b.dataset.mode }); draw(); });
+            $('ly-wskip').onclick = () => { close(); };
+            if ($('ly-wback')) $('ly-wback').onclick = () => { step--; draw(); };
+            $('ly-wnext').onclick = () => { if (step < s.length - 1) { step++; draw(); } else close(); };
+        };
+        ST.welcomed = true; ST.seen = CFG.version; save(); draw();
+    }
+    function whatsNew(force) {
+        const h = (CFG.history || [])[0]; if (!h) return;
+        if (!force && ST.seen === CFG.version) return;
+        ST.seen = CFG.version; save();
+        modal(`<span class="ly-eb acc">What’s new</span><h3>${esc(CFG.name)} v${esc(h.v)}</h3><ul>${(h.items || []).map(i => `<li>${esc(i)}</li>`).join('')}</ul><div class="ly-acts"><button class="ly-btn" onclick="LY.close();LY.settings('about')">Earlier versions</button><button class="ly-btn pri" onclick="LY.close()">Got it</button></div>`);
+    }
+
+    /* ---------------- focus mode ---------------- */
+    function focusMode(on) { document.body.classList.toggle('ly-focus', on); if (on) toast('Focus mode: press Esc to leave'); }
+
+    /* ---------------- summary for the launcher ---------------- */
+    let sumT = null, lastSum = '';
+    function summarySoon() { clearTimeout(sumT); sumT = setTimeout(writeSummary, 1500); }
+    function summary() {
+        const list = topics(), w = weak(list), ns = nextStep(), last = call(AD.last), started = list.filter(t => t.n);
+        return {
+            id: CFG.id, name: CFG.name, subject: CFG.subject, version: CFG.version, course: call(AD.course) || CFG.course || '', updatedAt: new Date().toISOString(),
+            continue: last ? { title: last.title, detail: last.detail || '' } : null, next: { title: ns.title, detail: ns.detail || '' }, due: call(AD.due) || 0,
+            weak: w.slice(0, 3).map(t => ({ label: t.label, pct: Math.round(100 * acc(t)) })),
+            upcoming: plan().filter(x => daysTo(x.date) >= 0).slice(0, 6).map(x => ({ name: x.name, type: x.type, date: x.date, ready: x.type === 'test' ? readiness(x, list) : null, notes: x.notes || '' })),
+            topics: { total: list.length, started: started.length, avg: started.length ? Math.round(100 * started.reduce((s, t) => s + t.ok / t.n, 0) / started.length) : null }
+        };
+    }
+    async function writeSummary() {
+        let s; try { s = summary(); } catch (e) { return; }
+        const j = JSON.stringify(s), cmp = j.replace(/"updatedAt":"[^"]*"/, ''); if (cmp === lastSum) return; lastSum = cmp;
+        if (!NL()) { try { localStorage.setItem('ly_summary_' + CFG.id, j); } catch (e) { } return; }
+        try { const d = await lyDir(); if (d) await Neutralino.filesystem.writeFile(`${d}\\summary\\${CFG.id}.json`, j); } catch (e) { }
+    }
+
+    /* ---------------- keys ---------------- */
+    function keys(e) {
+        const k = e.key.toLowerCase(), typing = /^(input|textarea|select)$/i.test((e.target || {}).tagName || '') || (e.target && e.target.isContentEditable);
+        if ((e.ctrlKey || e.metaKey) && k === 'k') { e.preventDefault(); e.stopImmediatePropagation(); palette(); return; }
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && k === 'f') { e.preventDefault(); e.stopImmediatePropagation(); focusMode(!document.body.classList.contains('ly-focus')); return; }
+        if ((e.ctrlKey || e.metaKey) && k === ',') { e.preventDefault(); settings(); return; }
+        if (e.altKey && /^[1-5]$/.test(e.key)) { const g = GROUPS[+e.key - 1]; if (g && document.querySelector(`.ly-nav[data-g="${g[0]}"]`)) { e.preventDefault(); openGroup(g[0]); } return; }
+        if (k === 'escape') { if (ovEl) { close(); e.stopImmediatePropagation(); } else if (document.body.classList.contains('ly-focus') && !typing) focusMode(false); }
+    }
+
+    /* ---------------- boot ---------------- */
+    async function boot() {
+        if (window.NL_PORT && window.Neutralino) { try { Neutralino.init(); } catch (e) { } }
+        if (CFG.mirror && await mirror(true)) { location.reload(); return; }
+        await load(); applyTheme();
+        for (let i = 0; i < 100 && AD.ready && !call(AD.ready); i++) await sleep(50);
+        call(AD.init); setTimeout(() => call(AD.init), 700);
+        if (call(AD.startScreen)) call(AD.autoPick);
+        build();
+        call(AD.watch, sync);
+        window.addEventListener('keydown', keys, true);
+        const start = ST.lastMode && MODES.some(m => m.id === ST.lastMode) && CFG.reopenLast ? ST.lastMode : null;
+        if (start) openMode(start); else openToday();
+        updateBadge();
+        for (let i = 0; call(AD.startScreen); i++) await sleep(300);
+        if (!ST.welcomed) welcome(); else whatsNew(false);
+        writeSummary(); setInterval(writeSummary, 60000);
+        if (CFG.mirror) setInterval(() => mirror(false), 20000);
+        document.addEventListener('visibilitychange', () => { if (document.hidden) { writeSummary(); if (CFG.mirror) mirror(false); } });
+        window.addEventListener('beforeunload', () => { if (CFG.mirror) mirror(false); });
+        if (AD.onRecord) call(AD.onRecord, summarySoon);
+        // the launcher can change the shared look while this program is open
+        window.addEventListener('focus', async () => { if (ST.own) return; const n = await readShared(); if (JSON.stringify(n) !== JSON.stringify(shared)) { shared = n; applyTheme(); } });
+    }
+    window.LY = {
+        palette, settings, close, addItem, delItem, prepare, welcome, backup, restore, toast, refresh,
+        practice: (id) => call(AD.practice, id), review: () => call(AD.reviewDue), quiz: () => call(AD.quiz), mode: openMode, testPage: openTestPage, today: openToday,
+        toggleAll: () => { showAll = !showAll; openToday(true); }, oldSettings: () => call(AD.oldSettings), focus: focusMode, summary, applyTheme, _st: () => ST
+    };
+    const go = () => setTimeout(() => boot().catch(e => console.error('[lyceum] boot failed', e)), CFG.bootDelay || 120);
+    if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+})();
