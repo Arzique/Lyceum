@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "commit": "5cd51f26052ab58eddfbefe6c3113ab4f69b9221",
+  "commit": "7a50765d232ff524b7e34e76cc5a3597e0f07fa2",
   "title": "Lyceum: STEM Study Suite",
   "repo": "Arzique/Sams-Math-and-Engineering-Programs",
   "updated": "2026-12-08",
@@ -186,7 +186,7 @@
       "windows": {
         "file": "Euler.exe",
         "tag": "calcmaster-v1.0.3",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/5cd51f26052ab58eddfbefe6c3113ab4f69b9221/downloads/calcmaster/Euler.exe",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/7a50765d232ff524b7e34e76cc5a3597e0f07fa2/downloads/calcmaster/Euler.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/calcmaster/Euler.exe",
         "sha256": "1f0fbd01d11cb335f98d0ab580f910bbc46952c08826a94e433030616d377cdf",
         "size": 7207936
@@ -358,7 +358,7 @@
       "windows": {
         "file": "Newton.exe",
         "tag": "physicsmaster-v1.0.3",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/5cd51f26052ab58eddfbefe6c3113ab4f69b9221/downloads/physicsmaster/Newton.exe",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/7a50765d232ff524b7e34e76cc5a3597e0f07fa2/downloads/physicsmaster/Newton.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/physicsmaster/Newton.exe",
         "sha256": "1ccbfe683f68593abeaa58785c0136ea7d9b2fdb564f4bfdb5c9c986ead9d8a4",
         "size": 4709888
@@ -369,12 +369,22 @@
       "id": "staticsmaster",
       "name": "Varignon",
       "subject": "Engineering Mechanics",
-      "version": "6.3",
+      "version": "6.4",
       "color": "#38bdf8",
       "icon": "assets/icons/staticsmaster.png",
       "tagline": "Engineering Mechanics: Statics now, Dynamics coming soon.",
       "description": "Choose your course on the start screen: Statics now, Dynamics coming soon. A 272-page searchable library, a book companion for every Meriam & Kraige article, exam prep by standard built from five real exams with mock exams, 169 practice types with hints and a challenge level, plus a truss solver, drag-and-drop FBDs, games and Study together.",
       "history": [
+        {
+          "v": "1.0.4",
+          "date": "12/8/2026",
+          "items": [
+            "Practice: Useful equations now lists the actual equations used to solve each of the 168 problem types, with a short note only where it helps",
+            "Practice: a new Outcome picker next to Module practices every problem type for one course outcome (s01 to s14)",
+            "Adding a test: tick the outcomes it covers and their topics are filled in for you",
+            "Module formula sheets: the rules of thumb (supports, two-force members, holes, wedges, belts and more) are now written as equations"
+          ]
+        },
         {
           "v": "1.0.3",
           "date": "12/8/2026",
@@ -484,15 +494,15 @@
           "ready": false
         }
       ],
-      "label": "1.6.3",
-      "release": "1.0.3",
+      "label": "1.6.4",
+      "release": "1.0.4",
       "windows": {
         "file": "Varignon.exe",
-        "tag": "staticsmaster-v1.0.3",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/5cd51f26052ab58eddfbefe6c3113ab4f69b9221/downloads/staticsmaster/Varignon.exe",
+        "tag": "staticsmaster-v1.0.4",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/7a50765d232ff524b7e34e76cc5a3597e0f07fa2/downloads/staticsmaster/Varignon.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/staticsmaster/Varignon.exe",
-        "sha256": "2642131f1fc12abda19c27bc0480da10694ffe6afee057924d77c9a71d746a8c",
-        "size": 4991488
+        "sha256": "954b741d65975997e49580ad7b8a472352c8b2e235dd118a8fa1f31aadd7ece9",
+        "size": 5025792
       },
       "other": []
     },
@@ -614,7 +624,7 @@
       "windows": {
         "file": "Kekule.exe",
         "tag": "chemmaster-v1.0.3",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/5cd51f26052ab58eddfbefe6c3113ab4f69b9221/downloads/chemmaster/Kekule.exe",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/7a50765d232ff524b7e34e76cc5a3597e0f07fa2/downloads/chemmaster/Kekule.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/chemmaster/Kekule.exe",
         "sha256": "8b0fc17f284704c6b3aa65271e13b549d5b166f9b595dcf0623151d06036c91d",
         "size": 10190336
@@ -668,7 +678,7 @@
     ],
     "file": "Lyceum.exe",
     "tag": "launcher-v1.0.1",
-    "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/5cd51f26052ab58eddfbefe6c3113ab4f69b9221/downloads/launcher/Lyceum.exe",
+    "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/7a50765d232ff524b7e34e76cc5a3597e0f07fa2/downloads/launcher/Lyceum.exe",
     "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/launcher/Lyceum.exe",
     "sha256": "a3f1591fddde9268dd658c488b2e68a7330e05dd1ff05067197cdfe3c778f2a3",
     "size": 3350016

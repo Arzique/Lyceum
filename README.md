@@ -20,7 +20,7 @@ The launcher lists every program here and lets you choose which ones to install,
 |---|---|---|---|---|---|
 | <img src="assets/icons/calcmaster.png" width="40"> | **Euler** | v1.0.3 | 12/8/2026 | Mathematics from Pre-Calculus through Calculus III, following Stewart. Differential Equations, College Algebra, Introductory Statistics and Fundamental Concepts of Math coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/calcmaster/Euler.exe) 6.9 MB |
 | <img src="assets/icons/physicsmaster.png" width="40"> | **Newton** | v1.0.3 | 12/8/2026 | Physics 1 with lessons, exam prep by standard and a companion to Shankar. Physics 2 coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/physicsmaster/Newton.exe) 4.5 MB |
-| <img src="assets/icons/staticsmaster.png" width="40"> | **Varignon** | v1.0.3 | 12/8/2026 | Engineering Mechanics: Statics now, Dynamics coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/staticsmaster/Varignon.exe) 4.8 MB |
+| <img src="assets/icons/staticsmaster.png" width="40"> | **Varignon** | v1.0.4 | 12/8/2026 | Engineering Mechanics: Statics now, Dynamics coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/staticsmaster/Varignon.exe) 4.8 MB |
 | <img src="assets/icons/chemmaster.png" width="40"> | **Kekulé** | v1.0.3 | 12/8/2026 | Organic Chemistry I: drawn-structure practice, a timed practice exam, games and drills, notes and flashcards. General Chemistry and Organic Chemistry II coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/chemmaster/Kekule.exe) 9.7 MB |
 
 Every version is also kept on the [Releases page](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/releases) and in the history of the [`downloads`](downloads) folder.
@@ -39,8 +39,11 @@ Your progress is saved separately from the program file, so updating, moving or 
 ### Newton v1.0.3 (12/8/2026)
 - Settings > Appearance > Layout: switch to the Classic layout (the original screens and colors, without the sidebar) and back with the New layout button
 
-### Varignon v1.0.3 (12/8/2026)
-- Settings > Appearance > Layout: switch to the Classic layout (the original screens and colors, without the sidebar) and back with the New layout button
+### Varignon v1.0.4 (12/8/2026)
+- Practice: Useful equations now lists the actual equations used to solve each of the 168 problem types, with a short note only where it helps
+- Practice: a new Outcome picker next to Module practices every problem type for one course outcome (s01 to s14)
+- Adding a test: tick the outcomes it covers and their topics are filled in for you
+- Module formula sheets: the rules of thumb (supports, two-force members, holes, wedges, belts and more) are now written as equations
 
 ### Kekulé v1.0.3 (12/8/2026)
 - Settings > Appearance > Layout: switch to the Classic layout (the original screens and colors, without the sidebar) and back with the New layout button
