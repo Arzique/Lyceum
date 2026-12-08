@@ -361,6 +361,8 @@
           "date": "12/8/2026",
           "items": [
             "Practice: Useful equations now lists the actual equations used to solve each of the 168 problem types, with a short note only where it helps",
+            "Practice: a new Outcome picker next to Module practices every problem type for one course outcome (s01 to s14)",
+            "Adding a test: tick the outcomes it covers and their topics are filled in for you",
             "Module formula sheets: the rules of thumb (supports, two-force members, holes, wedges, belts and more) are now written as equations"
           ]
         },

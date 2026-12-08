@@ -296,21 +296,27 @@
         show('ly-testpage'); fillBars(el);
     }
     function addItem() {
-        const tl = topics(), canTopics = !!AD.addTest && tl.length;
+        const tl = topics(), canTopics = !!AD.addTest && tl.length, outs = (canTopics && call(AD.outcomes)) || [];
         modal(`<h3>Add a test or assignment</h3><p class="ly-mut" style="margin:0 0 10px">It shows on Today, under Test, and in the Lyceum launcher.</p>
             <div class="ly-seg" id="ly-itype"><button class="on" data-t="test">Test</button><button data-t="assignment">Assignment</button></div>
             <div style="display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-top:12px"><label class="ly-mut">Name<input class="ly-input" id="ly-iname" style="width:100%" placeholder="Test 2"></label><label class="ly-mut">Date<input class="ly-input" id="ly-idate" type="date" style="width:100%" min="${todayStr()}"></label></div>
             <label class="ly-mut" style="display:block;margin-top:10px">Notes (optional)<input class="ly-input" id="ly-inotes" style="width:100%" placeholder="Chapters, problem numbers, room…"></label>
-            ${canTopics ? `<details style="margin-top:10px" id="ly-itopwrap"><summary class="ly-mut" style="cursor:pointer">Topics it covers (all if none are picked)</summary><div style="max-height:180px;overflow:auto;margin-top:6px;display:grid;grid-template-columns:1fr 1fr;gap:2px 12px">${tl.map(t => `<label style="font-size:13px;display:flex;gap:6px;align-items:center"><input type="checkbox" value="${esc(t.id)}">${esc(t.label)}</label>`).join('')}</div></details>` : ''}
+            ${canTopics ? `<div id="ly-itopwrap">${outs.length ? `<details open style="margin-top:10px"><summary class="ly-mut" style="cursor:pointer">Outcomes it covers</summary><div id="ly-iouts" style="max-height:180px;overflow:auto;margin-top:6px;display:grid;grid-template-columns:1fr 1fr;gap:2px 12px">${outs.map(o => `<label style="font-size:13px;display:flex;gap:6px;align-items:center" title="${esc(o.title || '')}"><input type="checkbox" value="${esc(o.id)}">${esc(o.label)}</label>`).join('')}</div></details>` : ''}<details style="margin-top:10px"><summary class="ly-mut" style="cursor:pointer">${outs.length ? 'Topics it covers (picking an outcome ticks its topics; all if none are picked)' : 'Topics it covers (all if none are picked)'}</summary><div id="ly-itops" style="max-height:180px;overflow:auto;margin-top:6px;display:grid;grid-template-columns:1fr 1fr;gap:2px 12px">${tl.map(t => `<label style="font-size:13px;display:flex;gap:6px;align-items:center"><input type="checkbox" value="${esc(t.id)}">${esc(t.label)}</label>`).join('')}</div></details></div>` : ''}
             <div class="ly-acts"><button class="ly-btn" onclick="LY.close()">Cancel</button><button class="ly-btn pri" id="ly-isave">Add</button></div>`);
         let type = 'test';
         document.querySelectorAll('#ly-itype button').forEach(b => b.onclick = () => { type = b.dataset.t; document.querySelectorAll('#ly-itype button').forEach(x => x.classList.toggle('on', x === b)); const w = $('ly-itopwrap'); if (w) w.style.display = type === 'test' ? '' : 'none'; $('ly-iname').placeholder = type === 'test' ? 'Test 2' : 'Homework 5'; });
         $('ly-iname').focus();
+        const outTopics = (ids) => new Set(outs.filter(o => ids.includes(o.id)).flatMap(o => o.topics || []));
+        document.querySelectorAll('#ly-iouts input').forEach(cb => cb.onchange = () => {
+            const o = outs.find(x => x.id === cb.value); if (!o) return;
+            const keep = outTopics([...document.querySelectorAll('#ly-iouts input:checked')].map(i => i.value));
+            document.querySelectorAll('#ly-itops input').forEach(i => { if ((o.topics || []).includes(i.value) && (cb.checked || !keep.has(i.value))) i.checked = cb.checked; });
+        });
         $('ly-isave').onclick = () => {
             const name = $('ly-iname').value.trim() || (type === 'test' ? 'Test' : 'Assignment'), date = $('ly-idate').value, notes = $('ly-inotes').value.trim();
             if (!date) { $('ly-idate').focus(); return; }
-            const tp = [...document.querySelectorAll('#ly-itopwrap input:checked')].map(i => i.value);
-            if (type === 'test' && AD.addTest) call(AD.addTest, { name, date, topics: tp, notes });
+            const tp = [...document.querySelectorAll('#ly-itops input:checked')].map(i => i.value), oc = [...document.querySelectorAll('#ly-iouts input:checked')].map(i => i.value);
+            if (type === 'test' && AD.addTest) call(AD.addTest, { name, date, topics: tp, outcomes: oc, notes });
             else ST.assign.push({ id: 'a' + Date.now(), name, date, notes, type, topics: tp });
             save(); close(); toast(`${type === 'test' ? 'Test' : 'Assignment'} added`); refresh();
         };

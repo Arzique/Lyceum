@@ -1068,6 +1068,8 @@ html.hb2-large .hb2-sl { font-size: 13.5px; } html.hb2-xl .hb2-sl { font-size: 1
                         <div class="flex flex-wrap items-center gap-2">
                             <label for="prac-topic-select" class="text-xs font-mono uppercase text-slate-400">Module</label>
                             <select id="prac-topic-select" onchange="generatePracticeProblem()" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white font-semibold focus:outline-none focus:border-sky-500 max-w-full"></select>
+                            <label for="prac-out-select" class="text-xs font-mono uppercase text-slate-400">Outcome</label>
+                            <select id="prac-out-select" onchange="pracPickOutcome(this.value)" title="Practice every problem type for one course outcome" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white font-semibold focus:outline-none focus:border-sky-500 max-w-full"><option value="">Any outcome</option></select>
                             <div class="flex items-center rounded-lg bg-slate-950 p-0.5 border border-slate-800">
                                 <button onclick="setPracticeDim('ALL')" id="prac-dim-ALL" class="px-2.5 py-1 rounded-md text-xs font-mono">All</button>
                                 <button onclick="setPracticeDim('2D')" id="prac-dim-2D" class="px-2.5 py-1 rounded-md text-xs font-mono">2D</button>
@@ -5992,6 +5994,27 @@ BOOK.C.push(
 
 
 const BK_OUTCOMES = ['Units', 'Vectors', 'Moments', 'Resultant', 'FBD', 'Equilibrium', 'Centroid', 'Method of Joints', 'Method of Sections', 'Truss', 'Members', 'Distributed', 'Effects', 'Friction'];
+/* Course outcomes (the exam standards s01 to s14) and the practice modules each one draws on */
+const PRAC_OUTCOMES = [
+    ['s01', 'Units', 'Units and conversions', ['intro']],
+    ['s02', 'Vectors', 'Forces and positions as vectors', ['force2d', 'force3d']],
+    ['s03', 'Moments', 'Moment of a force (2D and 3D)', ['moment2d', 'couple', 'moment3d']],
+    ['s04', 'Resultant', 'Resultants and force-couple systems', ['result2d', 'result3d', 'couple']],
+    ['s05', 'FBD', 'Free-body diagrams and counting unknowns', ['fbd']],
+    ['s06', 'Equilibrium', 'Equilibrium of rigid bodies (2D and 3D)', ['eq2d', 'eq3d']],
+    ['s07', 'Centroid', 'Centroids by integration', ['centroids']],
+    ['s08', 'Composite', 'Centroids of composite areas', ['composite']],
+    ['s09', 'Joints', 'Truss forces by the method of joints', ['joints', 'trusses', 'space']],
+    ['s10', 'Sections', 'Truss forces by the method of sections', ['sections']],
+    ['s11', 'Machine', 'Frames and machines', ['frames']],
+    ['s12', 'Distributed', 'Distributed loads and their resultants', ['beams', 'cables', 'fluids']],
+    ['s13', 'Effects', 'Internal shear and bending moment', ['internal']],
+    ['s14', 'Friction', 'Dry friction, tipping and belts', ['friction', 'wedges', 'screws', 'bearings', 'belts']]
+].map(([id, short, title, topics]) => ({ id, short, title, topics }));
+const BK_OUT_STD = { Units: 's01', Vectors: 's02', Moments: 's03', Resultant: 's04', FBD: 's05', Equilibrium: 's06', Centroid: 's07', 'Method of Joints': 's09', 'Method of Sections': 's10', Truss: 's09', Members: 's11', Distributed: 's12', Effects: 's13', Friction: 's14' };
+const pracOutcome = (id) => PRAC_OUTCOMES.find(o => o.id === id);
+function pracPickOutcome(id) { const sel = $('prac-topic-select'); sel.value = id ? 'OUT:' + id : 'ALL'; generatePracticeProblem(); }
+function pracSyncOutcome() { const o = $('prac-out-select'), v = ($('prac-topic-select') || {}).value || ''; if (o) o.value = v.startsWith('OUT:') && pracOutcome(v.slice(4)) ? v.slice(4) : ''; }
 const BK_CH = [['1', 'Ch 1 · Introduction'], ['2', 'Ch 2 · Force Systems'], ['3', 'Ch 3 · Equilibrium'], ['4', 'Ch 4 · Structures'], ['5', 'Ch 5 · Distributed Forces'], ['A', 'Appendix A'], ['6', 'Ch 6 · Friction'], ['P', 'Project']];
 const bkChOf = (t) => t.id === 'project' ? 'P' : (/App/.test(t.ch) ? 'A' : (t.ch.match(/\d/) || ['P'])[0]);
 const bkOutTopics = (o) => STATICS_TOPICS.filter(t => (t.outcomes || []).includes(o) && t.kind !== 'chapter').map(t => t.id);
@@ -5999,7 +6022,7 @@ const BK_TEST = { hi: ['Resultant', 'Equilibrium', 'Centroid', 'Method of Joints
 const bkTestHi = () => [...new Set(BK_TEST.hi.flatMap(bkOutTopics))];
 function bkScopeTopics(v) {
     if (v === 'TEST') { const hi = bkTestHi(); return hi.concat([...new Set(BK_TEST.lo.flatMap(bkOutTopics))].filter(t => !hi.includes(t))); }
-    if (v.startsWith('OUT:')) return bkOutTopics(v.slice(4));
+    if (v.startsWith('OUT:')) { const o = pracOutcome(v.slice(4)); return o ? o.topics.slice() : bkOutTopics(v.slice(4)); }
     if (v.startsWith('CH:')) return STATICS_TOPICS.filter(t => bkChOf(t) === v.slice(3) && t.kind !== 'chapter').map(t => t.id);
     const t = STATICS_TOPICS.find(x => x.id === v);
     if (t && t.kind === 'chapter') return bkScopeTopics('CH:' + bkChOf(t));
@@ -6021,7 +6044,7 @@ function bkSetItems(v) {
 const BK = { mode: 'rand', idx: -1, scope: null, jump: false };
 const _bkOrigGen = generatePracticeProblem;
 generatePracticeProblem = function () {
-    const sel = $('prac-topic-select'), v = sel.value, saved = GENS.slice();
+    const sel = $('prac-topic-select'), v = sel.value, saved = GENS.slice(); pracSyncOutcome();
     let pool = saved.filter(bkPred(v)); if (!pool.length) pool = saved;
     if (v === 'TEST') { const hi = new Set(bkTestHi()); pool = pool.flatMap(g => g.topics.some(t => hi.has(t)) ? [g, g, g] : [g]); }
     let seed = null, label = '';
@@ -6053,9 +6076,10 @@ initCurriculum = function () {
     const og = (label, list) => `<optgroup label="${label}">${list}</optgroup>`;
     const sel = $('prac-topic-select');
     sel.innerHTML = `<option value="ALL">All modules (mixed)</option><option value="MIX">My mix (choose modules)…</option><option value="TEST">Test prep: Resultant, Equilibrium, Centroid, Joints, Sections (3×) + Truss, Members, Distributed, Effects, Friction</option>` +
-        og('By course outcome', BK_OUTCOMES.map(o => `<option value="OUT:${o}">Outcome · ${o}</option>`).join('')) +
+        og('By course outcome', PRAC_OUTCOMES.map(o => `<option value="OUT:${o.id}">Outcome ${o.id} · ${o.title}</option>`).join('')) +
         og('By chapter', BK_CH.filter(([k]) => k !== 'P').map(([k, n]) => `<option value="CH:${k}">${n} (all)</option>`).join('')) +
         BK_CH.map(([k, n]) => og(n, STATICS_TOPICS.filter(t => bkChOf(t) === k && t.kind !== 'chapter').map(t => `<option value="${t.id}">${t.short}</option>`).join(''))).join('');
+    { const os = $('prac-out-select'); if (os) os.innerHTML = '<option value="">Any outcome</option>' + PRAC_OUTCOMES.map(o => `<option value="${o.id}">${o.id} · ${o.title}</option>`).join(''); }
     if (!$('bk-mode')) { const dim = $('prac-dim-ALL').parentElement; dim.insertAdjacentHTML('afterend', `<select id="bk-mode" onchange="bkSetMode(this.value)" title="Random numbers, or the fixed book-style problem set for the selected scope" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white"><option value="rand">Random numbers</option><option value="set">Book-style set (fixed)</option></select><span id="bk-setbar" class="flex items-center gap-1.5"></span>`); }
     $('fc-topic-filter').innerHTML = `<option value="ALL">All modules (${FLASHCARDS_DATA.length} cards)</option>` + STATICS_TOPICS.map(t => `<option value="${t.id}">${t.short} (${FLASHCARDS_DATA.filter(c => c.topic === t.id).length})</option>`).join('');
     selectCurriculumTopic('intro');
@@ -6088,7 +6112,7 @@ selectCurriculumTopic = function (id) {
     }
     box.innerHTML = h;
 };
-function bkPracticeOutcome(o) { $('prac-topic-select').value = 'OUT:' + o; switchMode('practice'); generatePracticeProblem(); }
+function bkPracticeOutcome(o) { $('prac-topic-select').value = 'OUT:' + (BK_OUT_STD[o] || o); switchMode('practice'); generatePracticeProblem(); }
 
 (function bkStyle() {
     const css = `.bk-deep{display:flex;flex-direction:column;gap:10px;margin-top:2px}
@@ -8835,15 +8859,17 @@ const Hub = (() => {
         return `<div class="hb-tests">${up.map(u => `<div class="hb-test"><div class="hb-row"><b>${esc(u.name)}</b><span class="hb-chip ${u.days <= 3 ? 'warn' : ''}">${u.days === 0 ? 'today' : `in ${u.days} day${u.days === 1 ? '' : 's'}`}</span><span class="hb-mini">${u.date}</span><button class="hb-x" title="Remove" onclick="Hub.delTest('${u.id}')">×</button></div>
             <div class="hb-mini">${plan(u)}</div><div class="hb-chips">${u.topics.map(id => `<button class="hb-chip ${accuracy(id) === null ? '' : accuracy(id) >= 0.8 ? 'ok' : 'warn'}" onclick="Hub.go('practice','${id}')" title="${accuracy(id) === null ? 'not practiced' : pct(S.attempts[id].ok, S.attempts[id].n) + '% right'}">${esc(topicLabel(id))}</button>`).join('')}</div>
             <div class="hb-row"><button class="hb-btn hb-sm" onclick="Hub.startQuiz(${JSON.stringify(u.topics).replace(/"/g, '&quot;')})">Quiz on these</button></div></div>`).join('') || '<p class="hb-mini">No test dates yet. Add one and the home page will show what to cover each day.</p>'}
-        <details class="hb-add"><summary>Add a test</summary><div class="hb-form"><input id="hb-tname" class="hb-in" placeholder="Test 2"><input id="hb-tdate" class="hb-in" type="date" min="${today()}"><div class="hb-chips" id="hb-ttopics">${topics.map(t => `<label class="hb-chip hb-pick"><input type="checkbox" value="${t.id}"> ${esc(t.label)}</label>`).join('')}</div><div class="hb-row"><button class="hb-btn hb-sm" onclick="Hub.pickAll(true)">all</button><button class="hb-btn hb-sm" onclick="Hub.pickAll(false)">none</button><button class="hb-btn hb-pri" onclick="Hub.addTest()">Save test</button></div></div></details></div>`;
+        <details class="hb-add"><summary>Add a test</summary><div class="hb-form"><input id="hb-tname" class="hb-in" placeholder="Test 2"><input id="hb-tdate" class="hb-in" type="date" min="${today()}">${typeof PRAC_OUTCOMES !== 'undefined' ? `<div class="hb-mini">Outcomes (ticks their modules)</div><div class="hb-chips" id="hb-touts">${PRAC_OUTCOMES.map(o => `<label class="hb-chip hb-pick" title="${esc(o.title)}"><input type="checkbox" value="${o.id}" onchange="Hub.pickOutcome('${o.id}', this.checked)"> ${o.id} ${esc(o.short)}</label>`).join('')}</div><div class="hb-mini">Modules</div>` : ''}<div class="hb-chips" id="hb-ttopics">${topics.map(t => `<label class="hb-chip hb-pick"><input type="checkbox" value="${t.id}"> ${esc(t.label)}</label>`).join('')}</div><div class="hb-row"><button class="hb-btn hb-sm" onclick="Hub.pickAll(true)">all</button><button class="hb-btn hb-sm" onclick="Hub.pickAll(false)">none</button><button class="hb-btn hb-pri" onclick="Hub.addTest()">Save test</button></div></div></details></div>`;
     }
     function addTest() {
         const name = ($('hb-tname').value || 'Test').trim(), date = $('hb-tdate').value, topics = [...document.querySelectorAll('#hb-ttopics input:checked')].map(i => i.value);
         if (!date) { $('hb-tdate').focus(); return; }
-        S.tests.push({ id: 't' + Date.now(), name, date, topics: topics.length ? topics : A.topics().map(t => t.id) }); save(); renderHome();
+        const outs = [...document.querySelectorAll('#hb-touts input:checked')].map(i => i.value);
+        S.tests.push({ id: 't' + Date.now(), name, date, topics: topics.length ? topics : A.topics().map(t => t.id), outcomes: outs }); save(); renderHome();
     }
     function delTest(id) { S.tests = S.tests.filter(t => t.id !== id); save(); renderHome(); }
-    function pickAll(v) { document.querySelectorAll('#hb-ttopics input').forEach(i => i.checked = v); }
+    function pickAll(v) { document.querySelectorAll('#hb-ttopics input, #hb-touts input').forEach(i => i.checked = v); }
+    function pickOutcome(id, on) { const o = typeof PRAC_OUTCOMES !== 'undefined' && PRAC_OUTCOMES.find(x => x.id === id); if (!o) return; const keep = new Set(on ? [] : [...document.querySelectorAll('#hb-touts input:checked')].flatMap(i => (PRAC_OUTCOMES.find(x => x.id === i.value) || { topics: [] }).topics)); document.querySelectorAll('#hb-ttopics input').forEach(i => { if (o.topics.includes(i.value) && (on || !keep.has(i.value))) i.checked = on; }); }
     function renderHome() { const v = $('view-hub'); if (v && !v.classList.contains('hidden')) v.innerHTML = homeHTML(); }
     function go(mode, topic) {
         if (mode === 'practice') A.goPractice(topic); else if (mode === 'curriculum') A.goCurriculum(topic); else if (mode === 'flashcards') A.goFlashcards(topic); else switchMode(mode);
@@ -9009,7 +9035,7 @@ const Hub = (() => {
         switchMode(S.lastMode && MODES.includes(S.lastMode) && S.lastMode !== 'quiz' ? S.lastMode : 'hub');
         if (!S.seenTour) { S.seenTour = true; save(); setTimeout(help, 600); }
     }
-    return { init, save, record, diagnose, go, reviewDue, rateCurrent, rate, dueCards, startQuiz, beginQuiz, quizNext, quitQuiz, addTest, delTest, pickAll, palette, help, tour, focus, printSheet, closePrint, stepCheck, stepShow, stepHTML, parseSteps, renderHome, accuracy, state: () => S, topicLabel };
+    return { init, save, record, diagnose, go, reviewDue, rateCurrent, rate, dueCards, startQuiz, beginQuiz, quizNext, quitQuiz, addTest, delTest, pickAll, pickOutcome, palette, help, tour, focus, printSheet, closePrint, stepCheck, stepShow, stepHTML, parseSteps, renderHome, accuracy, state: () => S, topicLabel };
 })();
 
 /* Hub adapter for the generator-based apps (PhysicsMaster, StaticsMaster, Studio) */
