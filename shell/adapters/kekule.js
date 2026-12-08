@@ -35,6 +35,13 @@
         course: () => { const sp = G('SP'); if (sp && sp.cur && window.SP_CONF) { const c = SP_CONF.subjects.find(x => x.id === sp.cur); if (c) return c.name; } return 'Organic Chemistry I'; },
         together: () => { const c = G('CO'); if (c) c.show(); },
         pickCourse: () => { const sp = G('SP'); if (sp) sp.start(); },
+        courses: () => {
+            const cm = G('CM'), sp = G('SP');
+            if (cm) { const e = $('cm-start'); if (!e) return []; return [...e.querySelectorAll('.cm-card[onclick*="CM.pick"]')].map(c => { const id = (c.getAttribute('onclick').match(/'(\w+)'/) || [])[1]; return { id, name: (c.querySelector('h2') || c).textContent.trim(), ready: true, cur: id === cm.sub }; }).concat([...e.querySelectorAll('.cm-soon .cm-card h2, .cm-soon h2')].map(h => ({ id: '', name: h.textContent.trim(), ready: false }))); }
+            if (sp && window.SP_CONF) return SP_CONF.subjects.map(c => ({ id: c.id, name: c.name, ready: !!c.ready, cur: c.id === sp.cur }));
+            return [];
+        },
+        setCourse: (id) => { const cm = G('CM'), sp = G('SP'); if (cm) cm.pick(id); else if (sp) sp.pick(id); },
         hasCourses: () => !!G('SP'),
         startScreen: () => { const e = $('sp-start'); return e && !e.classList.contains('hidden') ? e : null; },
         autoPick: () => {

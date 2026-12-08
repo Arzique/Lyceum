@@ -155,7 +155,9 @@
         const old = call(AD.header); if (old) old.classList.add('ly-oldhead');
         const acts = (call(AD.headerActions) || []).filter(Boolean);
         const content = document.createElement('div'); content.id = 'ly-content';
-        [...document.body.childNodes].forEach(n => { if (n.nodeType === 1 && /^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(n.tagName)) return; content.appendChild(n); });
+        // full-window overlays (the course screen, Study together, the book, dialogs) stay in <body>: inside
+        // #ly-content they would vanish whenever Home or the Test page hides the program's own view
+        [...document.body.childNodes].forEach(n => { if (n.nodeType === 1 && (/^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(n.tagName) || getComputedStyle(n).position === 'fixed')) return; content.appendChild(n); });
         const side = document.createElement('aside'); side.id = 'ly-side'; side.setAttribute('aria-label', 'Sections');
         const glyph = CFG.icon ? `<img src="${CFG.icon}" alt="">` : esc((CFG.name || '?')[0]);
         side.innerHTML = `<div class="ly-brand"><div class="ly-glyph">${glyph}</div><div><h1>${esc(CFG.name)}</h1><small>${esc(CFG.subject || '')}</small></div></div>
@@ -179,11 +181,27 @@
         side.querySelectorAll('.ly-nav[data-g]').forEach(b => b.onclick = () => { document.body.classList.remove('ly-sideopen'); openGroup(b.dataset.g); });
         $('ly-setbtn').onclick = () => settings();
         if ($('ly-together')) $('ly-together').onclick = () => call(AD.together);
-        $('ly-course').onclick = () => call(AD.pickCourse);
+        $('ly-course').onclick = (e) => { e.stopPropagation(); courseMenu(); };
         $('ly-searchbtn').onclick = () => palette();
         $('ly-focusbtn').onclick = () => focusMode(true);
         $('ly-menu').onclick = () => document.body.classList.toggle('ly-sideopen');
         document.body.classList.add('ly-shell');
+    }
+    function courseMenu() {
+        let m = $('ly-cmenu'); if (m) { m.remove(); return; }
+        const list = call(AD.courses) || [];
+        if (!list.filter(c => c.ready).length) { call(AD.pickCourse); return; }
+        const b = $('ly-course').getBoundingClientRect();
+        m = document.createElement('div'); m.id = 'ly-cmenu'; m.setAttribute('role', 'menu');
+        m.style.cssText = `left:${b.left}px;top:${b.bottom + 4}px;width:${Math.max(b.width, 220)}px`;
+        m.innerHTML = list.map(c => `<button role="menuitem" ${c.ready ? `data-c="${esc(c.id)}"` : 'disabled'} class="${c.cur ? 'on' : ''}"><span>${esc(c.name)}</span>${c.cur ? '<b>✓</b>' : c.ready ? '' : '<small>Soon</small>'}</button>`).join('') +
+            `<hr><button role="menuitem" data-all="1"><span>All subjects…</span></button>`;
+        document.body.appendChild(m);
+        m.querySelectorAll('button[data-c]').forEach(x => x.onclick = () => { m.remove(); const c = list.find(y => y.id === x.dataset.c); if (c && !c.cur) { call(AD.setCourse, c.id); toast(`Switched to ${c.name}`); } });
+        m.querySelector('[data-all]').onclick = () => { m.remove(); call(AD.pickCourse); };
+        const off = (e) => { if (!m.contains(e.target)) { m.remove(); document.removeEventListener('click', off, true); } };
+        setTimeout(() => document.addEventListener('click', off, true), 0);
+        const f = m.querySelector('button.on') || m.querySelector('button[data-c]'); if (f) f.focus();
     }
     function crumb(parts) { $('ly-crumb').innerHTML = [esc(call(AD.course) || CFG.course || CFG.name)].concat(parts.map((p, i) => i === parts.length - 1 ? `<b>${esc(p)}</b>` : esc(p))).join(' &rsaquo; '); }
     function tabs(list, on) {
@@ -465,6 +483,7 @@
         if ((e.ctrlKey || e.metaKey) && e.shiftKey && k === 'f') { e.preventDefault(); e.stopImmediatePropagation(); focusMode(!document.body.classList.contains('ly-focus')); return; }
         if ((e.ctrlKey || e.metaKey) && k === ',') { e.preventDefault(); settings(); return; }
         if (e.altKey && /^[1-5]$/.test(e.key)) { const g = GROUPS[+e.key - 1]; if (g && document.querySelector(`.ly-nav[data-g="${g[0]}"]`)) { e.preventDefault(); openGroup(g[0]); } return; }
+        if (k === 'escape' && $('ly-cmenu')) { $('ly-cmenu').remove(); return; }
         if (k === 'escape') { if (ovEl) { close(); e.stopImmediatePropagation(); } else if (document.body.classList.contains('ly-focus') && !typing) focusMode(false); }
     }
 

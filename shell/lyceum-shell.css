@@ -35,6 +35,15 @@ html.ly-on #ly-content .sticky-head{top:0}
 .ly-brand h1{margin:0;font:700 17px var(--ly-head);color:var(--ly-ink);letter-spacing:-.01em}
 .ly-brand small{display:block;font:700 11.5px var(--ly-body);color:var(--ly-acc);letter-spacing:.02em}
 .ly-course{margin:0 2px 12px;text-align:left;font:13px var(--ly-body);padding:8px 10px;min-height:38px;border-radius:var(--ly-r2);border:1px solid var(--ly-line);background:var(--ly-panel);color:var(--ly-ink);cursor:pointer;display:flex;align-items:center;gap:6px}
+#ly-cmenu{position:fixed;z-index:250;background:var(--ly-panel);border:1px solid var(--ly-line);border-radius:var(--ly-r2);padding:5px;box-shadow:0 14px 36px rgb(0 0 0 / .35);animation:ly-pop .16s cubic-bezier(.2,.8,.2,1)}
+#ly-cmenu button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;color:var(--ly-ink);font:13px var(--ly-body);padding:8px 10px;border-radius:calc(var(--ly-r2) - 2px);cursor:pointer}
+#ly-cmenu button span{flex:1}
+#ly-cmenu button:hover:not(:disabled),#ly-cmenu button:focus-visible{background:var(--ly-soft);outline:none}
+#ly-cmenu button.on{font-weight:600}
+#ly-cmenu button b{color:var(--ly-acc)}
+#ly-cmenu button:disabled{color:var(--ly-mut);cursor:default}
+#ly-cmenu small{font:600 10.5px 'JetBrains Mono',monospace;color:var(--ly-mut)}
+#ly-cmenu hr{border:0;border-top:1px solid var(--ly-line);margin:4px 2px}
 .ly-course span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ly-nav{width:100%;text-align:left;font:14px var(--ly-body);padding:9px 12px;min-height:40px;border:0;border-radius:var(--ly-r2);background:transparent;color:var(--ly-ink);cursor:pointer;display:flex;align-items:center;gap:10px;transition:background var(--ly-dur),box-shadow var(--ly-dur)}
 .ly-nav:hover{background:var(--ly-soft)}

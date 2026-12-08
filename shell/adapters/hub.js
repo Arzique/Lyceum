@@ -45,6 +45,13 @@
         together: () => { const c = G('CO'); if (c) c.show(); },
         course,
         pickCourse: () => { const p = PK(); if (p) p.start(); },
+        courses: () => {
+            const cm = G('CM'), sp = G('SP');
+            if (cm) { const e = $('cm-start'); if (!e) return []; return [...e.querySelectorAll('.cm-card[onclick*="CM.pick"]')].map(c => { const id = (c.getAttribute('onclick').match(/'(\w+)'/) || [])[1]; return { id, name: (c.querySelector('h2') || c).textContent.trim(), ready: true, cur: id === cm.sub }; }).concat([...e.querySelectorAll('.cm-soon .cm-card h2, .cm-soon h2')].map(h => ({ id: '', name: h.textContent.trim(), ready: false }))); }
+            if (sp && window.SP_CONF) return SP_CONF.subjects.map(c => ({ id: c.id, name: c.name, ready: !!c.ready, cur: c.id === sp.cur }));
+            return [];
+        },
+        setCourse: (id) => { const cm = G('CM'), sp = G('SP'); if (cm) cm.pick(id); else if (sp) sp.pick(id); },
         hasCourses: () => !!PK(),
         init: () => { const st = S(); if (st && !st.seenTour) { st.seenTour = true; H().save(); } const h = $('hb-help'); if (h) h.classList.add('hidden'); },
         startScreen: startEl,
