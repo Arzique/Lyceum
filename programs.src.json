@@ -348,7 +348,7 @@
       "id": "staticsmaster",
       "name": "Varignon",
       "subject": "Engineering Mechanics",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "color": "#38bdf8",
       "icon": "assets/icons/staticsmaster.png",
       "tagline": "Engineering Mechanics: Statics now, Dynamics coming soon.",
@@ -356,6 +356,14 @@
       "file": "Varignon.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.0.4",
+          "date": "12/8/2026",
+          "items": [
+            "Practice: Useful equations now lists the actual equations used to solve each of the 168 problem types, with a short note only where it helps",
+            "Module formula sheets: the rules of thumb (supports, two-force members, holes, wedges, belts and more) are now written as equations"
+          ]
+        },
         {
           "v": "1.0.3",
           "date": "12/8/2026",
