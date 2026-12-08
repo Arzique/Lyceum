@@ -8,7 +8,7 @@ Study programs for college math, science and engineering, each named for a found
 
 <img src="assets/icons/launcher.png" width="64" align="left">
 
-**[Download the Lyceum launcher v1.3.0](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/launcher/Lyceum.exe)** (3.2 MB, Windows 10 or 11)
+**[Download the Lyceum launcher v1.0.0](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/launcher/Lyceum.exe)** (3.2 MB, Windows 10 or 11)
 
 The launcher lists every program here and lets you choose which ones to install, open, update or remove. When a new version is published, it shows **Update** on that program, and it updates itself the same way. Every download is checked against the SHA-256 hash listed in [`programs.json`](programs.json) before anything on your computer is replaced.
 
@@ -18,10 +18,10 @@ The launcher lists every program here and lets you choose which ones to install,
 
 | | Program | Version | Updated | What it is | Download |
 |---|---|---|---|---|---|
-| <img src="assets/icons/calcmaster.png" width="40"> | **Euler** | v1.4.1 | 12/8/2026 | Mathematics from Pre-Calculus through Calculus III, following Stewart. Differential Equations, College Algebra, Introductory Statistics and Fundamental Concepts of Math coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/calcmaster/Euler.exe) 6.8 MB |
-| <img src="assets/icons/physicsmaster.png" width="40"> | **Newton** | v1.3.9 | 12/8/2026 | Physics 1 with lessons, exam prep by standard and a companion to Shankar. Physics 2 coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/physicsmaster/Newton.exe) 4.4 MB |
-| <img src="assets/icons/staticsmaster.png" width="40"> | **Varignon** | v1.4.1 | 12/8/2026 | Engineering Mechanics: Statics now, Dynamics coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/staticsmaster/Varignon.exe) 4.7 MB |
-| <img src="assets/icons/chemmaster.png" width="40"> | **Kekulé** | v1.1.5 | 12/8/2026 | Organic Chemistry I: drawn-structure practice, a timed practice exam, games and drills, notes and flashcards. General Chemistry and Organic Chemistry II coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/chemmaster/Kekule.exe) 9.6 MB |
+| <img src="assets/icons/calcmaster.png" width="40"> | **Euler** | v1.0.0 | 12/8/2026 | Mathematics from Pre-Calculus through Calculus III, following Stewart. Differential Equations, College Algebra, Introductory Statistics and Fundamental Concepts of Math coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/calcmaster/Euler.exe) 6.8 MB |
+| <img src="assets/icons/physicsmaster.png" width="40"> | **Newton** | v1.0.0 | 12/8/2026 | Physics 1 with lessons, exam prep by standard and a companion to Shankar. Physics 2 coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/physicsmaster/Newton.exe) 4.4 MB |
+| <img src="assets/icons/staticsmaster.png" width="40"> | **Varignon** | v1.0.0 | 12/8/2026 | Engineering Mechanics: Statics now, Dynamics coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/staticsmaster/Varignon.exe) 4.7 MB |
+| <img src="assets/icons/chemmaster.png" width="40"> | **Kekulé** | v1.0.0 | 12/8/2026 | Organic Chemistry I: drawn-structure practice, a timed practice exam, games and drills, notes and flashcards. General Chemistry and Organic Chemistry II coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/chemmaster/Kekule.exe) 9.6 MB |
 
 Every version is also kept on the [Releases page](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/releases) and in the history of the [`downloads`](downloads) folder.
 
@@ -33,7 +33,7 @@ Your progress is saved separately from the program file, so updating, moving or 
 
 ## Latest changes
 
-### Euler v1.4.1 (12/8/2026)
+### Euler v1.0.0 (12/8/2026)
 - New look: a sidebar with Home, Learn, Practice, Test and Tools, a Home screen that shows your next step, and smooth transitions between screens
 - Settings > Appearance: six looks, dark (default), light or match Windows, your own subject color, larger text and reduce motion. Lyceum apps share these settings unless you set this one on its own
 - Weak-topic tracking: topics below 70% are flagged, with a readiness score for each upcoming test and a Practice weak topics button
@@ -42,7 +42,7 @@ Your progress is saved separately from the program file, so updating, moving or 
 - Focus mode hides everything but the problem; back up and restore your progress to a file from Settings > Progress
 - A short welcome the first time you open the app, and What's new after each update
 
-### Newton v1.3.9 (12/8/2026)
+### Newton v1.0.0 (12/8/2026)
 - New look: a sidebar with Home, Learn, Practice, Test and Tools, a Home screen that shows your next step, and smooth transitions between screens
 - Settings > Appearance: six looks, dark (default), light or match Windows, your own subject color, larger text and reduce motion. Lyceum apps share these settings unless you set this one on its own
 - Weak-topic tracking: topics below 70% are flagged, with a readiness score for each upcoming test and a Practice weak topics button
@@ -51,7 +51,7 @@ Your progress is saved separately from the program file, so updating, moving or 
 - Focus mode hides everything but the problem; back up and restore your progress to a file from Settings > Progress
 - A short welcome the first time you open the app, and What's new after each update
 
-### Varignon v1.4.1 (12/8/2026)
+### Varignon v1.0.0 (12/8/2026)
 - New look: a sidebar with Home, Learn, Practice, Test and Tools, a Home screen that shows your next step, and smooth transitions between screens
 - Settings > Appearance: six looks, dark (default), light or match Windows, your own subject color, larger text and reduce motion. Lyceum apps share these settings unless you set this one on its own
 - Weak-topic tracking: topics below 70% are flagged, with a readiness score for each upcoming test and a Practice weak topics button
@@ -60,7 +60,7 @@ Your progress is saved separately from the program file, so updating, moving or 
 - Focus mode hides everything but the problem; back up and restore your progress to a file from Settings > Progress
 - A short welcome the first time you open the app, and What's new after each update
 
-### Kekulé v1.1.5 (12/8/2026)
+### Kekulé v1.0.0 (12/8/2026)
 - New look: a sidebar with Home, Learn, Practice, Test and Tools, a Home screen that shows your next step, and smooth transitions between screens
 - Settings > Appearance: six looks, dark (default), light or match Windows, your own subject color, larger text and reduce motion. Lyceum apps share these settings unless you set this one on its own
 - Weak-topic tracking: topics below 70% are flagged, with a readiness score for each upcoming test and a Practice weak topics button
