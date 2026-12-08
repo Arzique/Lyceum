@@ -68,6 +68,8 @@ def page(pid):
         old = 'return { init, save, record, diagnose,'
         assert h.count(old) == 1, 'Hub return not found'
         h = h.replace(old, 'return { ad: () => A, init, save, record, diagnose,')
+    # the Lyceum welcome replaces the Study Hub's first-run tour
+    h = h.replace("if (!S.seenTour) { S.seenTour = true; save(); setTimeout(help, 600); }", "if (!S.seenTour) { S.seenTour = true; save(); }")
     # the app's own version chip and history follow programs.src.json; the shell shows What's new instead of the old pop-up
     def appver(m):
         v = json.loads(m.group(1)); v['version'] = p['version']; v['history'] = p['history']; v['showOnUpdate'] = False
@@ -84,10 +86,19 @@ def page(pid):
     if a.get('client'): head += read(R('launcher', 'neutralino_client.html'))
     icon = 'data:image/png;base64,' + __import__('base64').b64encode(open(R('assets', 'icons', pid + '.png'), 'rb').read()).decode()
     cfg = dict(id=pid, name=p['name'], subject=a['subject'], course=a['course'], accent=a['accent'], accentLight=a['accentLight'], version=p['version'], tagline=p['tagline'],
-               history=p['history'][:5], testModes=a['testModes'], homeMode=a['homeMode'], mirror=a.get('mirror'), icon=icon, bootDelay=650)
+               history=p['history'][:5], testModes=a['testModes'], homeMode=a['homeMode'], mirror=a.get('mirror'), icon=icon, bootDelay=200)
     tail = f'<script>window.LY_CFG={json.dumps(cfg, ensure_ascii=False)};</script><script>{read(R("shell", "adapters", a["adapter"] + ".js"))}</script><script>{read(R("shell", "lyceum-shell.js"))}</script>'
     assert h.count('</head>') >= 1 and h.rfind('</body>') > 0
+    # loading screen: the program's own layout stays hidden until the shell has built the new one
+    head += ('<style id="ly-pre">html:not(.ly-ready) body>*:not(#ly-splash){visibility:hidden!important}'
+             '#ly-splash{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:var(--ly-bg,#0b0d14);color:var(--ly-mut,#8b93a7);font:600 13px "IBM Plex Sans",system-ui,sans-serif;transition:opacity .3s ease}'
+             '#ly-splash img{width:72px;height:72px;border-radius:18px;animation:lysp 1.4s ease-in-out infinite}'
+             '@keyframes lysp{50%{transform:scale(.94);opacity:.75}}html.ly-ready #ly-splash{opacity:0;pointer-events:none}'
+             '@media (prefers-reduced-motion:reduce){#ly-splash img{animation:none}}</style>'
+             '<script>setTimeout(function(){document.documentElement.classList.add("ly-ready")},12000)</script>')
+    splash = f'<div id="ly-splash" aria-hidden="true"><img src="{icon}" alt=""><span>{p["name"]}</span></div>'
     i = h.find('</head>'); h = h[:i] + head + h[i:]
+    m = re.search(r'<body[^>]*>', h); h = h[:m.end()] + splash + h[m.end():]
     j = h.rfind('</body>'); h = h[:j] + tail + h[j:]
     return h, p
 

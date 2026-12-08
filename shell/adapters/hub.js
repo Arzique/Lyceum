@@ -2,17 +2,19 @@
 (function () {
     const $ = (id) => document.getElementById(id);
     const G = (n) => { try { return eval('typeof ' + n + ' !== "undefined" ? ' + n + ' : null'); } catch (e) { return null; } };
+    // the subject picker module; Euler has an unrelated SP (a table of special angles)
+    const SPK = () => { const s = G('SP'); return s && typeof s.pick === 'function' && typeof s.start === 'function' ? s : null; };
     const H = () => G('Hub'), S = () => (H() && H().state && H().state()) || null, A = () => (H() && H().ad && H().ad()) || null;
     const visible = (id) => { const b = $('mode-btn-' + id); if (!b) return true; return !(b.classList.contains('hidden') || b.style.display === 'none' || b.hidden); };
-    const PK = () => G('CM') || G('SP');
+    const PK = () => G('CM') || SPK();
     const course = () => {
         const cm = G('CM'); if (cm && cm.sub) { const c = document.querySelector(`.cm-card[onclick*="'${cm.sub}'"] h2`); if (c) return c.textContent; }
-        const sp = G('SP'); if (sp && sp.cur && window.SP_CONF) { const c = SP_CONF.subjects.find(x => x.id === sp.cur); if (c) return c.name; }
+        const sp = SPK(); if (sp && sp.cur && window.SP_CONF) { const c = SP_CONF.subjects.find(x => x.id === sp.cur); if (c) return c.name; }
         return (window.LY_CFG || {}).course || '';
     };
     const startEl = () => { const e = $('cm-start') || $('sp-start'); return e && !e.classList.contains('hidden') ? e : null; };
     window.LY_AD = {
-        ready: () => !!(A() && S() && typeof window.switchMode === 'function' && document.querySelector('nav[aria-label="Modes"]') && (!G('CM') || $('cm-start')) && (!G('SP') || $('sp-start'))),
+        ready: () => !!(A() && S() && typeof window.switchMode === 'function' && document.querySelector('nav[aria-label="Modes"]') && (!G('CM') || $('cm-start')) && (!SPK() || $('sp-start'))),
         modes: () => {
             const seen = new Set(), out = [{ id: 'hub', label: 'Overview', group: 'home', desc: 'The full dashboard: streak, history, study plans and every topic.' }];
             (A().modes || []).forEach(m => { if (!visible(m.id)) return; const k = m.group + '|' + m.label; if (seen.has(k)) return; seen.add(k); out.push({ id: m.id, label: m.label, group: m.group, desc: m.desc }); });
@@ -46,19 +48,19 @@
         course,
         pickCourse: () => { const p = PK(); if (p) p.start(); },
         courses: () => {
-            const cm = G('CM'), sp = G('SP');
+            const cm = G('CM'), sp = SPK();
             if (cm) { const e = $('cm-start'); if (!e) return []; return [...e.querySelectorAll('.cm-card[onclick*="CM.pick"]')].map(c => { const id = (c.getAttribute('onclick').match(/'(\w+)'/) || [])[1]; return { id, name: (c.querySelector('h2') || c).textContent.trim(), ready: true, cur: id === cm.sub }; }).concat([...e.querySelectorAll('.cm-soon .cm-card h2, .cm-soon h2')].map(h => ({ id: '', name: h.textContent.trim(), ready: false }))); }
             if (sp && window.SP_CONF) return SP_CONF.subjects.map(c => ({ id: c.id, name: c.name, ready: !!c.ready, cur: c.id === sp.cur }));
             return [];
         },
-        setCourse: (id) => { const cm = G('CM'), sp = G('SP'); if (cm) cm.pick(id); else if (sp) sp.pick(id); },
+        setCourse: (id) => { const cm = G('CM'), sp = SPK(); if (cm) cm.pick(id); else if (sp) sp.pick(id); },
         hasCourses: () => !!PK(),
         init: () => { const st = S(); if (st && !st.seenTour) { st.seenTour = true; H().save(); } const h = $('hb-help'); if (h) h.classList.add('hidden'); },
         startScreen: startEl,
         autoPick: () => {
             const e = startEl(); if (!e) return false;
-            const cm = G('CM'), sp = G('SP');
-            if (cm && e.id === 'cm-start') { const b = e.querySelector('.cm-card .cm-last'); const m = b && b.closest('.cm-card').getAttribute('onclick').match(/'(\w+)'/); if (m) { cm.pick(m[1]); return true; } return false; }
+            const cm = G('CM'), sp = SPK();
+            if (cm && e.id === 'cm-start') { const b = e.querySelector('.cm-card[onclick*="CM.pick"] .cm-last'); const m = b && b.closest('.cm-card').getAttribute('onclick').match(/'(\w+)'/); if (m) { cm.pick(m[1]); return true; } return false; }
             if (sp && e.id === 'sp-start' && window.SP_CONF) { let last = null; try { last = localStorage.getItem('sp_last_' + SP_CONF.key); } catch (x) { } const ready = SP_CONF.subjects.filter(x => x.ready); const id = last && ready.some(x => x.id === last) ? last : ready.length === 1 ? ready[0].id : null; if (id) { sp.pick(id); return true; } }
             return false;
         },

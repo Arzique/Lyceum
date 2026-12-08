@@ -2,11 +2,13 @@
 (function () {
     const $ = (id) => document.getElementById(id);
     const G = (n) => { try { return eval('typeof ' + n + ' !== "undefined" ? ' + n + ' : null'); } catch (e) { return null; } };
+    // the subject picker module; Euler has an unrelated SP (a table of special angles)
+    const SPK = () => { const s = G('SP'); return s && typeof s.pick === 'function' && typeof s.start === 'function' ? s : null; };
     const has = (n) => { try { return typeof eval(n) !== 'undefined'; } catch (e) { return false; } };
     const ST = () => (typeof store !== 'undefined' ? store : null);
     const chs = () => (typeof CH !== 'undefined' ? CH : []);
     window.LY_AD = {
-        ready: () => typeof window.go === 'function' && has('CH') && has('chStats') && (!has('SP') || !!$('sp-start')),
+        ready: () => typeof window.go === 'function' && has('CH') && has('chStats') && (!SPK() || !!$('sp-start')),
         modes: () => {
             const out = [{ id: 'home', label: 'Overview', group: 'home', desc: 'Progress by chapter, test dates and exam history.' }];
             document.querySelectorAll('.hb-nav .hb-btn[data-v]').forEach(b => {
@@ -32,20 +34,20 @@
         quiz: () => window.go('exam'),
         search: (q) => { if (typeof openSearch !== 'function') return; openSearch(); setTimeout(() => { const i = $('sq'); if (i) { i.value = q; if (typeof runSearch === 'function') runSearch(); } }, 30); },
         oldSettings: () => window.openSettings && openSettings(),
-        course: () => { const sp = G('SP'); if (sp && sp.cur && window.SP_CONF) { const c = SP_CONF.subjects.find(x => x.id === sp.cur); if (c) return c.name; } return 'Organic Chemistry I'; },
+        course: () => { const sp = SPK(); if (sp && sp.cur && window.SP_CONF) { const c = SP_CONF.subjects.find(x => x.id === sp.cur); if (c) return c.name; } return 'Organic Chemistry I'; },
         together: () => { const c = G('CO'); if (c) c.show(); },
-        pickCourse: () => { const sp = G('SP'); if (sp) sp.start(); },
+        pickCourse: () => { const sp = SPK(); if (sp) sp.start(); },
         courses: () => {
-            const cm = G('CM'), sp = G('SP');
+            const cm = G('CM'), sp = SPK();
             if (cm) { const e = $('cm-start'); if (!e) return []; return [...e.querySelectorAll('.cm-card[onclick*="CM.pick"]')].map(c => { const id = (c.getAttribute('onclick').match(/'(\w+)'/) || [])[1]; return { id, name: (c.querySelector('h2') || c).textContent.trim(), ready: true, cur: id === cm.sub }; }).concat([...e.querySelectorAll('.cm-soon .cm-card h2, .cm-soon h2')].map(h => ({ id: '', name: h.textContent.trim(), ready: false }))); }
             if (sp && window.SP_CONF) return SP_CONF.subjects.map(c => ({ id: c.id, name: c.name, ready: !!c.ready, cur: c.id === sp.cur }));
             return [];
         },
-        setCourse: (id) => { const cm = G('CM'), sp = G('SP'); if (cm) cm.pick(id); else if (sp) sp.pick(id); },
-        hasCourses: () => !!G('SP'),
+        setCourse: (id) => { const cm = G('CM'), sp = SPK(); if (cm) cm.pick(id); else if (sp) sp.pick(id); },
+        hasCourses: () => !!SPK(),
         startScreen: () => { const e = $('sp-start'); return e && !e.classList.contains('hidden') ? e : null; },
         autoPick: () => {
-            const sp = G('SP'), e = $('sp-start'); if (!sp || !e || e.classList.contains('hidden') || !window.SP_CONF) return false;
+            const sp = SPK(), e = $('sp-start'); if (!sp || !e || e.classList.contains('hidden') || !window.SP_CONF) return false;
             let last = null; try { last = localStorage.getItem('sp_last_' + SP_CONF.key); } catch (x) { }
             const ready = SP_CONF.subjects.filter(x => x.ready), id = last && ready.some(x => x.id === last) ? last : ready.length === 1 ? ready[0].id : null;
             if (id) { sp.pick(id); return true; } return false;

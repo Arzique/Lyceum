@@ -6,7 +6,7 @@
       "id": "calcmaster",
       "name": "Euler",
       "subject": "Mathematics",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "color": "#a78bfa",
       "icon": "assets/icons/calcmaster.png",
       "tagline": "Mathematics from Pre-Calculus through Calculus III, following Stewart. Differential Equations, College Algebra, Introductory Statistics and Fundamental Concepts of Math coming soon.",
@@ -14,6 +14,14 @@
       "file": "Euler.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.0.2",
+          "date": "12/8/2026",
+          "items": [
+            "The app now opens straight into the new layout: a short loading screen shows while it starts instead of the old layout",
+            "Euler starts about 5 seconds faster (it waited on the wrong thing before showing the new layout)"
+          ]
+        },
         {
           "v": "1.0.1",
           "date": "12/8/2026",
@@ -170,7 +178,7 @@
       "id": "physicsmaster",
       "name": "Newton",
       "subject": "Physics",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "color": "#2dd4bf",
       "icon": "assets/icons/physicsmaster.png",
       "tagline": "Physics 1 with lessons, exam prep by standard and a companion to Shankar. Physics 2 coming soon.",
@@ -178,6 +186,13 @@
       "file": "Newton.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.0.2",
+          "date": "12/8/2026",
+          "items": [
+            "The app now opens straight into the new layout: a short loading screen shows while it starts instead of the old layout"
+          ]
+        },
         {
           "v": "1.0.1",
           "date": "12/8/2026",
@@ -319,7 +334,7 @@
       "id": "staticsmaster",
       "name": "Varignon",
       "subject": "Engineering Mechanics",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "color": "#38bdf8",
       "icon": "assets/icons/staticsmaster.png",
       "tagline": "Engineering Mechanics: Statics now, Dynamics coming soon.",
@@ -327,6 +342,13 @@
       "file": "Varignon.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.0.2",
+          "date": "12/8/2026",
+          "items": [
+            "The app now opens straight into the new layout: a short loading screen shows while it starts instead of the old layout"
+          ]
+        },
         {
           "v": "1.0.1",
           "date": "12/8/2026",
@@ -427,7 +449,7 @@
       "id": "chemmaster",
       "name": "Kekulé",
       "subject": "Chemistry",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "color": "#fb7185",
       "icon": "assets/icons/chemmaster.png",
       "tagline": "Organic Chemistry I: drawn-structure practice, a timed practice exam, games and drills, notes and flashcards. General Chemistry and Organic Chemistry II coming soon.",
@@ -435,6 +457,13 @@
       "file": "Kekule.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.0.2",
+          "date": "12/8/2026",
+          "items": [
+            "The app now opens straight into the new layout: a short loading screen shows while it starts instead of the old layout"
+          ]
+        },
         {
           "v": "1.0.1",
           "date": "12/8/2026",

@@ -493,13 +493,14 @@
         if (CFG.mirror && await mirror(true)) { location.reload(); return; }
         await load(); applyTheme();
         for (let i = 0; i < 100 && AD.ready && !call(AD.ready); i++) await sleep(50);
-        call(AD.init); setTimeout(() => call(AD.init), 700);
+        call(AD.init); [700, 1500, 3000].forEach(t => setTimeout(() => call(AD.init), t));
         if (call(AD.startScreen)) call(AD.autoPick);
         build();
         call(AD.watch, sync);
         window.addEventListener('keydown', keys, true);
         const start = ST.lastMode && MODES.some(m => m.id === ST.lastMode) && CFG.reopenLast ? ST.lastMode : null;
         if (start) openMode(start); else openToday();
+        ready();
         updateBadge();
         for (let i = 0; call(AD.startScreen); i++) await sleep(300);
         if (!ST.welcomed) welcome(); else whatsNew(false);
@@ -516,6 +517,8 @@
         practice: (id) => call(AD.practice, id), review: () => call(AD.reviewDue), quiz: () => call(AD.quiz), mode: openMode, testPage: openTestPage, today: openToday,
         toggleAll: () => { showAll = !showAll; openToday(true); }, oldSettings: () => call(AD.oldSettings), focus: focusMode, summary, applyTheme, _st: () => ST
     };
-    const go = () => setTimeout(() => boot().catch(e => console.error('[lyceum] boot failed', e)), CFG.bootDelay || 120);
+    // reveal the new layout (the build hides the page behind a loading screen until now)
+    function ready() { const r = document.documentElement; if (r.classList.contains('ly-ready')) return; r.classList.add('ly-ready'); setTimeout(() => { const s = $('ly-splash'); if (s) s.remove(); }, 400); }
+    const go = () => setTimeout(() => boot().catch(e => { console.error('[lyceum] boot failed', e); ready(); }), CFG.bootDelay || 120);
     if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
 })();
