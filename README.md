@@ -18,10 +18,10 @@ The launcher lists every program here and lets you choose which ones to install,
 
 | | Program | Version | Updated | What it is | Download |
 |---|---|---|---|---|---|
-| <img src="assets/icons/calcmaster.png" width="40"> | **Euler** | v1.0.1 | 12/8/2026 | Mathematics from Pre-Calculus through Calculus III, following Stewart. Differential Equations, College Algebra, Introductory Statistics and Fundamental Concepts of Math coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/calcmaster/Euler.exe) 6.8 MB |
-| <img src="assets/icons/physicsmaster.png" width="40"> | **Newton** | v1.0.1 | 12/8/2026 | Physics 1 with lessons, exam prep by standard and a companion to Shankar. Physics 2 coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/physicsmaster/Newton.exe) 4.4 MB |
-| <img src="assets/icons/staticsmaster.png" width="40"> | **Varignon** | v1.0.1 | 12/8/2026 | Engineering Mechanics: Statics now, Dynamics coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/staticsmaster/Varignon.exe) 4.7 MB |
-| <img src="assets/icons/chemmaster.png" width="40"> | **Kekulé** | v1.0.1 | 12/8/2026 | Organic Chemistry I: drawn-structure practice, a timed practice exam, games and drills, notes and flashcards. General Chemistry and Organic Chemistry II coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/chemmaster/Kekule.exe) 9.6 MB |
+| <img src="assets/icons/calcmaster.png" width="40"> | **Euler** | v1.0.2 | 12/8/2026 | Mathematics from Pre-Calculus through Calculus III, following Stewart. Differential Equations, College Algebra, Introductory Statistics and Fundamental Concepts of Math coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/calcmaster/Euler.exe) 6.9 MB |
+| <img src="assets/icons/physicsmaster.png" width="40"> | **Newton** | v1.0.2 | 12/8/2026 | Physics 1 with lessons, exam prep by standard and a companion to Shankar. Physics 2 coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/physicsmaster/Newton.exe) 4.5 MB |
+| <img src="assets/icons/staticsmaster.png" width="40"> | **Varignon** | v1.0.2 | 12/8/2026 | Engineering Mechanics: Statics now, Dynamics coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/staticsmaster/Varignon.exe) 4.8 MB |
+| <img src="assets/icons/chemmaster.png" width="40"> | **Kekulé** | v1.0.2 | 12/8/2026 | Organic Chemistry I: drawn-structure practice, a timed practice exam, games and drills, notes and flashcards. General Chemistry and Organic Chemistry II coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/chemmaster/Kekule.exe) 9.7 MB |
 
 Every version is also kept on the [Releases page](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/releases) and in the history of the [`downloads`](downloads) folder.
 
@@ -33,21 +33,18 @@ Your progress is saved separately from the program file, so updating, moving or 
 
 ## Latest changes
 
-### Euler v1.0.1 (12/8/2026)
-- Fix: switching subjects from Home or the Test page now opens the subject screen properly (it stayed invisible, so the app looked stuck); Study together, the book and other full-screen panels open from any page too
-- The subject box under the app name is now a dropdown: pick another course right there, or choose All subjects… for the full subject screen
+### Euler v1.0.2 (12/8/2026)
+- The app now opens straight into the new layout: a short loading screen shows while it starts instead of the old layout
+- Euler starts about 5 seconds faster (it waited on the wrong thing before showing the new layout)
 
-### Newton v1.0.1 (12/8/2026)
-- Fix: switching subjects from Home or the Test page now opens the subject screen properly (it stayed invisible, so the app looked stuck); Study together, the book and other full-screen panels open from any page too
-- The subject box under the app name is now a dropdown: pick another course right there, or choose All subjects… for the full subject screen
+### Newton v1.0.2 (12/8/2026)
+- The app now opens straight into the new layout: a short loading screen shows while it starts instead of the old layout
 
-### Varignon v1.0.1 (12/8/2026)
-- Fix: switching subjects from Home or the Test page now opens the subject screen properly (it stayed invisible, so the app looked stuck); Study together, the book and other full-screen panels open from any page too
-- The subject box under the app name is now a dropdown: pick another course right there, or choose All subjects… for the full subject screen
+### Varignon v1.0.2 (12/8/2026)
+- The app now opens straight into the new layout: a short loading screen shows while it starts instead of the old layout
 
-### Kekulé v1.0.1 (12/8/2026)
-- Fix: switching subjects from Home or the Test page now opens the subject screen properly (it stayed invisible, so the app looked stuck); Study together, the book and other full-screen panels open from any page too
-- The subject box under the app name is now a dropdown: pick another course right there, or choose All subjects… for the full subject screen
+### Kekulé v1.0.2 (12/8/2026)
+- The app now opens straight into the new layout: a short loading screen shows while it starts instead of the old layout
 
 Full history for each program is in **What's new** in the launcher and inside each app (click the version number).
 
