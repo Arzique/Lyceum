@@ -329,34 +329,51 @@
             const r = svg.getBoundingClientRect(), m = svg.getScreenCTM && svg.getScreenCTM();
             if (!r.width || !m) return;
             const inv = m.inverse(); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+            const notes = [...svg.querySelectorAll(':scope > .ly-note')];
+            notes.forEach(n => n.removeAttribute('transform'));
             svg.querySelectorAll(':scope > *').forEach(el => {
+                if (el.classList.contains('ly-note')) return;     // caption boxes are placed afterwards, see place()
                 const b = el.getBoundingClientRect(); if (!b.width && !b.height) return;
                 const a = new DOMPoint(b.left, b.top).matrixTransform(inv), c = new DOMPoint(b.right, b.bottom).matrixTransform(inv);
-                if (c.x - a.x >= VW * .95 || (c.y - a.y >= VH * .95 && c.x - a.x >= VW * .6)) return;   // backgrounds and full-width ground lines
-                x0 = Math.min(x0, a.x); y0 = Math.min(y0, a.y); x1 = Math.max(x1, c.x); y1 = Math.max(y1, c.y);
+                // Backgrounds count for nothing. Full-width ground lines, axes and lines of action drawn far past the canvas
+                // only count across their short side, and everything counts only up to a little past the original canvas.
+                const w = c.x - a.x, h = c.y - a.y, past = 8;
+                if ((w >= VW * .95 && h >= VH * .95) || c.x < 0 || a.x > VW || c.y < 0 || a.y > VH) return;
+                const spanX = w >= VW * .95 || (a.x < -past && c.x > VW + past), spanY = a.y < -past && c.y > VH + past;
+                if (!spanX) { x0 = Math.min(x0, Math.max(-120, a.x)); x1 = Math.max(x1, Math.min(VW + 120, c.x)); }
+                if (!spanY) { y0 = Math.min(y0, Math.max(-120, a.y)); y1 = Math.max(y1, Math.min(VH + 120, c.y)); }
             });
-            if (x1 <= x0) { svg.setAttribute('viewBox', `0 0 ${VW} ${VH}`); return; }
+            if (x1 <= x0 || y1 <= y0) { svg.setAttribute('viewBox', `0 0 ${VW} ${VH}`); return; }
             // beside the problem (wide windows) the diagram fills its side of the box: the box is as tall as the problem
             // beside it, never shorter than the diagram at full width (up to 46% of the window), and the drawing is scaled
             // up into that space (at most as large as a 300-unit-wide crop) with room left for the axis note in the corner
             const d = svg.closest('.lyp-dia');
             if (d && getComputedStyle(svg).position === 'absolute') {
                 const side = d.parentElement.querySelector('.lyp-left'), W = d.clientWidth, cw = x1 - x0, ch = y1 - y0;
-                const PX = 22, TOP = 50, BOT = 20;
+                const PX = 22, TOP = 50, BOT = notes.length ? 54 : 20;
                 const nat = (W - 2 * PX) * ch / cw + TOP + BOT;
                 const H = Math.round(Math.max(240, side ? side.offsetHeight : 0, Math.min(nat, innerHeight * .46, 420)));
                 d.style.minHeight = H + 'px';
                 const s = Math.min((W - 2 * PX) / cw, (H - TOP - BOT) / ch, W / 300);
                 const vw = W / s, vh = H / s, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2 - (TOP - BOT) / 2 / s;
                 svg.setAttribute('viewBox', [cx - vw / 2, cy - vh / 2, vw, vh].map(n => Math.round(n)).join(' '));
+                place(notes, cx + vw / 2, cy + vh / 2, s);
                 return;
             }
-            x0 -= 22; x1 += 22; y0 -= 58; y1 += 22;               // room for the axis note in the corner
+            x0 -= 22; x1 += 22; y0 -= 58; y1 += notes.length ? 56 : 22;   // room for the axis note in the corner
             const minW = 420, minH = 230;
             if (x1 - x0 < minW) { const k = (minW - (x1 - x0)) / 2; x0 -= k; x1 += k; }
             if (y1 - y0 < minH) { const k = (minH - (y1 - y0)) / 2; y0 -= k; y1 += k; }
             svg.setAttribute('viewBox', [x0, y0, x1 - x0, y1 - y0].map(n => Math.round(n)).join(' '));
+            place(notes, x1, y1, svg.getBoundingClientRect().width / (x1 - x0));
         };
+        // a caption box drawn in a fixed corner of the canvas (3D scenes) moves to the bottom-right corner of the crop,
+        // at about its usual size, so it no longer stretches the crop
+        const place = (notes, right, bottom, s) => notes.forEach(n => {
+            const b = n.getBBox(); if (!b.width) return;
+            const k = Math.min(1, .8 / s), m = 10 / s;
+            n.setAttribute('transform', `translate(${right - m - b.width * k - b.x * k} ${bottom - m - b.height * k - b.y * k}) scale(${k})`);
+        });
         let t = null; const soon = () => { cancelAnimationFrame(t); t = requestAnimationFrame(() => { svg.setAttribute('viewBox', `0 0 ${VW} ${VH}`); crop(); }); };
         new MutationObserver(soon).observe(svg, { childList: true, subtree: true, characterData: true });
         new ResizeObserver(() => { if (svg.getBoundingClientRect().width && !svg.dataset.lyc) { svg.dataset.lyc = 1; soon(); } }).observe(svg);

@@ -1558,7 +1558,7 @@ function scene3D({ cam, axisLen = 5, points = [], vecs = [], lines = [], banner 
     lines.forEach(l => { const a = proj(...l.a, cam), b = proj(...l.b, cam); s += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${l.color || '#38bdf8'}" stroke-width="${l.w || 1.2}" ${l.solid ? '' : 'stroke-dasharray="4,4"'}/>`; });
     vecs.forEach(v => { const a = proj(...v.a, cam), b = proj(...v.b, cam); s += svgArrow(a.x, a.y, b.x, b.y, v.color, v.w || 3.2, v.dashed); if (v.label) s += T(b.x + 8, b.y - 6, v.label, v.color, 12, 'start', 'bold'); });
     points.forEach(p => { const q = proj(...p.p, cam); s += `<circle cx="${q.x}" cy="${q.y}" r="4.5" fill="${p.color || '#fff'}"/>`; if (p.label) s += T(q.x + 8, q.y + 14, p.label, p.color || '#e2e8f0', 12, 'start', 'bold'); });
-    if (banner) s += `<rect x="440" y="18" width="282" height="30" rx="6" fill="#0f172a" stroke="#1e293b"/>` + T(581, 38, banner, '#38bdf8', 12, 'middle', 'bold');
+    if (banner) s += `<g class="ly-note"><rect x="440" y="18" width="282" height="30" rx="6" fill="#0f172a" stroke="#1e293b"/>` + T(581, 38, banner, '#38bdf8', 12, 'middle', 'bold') + `</g>`;
     return s;
 }
 
