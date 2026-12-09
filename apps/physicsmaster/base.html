@@ -1037,6 +1037,8 @@ html.hb2-large .hb2-sl { font-size: 13.5px; } html.hb2-xl .hb2-sl { font-size: 1
                         <div class="flex flex-wrap items-center gap-2">
                             <label for="prac-topic-select" class="text-xs font-mono uppercase text-slate-400">Module</label>
                             <select id="prac-topic-select" onchange="generatePracticeProblem()" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white font-semibold focus:outline-none focus:border-teal-500 max-w-full"></select>
+                            <label for="prac-out-select" class="text-xs font-mono uppercase text-slate-400">Outcome</label>
+                            <select id="prac-out-select" onchange="pracPickOutcome(this.value)" title="Practice every problem type for one course outcome" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white font-semibold focus:outline-none focus:border-teal-500 max-w-full"><option value="">Any outcome</option></select>
                         </div>
                         <div class="flex items-center gap-2">
                             <button onclick="togglePracticeHintOverlay()" id="btn-prac-overlay" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-medium">Show components</button>
@@ -1589,10 +1591,36 @@ function inertiaVizSVG(p) {
     o.push(T(gx0 + (gx1 - gx0) * xc / L, GY(Imin) + 13, 'min at CM', '#2dd4bf', 9, 'middle'));
     return o.join('');
 }
+/* Course outcomes (the exam standards p01 to p17) and the practice modules each one draws on */
+const PRAC_OUTCOMES = [
+    ['p01', '1D', '1D motion with constant acceleration', ['oned']],
+    ['p02', 'Vectors', 'Adding and subtracting vectors by components', ['twod']],
+    ['p03', 'Projectile', 'Projectile motion', ['proj'], true],
+    ['p04', 'Circular', 'Uniform circular motion', ['circ']],
+    ['p05', 'Newton', 'Newton’s second law with a free-body diagram', ['newton']],
+    ['p06', 'Friction', 'Static and kinetic friction', ['friction']],
+    ['p07', 'Equilibrium', 'Particle equilibrium', ['equil']],
+    ['p08', 'Work', 'Work by constant and variable forces', ['work']],
+    ['p09', 'Energy', 'Conservation of energy', ['energy'], true],
+    ['p10', 'Center', 'Center of mass', ['com']],
+    ['p11', 'Collision', 'Momentum in collisions', ['collide'], true],
+    ['p12', 'Angular', 'Rotational kinematics', ['angular'], true],
+    ['p13', 'Torque', 'Torque', ['torque']],
+    ['p14', 'Inertia', 'Moment of inertia', ['inertia']],
+    ['p15', 'Static', 'Static equilibrium of a rigid body', ['static'], true],
+    ['p16', 'Bernoulli', 'Fluid flow: continuity and Bernoulli’s equation', ['fluid']],
+    ['p17', 'Heat', 'Heat: specific heat, phase change and calorimetry', ['heat']]
+].map(([id, short, title, topics, core]) => ({ id, short, title: title + (core ? ' (CORE)' : ''), topics, core: !!core }));
+const pracOutcome = (id) => PRAC_OUTCOMES.find(o => o.id === id);
+function pracPickOutcome(id) { const sel = $('prac-topic-select'); sel.value = id ? 'OUT:' + id : 'ALL'; generatePracticeProblem(); }
+function pracSyncOutcome() { const o = $('prac-out-select'), v = ($('prac-topic-select') || {}).value || ''; if (o) o.value = v.startsWith('OUT:') && pracOutcome(v.slice(4)) ? v.slice(4) : ''; }
+window.BOOK_SCOPE = (v) => { const o = v.startsWith('OUT:') && pracOutcome(v.slice(4)); return o ? o.topics.slice() : TOPICS.map(t => t.id); };
 function initCurriculum() {
     $('curriculum-topic-pills').innerHTML = TOPICS.map(t => `<button onclick="selectCurriculumTopic('${t.id}')" id="curr-pill-${t.id}" class="px-2.5 py-2 rounded-lg text-left text-xs font-medium transition border"><span class="block font-mono text-[10px] opacity-70">${t.ch}</span>${t.short}</button>`).join('');
     const opts = TOPICS.map(t => `<option value="${t.id}">${t.ch} · ${t.short}</option>`).join('');
-    $('prac-topic-select').innerHTML = `<option value="ALL">All modules (mixed)</option><option value="MIX">My mix (choose modules)…</option><option value="BOOK">Book exercises (Shankar, all chapters)</option>` + opts;
+    $('prac-topic-select').innerHTML = `<option value="ALL">All modules (mixed)</option><option value="MIX">My mix (choose modules)…</option><option value="BOOK">Book exercises (Shankar, all chapters)</option>` +
+        `<optgroup label="By course outcome">${PRAC_OUTCOMES.map(o => `<option value="OUT:${o.id}">Outcome ${o.id} · ${o.title}</option>`).join('')}</optgroup><optgroup label="By module">${opts}</optgroup>`;
+    { const os = $('prac-out-select'); if (os) os.innerHTML = '<option value="">Any outcome</option>' + PRAC_OUTCOMES.map(o => `<option value="${o.id}">${o.id} · ${o.title}</option>`).join(''); }
     $('fc-topic-filter').innerHTML = `<option value="ALL">All modules (${FLASHCARDS_DATA.length} cards)</option>` + TOPICS.map(t => `<option value="${t.id}">${t.short} (${FLASHCARDS_DATA.filter(c => c.topic === t.id).length})</option>`).join('');
     $('viz-tabs').innerHTML = VIZ.map(([k, l]) => `<button onclick="setVizMode('${k}')" id="viz-tab-${k}" class="px-2 py-1 rounded text-[11px] font-mono">${l}</button>`).join('');
     selectCurriculumTopic('oned');
@@ -3462,7 +3490,9 @@ function togglePracticeSolution() { $('prac-solution-drawer').classList.toggle('
 function togglePracticeSetup() { $('prac-setup-drawer').classList.toggle('hidden'); }
 function pracMixHas(g) { return typeof Hub2 !== 'undefined' && Hub2.mixHas ? Hub2.mixHas(g) : true; }
 function generatePracticeProblem() {
-    const topic = $('prac-topic-select').value, pool = GENS.filter(g => topic === 'ALL' || (topic === 'MIX' ? pracMixHas(g) : topic === 'BOOK' ? !!g.book : g.topics.includes(topic)));
+    const topic = $('prac-topic-select').value, out = topic.startsWith('OUT:') ? pracOutcome(topic.slice(4)) : null; pracSyncOutcome();
+    let pool = GENS.filter(g => topic === 'ALL' || (out ? g.topics.some(t => out.topics.includes(t)) : topic === 'MIX' ? pracMixHas(g) : topic === 'BOOK' ? !!g.book : g.topics.includes(topic)));
+    if (!pool.length) pool = GENS.slice();
     let gen = pickRand(pool); if (pool.length > 1 && currentPracProblem && gen === currentPracProblem._gen) gen = pickRand(pool.filter(g => g !== gen));
     const p = gen.make(); p._gen = gen; currentPracProblem = p; pracAwarded = false;
     ['prac-feedback-banner', 'prac-solution-drawer', 'prac-setup-drawer'].forEach(id => $(id).classList.add('hidden'));
@@ -6740,6 +6770,7 @@ const Hub2 = (() => {
         const sel = $('prac-topic-select'), v = sel ? sel.value : 'ALL', all = topicList().map(t => t.id);
         if (v === 'MIX') { mixLoad(); return mix.size ? [...mix] : all; }
         if (v && v !== 'ALL' && all.includes(v)) return [v];
+        if (v && typeof window.BOOK_SCOPE === 'function' && /^OUT:/.test(v)) return window.BOOK_SCOPE(v);
         return all;
     }
     function sheet(ids) {
@@ -7330,6 +7361,13 @@ const PX = (() => {
     /* ---------- problem types: make(p) → { t, fig, given, req, sym, num, ans:[{l, u, v, tol?}] } ---------- */
     const T = {};
     const def = (key, std, title, make) => { T[key] = { key, std, title, make: (p) => { const P = make(p); P.key = key; return P; } }; };
+    /* Equations used by each problem type (keyed by type), shown under each problem and on the formula sheets */
+    const EQS = {"bridge": ["v_f² = vᵢ² + 2gh  (down +)", "vᵢ = √(v_f² − 2gh)"], "twoTimes": ["Δy = vᵢΔt − ½g(Δt)²", "Δt = [vᵢ ± √(vᵢ² − 2gΔy)] / g"], "fallMore": ["v_f² = vᵢ² + 2gh  (down +)", "v_f = √(vᵢ² + 2gh)"], "billDrop": ["h = ½g(Δt)²  (from rest)", "Δt = √(2h/g)"], "meetMe": ["C = A − B", "C_x = A_x − B_x,  C_y = A_y − B_y", "|C| = √(C_x² + C_y²)", "θ = tan⁻¹(|C_y| / |C_x|)"], "threeLegs": ["R = A + B + C", "R_x = A_x + B_x + C_x,  R_y = A_y + B_y + C_y", "|R| = √(R_x² + R_y²)"], "findB": ["B = C − A", "B_x = C_x − A_x,  B_y = C_y − A_y", "|B| = √(B_x² + B_y²),  θ = tan⁻¹(|B_y| / |B_x|)"], "speedDir": ["|v| = √(v_x² + v_y²)", "θ = tan⁻¹(|v_y| / |v_x|)"], "tableRoll": ["h = ½g(Δt)²  →  Δt = √(2h/g)", "d = vᵢΔt  →  vᵢ = d / √(2h/g)"], "dart": ["Δt = d / vᵢ", "h = ½g(Δt)² = ½g(d/vᵢ)²"], "cliffCar": ["v_{yf}² = 2gh,  v_x = vᵢ", "v_f² = vᵢ² + 2gh  →  vᵢ = √(v_f² − 2gh)"], "apexX": ["At the peak v_y = 0:  Δt = vᵢ sin θ / g", "d = vᵢ cos θ · Δt = vᵢ² sin θ cos θ / g"], "golf": ["v_{xi} = v_{xf}  (a_x = 0)", "v_{yf}² = v_{yi}² − 2gΔy", "v_{yi} = √(v_{yf}² + 2gh)"], "whereAt": ["v_{xi} = vᵢ cos θ,  v_{yi} = vᵢ sin θ", "Δx = v_{xi}Δt", "Δy = v_{yi}Δt − ½g(Δt)²"], "centrifuge": ["R = l₁ + l₂", "v = ωR  (ω in rad/s)", "a_c = v²/R = ω²R"], "sling": ["T = mv²/R", "v = √(RT/m)"], "loopSide": ["ΣF_c = ma_c:  N = mv²/R"], "rampPush": ["ΣF_x = F cos θ − mg sin θ = ma_x", "a_x = (F cos θ − mg sin θ) / m"], "terminal": ["ΣF_y = F_D − mg = 0", "F_D = Dv²  →  v_t = √(mg/D)"], "slideFric": ["ΣF_x = mg sin θ − f = ma", "f = mg sin θ − ma"], "fbd3": ["ΣF_x = ma_x:  F₁ cos θ − F₂ = ma_x", "ΣF_y = ma_y:  F₁ sin θ − F₃ = ma_y"], "wall": ["N = F", "f = mg", "f = μ_s N  →  μ_s = mg/F"], "pushDown": ["N = mg + F sin θ", "f_{s,max} = μ_s N", "Slides if F cos θ > f_{s,max}", "a_x = [F cos θ − μ_k(mg + F sin θ)] / m"], "muK": ["N = mg cos θ", "mg sin θ − μ_k N = ma", "μ_k = (mg sin θ − ma) / (mg cos θ)"], "muKDecel": ["N = mg cos θ", "mg sin θ − μ_k N = −ma", "μ_k = (g sin θ + a) / (g cos θ)"], "ring": ["ΣF_x = 0:  F sin θ = F₂", "ΣF_y = 0:  F cos θ = F₁", "tan θ = F₂ / F₁"], "pulleyIncline": ["T = m₂g", "T − m₁g sin θ = 0", "m₂ = m₁ sin θ"], "cylCable": ["ΣF_x = 0:  T cos θ₂ − mg sin θ₁ = 0", "T = mg sin θ₁ / cos θ₂"], "elevator": ["ΣF_y = T − f − mg = 0  (constant speed)", "W_T = TΔy = (f + mg)Δy"], "varForce": ["W = ∫ F dy  (from yᵢ to y_f)"], "wagon": ["W = Fd cos θ"], "stopDist": ["W_{net} = ΔK", "−f_k d = 0 − ½mvᵢ²", "d = mvᵢ² / (2f_k)"], "spring": ["½k(Δx)² = ½mv_f²", "v_f = Δx √(k/m)"], "dE": ["E = K + U = ½mv² + mgy", "ΔE = (K_f + U_f) − (Kᵢ + Uᵢ)"], "coaster": ["Kᵢ + Uᵢ = K_f + U_f", "½vᵢ² + ghᵢ = ½v_f² + gh_f", "v_f = √(vᵢ² + 2g(hᵢ − h_f))"], "springRamp": ["½k(Δx)² + mgh = ½mv_f²", "h = s sin θ", "v_f = √((k(Δx)² + 2mgh) / m)"], "balance3": ["x̄ = Σmᵢxᵢ / Σmᵢ", "(m₁ + m₂ + m₃)(L/2) = m₂L + m₃d"], "rect3": ["x̄ = Σmᵢxᵢ / M", "ȳ = Σmᵢyᵢ / M"], "putty": ["p_i = p_f", "m₁v_{1i} = (m₁ + m₂ + m₃)v_f"], "cars2D": ["Σp_x:  m₁v₁ + m₂v₂ sin θ = (m₁ + m₂)v_{fx}", "Σp_y:  m₂v₂ cos θ = (m₁ + m₂)v_{fy}", "|v_f| = √(v_{fx}² + v_{fy}²)"], "bike": ["v_T = ωR  →  ω = v_T / R", "α = (ω_f − ωᵢ) / Δt"], "discus": ["ω_f = v_f / R", "ω_f² = ωᵢ² + 2αΔθ", "α = ω_f² / (2Δθ)"], "wrench": ["τ = F⊥ d,  F⊥ = F cos θ", "d = τ / (F cos θ)"], "torqueF": ["τ = rF sin θ"], "branch": ["τ = rW sin θ"], "inertia3": ["I = Σmᵢrᵢ²", "I = m₁W² + m₂L² + m₃(W² + L²)"], "barMasses": ["I = Σmᵢrᵢ² = m₁r₁² + m₂r₂² + m₃r₃²"], "flagpole": ["Στ_G = 0:  T sin θ · h₂ − F h₁ = 0", "F_{max} = T_{max} sin θ · h₂ / h₁"], "beamSupport": ["Στ_A = 0:  N_B L − W(L/2) − Px = 0", "ΣF_y = 0:  N_A + N_B − W − P = 0"], "rectFBD": ["ΣF_x = 0:  −A_x + F cos θ = 0", "Στ_A = 0:  F sin θ (a + b) − B_y a = 0", "ΣF_y = 0:  A_y − B_y + F sin θ = 0"], "towerP": ["P₁ + ½ρv₁² + ρgy₁ = P₂ + ½ρv₂² + ρgy₂", "P_{tower} = P_{atm} + ½ρv² − ρgh"], "pipeB": ["A₁v₁ = A₂v₂  →  v₂ = v₁(d₁/d₂)²", "P₁ + ½ρv₁² + ρgy₁ = P₂ + ½ρv₂² + ρgy₂"], "tankHole": ["v = √(2g(H − y))  (Torricelli)", "t = √(2y/g),  x = vt"], "venturi": ["v₂ = v₁(d₁/d₂)²", "P₁ − P₂ = ½ρ(v₂² − v₁²)", "Q = A₁v₁"], "mixMetal": ["ΣQ = 0,  Q = mcΔT", "T_f = (m_m c_m T_m + m_w c_w T_w) / (m_m c_m + m_w c_w)"], "iceMelt": ["Q = mcΔT,  Q = mL_f", "m_w c_w (T_w − T_f) = m_i L_f + m_i c_w T_f"], "iceToWater": ["Q = mcΔT,  Q = mL_f", "Q = m c_{ice}(0 − Tᵢ) + mL_f + m c_w(T_f − 0)"]};
+    const sb = (x) => String(x).replace(/_\{([^}]*)\}|_([A-Za-z0-9λθ]+)/g, (m, a, b) => '<sub>' + (a || b) + '</sub>');
+    let eqOn = true; try { eqOn = localStorage.getItem('hb2useful') !== '0'; } catch (e) { }
+    const eqHTML = (id, P) => { const e = EQS[P.key]; if (!e) return ''; return `<div class="px-eqs" id="${id}-eqs"><button class="px-eqt" onclick="PX.toggleEqs()" aria-expanded="${eqOn}"><span>${eqOn ? '▾' : '▸'}</span> Equations used</button>${eqOn ? `<div class="px-eqb">${e.map(x => `<span class="px-eq">${sb(x)}</span>`).join('')}</div>` : ''}</div>`; };
+    const typeEqHTML = (s) => { const ks = (s.types || []).filter(k => EQS[k] && T[k]); return ks.length ? `<div class="px-tq"><div class="px-tqh">Equations used by each problem type</div>${ks.map(k => `<div class="px-tqt">${T[k].title}</div>${EQS[k].map(x => `<div>${sb(x)}</div>`).join('')}`).join('')}</div>` : ''; };
+    function toggleEqs() { eqOn = !eqOn; try { localStorage.setItem('hb2useful', eqOn ? '1' : '0'); } catch (e) { } document.querySelectorAll('.px-eqs').forEach(el => { const id = el.id.replace(/-eqs$/, ''), P = PROBS[id]; if (P) el.outerHTML = eqHTML(id, P); }); }
     // p01 · 1D
     def('bridge', 'p01', 'Thrown down off a bridge', (p) => { p = p || { h: r(15, 40), vf: r(20, 32) }; if (p.vf * p.vf < 2 * g * p.h + 25) p.vf = Math.ceil(Math.sqrt(2 * g * p.h + 25)) + r(0, 6); const { h, vf } = p, v = Math.sqrt(vf * vf - 2 * g * h);
         return { p, t: `In order to make a big splash you throw a stone downward off a ${h} m bridge into the water below. The splash indicates your stone was going ${vf} m/s when it hit the water. At what speed did you throw it toward the water?`,
@@ -7619,6 +7657,13 @@ const PX = (() => {
 :is(#px,.px-scope) .px-btn.hot { background: #fbbf24; border-color: #fbbf24; color: #06101a; }
 :is(#px,.px-scope) .px-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 :is(#px,.px-scope) .px-q { font-size: 15px; line-height: 1.55; color: #f1f5f9; }
+:is(#px,.px-scope) .px-eqs { margin-top: 10px; border: 1px solid color-mix(in srgb, var(--hb-acc, #2dd4bf) 35%, #1e293b); border-radius: 10px; background: rgb(2 6 23 / .55); padding: 6px 10px; }
+:is(#px,.px-scope) .px-eqt { font: 700 12px "JetBrains Mono", ui-monospace, monospace; letter-spacing: .07em; text-transform: uppercase; color: var(--hb-acc, #2dd4bf); background: none; border: 0; padding: 2px 0; display: inline-flex; gap: 6px; cursor: pointer; }
+:is(#px,.px-scope) .px-tq { margin-top: 8px; border-top: 1px solid #cbd5e1; padding-top: 6px; }
+:is(#px,.px-scope) .px-tqh { font: 700 11px "IBM Plex Sans", sans-serif; text-transform: uppercase; letter-spacing: .06em; color: #475569; }
+:is(#px,.px-scope) .px-tqt { font: 600 12.5px "IBM Plex Sans", sans-serif; color: #334155; margin-top: 5px; }
+:is(#px,.px-scope) .px-eqb { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 0 4px; }
+:is(#px,.px-scope) .px-eq { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12.5px; color: #f1f5f9; background: #0f172a; border: 1px solid #1e293b; border-radius: 7px; padding: 4px 9px; line-height: 1.45; }
 :is(#px,.px-scope) .px-fig { margin: 10px 0 4px; background: #0a1020; border: 1px solid #1e293b; border-radius: 10px; }
 :is(#px,.px-scope) .px-ans { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
 :is(#px,.px-scope) .px-ans label { display: flex; flex-direction: column; gap: 3px; font: 600 11px "JetBrains Mono", monospace; color: #94a3b8; }
@@ -7654,7 +7699,7 @@ const PX = (() => {
         view = 'board'; cur = null; $('px-title').textContent = 'Exam prep by standard'; $('px-sub').textContent = 'Physics 1 · past exams 1 to 6';
         const need = STD.filter(s => stOf(s.id) !== 'complete');
         $('px-main').innerHTML = `<div class="px-card"><div class="px-h">How the exams work</div><div class="px-mini">Each exam page is one standard (p01 to p17), graded Complete, Fix or Retry, and later exams retest every standard you have not completed. CORE standards are marked. Set each standard's status from your graded exams; the mock exam then targets what still needs work. Solutions follow a two-page exam layout: the left page is Given, Req'd, the diagram and the algebra; the right page plugs in numbers to a boxed answer.</div>
-            <div class="px-row" style="margin-top:10px"><button class="px-btn hot" onclick="PX.mockSetup()">Mock exam (${need.length} standard${need.length === 1 ? '' : 's'} not complete)</button><span class="px-mini">${STD.filter(s => stOf(s.id) === 'complete').length} of ${STD.length} complete${S.lastMock ? ` · last mock ${S.lastMock.n}/${S.lastMock.of}${S.lastMock.miss.length ? ', missed ' + S.lastMock.miss.join(', ') : ''}` : ''}</span></div></div>
+            <div class="px-row" style="margin-top:10px"><button class="px-btn hot" onclick="PX.mockSetup()">Mock exam (${need.length} standard${need.length === 1 ? '' : 's'} not complete)</button><button class="px-btn" onclick="PX.sheet()">Formula sheet</button><span class="px-mini">${STD.filter(s => stOf(s.id) === 'complete').length} of ${STD.length} complete${S.lastMock ? ` · last mock ${S.lastMock.n}/${S.lastMock.of}${S.lastMock.miss.length ? ', missed ' + S.lastMock.miss.join(', ') : ''}` : ''}</span></div></div>
             <div class="px-card"><div class="px-h">Standards</div><div class="px-grid">${STD.map(s => { const n = PAST.filter(q => q.std === s.id).length, sv = S.solved[s.id] || 0; return `<button class="px-tile" onclick="PX.open('${s.id}')"><span class="px-id">${s.id}${s.core ? ' <span class="px-core">CORE</span>' : ''}</span><b>${s.short}</b><span class="px-mini">${s.name}</span><span class="px-st"><span class="px-chip ${stOf(s.id)}">${stLbl[stOf(s.id)]}</span>${n} past · ${sv} solved</span></button>`; }).join('')}</div></div>`;
         $('px-main').parentElement.scrollTop = 0;
     }
@@ -7664,7 +7709,7 @@ const PX = (() => {
     }
     function probHTML(P, opts = {}) {
         const id = 'pxq' + (++uid); PROBS[id] = P;
-        return `<div class="px-card ${opts.past ? 'px-past' : ''}" id="${id}">${opts.head ? `<div class="px-h">${opts.head}</div>` : ''}<div class="px-q">${P.t}</div>${P.fig || ''}
+        return `<div class="px-card ${opts.past ? 'px-past' : ''}" id="${id}">${opts.head ? `<div class="px-h">${opts.head}</div>` : ''}<div class="px-q">${P.t}</div>${P.fig || ''}${eqHTML(id, P)}
             <div class="px-ans">${P.ans.map((a, i) => `<label><span class="px-lbl">${a.l}${a.u ? ' (' + a.u + ')' : ''}</span><input id="${id}-a${i}" inputmode="decimal" autocomplete="off" onkeydown="if(event.key==='Enter')PX.check('${id}')"></label>`).join('')}</div>
             <div class="px-row px-noprint" style="margin-top:10px">${opts.noCheck ? '' : `<button class="px-btn hot" onclick="PX.check('${id}')">Check</button>`}<button class="px-btn" onclick="PX.hint('${id}')">Equations</button><button class="px-btn" onclick="PX.sol('${id}')">Solution</button>${typeof CO !== 'undefined' && !opts.noShare ? `<button class="px-btn" data-co-skip="1" onclick="CO.shareX('${id}')">Share</button>` : ''}<span class="px-res" id="${id}-res"></span></div>
             <div id="${id}-hint"></div><div id="${id}-sol"></div>${opts.keyAns ? `<div class="px-note" id="${id}-key" style="display:none">Answer key: ${opts.keyAns}</div>` : ''}</div>`;
@@ -7674,7 +7719,8 @@ const PX = (() => {
         $('px-title').textContent = `${s.id} · ${s.short}`; $('px-sub').textContent = s.core ? 'CORE standard' : 'Standard';
         const past = PAST.filter(q => q.std === sid);
         $('px-main').innerHTML = `<div class="px-card"><div class="px-h">${s.id} ${s.short}${s.core ? ' <span class="px-core">CORE</span>' : ''}</div><div class="px-mini">${s.name}. Problem types seen on past exams: ${s.types.map(k => T[k].title.toLowerCase()).join('; ')}.</div>
-            <div class="px-row" style="margin-top:10px"><span class="px-mini">Your status:</span><span class="px-seg">${['', 'complete', 'fix', 'retry'].map(k => `<button class="${stOf(sid) === k ? 'on' : ''}" onclick="PX.setStatus('${sid}','${k}')">${stLbl[k]}</button>`).join('')}</span></div></div>
+            <div class="px-row" style="margin-top:10px"><span class="px-mini">Your status:</span><span class="px-seg">${['', 'complete', 'fix', 'retry'].map(k => `<button class="${stOf(sid) === k ? 'on' : ''}" onclick="PX.setStatus('${sid}','${k}')">${stLbl[k]}</button>`).join('')}</span></div>
+            <details style="margin-top:10px"><summary>Formula sheet for ${s.id}</summary><div class="px-page" style="margin-top:6px">${typeEqHTML(s)}</div></details></div>
             <div class="px-card"><div class="px-h">New problem <span class="px-row" style="gap:6px">${s.types.map(k => `<button class="px-btn" onclick="PX.newProb('${sid}','${k}')">${T[k].title}</button>`).join('')}<button class="px-btn hot" onclick="PX.newProb('${sid}')">Random</button></span></div><div id="px-new"></div></div>
             <div class="px-h" style="margin:6px 2px 0">From past exams (${past.length})</div>
             ${past.map(q => probHTML(T[q.key].make(JSON.parse(JSON.stringify(q.p))), { past: true, head: `Exam ${q.ex} · ${q.std} ${s.short}`, keyAns: q.key_ans })).join('') || '<div class="px-mini">Not on an exam yet.</div>'}`;
@@ -7691,6 +7737,11 @@ const PX = (() => {
     }
     function hint(id) { const P = PROBS[id], h = $(`${id}-hint`); h.innerHTML = h.innerHTML ? '' : `<div class="px-page" style="margin-top:10px"><h5>Setup (not the answer)</h5><div class="px-gv"><b>GIVEN:</b> ${P.given.join(', ')}<br><b>REQ'D:</b> ${P.req}</div>${P.sym.map(x => `<div>${x}</div>`).join('')}</div>`; }
     function sol(id) { const P = PROBS[id], s = $(`${id}-sol`); s.innerHTML = s.innerHTML ? '' : solHTML(P); const k = $(`${id}-key`); if (k) k.style.display = 'block'; }
+    function sheet() {
+        build(); ov.classList.add('open'); view = 'sheet'; $('px-title').textContent = 'Formula sheet'; $('px-sub').textContent = 'Equations used by each problem type, p01 to p17';
+        $('px-main').innerHTML = `<div class="px-card"><div class="px-row px-noprint" style="margin-bottom:8px"><button class="px-btn" onclick="window.print()">Print</button></div><div class="px-page" style="columns:2 300px;column-gap:24px">${STD.map(s => `<div style="break-inside:avoid;margin-bottom:10px"><h5>${s.id} ${s.short}${s.core ? ' (CORE)' : ''}</h5>${typeEqHTML(s)}</div>`).join('')}</div></div>`;
+        $('px-main').parentElement.scrollTop = 0;
+    }
     function setStatus(sid, k) { S.status[sid] = k; save(); open(sid); }
     function mockSetup() {
         build(); ov.classList.add('open'); view = 'mockSetup'; $('px-title').textContent = 'Mock exam'; $('px-sub').textContent = 'One page per standard, like the real thing';
@@ -7708,7 +7759,7 @@ const PX = (() => {
         mock = { t0: Date.now(), ids: [], graded: false }; view = 'mock'; $('px-title').textContent = `Mock exam · ${ids.length} standard${ids.length > 1 ? 's' : ''}`;
         const cards = ids.map(sid => { const s = STD.find(x => x.id === sid), past = PAST.filter(q => q.std === sid); let P; if (useP && past.length) { const q = pick(past); P = T[q.key].make(JSON.parse(JSON.stringify(q.p))); } else P = T[pick(s.types)].make(); P.std = sid; const h = probHTML(P, { head: `${sid} ${s.short}${s.core ? ' · CORE' : ''}`, noCheck: true }); mock.ids.push('pxq' + uid); return h; });
         $('px-main').innerHTML = `<div class="px-card px-noprint"><div class="px-row"><span class="px-mini" id="px-timer">0:00</span><span class="px-mini">Work each page on paper, then enter answers. Solutions stay hidden until you grade.</span><button class="px-btn" onclick="window.print()">Print</button></div></div>${cards.join('')}<div class="px-card px-noprint"><div class="px-row"><button class="px-btn hot" onclick="PX.mockGrade()">Grade the exam</button><span id="px-score" class="px-res"></span></div></div>`;
-        document.querySelectorAll('#px-main .px-row button').forEach(b => { if (/^(Equations|Solution)$/.test(b.textContent)) b.style.display = 'none'; });
+        document.querySelectorAll('#px-main .px-row button').forEach(b => { if (/^(Equations|Solution)$/.test(b.textContent)) b.style.display = 'none'; }); document.querySelectorAll('#px-main .px-eqs').forEach(e => { e.style.display = 'none'; });
         clearInterval(mock.tm); mock.tm = setInterval(() => { const e = $('px-timer'); if (!e || view !== 'mock') return clearInterval(mock.tm); const s = Math.floor((Date.now() - mock.t0) / 1000); e.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }, 1000);
         $('px-main').parentElement.scrollTop = 0;
     }
@@ -7721,7 +7772,7 @@ const PX = (() => {
         S.lastMock = { when: Date.now(), n, of: mock.ids.length, miss: retry }; save();
         mock.res = res; mock.graded = true;
     }
-        function back() { if (view === 'std' || view === 'mockSetup' || view === 'mock') return board(), true; close(); return true; }
+        function back() { if (view === 'std' || view === 'mockSetup' || view === 'mock' || view === 'sheet') return board(), true; close(); return true; }
     function show() { build(); ov.classList.add('open'); board(); }
     function close() { if (ov) ov.classList.remove('open'); view = 'board'; if (mock) clearInterval(mock.tm); }
     const isOpen = () => !!(ov && ov.classList.contains('open'));
@@ -7731,7 +7782,7 @@ const PX = (() => {
         const home = document.getElementById('view-hub'); if (home && !document.getElementById('px-homecard')) { const c = document.createElement('div'); c.id = 'px-homecard'; c.className = 'hb-card'; c.style.cssText = 'border-color:rgba(251,191,36,.45);margin-bottom:14px;cursor:pointer'; c.onclick = show; const need = STD.filter(s => stOf(s.id) !== 'complete').length; c.innerHTML = `<div class="hb-h2" style="color:#fbbf24">Exam prep · standards p01 to p17</div><div class="hb-mini">Every problem from six past exams with solutions in the Given, Required, diagram and algebra layout, new versions of each type, and a mock exam. ${need} standard${need === 1 ? '' : 's'} not marked Complete.</div>`; home.insertBefore(c, home.firstChild); }
     }
     window.addEventListener('load', () => setTimeout(mount, 300));
-    return { build, probHTML, prob: (id) => PROBS[id], solved: (id) => !!(PROBS[id] && PROBS[id]._ok), show, open, close, back, board, newProb, check, hint, sol, setStatus, mockSetup, mockPick, mockStart, mockGrade, isOpen, mount, T, STD, PAST, val };
+    return { build, probHTML, prob: (id) => PROBS[id], solved: (id) => !!(PROBS[id] && PROBS[id]._ok), show, open, close, back, board, newProb, toggleEqs, sheet, EQS, check, hint, sol, setStatus, mockSetup, mockPick, mockStart, mockGrade, isOpen, mount, T, STD, PAST, val };
 })();
 </script>
 <script>
