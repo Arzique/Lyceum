@@ -374,7 +374,7 @@
             const k = Math.min(1, .8 / s), m = 10 / s;
             n.setAttribute('transform', `translate(${right - m - b.width * k - b.x * k} ${bottom - m - b.height * k - b.y * k}) scale(${k})`);
         });
-        let t = null; const soon = () => { cancelAnimationFrame(t); t = requestAnimationFrame(() => { svg.setAttribute('viewBox', `0 0 ${VW} ${VH}`); crop(); }); };
+        let t = null; const soon = () => { cancelAnimationFrame(t); t = requestAnimationFrame(() => { if (svg.dataset.lyRot) { const v = svg.viewBox.baseVal; place([...svg.querySelectorAll(':scope > .ly-note')], v.x + v.width, v.y + v.height, svg.getBoundingClientRect().width / v.width); return; } svg.setAttribute('viewBox', `0 0 ${VW} ${VH}`); crop(); }); };   // the frame holds still while a 3D diagram is being turned
         new MutationObserver(soon).observe(svg, { childList: true, subtree: true, characterData: true });
         new ResizeObserver(() => { if (svg.getBoundingClientRect().width && !svg.dataset.lyc) { svg.dataset.lyc = 1; soon(); } }).observe(svg);
         { let lw = 0, lh = 0; const left = v.querySelector('.lyp-left');
