@@ -579,7 +579,7 @@ function fillTypes() {
   $('p-ty').innerHTML = `<option value="all">All topics</option>` + tys.map(([t, i]) => `<option value="${i}">${t.title.replace(/<[^>]+>/g, '')}</option>`).join('');
 }
 $('p-ch').innerHTML = `<option value="all">All chapters (mixed)</option>` + CH.map(c => `<option value="${c.n}">${c.n ? c.n + '. ' : ''}${c.short}</option>`).join('');
-$('p-ch').onchange = () => { REVIEW = false; fillTypes(); newQ(); }; $('p-lv').value = store.get('plv', 'all'); $('p-lv').onchange = () => { REVIEW = false; store.set('plv', $('p-lv').value); fillTypes(); newQ(); }; $('p-ty').onchange = () => { REVIEW = false; newQ(); };
+$('p-ch').onchange = () => { REVIEW = false; fillTypes(); newQ(); }; $('p-lv').value = store.get('plv', 'all'); fillTypes(); $('p-lv').onchange = () => { REVIEW = false; store.set('plv', $('p-lv').value); fillTypes(); newQ(); }; $('p-ty').onchange = () => { REVIEW = false; newQ(); };
 $('p-new').onclick = () => { REVIEW = false; newQ(); };
 function pickType() {
   const n = $('p-ch').value, ty = $('p-ty').value;
