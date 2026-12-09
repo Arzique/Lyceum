@@ -3,9 +3,17 @@
   "repo": "Arzique/Sams-Math-and-Engineering-Programs",
   "suite": {
     "repo": "Arzique/lyceum",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "name": "Lyceum",
     "history": [
+      {
+        "v": "1.0.1",
+        "date": "12/9/2026",
+        "items": [
+          "Fixes across the subjects: subscripts in Practice, all four Stuck? steps, readable diagram labels, Kekulé's Topic list, Euler's Pre-Calculus tile",
+          "Newton: course outcomes in Practice and Add a test, Equations used in Exam prep"
+        ]
+      },
       {
         "v": "1.0.0",
         "date": "12/9/2026",
@@ -27,7 +35,7 @@
       "id": "calcmaster",
       "name": "Euler",
       "subject": "Mathematics",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "color": "#a78bfa",
       "icon": "assets/icons/calcmaster.png",
       "tagline": "Mathematics from Pre-Calculus through Calculus III, following Stewart. Differential Equations, College Algebra, Introductory Statistics and Fundamental Concepts of Math coming soon.",
@@ -35,6 +43,13 @@
       "file": "Euler.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.0.1",
+          "date": "12/9/2026",
+          "items": [
+            "Pre-Calculus tile: the course line fits on one line"
+          ]
+        },
         {
           "v": "1.0.0",
           "date": "12/9/2026",
@@ -230,7 +245,7 @@
       "id": "physicsmaster",
       "name": "Newton",
       "subject": "Physics",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "color": "#2dd4bf",
       "icon": "assets/icons/physicsmaster.png",
       "tagline": "Physics 1 with lessons, exam prep by standard and a companion to Shankar. Physics 2 coming soon.",
@@ -238,6 +253,18 @@
       "file": "Newton.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.0.1",
+          "date": "12/9/2026",
+          "items": [
+            "Practice and Add a test: pick a course outcome (p01 to p17)",
+            "Exam prep: Equations used under each problem, plus formula sheets by standard",
+            "Practice: subscripts show as subscripts (T_left reads T with a subscript left) in labels, Given & required and equations",
+            "Practice: the Stuck? steps show all four (Setup & equations and Full solution were hidden)",
+            "Practice: diagram labels are never smaller than 11 px",
+            "Practice: answer boxes say \"answer\" instead of a cut-off hint"
+          ]
+        },
         {
           "v": "1.0.0",
           "date": "12/9/2026",
@@ -469,7 +496,7 @@
       "id": "staticsmaster",
       "name": "Varignon",
       "subject": "Engineering Mechanics",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "color": "#38bdf8",
       "icon": "assets/icons/staticsmaster.png",
       "tagline": "Engineering Mechanics: Statics now, Dynamics coming soon.",
@@ -477,6 +504,16 @@
       "file": "Varignon.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.0.1",
+          "date": "12/9/2026",
+          "items": [
+            "Practice: subscripts show as subscripts (P_slip, μs, Ī_x) in labels, Given & required and equations",
+            "Practice: the Stuck? steps show all four, numbered 1 to 4 (Setup & equations and Full solution were hidden)",
+            "Practice: diagram labels and dimensions are never smaller than 11 px",
+            "Practice: answer boxes say \"answer\" instead of a cut-off hint"
+          ]
+        },
         {
           "v": "1.0.0",
           "date": "12/9/2026",
@@ -702,7 +739,7 @@
       "id": "chemmaster",
       "name": "Kekulé",
       "subject": "Chemistry",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "color": "#fb7185",
       "icon": "assets/icons/chemmaster.png",
       "tagline": "Organic Chemistry I: drawn-structure practice, a timed practice exam, games and drills, notes and flashcards. General Chemistry and Organic Chemistry II coming soon.",
@@ -710,6 +747,13 @@
       "file": "Kekule.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.0.1",
+          "date": "12/9/2026",
+          "items": [
+            "Practice: the Topic list is filled the first time you open Practice"
+          ]
+        },
         {
           "v": "1.0.0",
           "date": "12/9/2026",

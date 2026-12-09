@@ -9314,8 +9314,25 @@ const Hub2 = (() => {
     /* ---------- useful equations panel (physics and statics practice) ---------- */
     let usefulOn = true; try { usefulOn = localStorage.getItem('hb2useful') !== '0'; } catch (e) { }
     function topicList() { return typeof STATICS_TOPICS !== 'undefined' ? STATICS_TOPICS : (typeof TOPICS !== 'undefined' ? TOPICS : []); }
+    /* ---------- practice diagram: keep label text readable (at least 11 px on screen) ---------- */
+    function readableSvgText() {
+        const svg = $('prac-svg'); if (!svg || !svg.getScreenCTM) return;
+        svg.querySelectorAll('text').forEach((t) => {
+            if (t.dataset.fs != null) t.style.fontSize = t.dataset.fs;
+            const m = t.getScreenCTM(); if (!m) return; const k = Math.hypot(m.a, m.b); if (!k) return;
+            const fs = parseFloat(getComputedStyle(t).fontSize); if (!fs) return;
+            if (fs * k < 11) { if (t.dataset.fs == null) t.dataset.fs = t.style.fontSize || ''; t.style.fontSize = (11 / k).toFixed(2) + 'px'; }
+        });
+    }
+    function hookSvgText() {
+        const svg = $('prac-svg'); if (!svg || svg.dataset.rt) return; svg.dataset.rt = '1';
+        let q = 0; const later = () => { if (q) return; q = requestAnimationFrame(() => { q = 0; try { readableSvgText(); } catch (e) { } }); };
+        new MutationObserver(later).observe(svg, { childList: true, attributes: true, attributeFilter: ['viewBox'] });
+        if (window.ResizeObserver) new ResizeObserver(later).observe(svg);
+        later();
+    }
     /* ---------- subscripts: P_slip -> P<sub>slip</sub>, μs -> μ<sub>s</sub> in practice text ---------- */
-    const SUBRE = /([A-Za-zα-ωΑ-Ω])_(?:\{([^}]*)\}|([A-Za-z0-9α-ωΑ-Ω]+))|([μφ])([sk])(?![A-Za-zα-ω])/g;
+    const SUBRE = /([A-Za-zα-ωΑ-Ω][\u0300-\u036f]*)_(?:\{([^}]*)\}|([A-Za-z0-9α-ωΑ-Ω]+))|([μφ])([sk])(?![A-Za-zα-ω])/g;
     function subify(root) {
         if (!root) return;
         const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => n.parentElement && n.parentElement.closest('svg,sub,sup,code,script,style,textarea,input') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
@@ -9383,7 +9400,7 @@ const Hub2 = (() => {
         if (typeof generatePracticeProblem !== 'function' || !$('prac-inputs-grid')) return;
         const _g = generatePracticeProblem; window.generatePracticeProblem = function () { const r = _g.apply(this, arguments); try { useful(); } catch (e) { console.warn(e); } subifyPractice(); return r; };
         try { useful(); } catch (e) { }
-        subifyPractice();
+        subifyPractice(); try { hookSvgText(); } catch (e) { }
     }
     /* ---------- My mix: choose any set of modules to practice ---------- */
     let mix = null;
