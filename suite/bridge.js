@@ -60,9 +60,9 @@
         },
         storage: {
             getData: function (key) { return invoke('storage_get', { subject: ID, key: key }).then(function (v) { if (v === null || v === undefined) throw nerr('NE_ST_NOSTKEX', 'Unable to find storage key: ' + key); return v; }); },
-            setData: function (key, value) { return invoke('storage_set', { subject: ID, key: key, value: value === null || value === undefined ? null : String(value) }).then(function () { return { success: true }; }); },
+            setData: function (key, value) { try { parent.localStorage.setItem('lysync:edit:' + ID, String(Date.now())); } catch (e) { } return invoke('storage_set', { subject: ID, key: key, value: value === null || value === undefined ? null : String(value) }).then(function () { return { success: true }; }); },
             getKeys: function () { return invoke('storage_keys', { subject: ID }); },
-            removeData: function (key) { return invoke('storage_set', { subject: ID, key: key, value: null }); }
+            removeData: function (key) { try { parent.localStorage.setItem('lysync:edit:' + ID, String(Date.now())); } catch (e) { } return invoke('storage_set', { subject: ID, key: key, value: null }); }
         },
         filesystem: {
             readFile: function (p) { return wrap(invoke('fs_read_text', { path: p })); },
