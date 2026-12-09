@@ -93,8 +93,13 @@ jobs:
         uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # signs the update files; the app only installs updates signed with this key (see docs/UPDATES.md)
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
           args: ${{ matrix.args }}
+          # latest.json on the release is what installed copies of Lyceum check
+          uploadUpdaterJson: true
           tagName: ${{ needs.version.outputs.publish == 'true' && format('lyceum-v{0}', needs.version.outputs.version) || '' }}
           releaseName: ${{ needs.version.outputs.publish == 'true' && format('Lyceum v{0}', needs.version.outputs.version) || '' }}
           releaseBody: ${{ steps.notes.outputs.body }}

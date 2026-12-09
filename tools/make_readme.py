@@ -4,7 +4,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 M = json.load(open(os.path.join(ROOT, 'programs.json'), encoding='utf-8')); S = M['suite']; F = S['files']
 REPO = 'https://github.com/' + S['page'].split('github.com/')[1].split('/releases')[0]
 courses = lambda p, ready: ', '.join(c['name'] for c in p.get('courses', []) if c['ready'] == ready)
-rows = '\n'.join(f"| <img src=\"{p['icon']}\" width=\"40\"> | **{p['name']}** | {p['subject']} | {courses(p, True)} | {courses(p, False) or '–'} | v{p.get('release', p['version'])} |" for p in M['programs'])
+rows = '\n'.join(f"| <img src=\"{p['icon']}\" width=\"40\"> | **{p['name']}** | {p['subject']} | {courses(p, True)} | {courses(p, False) or '–'} |" for p in M['programs'])
 news = f"### Lyceum v{S['version']} ({S['date']})\n" + '\n'.join('- ' + x for x in S['history'][0]['items']) + '\n\n' + \
     '\n\n'.join(f"### {p['name']} v{p['history'][0]['v']} ({p['history'][0]['date']})\n" + '\n'.join('- ' + x for x in p['history'][0]['items']) for p in M['programs'])
 readme = f'''<img src="assets/banner.png" alt="Lyceum: STEM Study Suite" width="100%">
@@ -33,8 +33,8 @@ The macOS and Linux versions are built from the same code but have not been test
 
 Everything is in one window. The tabs at the top switch between **Home** and the four subjects (Ctrl+1 to Ctrl+5, or Ctrl+Tab); each subject keeps your place while you are in another one.
 
-| | Subject | Field | Courses | Coming soon | Version |
-|---|---|---|---|---|---|
+| | Subject | Field | Courses | Coming soon |
+|---|---|---|---|---|
 {rows}
 
 - **Home** shows what to study next across every subject: where you left off, tests and assignments that are coming up with how ready you are, flashcards that are due and your weakest topics. Its buttons go straight to the review, practice or test prep.
