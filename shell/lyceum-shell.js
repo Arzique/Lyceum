@@ -383,7 +383,7 @@
         soon();
     }
     /* full-window panels of the programs: id, how to close it, the sidebar section it belongs to */
-    const OVERLAYS = [['bk', 'BK.hide', 'learn'], ['mbk', 'MBK.hide', 'learn'], ['slib', 'SLIB.hide', 'learn'], ['px', 'PX.close', 'test'], ['pg', 'PG.close', 'practice'], ['gr', 'GR.close', 'tools'], ['co', 'CO.hide', null]];
+    const OVERLAYS = [['bk', 'BK.hide', 'learn'], ['mbk', 'MBK.hide', 'learn'], ['slib', 'SLIB.hide', 'learn'], ['px', 'PX.close', 'test'], ['pg', 'PG.close', 'practice'], ['gr', 'GR.close', 'tools'], ['vm', 'VM.close', 'practice'], ['co', 'CO.hide', null]];
     const shown = (el) => !!el && getComputedStyle(el).display !== 'none' && getComputedStyle(el).visibility !== 'hidden';
     function openOverlays() { return OVERLAYS.filter(([id]) => shown($(id))); }
     function closeOverlays() {
