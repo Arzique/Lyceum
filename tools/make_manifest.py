@@ -1,5 +1,9 @@
 """Build programs.json from programs.src.json and the release files in a folder.
 
+programs.json has the Lyceum app (`suite`: version, notes, release page and installer links) and,
+for computers that still run the separate programs from before the Lyceum app, each program and the
+old launcher.
+
 usage: python tools/make_manifest.py <commit>
 
 The program files live in downloads/<id>/ in this repository. <commit> is the
@@ -35,5 +39,12 @@ for p in src['programs']:
     out['programs'].append(q)
 l = src['launcher']; tag = f"launcher-v{l['version']}"
 out['launcher'] = dict(version=legacy(l['version']), label='1.' + legacy(l['version']), release=l['version'], date=l['history'][0]['date'], notes=l['history'][0]['items'][:1], history=l['history'], **info('launcher', l['file'], tag))
+# The Lyceum app. Its installers are built by .github/workflows/lyceum-app.yml and attached to the
+# release tagged lyceum-v<version>; the app's Check for updates reads this entry.
+s = src['suite']; v = s['version']; base = f"https://github.com/{s.get('repo', 'Arzique/lyceum')}/releases"
+dl = lambda f: f"{base}/download/lyceum-v{v}/{f.format(v=v)}"
+out['suite'] = dict(name=s['name'], version=v, date=s['history'][0]['date'], notes=s['history'][0]['items'][:1], history=s['history'], page=f"{base}/tag/lyceum-v{v}",
+                    files={'windows': dl('Lyceum_{v}_x64-setup.exe'), 'windowsMsi': dl('Lyceum_{v}_x64_en-US.msi'), 'macos': dl('Lyceum_{v}_universal.dmg'),
+                           'linuxAppImage': dl('Lyceum_{v}_amd64.AppImage'), 'linuxDeb': dl('Lyceum_{v}_amd64.deb')})
 json.dump(out, open(os.path.join(ROOT, 'programs.json'), 'w', encoding='utf-8'), indent=2, ensure_ascii=False)
-print('wrote programs.json:', ', '.join(f"{p['name']} v{p['version']}" for p in out['programs']), f"| launcher v{l['version']}")
+print(f"wrote programs.json: Lyceum v{v} |", ', '.join(f"{p['name']} v{p['release']}" for p in out['programs']), f"| old launcher v{l['version']}")

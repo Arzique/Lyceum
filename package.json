@@ -1,0 +1,15 @@
+{
+  "name": "lyceum",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Lyceum: STEM Study Suite, one desktop app built with Tauri",
+  "scripts": {
+    "pages": "node tools/py.mjs tools/build_suite.py",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.0"
+  }
+}

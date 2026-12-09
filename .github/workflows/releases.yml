@@ -1,8 +1,7 @@
-name: Copy new versions to Releases
+name: Copy new versions to Releases (separate programs, before the Lyceum app)
+# The separate programs and the old launcher are no longer updated, so this only runs when started by hand.
+# The Lyceum app is released by lyceum-app.yml.
 on:
-  push:
-    branches: [main]
-    paths: [programs.json]
   workflow_dispatch:
 permissions:
   contents: write

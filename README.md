@@ -2,61 +2,110 @@
 
 # Lyceum: STEM Study Suite
 
-Study programs for college math, science and engineering, each named for a founder of its field: **Euler** for mathematics (Pre-Calculus through Calculus III, with Differential Equations, College Algebra, Introductory Statistics and Fundamental Concepts of Math coming), **Newton** for physics, **Varignon** for engineering mechanics and **Kekulé** for organic chemistry. Each one works offline once it is downloaded, and the notes follow the standard textbooks (Stewart for calculus, Shankar for physics, Meriam & Kraige for mechanics) or, for organic chemistry, the topic outline of a standard first-semester course.
+One app for college math, science and engineering, with a subject for each field, named for one of its founders: **Euler** for mathematics, **Newton** for physics, **Varignon** for engineering mechanics and **Kekulé** for organic chemistry. It works offline, keeps your progress on your computer, and the notes follow the standard textbooks (Stewart for calculus, Shankar for physics, Meriam & Kraige for mechanics) or, for organic chemistry, the topic outline of a standard first-semester course.
 
-## The easy way: the Lyceum launcher
+## Download Lyceum v1.0.0
 
 <img src="assets/icons/launcher.png" width="64" align="left">
 
-**[Download the Lyceum launcher v1.0.1](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/launcher/Lyceum.exe)** (3.2 MB, Windows 10 or 11)
+**[Windows installer](https://github.com/Arzique/lyceum/releases/download/lyceum-v1.0.0/Lyceum_1.0.0_x64-setup.exe)** (Windows 10 or 11) · [.msi](https://github.com/Arzique/lyceum/releases/download/lyceum-v1.0.0/Lyceum_1.0.0_x64_en-US.msi) · [macOS (.dmg)](https://github.com/Arzique/lyceum/releases/download/lyceum-v1.0.0/Lyceum_1.0.0_universal.dmg) · [Linux (.AppImage)](https://github.com/Arzique/lyceum/releases/download/lyceum-v1.0.0/Lyceum_1.0.0_amd64.AppImage) · [Linux (.deb)](https://github.com/Arzique/lyceum/releases/download/lyceum-v1.0.0/Lyceum_1.0.0_amd64.deb)
 
-The launcher lists every program here and lets you choose which ones to install, open, update or remove. When a new version is published, it shows **Update** on that program, and it updates itself the same way. Every download is checked against the SHA-256 hash listed in [`programs.json`](programs.json) before anything on your computer is replaced.
+All files for this version are on its [release page](https://github.com/Arzique/lyceum/releases/tag/lyceum-v1.0.0).
 
 <br clear="left">
 
-## Programs
+- **Windows:** run the installer. It installs for your account only, so it does not need an administrator. Windows may say "Windows protected your PC" because the installer is not code-signed; choose **More info**, then **Run anyway**. Lyceum uses Microsoft Edge WebView2, which Windows 11 already has; on Windows 10 the installer adds it if it is missing.
+- **macOS:** open the .dmg and drag Lyceum to Applications. The app is not signed with an Apple developer ID yet, so the first time, right-click Lyceum and choose **Open**.
+- **Linux:** make the .AppImage executable and run it, or install the .deb.
 
-| | Program | Version | Updated | What it is | Download |
+The macOS and Linux versions are built from the same code but have not been tested as much as Windows.
+
+## What's inside
+
+Everything is in one window. The tabs at the top switch between **Home** and the four subjects (Ctrl+1 to Ctrl+5, or Ctrl+Tab); each subject keeps your place while you are in another one.
+
+| | Subject | Field | Courses | Coming soon | Version |
 |---|---|---|---|---|---|
-| <img src="assets/icons/calcmaster.png" width="40"> | **Euler** | v1.0.5 | 12/8/2026 | Mathematics from Pre-Calculus through Calculus III, following Stewart. Differential Equations, College Algebra, Introductory Statistics and Fundamental Concepts of Math coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/calcmaster/Euler.exe) 6.9 MB |
-| <img src="assets/icons/physicsmaster.png" width="40"> | **Newton** | v1.0.12 | 12/8/2026 | Physics 1 with lessons, exam prep by standard and a companion to Shankar. Physics 2 coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/physicsmaster/Newton.exe) 4.5 MB |
-| <img src="assets/icons/staticsmaster.png" width="40"> | **Varignon** | v1.0.16 | 12/8/2026 | Engineering Mechanics: Statics now, Dynamics coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/staticsmaster/Varignon.exe) 4.8 MB |
-| <img src="assets/icons/chemmaster.png" width="40"> | **Kekulé** | v1.0.4 | 12/8/2026 | Organic Chemistry I: drawn-structure practice, a timed practice exam, games and drills, notes and flashcards. General Chemistry and Organic Chemistry II coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/chemmaster/Kekule.exe) 9.7 MB |
+| <img src="assets/icons/calcmaster.png" width="40"> | **Euler** | Mathematics | Pre-Calculus, Calculus I, Calculus II, Calculus III | Differential Equations, College Algebra, Introductory Statistics, Fundamental Concepts of Math | v1.0.0 |
+| <img src="assets/icons/physicsmaster.png" width="40"> | **Newton** | Physics | Physics 1 | Physics 2 | v1.0.0 |
+| <img src="assets/icons/staticsmaster.png" width="40"> | **Varignon** | Engineering Mechanics | Statics | Dynamics | v1.0.0 |
+| <img src="assets/icons/chemmaster.png" width="40"> | **Kekulé** | Chemistry | Organic Chemistry I | General Chemistry, Organic Chemistry II | v1.0.0 |
 
-Every version is also kept on the [Releases page](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/releases) and in the history of the [`downloads`](downloads) folder.
+- **Home** shows what to study next across every subject: where you left off, tests and assignments that are coming up with how ready you are, flashcards that are due and your weakest topics. Its buttons go straight to the review, practice or test prep.
+- **Each subject** has the same sidebar: Home, Learn, Practice, Test and Tools, with lessons, worked examples, practice problems with diagrams and the equations they use, quizzes, flashcards, exam prep and games.
+- **Settings** (the gear at the top right) has Appearance (six looks, dark or light or matching the system, a color for each subject, larger text, reduced motion, the classic layout), Your data (back up and restore everything in one file) and About (versions and what is new).
 
-## Installing without the launcher
+## It works like an app, not a web page
 
-- **Windows:** download the .exe and double-click it. Windows may say "Windows protected your PC"; choose **More info**, then **Run anyway**. Programs installed through the launcher skip that warning.
+- Its own title bar with minimize, maximize and close, and the window reopens at the size and place you left it.
+- No browser right-click menu (text boxes keep cut, copy and paste), no zooming the page by accident, no selecting the whole screen when you drag, no rubber-band bounce, no reload or back keys.
+- Saving a backup or an export opens the system's own Save dialog; restoring opens its Open dialog.
+- Offline by default: nothing is sent anywhere. Lyceum only looks for updates when you press **Check for updates** in Settings > About, or after you turn on checking at start.
+- A second launch brings the open window to the front instead of starting another copy.
 
-Your progress is saved separately from the program file, so updating, moving or reinstalling a program keeps it.
+## Your progress
+
+Lyceum saves as you go, in a Lyceum folder in your user profile (`%LOCALAPPDATA%\Lyceum` on Windows, `~/Library/Application Support/Lyceum` on macOS, `~/.local/share/Lyceum` on Linux). **Settings > Your data** shows the folder, saves a backup of all four subjects in one file and restores it, for example on another computer. Updating or reinstalling Lyceum keeps your progress.
+
+### Coming from the separate programs
+
+Before the Lyceum app (v1.0.0), each subject was its own program (Euler.exe, Newton.exe, Varignon.exe, Kekule.exe) with a launcher. Their releases were numbered 1.0.x at the time and are now listed as 0.x.y. The first time the Lyceum app starts, it finds the progress those programs left on the computer (in the launcher's install folder, and in Downloads, Desktop and Documents) and copies it in; the programs themselves are not changed. If you kept them somewhere else, use **Settings > Your data > Choose a folder…** and pick the folder that has the old program in it. Backups made with **Back up progress** in an old program restore in Lyceum too. Once everything is there, you can delete the old programs and the launcher.
 
 ## Latest changes
 
-### Euler v1.0.5 (12/8/2026)
-- Practice: the graph now sits beside Useful formulas and Plan of attack instead of above them, so you reach Work it with much less scrolling
+### Lyceum v1.0.0 (12/9/2026)
+- Lyceum is now one app: Euler, Newton, Varignon and Kekulé are tabs in the same window instead of four programs and a launcher
+- Built with Tauri, so it is smaller and starts faster, and the same app can be built for Windows, macOS and Linux
+- Feels like a real app: its own title bar with minimize, maximize and close, no browser right-click menu, zoom, text selection or page bounce, and it reopens at the size and place you left it
+- Backups and exports use the system's Save and Open dialogs; Settings > Your data backs up all four subjects in one file
+- Progress from the separate programs is copied in the first time Lyceum starts, and Settings > Your data can bring it over again from any folder
+- Home shows what to study next across every subject; its buttons go straight to flashcard review, practice of a weak topic or test prep
+- Works offline; checking for updates only happens when you ask, or when you turn it on in Settings > About
+- Version numbers start again at 1.0.0 with this app; the separate programs' and launcher's earlier 1.0.x releases are renumbered 0.x.y
 
-### Newton v1.0.12 (12/9/2026)
-- Exam prep and Practice: answer box labels with subscripts (such as Rₓ (N)) stay on one line instead of breaking into pieces
+### Euler v1.0.0 (12/9/2026)
+- Euler is now part of the Lyceum app: one window with Home and a tab for each subject, built with Tauri. Your progress carries over.
+- Earlier versions are renumbered: the separate program's 1.0.x releases are now 0.5.x
 
-### Varignon v1.0.16 (12/9/2026)
-- Exam prep and Practice: answer box labels with subscripts (such as Rₓ (N)) stay on one line instead of breaking into pieces
+### Newton v1.0.0 (12/9/2026)
+- Newton is now part of the Lyceum app: one window with Home and a tab for each subject, built with Tauri. Your progress carries over.
+- Earlier versions are renumbered: the separate program's 1.0.x releases are now 0.4.x
 
-### Kekulé v1.0.4 (12/8/2026)
-- Your look and light or dark mode now reach every screen, including the course map and question figures; diagrams keep a dark board in light mode so they stay readable
-- The sidebar stays visible next to Study together, and narrow windows get a slim icon sidebar instead of hiding it
-- Exit button in the top bar leaves the section you are in and goes back to Home
+### Varignon v1.0.0 (12/9/2026)
+- Varignon is now part of the Lyceum app: one window with Home and a tab for each subject, built with Tauri. Your progress carries over.
+- Earlier versions are renumbered: the separate program's 1.0.x releases are now 0.5.x
 
-Full history for each program is in **What's new** in the launcher and inside each app (click the version number).
+### Kekulé v1.0.0 (12/9/2026)
+- Kekulé is now part of the Lyceum app: one window with Home and a tab for each subject, built with Tauri. Your progress carries over.
+- Earlier versions are renumbered: the separate program's 1.0.x releases are now 0.2.x
+
+Each subject's full history is in **Settings > About** in Lyceum, and inside the subject (click the version number).
+
+## Building Lyceum
+
+Lyceum is a [Tauri 2](https://tauri.app) app. The subjects are HTML pages; a small Rust program gives them a window, saving, files and dialogs.
+
+You need [Rust](https://rustup.rs), [Node.js](https://nodejs.org) 18 or later and [Python](https://www.python.org) 3, plus the [Tauri prerequisites](https://tauri.app/start/prerequisites/) for your system (WebView2 on Windows, Xcode command line tools on macOS, WebKitGTK on Linux). Then:
+
+```
+npm install
+npm run dev      # run Lyceum from the source, rebuilding the pages first
+npm run build    # make the installers in src-tauri/target/release/bundle/
+```
+
+Both run `tools/build_suite.py` first, which writes the pages to `build/suite/`. [`docs/PUBLISHING.md`](https://github.com/Arzique/lyceum/blob/main/docs/PUBLISHING.md) explains how a new version is published.
 
 ## How this repository works
 
 | Path | What it is |
 |---|---|
-| `programs.json` | The list the launcher reads: each program's version, notes, download URL, size and SHA-256 |
-| `programs.src.json` | The hand-edited source for `programs.json` |
-| `downloads/` | The current file for each program |
-| `launcher/` | The launcher's page (one HTML file, run by [Neutralinojs](https://neutralino.js.org)) |
+| `apps/<id>/base.html` | Each subject's page: Euler (`calcmaster`), Newton (`physicsmaster`), Varignon (`staticsmaster`), Kekulé (`chemmaster`) |
+| `shell/` | The shared frame inside every subject: sidebar, Today, tests and assignments, Ctrl+K search, Appearance, backups, What's new |
+| `suite/` | The Lyceum window (`index.src.html`: title bar, Home, Settings), the bridge that runs each subject inside it (`bridge.js`) and the native-feel rules (`native.js`) |
+| `src-tauri/` | The Tauri app: window, saving, files, dialogs, links, and copying progress from the separate programs |
+| `tools/` | `build_suite.py` builds the pages; `make_manifest.py` and `make_readme.py` write `programs.json` and this README |
+| `programs.src.json` | Versions and change notes for Lyceum and each subject (hand-edited) |
+| `programs.json` | Generated from it: what Check for updates reads |
+| `.github/workflows/lyceum-app.yml` | Builds the installers for Windows, macOS and Linux, and publishes a release for each new version |
 | `assets/` | Icons and artwork |
-| `tools/` | Scripts that build the manifest and README, assemble the launcher and set the Windows icons |
-| `docs/PUBLISHING.md` | Steps for publishing a new version |
+| `downloads/`, `launcher/` | The separate programs and launcher from before the Lyceum app, kept for computers that still have them; they are no longer updated |
