@@ -648,7 +648,7 @@
         writeSummary(); setInterval(writeSummary, 60000);
         if (CFG.mirror) { setInterval(() => mirror(false), 20000); window.addEventListener('beforeunload', () => mirror(false)); }
         document.addEventListener('visibilitychange', () => { if (document.hidden) { writeSummary(); if (CFG.mirror) mirror(false); } });
-        if (AD.onRecord) call(AD.onRecord, summarySoon);
+        if (AD.onRecord) call(AD.onRecord, () => { markDay(); summarySoon(); });
         window.addEventListener('focus', async () => { if (ST.own) return; const n = await readShared(); if (n && !n.classic) location.reload(); });
     }
 
@@ -720,6 +720,8 @@
     /* ---------------- summary for Lyceum Home ---------------- */
     let sumT = null, lastSum = '';
     function summarySoon() { clearTimeout(sumT); sumT = setTimeout(writeSummary, 1500); }
+    // days with any answered question, for the study streak on Lyceum Home (last 120 days)
+    function markDay() { const d = new Date(), k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; ST.days = ST.days || []; if (!ST.days.includes(k)) { ST.days = ST.days.concat(k).slice(-120); save(); } }
     function summary() {
         const list = topics(), w = weak(list), ns = nextStep(), last = call(AD.last), started = list.filter(t => t.n);
         return {
@@ -727,6 +729,7 @@
             continue: last ? { title: last.title, detail: last.detail || '' } : null, next: { title: ns.title, detail: ns.detail || '' }, due: call(AD.due) || 0,
             weak: w.slice(0, 3).map(t => ({ id: t.id, label: t.label, pct: Math.round(100 * acc(t)) })),
             upcoming: plan().filter(x => daysTo(x.date) >= 0).slice(0, 6).map(x => ({ id: x.id, name: x.name, type: x.type, date: x.date, ready: x.type === 'test' ? readiness(x, list) : null, notes: x.notes || '' })),
+            days: (ST.days || []).slice(-120), list: list.map(t => ({ id: t.id, label: t.label, pct: t.n ? Math.round(100 * acc(t)) : null })),
             topics: { total: list.length, started: started.length, avg: started.length ? Math.round(100 * started.reduce((s, t) => s + t.ok / t.n, 0) / started.length) : null }
         };
     }
@@ -785,7 +788,7 @@
         if (CFG.mirror) setInterval(() => mirror(false), 20000);
         document.addEventListener('visibilitychange', () => { if (document.hidden) { writeSummary(); if (CFG.mirror) mirror(false); } });
         window.addEventListener('beforeunload', () => { if (CFG.mirror) mirror(false); });
-        if (AD.onRecord) call(AD.onRecord, summarySoon);
+        if (AD.onRecord) call(AD.onRecord, () => { markDay(); summarySoon(); });
         // Lyceum's settings (or the old launcher) can change the shared look while this subject is open
         window.addEventListener('focus', syncShared);
     }

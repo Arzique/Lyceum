@@ -129,7 +129,42 @@ html.still *,html.still *::before,html.still *::after{animation:none!important;t
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 html.sq{--r:4px;--r2:3px}
 /* home (1.0.1): subject strip, two columns, news board */
-.page.home{max-width:1240px}
+.page.home{max-width:none;padding:0;min-height:100%;display:block}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) 372px;min-height:100%}
+.hmain{padding:26px 30px 40px;display:flex;flex-direction:column;gap:18px;min-width:0;max-width:1180px}
+.nrail{position:sticky;top:0;align-self:start;height:calc(100vh - 40px);overflow:auto;border-left:1px solid var(--line);background:color-mix(in srgb,var(--side) 70%,var(--acc) 6%);display:flex;flex-direction:column}
+.nrail .nh{display:flex;align-items:center;gap:10px;padding:22px 20px 12px}
+.nrail .nh h3{font-size:17px}
+.ncar{position:relative;margin:0 16px;height:356px}
+.ncar .nf{position:absolute;inset:0;margin:0;opacity:0;transform:translateX(18px);pointer-events:none;transition:opacity .45s,transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.ncar .nf.on{opacity:1;transform:none;pointer-events:auto}
+.ncar .nf .art{height:136px;flex:none}.ncar .nf .art svg{height:104px}
+.ncar .nf .bd{flex:1}
+.ndots{display:flex;gap:6px;justify-content:center;padding:12px 0 6px}
+.ndots button{width:7px;height:7px;border-radius:99px;border:0;padding:0;background:var(--line);cursor:pointer;transition:width .3s,background .3s}
+.ndots button.on{width:22px;background:var(--acc)}
+.nprog{height:2px;margin:0 16px;background:var(--line);border-radius:2px;overflow:hidden}
+.nprog i{display:block;height:100%;width:0;background:var(--acc)}
+.nprog i.run{animation:nprog 6s linear forwards}
+.nrail.hold .nprog i.run{animation-play-state:paused}
+@keyframes nprog{to{width:100%}}
+.nrail .ni{padding:9px 20px}
+.nrail .ni.on{background:var(--soft)}
+.nrail .ni.on .t b{color:var(--c)}
+.nrail .nfoot{margin-top:auto;padding:14px 20px 18px;border-top:1px solid var(--line);font-size:12px}
+.cal .ch{display:flex;align-items:center;gap:10px}
+.cal .fire{font:700 26px var(--head);color:var(--acc);line-height:1}
+.cal .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px 4px;text-align:center}
+.cal .grid span{font:600 10px 'JetBrains Mono',monospace;color:var(--mut);padding:2px 0}
+.cal .grid i{font-style:normal;font-size:11.5px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:8px;color:var(--mut)}
+.cal .grid i.on{background:var(--acc);color:var(--onacc);font-weight:700}
+.cal .grid i.tdy{box-shadow:inset 0 0 0 2px var(--acc);color:var(--ink);font-weight:700}.cal .grid i.on.tdy{box-shadow:inset 0 0 0 2px var(--ink);color:var(--onacc)}
+.cal .grid i.fut{opacity:.35}
+.chal{position:relative;overflow:hidden}
+.chal::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--c)}
+.chal select{width:100%;padding:7px 9px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:13px}
+.chal .pick{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
+@media (max-width:1180px){.hgrid{grid-template-columns:1fr}.nrail{position:static;height:auto;border-left:0;border-top:1px solid var(--line)}}
 .hstats{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
 .hstat{display:flex;align-items:baseline;gap:6px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:12.5px;color:var(--mut)}
 .hstat b{font:700 15px var(--head);color:var(--ink)}
@@ -375,7 +410,7 @@ const LYH = window.LYH = (() => {
         try { LAD = (await inv('env_get', { key: 'LOCALAPPDATA' })) + sep() + 'Lyceum'; } catch (e) { }
         await readAp(); applyTheme();
         await readSummaries();
-        renderTabs(); render();
+        renderTabs(); render(); newsTimer();
         requestAnimationFrame(() => requestAnimationFrame(() => inv('ready').catch(() => { })));
         try { report = JSON.parse(await inv('migration_report') || 'null'); } catch (e) { report = null; }
         if (report && (report.imported || []).length && !PREF.migrationSeen) { setPref({ migrationSeen: true }); migrationNote(); }
@@ -531,14 +566,72 @@ const LYH = window.LYH = (() => {
         else open(n.p, n.run);
         if (view === 'home') render(false);
     }
+    // What's new rail: one featured card at a time, cycling every 6 s (paused while the pointer is over it)
+    let NI = 0, NT = null;
+    const newsCur = () => NEWS.filter(n => n.v === NEWS[0].v);
+    function newsShow(i, user) {
+        const cur = newsCur(); NI = (i + cur.length) % cur.length;
+        document.querySelectorAll('.ncar .nf').forEach((e, k) => e.classList.toggle('on', k === NI));
+        document.querySelectorAll('.ndots button').forEach((e, k) => e.classList.toggle('on', k === NI));
+        document.querySelectorAll('.nrail .ni').forEach((e, k) => e.classList.toggle('on', k === NI));
+        const pr = document.querySelector('.nprog i'); if (pr) { pr.classList.remove('run'); void pr.offsetWidth; pr.classList.add('run'); }
+        if (user) newsTimer();
+    }
+    function newsTimer() {
+        clearInterval(NT);
+        NT = setInterval(() => { const r = document.querySelector('.nrail'); if (view !== 'home' || !r || r.classList.contains('hold') || document.hidden) return; newsShow(NI + 1); }, 6000);
+    }
     function newsHTML() {
-        const seen = new Set(PREF.newsSeen || []), cur = NEWS.filter(n => n.v === NEWS[0].v), feat = cur.find(n => !seen.has(n.id)) || cur[0];
+        const seen = new Set(PREF.newsSeen || []), cur = newsCur();
+        if (NI >= cur.length) NI = 0;
         const who = (n) => { const p = n.p && P(n.p); return { p, st: p ? cvars(p) : '--c:var(--acc);--onc:var(--onacc);--ctint:var(--tint)', lab: p ? `${p.name} · ${p.subject}` : 'Lyceum' }; };
-        const f = who(feat);
-        let h = `<div class="news"><div class="nh"><h3>What’s new</h3><span class="mut">Lyceum ${esc(feat.v)}</span><span class="sp"></span><button class="btn sm ghost" onclick="LYH.news()">All updates</button></div>`;
-        h += `<div class="nf" style="${f.st}" onclick="LYH.newsGo('${feat.id}')"><div class="art">${ART[feat.art] || ''}</div><div class="bd"><span class="ntag">${seen.has(feat.id) ? '' : '<span class="new">New</span>'}${esc(f.lab)}</span><h4>${esc(feat.title)}</h4><span class="mut">${esc(feat.text)}</span><div><button class="btn sm pri" onclick="event.stopPropagation();LYH.newsGo('${feat.id}')">Try it</button></div></div></div>`;
-        h += cur.filter(n => n !== feat).map(n => { const w = who(n); return `<div class="ni" style="${w.st}" onclick="LYH.newsGo('${n.id}')" title="${esc(n.text)}"><div class="th">${ART[n.art] || ''}</div><div class="t"><span class="ntag">${seen.has(n.id) ? '' : '<span class="new">New</span>'}${esc(w.p ? w.p.name : 'Lyceum')}</span><b>${esc(n.title)}</b><span>${esc(n.text)}</span></div><span class="go">›</span></div>`; }).join('');
-        return h + `</div>`;
+        let h = `<aside class="nrail" onmouseenter="this.classList.add('hold')" onmouseleave="this.classList.remove('hold')"><div class="nh"><h3>What’s new</h3><span class="mut">Lyceum ${esc(cur[0].v)}</span><span class="sp"></span><button class="btn sm ghost" onclick="LYH.news()">All updates</button></div>`;
+        h += `<div class="ncar">${cur.map((n, k) => { const f = who(n); return `<div class="nf${k === NI ? ' on' : ''}" style="${f.st}" onclick="LYH.newsGo('${n.id}')"><div class="art">${ART[n.art] || ''}</div><div class="bd"><span class="ntag">${seen.has(n.id) ? '' : '<span class="new">New</span>'}${esc(f.lab)}</span><h4>${esc(n.title)}</h4><span class="mut">${esc(n.text)}</span><div style="margin-top:auto"><button class="btn sm pri" onclick="event.stopPropagation();LYH.newsGo('${n.id}')">Try it</button></div></div></div>`; }).join('')}</div>`;
+        h += `<div class="ndots">${cur.map((n, k) => `<button class="${k === NI ? 'on' : ''}" title="${esc(n.title)}" onclick="LYH.newsShow(${k})"></button>`).join('')}</div><div class="nprog"><i class="run"></i></div><div style="height:10px"></div>`;
+        h += cur.map((n, k) => { const w = who(n); return `<div class="ni${k === NI ? ' on' : ''}" style="${w.st}" onmouseenter="LYH.newsShow(${k},1)" onclick="LYH.newsGo('${n.id}')" title="${esc(n.text)}"><div class="th">${ART[n.art] || ''}</div><div class="t"><span class="ntag">${seen.has(n.id) ? '' : '<span class="new">New</span>'}${esc(w.p ? w.p.name : 'Lyceum')}</span><b>${esc(n.title)}</b></div><span class="go">›</span></div>`; }).join('');
+        return h + `<div class="nfoot mut">Everything works offline. Your progress stays on this computer${SYNC.cfg && SYNC.cfg.folder ? ' and syncs through your folder' : ''}.</div></aside>`;
+    }
+    /* study streak: days any subject recorded an answer (summary.days, YYYY-MM-DD) */
+    const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    function studyDays() { const s = new Set(); PROGRAMS.forEach(p => ((SUM[p.id] || {}).days || []).forEach(d => s.add(d))); return s; }
+    function streaks(S) {
+        const t = new Date(); t.setHours(12, 0, 0, 0);
+        const d = new Date(t); if (!S.has(ymd(d))) d.setDate(d.getDate() - 1);
+        let cur = 0; while (S.has(ymd(d))) { cur++; d.setDate(d.getDate() - 1); }
+        let best = 0, run = 0, prev = null;
+        [...S].sort().forEach(x => { const dt = new Date(x + 'T12:00'); run = prev && Math.round((dt - prev) / 864e5) === 1 ? run + 1 : 1; best = Math.max(best, run); prev = dt; });
+        return { cur, best, today: S.has(ymd(t)) };
+    }
+    function calHTML() {
+        const S = studyDays(), st = streaks(S), now = new Date(), y = now.getFullYear(), m = now.getMonth();
+        const first = new Date(y, m, 1).getDay(), n = new Date(y, m + 1, 0).getDate(), tk = ymd(now);
+        let g = ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(x => `<span>${x}</span>`).join('') + '<i></i>'.repeat(first);
+        for (let d = 1; d <= n; d++) { const k = ymd(new Date(y, m, d)); g += `<i class="${S.has(k) ? 'on' : ''}${k === tk ? ' tdy' : ''}${k > tk ? ' fut' : ''}">${d}</i>`; }
+        const inMonth = [...S].filter(k => k.startsWith(tk.slice(0, 7))).length;
+        return `<div class="card cal"><div class="ch"><span class="fire">${st.cur}</span><div style="flex:1;display:flex;flex-direction:column"><b>day${st.cur === 1 ? '' : 's'} in a row</b><span class="mut" style="font-size:12px">${st.today ? 'You studied today.' : st.cur ? 'Study today to keep it going.' : 'Answer one question to start a streak.'}</span></div><span class="mut" style="font-size:12px;text-align:right">Best ${st.best}<br>${inMonth} this month</span></div>
+            <div style="display:flex;align-items:center"><b style="font-size:13px">${esc(now.toLocaleDateString([], { month: 'long', year: 'numeric' }))}</b></div><div class="grid">${g}</div></div>`;
+    }
+    /* daily challenge: one topic a day, picked from weak or unstarted topics by the date; any subject/topic can be chosen instead */
+    let CH = null;
+    function chDefault() {
+        const tk = ymd(new Date()); let seed = 0; for (const c of tk) seed = (seed * 31 + c.charCodeAt(0)) >>> 0;
+        const pool = []; PROGRAMS.forEach(p => ((SUM[p.id] || {}).list || []).forEach(t => { if (t.pct == null || t.pct < 70) pool.push({ p: p.id, t: t.id }); }));
+        if (pool.length) return pool[seed % pool.length];
+        return { p: PROGRAMS[seed % PROGRAMS.length].id, t: '' };
+    }
+    function chalHTML() {
+        if (!CH || CH.day !== ymd(new Date())) CH = Object.assign(chDefault(), { day: ymd(new Date()) });
+        const p = P(CH.p) || PROGRAMS[0], list = (SUM[p.id] || {}).list || [], t = list.find(x => x.id === CH.t);
+        const why = !t ? 'Any topic, 5 practice problems.' : t.pct == null ? 'You haven’t tried this one yet.' : `${t.pct}% right so far. Five problems to push it up.`;
+        return `<div class="card chal" style="${cvars(p)}"><div style="display:flex;align-items:center;gap:10px"><span class="eb" style="color:var(--c)">Daily challenge</span><span class="sp"></span><span class="mut" style="font-size:12px">${esc(new Date().toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' }))}</span></div>
+            <div style="display:flex;gap:12px;align-items:center"><img src="${icon(p)}" alt="" style="width:40px;height:40px;border-radius:10px"><div style="flex:1;min-width:0"><b style="font-size:16px">${esc(t ? t.label : 'Practice in ' + p.name)}</b><div class="mut" style="font-size:12.5px">${esc(p.subject)} · ${esc(why)}</div></div></div>
+            <div class="pick"><select onchange="LYH.chPick(this.value,'')" aria-label="Subject">${PROGRAMS.map(q => `<option value="${q.id}"${q.id === p.id ? ' selected' : ''}>${esc(q.name)}</option>`).join('')}</select><select onchange="LYH.chPick('${p.id}',this.value)" aria-label="Topic"><option value="">Any topic</option>${list.map(x => `<option value="${esc(x.id)}"${x.id === CH.t ? ' selected' : ''}>${esc(x.label)}</option>`).join('')}</select></div>
+            <div style="display:flex;gap:8px;align-items:center"><button class="btn pri" onclick="LYH.open('${p.id}','practice:${esc(CH.t || '')}')">Start challenge</button><button class="btn sm ghost" onclick="LYH.chPick(null)">Surprise me</button></div></div>`;
+    }
+    function chPick(p, t) {
+        if (p === null) { const all = []; PROGRAMS.forEach(q => ((SUM[q.id] || {}).list || []).forEach(x => all.push({ p: q.id, t: x.id }))); const r = all.length ? all[Math.floor(Math.random() * all.length)] : { p: PROGRAMS[Math.floor(Math.random() * PROGRAMS.length)].id, t: '' }; CH = Object.assign(r, { day: ymd(new Date()) }); }
+        else CH = { p, t: t || '', day: ymd(new Date()) };
+        render(false);
     }
     function subCard(p) {
         const sm = SUM[p.id], tp = (sm && sm.topics) || {};
@@ -574,8 +667,8 @@ const LYH = window.LYH = (() => {
         L += items.length ? `<div class="card agenda" style="padding:4px 16px"><div class="list">${items.slice(0, 6).map(u => { const n = daysTo(u.date), d = new Date(u.date + 'T00:00'); return `<div class="row" style="${cvars(u.p)}"><div class="dblk"><small>${esc(d.toLocaleDateString([], { month: 'short' }))}</small><b>${d.getDate()}</b></div><div class="t"><b>${esc(u.name)}</b><span class="mut">${u.type === 'assignment' ? 'Assignment' : 'Test'} · ${esc(u.p.name)}${u.type !== 'assignment' && u.ready != null ? ` · ${u.ready}% ready` : ''}</span></div><span class="when${n <= 3 ? ' soon' : ''}">${esc(when(u.date))}</span><button class="btn sm" onclick="LYH.open('${u.p.id}','${u.type === 'assignment' ? 'test' : 'prepare:' + esc(u.id || '')}')">${u.type === 'assignment' ? 'Open' : 'Prepare'}</button></div>`; }).join('')}</div></div>`
             : `<div class="empty">No tests or assignments yet. In any subject, open <b>Test</b> and add a date; it shows up here with a countdown and how ready you are.</div>`;
         L += `<div class="sech"><span class="eb">Up next</span></div><div class="card" style="padding:4px 16px"><div class="list">${next.slice(0, 5).map(x => `<div class="row" style="${cvars(x.p)}"><span class="dot"></span><div class="t"><b>${esc(x.a)}</b><span class="mut">${esc(x.d)}</span></div><button class="btn sm" onclick="${x.run}">${x.b}</button></div>`).join('')}</div></div>`;
-        h += `<div class="hcols"><div class="hcol">${L}</div><div class="hcol">${newsHTML()}<span class="mut" style="padding:0 4px">Everything works offline. Your progress stays on this computer${SYNC.cfg && SYNC.cfg.folder ? ' and syncs through your folder' : ''}.</span></div></div>`;
-        return h;
+        h += `<div class="hcols"><div class="hcol">${L}</div><div class="hcol">${calHTML()}${chalHTML()}</div></div>`;
+        return `<div class="hgrid"><div class="hmain">${h}</div>${newsHTML()}</div>`;
     }
     function settingsHTML() {
         const tabs = [['appearance', 'Appearance'], ['data', 'Your data'], ['about', 'About']];
@@ -783,7 +876,7 @@ const LYH = window.LYH = (() => {
         ap: (p) => setAp(p), accent: (id, c) => { const a = Object.assign({}, AP.accents || {}); if (c) a[id] = c; else delete a[id]; setAp({ accents: a }); },
         autoUpdate: (on) => { setPref({ autoUpdate: on }); if (on) checkUpdates(false); },
         openFolder: () => inv('open_data_folder').catch(e => toast(String(e))), url: (u) => inv('open_url', { url: u }),
-        newsGo, news: () => historyModal('Lyceum', 'The STEM Study Suite', SUITE.history), subjectNews: (id) => { const p = P(id); historyModal(p.name, p.tagline, p.history); },
+        newsGo, newsShow, chPick, news: () => historyModal('Lyceum', 'The STEM Study Suite', SUITE.history), subjectNews: (id) => { const p = P(id); historyModal(p.name, p.tagline, p.history); },
         _frames: () => frames, _sum: () => SUM
     };
 })();
