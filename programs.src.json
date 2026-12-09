@@ -13,7 +13,8 @@
           "Fixes across the subjects: subscripts in Practice, all four Stuck? steps, readable diagram labels, Kekulé's Topic list, Euler's Pre-Calculus tile",
           "Newton: course outcomes in Practice and Add a test, Equations used in Exam prep",
           "Keyboard shortcuts match the new layout in every subject, and keys pressed while the title bar has focus reach the subject on screen",
-          "Show components in Newton and Varignon Practice now draws x and y components"
+          "Show components in Newton and Varignon Practice now draws x and y components",
+          "Euler: new Grapher tool"
         ]
       },
       {
@@ -49,6 +50,7 @@
           "v": "1.0.1",
           "date": "12/9/2026",
           "items": [
+            "Tools: new Grapher (f, g, f′, tangent line, area between a and b, sliders)",
             "Pre-Calculus tile: the course line fits on one line",
             "Keyboard: 1 to 5 open the sidebar sections (Home, Learn, Practice, Test, Tools), / opens the same search as Ctrl K, ? lists the shortcuts, F toggles the new focus mode"
           ]
