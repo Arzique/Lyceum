@@ -4,13 +4,13 @@
 
 One app for college math, science and engineering, with a subject for each field, named for one of its founders: **Euler** for mathematics, **Newton** for physics, **Varignon** for engineering mechanics and **Kekulé** for organic chemistry. It works offline, keeps your progress on your computer, and the notes follow the standard textbooks (Stewart for calculus, Shankar for physics, Meriam & Kraige for mechanics) or, for organic chemistry, the topic outline of a standard first-semester course.
 
-## Download Lyceum v1.0.0
+## Download Lyceum v1.0.1
 
 <img src="assets/icons/launcher.png" width="64" align="left">
 
-**[Windows installer](https://github.com/Arzique/lyceum/releases/download/lyceum-v1.0.0/Lyceum_1.0.0_x64-setup.exe)** (Windows 10 or 11) · [.msi](https://github.com/Arzique/lyceum/releases/download/lyceum-v1.0.0/Lyceum_1.0.0_x64_en-US.msi) · [macOS (.dmg)](https://github.com/Arzique/lyceum/releases/download/lyceum-v1.0.0/Lyceum_1.0.0_universal.dmg) · [Linux (.AppImage)](https://github.com/Arzique/lyceum/releases/download/lyceum-v1.0.0/Lyceum_1.0.0_amd64.AppImage) · [Linux (.deb)](https://github.com/Arzique/lyceum/releases/download/lyceum-v1.0.0/Lyceum_1.0.0_amd64.deb)
+**[Windows installer](https://github.com/Arzique/lyceum/releases/download/lyceum-v1.0.1/Lyceum_1.0.1_x64-setup.exe)** (Windows 10 or 11) · [.msi](https://github.com/Arzique/lyceum/releases/download/lyceum-v1.0.1/Lyceum_1.0.1_x64_en-US.msi) · [macOS (.dmg)](https://github.com/Arzique/lyceum/releases/download/lyceum-v1.0.1/Lyceum_1.0.1_universal.dmg) · [Linux (.AppImage)](https://github.com/Arzique/lyceum/releases/download/lyceum-v1.0.1/Lyceum_1.0.1_amd64.AppImage) · [Linux (.deb)](https://github.com/Arzique/lyceum/releases/download/lyceum-v1.0.1/Lyceum_1.0.1_amd64.deb)
 
-All files for this version are on its [release page](https://github.com/Arzique/lyceum/releases/tag/lyceum-v1.0.0).
+All files for this version are on its [release page](https://github.com/Arzique/lyceum/releases/tag/lyceum-v1.0.1).
 
 <br clear="left">
 
@@ -26,10 +26,10 @@ Everything is in one window. The tabs at the top switch between **Home** and the
 
 | | Subject | Field | Courses | Coming soon | Version |
 |---|---|---|---|---|---|
-| <img src="assets/icons/calcmaster.png" width="40"> | **Euler** | Mathematics | Pre-Calculus, Calculus I, Calculus II, Calculus III | Differential Equations, College Algebra, Introductory Statistics, Fundamental Concepts of Math | v1.0.0 |
-| <img src="assets/icons/physicsmaster.png" width="40"> | **Newton** | Physics | Physics 1 | Physics 2 | v1.0.0 |
-| <img src="assets/icons/staticsmaster.png" width="40"> | **Varignon** | Engineering Mechanics | Statics | Dynamics | v1.0.0 |
-| <img src="assets/icons/chemmaster.png" width="40"> | **Kekulé** | Chemistry | Organic Chemistry I | General Chemistry, Organic Chemistry II | v1.0.0 |
+| <img src="assets/icons/calcmaster.png" width="40"> | **Euler** | Mathematics | Pre-Calculus, Calculus I, Calculus II, Calculus III | Differential Equations, College Algebra, Introductory Statistics, Fundamental Concepts of Math | v1.0.1 |
+| <img src="assets/icons/physicsmaster.png" width="40"> | **Newton** | Physics | Physics 1 | Physics 2 | v1.0.1 |
+| <img src="assets/icons/staticsmaster.png" width="40"> | **Varignon** | Engineering Mechanics | Statics | Dynamics | v1.0.1 |
+| <img src="assets/icons/chemmaster.png" width="40"> | **Kekulé** | Chemistry | Organic Chemistry I | General Chemistry, Organic Chemistry II | v1.0.1 |
 
 - **Home** shows what to study next across every subject: where you left off, tests and assignments that are coming up with how ready you are, flashcards that are due and your weakest topics. Its buttons go straight to the review, practice or test prep.
 - **Each subject** has the same sidebar: Home, Learn, Practice, Test and Tools, with lessons, worked examples, practice problems with diagrams and the equations they use, quizzes, flashcards, exam prep and games.
@@ -53,31 +53,47 @@ Before the Lyceum app (v1.0.0), each subject was its own program (Euler.exe, New
 
 ## Latest changes
 
-### Lyceum v1.0.0 (12/9/2026)
-- Lyceum is now one app: Euler, Newton, Varignon and Kekulé are tabs in the same window instead of four programs and a launcher
-- Built with Tauri, so it is smaller and starts faster, and the same app can be built for Windows, macOS and Linux
-- Feels like a real app: its own title bar with minimize, maximize and close, no browser right-click menu, zoom, text selection or page bounce, and it reopens at the size and place you left it
-- Backups and exports use the system's Save and Open dialogs; Settings > Your data backs up all four subjects in one file
-- Progress from the separate programs is copied in the first time Lyceum starts, and Settings > Your data can bring it over again from any folder
-- Home shows what to study next across every subject; its buttons go straight to flashcard review, practice of a weak topic or test prep
-- Works offline; checking for updates only happens when you ask, or when you turn it on in Settings > About
-- Version numbers start again at 1.0.0 with this app; the separate programs' and launcher's earlier 1.0.x releases are renumbered 0.x.y
+### Lyceum v1.0.1 (12/9/2026)
+- New Home: a subject strip, a Coming up agenda and a What's new board
+- Optional sync across computers through a OneDrive, Dropbox or iCloud folder, with profiles (Settings, Your data)
+- Varignon: Beam diagrams. Newton: energy bar charts and concept checks. Kekulé: Mechanism arrows and Synthesis roadmap
+- Fixes across the subjects: subscripts in Practice, all four Stuck? steps, readable diagram labels, Kekulé's Topic list, Euler's Pre-Calculus tile
+- Newton: course outcomes in Practice and Add a test, Equations used in Exam prep
+- Keyboard shortcuts match the new layout in every subject, and keys pressed while the title bar has focus reach the subject on screen
+- Show components in Newton and Varignon Practice now draws x and y components
+- Euler: new Grapher tool
 
-### Euler v1.0.0 (12/9/2026)
-- Euler is now part of the Lyceum app: one window with Home and a tab for each subject, built with Tauri. Your progress carries over.
-- Earlier versions are renumbered: the separate program's 1.0.x releases are now 0.5.x
+### Euler v1.0.1 (12/9/2026)
+- Tools: new Grapher (f, g, f′, tangent line, area between a and b, sliders)
+- Pre-Calculus tile: the course line fits on one line
+- Keyboard: 1 to 5 open the sidebar sections (Home, Learn, Practice, Test, Tools), / opens the same search as Ctrl K, ? lists the shortcuts, F toggles the new focus mode
 
-### Newton v1.0.0 (12/9/2026)
-- Newton is now part of the Lyceum app: one window with Home and a tab for each subject, built with Tauri. Your progress carries over.
-- Earlier versions are renumbered: the separate program's 1.0.x releases are now 0.4.x
+### Newton v1.0.1 (12/9/2026)
+- Energy bar charts and concept checks beside the simulations
+- Practice and Add a test: pick a course outcome (p01 to p17)
+- Exam prep: Equations used under each problem, plus formula sheets by standard
+- Practice: subscripts show as subscripts (T_left reads T with a subscript left) in labels, Given & required and equations
+- Practice: the Stuck? steps show all four (Setup & equations and Full solution were hidden)
+- Practice: diagram labels are never smaller than 11 px
+- Practice: answer boxes say "answer" instead of a cut-off hint
+- Practice: Show components now splits each angled force into dashed x and y components, and is greyed out when a diagram has none
+- Practice: subscripts in diagram labels too
+- Keyboard: 1 to 5 open the sidebar sections (Home, Learn, Practice, Test, Tools), / opens the same search as Ctrl K, ? lists the shortcuts, F toggles the new focus mode
 
-### Varignon v1.0.0 (12/9/2026)
-- Varignon is now part of the Lyceum app: one window with Home and a tab for each subject, built with Tauri. Your progress carries over.
-- Earlier versions are renumbered: the separate program's 1.0.x releases are now 0.5.x
+### Varignon v1.0.1 (12/9/2026)
+- Beam diagrams: sketch the shear and moment diagrams for a random beam and get them checked
+- Practice: subscripts show as subscripts (P_slip, μs, Ī_x) in labels, Given & required and equations
+- Practice: the Stuck? steps show all four, numbered 1 to 4 (Setup & equations and Full solution were hidden)
+- Practice: diagram labels and dimensions are never smaller than 11 px
+- Practice: answer boxes say "answer" instead of a cut-off hint
+- Practice: Show components now splits each angled force into dashed x and y components, and is greyed out when a diagram has none
+- Practice: subscripts in diagram labels too (M_c)
+- Keyboard: 1 to 5 open the sidebar sections (Home, Learn, Practice, Test, Tools), / opens the same search as Ctrl K, ? lists the shortcuts, F toggles the new focus mode
 
-### Kekulé v1.0.0 (12/9/2026)
-- Kekulé is now part of the Lyceum app: one window with Home and a tab for each subject, built with Tauri. Your progress carries over.
-- Earlier versions are renumbered: the separate program's 1.0.x releases are now 0.2.x
+### Kekulé v1.0.1 (12/9/2026)
+- Activities: Mechanism arrows (curved-arrow practice) and Synthesis roadmap (plan a route, fill the map)
+- Practice: the Topic list is filled the first time you open Practice
+- Keyboard: 1 to 5 open the sidebar sections (Home, Learn, Practice, Test, Tools), / opens the same search as Ctrl K, ? lists the shortcuts, F toggles the new focus mode
 
 Each subject's full history is in **Settings > About** in Lyceum, and inside the subject (click the version number).
 
