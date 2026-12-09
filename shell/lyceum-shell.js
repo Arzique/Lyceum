@@ -259,7 +259,7 @@
             <button class="ly-search" id="ly-searchbtn">${svg('search').replace('<svg', '<svg width="15" height="15" style="stroke:currentColor;fill:none;stroke-width:2"')}<span>Search ${esc(CFG.name)}</span><kbd>Ctrl K</kbd></button>
             <div class="ly-moreacts" id="ly-moreacts"></div>
             <button class="ly-btn sm ghost" id="ly-focusbtn" title="Focus mode (Ctrl+Shift+F)">${svg('focus').replace('<svg', '<svg width="16" height="16" style="stroke:currentColor;fill:none;stroke-width:2;vertical-align:-3px"')} Focus</button></div>
-            <div id="ly-tabs" role="tablist"></div>
+            <div id="ly-tabrow"><div id="ly-tabs" role="tablist"></div><div id="ly-tabtools"></div></div>
             <div id="ly-today" class="ly-page ly-hidden"></div><div id="ly-testpage" class="ly-page ly-hidden"></div>`;
         main.appendChild(content);
         document.body.insertBefore(main, document.body.firstChild); document.body.insertBefore(side, main);
@@ -285,10 +285,28 @@
         if (!v || !svg || v.dataset.lyp) return;
         v.dataset.lyp = 1;
         const dia = [...v.children].find(k => k.contains(svg));
+        // the practice options (module, outcome, new problem...) move up beside the Practice / Arcade tabs
+        const sel = v.querySelector('select'), card = sel && [...v.children].find(k => k.contains(sel)), ctrl = card && [...card.children].find(k => k.contains(sel));
+        if (ctrl && $('ly-tabtools')) {
+            const tools = document.createElement('div'); tools.className = 'lyp-tools'; tools.appendChild(ctrl); $('ly-tabtools').appendChild(tools);
+            card.classList.add('lyp-card');
+            const vis = () => { tools.style.display = !v.classList.contains('hidden') && !$('ly-content').classList.contains('ly-hidden') ? '' : 'none'; };
+            const mo = new MutationObserver(vis); mo.observe(v, { attributes: true, attributeFilter: ['class'] }); mo.observe($('ly-content'), { attributes: true, attributeFilter: ['class'] }); vis();
+        }
         if (dia) {
-            const row = document.createElement('div'); row.className = 'lyp-row';
-            const side = document.createElement('div'); side.className = 'lyp-side';
-            v.insertBefore(row, dia); row.appendChild(dia); row.appendChild(side); dia.classList.add('lyp-dia');
+            // the problem box: statement with Given & Required under it on the left, the diagram on the right
+            const title = $('prac-title'), st = title && title.parentElement;
+            const row = document.createElement('div'); row.className = 'lyp-row lyp-prob';
+            const side = document.createElement('div'); side.className = 'lyp-side lyp-left';
+            st.parentElement.insertBefore(row, st); row.appendChild(side); side.appendChild(st); row.appendChild(dia); dia.classList.add('lyp-dia');
+            // the problem's buttons (Show components, Reference sheet, New problem) head the problem box, across from its tags,
+            // so the options beside the tabs stay on one line
+            const btns = ctrl && [...ctrl.children].find(k => k.querySelector('#btn-prac-overlay'));
+            if (btns) {
+                const head = document.createElement('div'); head.className = 'lyp-head';
+                const tags = st.firstElementChild && st.firstElementChild.querySelector('#prac-badge') ? st.firstElementChild : document.createElement('div');
+                row.parentElement.insertBefore(head, row); head.appendChild(tags); head.appendChild(btns); btns.classList.add('lyp-btns');
+            }
             // Given & Required beside the diagram; Useful equations beside Your answers
             const inp = $('prac-inputs-grid'), ans = inp && [...v.children].find(k => k.contains(inp));
             let row2 = null, side2 = null;
@@ -300,8 +318,8 @@
             const pull = () => {
                 const gr = $('hb2-gr'), us = $('hb2-useful'), uhome = side2 || side;
                 if (us && us.parentNode !== uhome) uhome.appendChild(us);
-                if (gr && gr.parentNode !== side) side.insertBefore(gr, side.firstChild);
-                row.classList.toggle('lyp-two', !!side.querySelector(':scope>:not(:empty)'));
+                if (gr && gr.parentNode !== side) side.appendChild(gr);
+                row.classList.add('lyp-two');
                 if (row2) row2.classList.toggle('lyp-two', !!side2.querySelector(':scope>:not(:empty)'));
             };
             new MutationObserver(pull).observe(v, { childList: true, subtree: true }); pull();
