@@ -332,7 +332,16 @@ const LYH = window.LYH = (() => {
         try { report = JSON.parse(await inv('migration_report') || 'null'); } catch (e) { report = null; }
         if (report && (report.imported || []).length && !PREF.migrationSeen) { setPref({ migrationSeen: true }); migrationNote(); }
         windowControls();
-        document.addEventListener('keydown', (e) => { if (key(e)) { e.preventDefault(); e.stopPropagation(); } else if (e.key === 'Escape') close(); }, true);
+        document.addEventListener('keydown', (e) => {
+            if (key(e)) { e.preventDefault(); e.stopPropagation(); return; }
+            // a key pressed while the title bar has focus goes to the subject on screen, as if the subject had focus
+            const f = frames[view], typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || '');
+            if (f && !typing && e.key !== 'Tab' && !/^(Control|Shift|Alt|Meta)$/.test(e.key)) {
+                try { const w = f.contentWindow, ev = new w.KeyboardEvent('keydown', { key: e.key, code: e.code, ctrlKey: e.ctrlKey, metaKey: e.metaKey, shiftKey: e.shiftKey, altKey: e.altKey, bubbles: true, cancelable: true }); w.focus(); (w.document.activeElement || w.document.body).dispatchEvent(ev); if (ev.defaultPrevented) e.preventDefault(); } catch (x) { }
+                return;
+            }
+            if (e.key === 'Escape') close();
+        }, true);
         window.addEventListener('focus', async () => { const before = JSON.stringify(AP); await readAp(); if (JSON.stringify(AP) !== before) { applyTheme(); render(false); } });
         setInterval(async () => { if (view === 'home') { await readSummaries(); render(false); } }, 30000);
         // the subject used last opens in the background, so it is ready when it is wanted
