@@ -10,6 +10,9 @@
         "v": "1.0.1",
         "date": "12/9/2026",
         "items": [
+          "New Home: a subject strip, a Coming up agenda and a What's new board",
+          "Optional sync across computers through a OneDrive, Dropbox or iCloud folder, with profiles (Settings, Your data)",
+          "Varignon: Beam diagrams. Newton: energy bar charts and concept checks. Kekulé: Mechanism arrows and Synthesis roadmap",
           "Fixes across the subjects: subscripts in Practice, all four Stuck? steps, readable diagram labels, Kekulé's Topic list, Euler's Pre-Calculus tile",
           "Newton: course outcomes in Practice and Add a test, Equations used in Exam prep",
           "Keyboard shortcuts match the new layout in every subject, and keys pressed while the title bar has focus reach the subject on screen",
@@ -262,6 +265,7 @@
           "v": "1.0.1",
           "date": "12/9/2026",
           "items": [
+            "Energy bar charts and concept checks beside the simulations",
             "Practice and Add a test: pick a course outcome (p01 to p17)",
             "Exam prep: Equations used under each problem, plus formula sheets by standard",
             "Practice: subscripts show as subscripts (T_left reads T with a subscript left) in labels, Given & required and equations",
@@ -516,6 +520,7 @@
           "v": "1.0.1",
           "date": "12/9/2026",
           "items": [
+            "Beam diagrams: sketch the shear and moment diagrams for a random beam and get them checked",
             "Practice: subscripts show as subscripts (P_slip, μs, Ī_x) in labels, Given & required and equations",
             "Practice: the Stuck? steps show all four, numbered 1 to 4 (Setup & equations and Full solution were hidden)",
             "Practice: diagram labels and dimensions are never smaller than 11 px",
@@ -762,6 +767,7 @@
           "v": "1.0.1",
           "date": "12/9/2026",
           "items": [
+            "Activities: Mechanism arrows (curved-arrow practice) and Synthesis roadmap (plan a route, fill the map)",
             "Practice: the Topic list is filled the first time you open Practice",
             "Keyboard: 1 to 5 open the sidebar sections (Home, Learn, Practice, Test, Tools), / opens the same search as Ctrl K, ? lists the shortcuts, F toggles the new focus mode"
           ]
