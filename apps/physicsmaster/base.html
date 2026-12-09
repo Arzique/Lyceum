@@ -9522,5 +9522,133 @@ const SP = (() => {
 })();
 
 </script>
+<!-- ============ VISUALIZER EXTRAS: energy bar charts and concept checks beside the sims ============ -->
+<style>
+#vx-panel .vx-h { font: 700 11px "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .08em; color: #2dd4bf; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+#vx-panel .vx-q { font-size: 13px; color: #e2e8f0; line-height: 1.5; margin-bottom: 8px; }
+#vx-panel .vx-opts { display: grid; gap: 6px; }
+#vx-panel .vx-opt { text-align: left; background: #0b1220; border: 1px solid #334155; color: #e2e8f0; border-radius: 8px; padding: 6px 10px; font-size: 12.5px; cursor: pointer; }
+#vx-panel .vx-opt:hover:not([disabled]) { border-color: #2dd4bf; }
+#vx-panel .vx-opt.ok { border-color: #34d399; background: rgb(52 211 153 / .12); } #vx-panel .vx-opt.no { border-color: #f43f5e; background: rgb(244 63 94 / .12); }
+#vx-panel .vx-why { margin-top: 8px; font-size: 12px; color: #cbd5e1; line-height: 1.5; }
+#vx-panel .vx-btn { background: none; border: 1px solid #334155; color: #94a3b8; border-radius: 6px; padding: 2px 8px; font: 600 11px "IBM Plex Sans", sans-serif; cursor: pointer; text-transform: none; letter-spacing: 0; }
+#vx-panel .vx-btn:hover { color: #fff; border-color: #2dd4bf; }
+#vx-panel .vx-note { font-size: 11px; color: #94a3b8; margin-top: 4px; }
+</style>
+<script>
+const VX = (() => {
+    const $ = (id) => document.getElementById(id), g = 9.8, D = Math.PI / 180;
+    const fx = (v) => { if (!Number.isFinite(v)) return '—'; const a = Math.abs(v); return a >= 1000 ? v.toFixed(0) : a >= 100 ? v.toFixed(1) : String(+v.toFixed(2)); };
+    const TOPIC = { proj: 'proj', circ: 'circ', incline: 'friction', energy: 'energy', collide: 'collide', torque: 'torque', inertia: 'inertia' };
+    /* ---------- energy bars: groups of [label, value, colour] ---------- */
+    function bars(groups, unit, note) {
+        const all = groups.flatMap(gr => gr.b.map(b => Math.abs(b[1]))), mx = Math.max(1e-9, ...all), W = 300, H = 170, base = 140, top = 22, gw = W / groups.length;
+        let s = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img" aria-label="Energy bar chart"><line x1="6" y1="${base}" x2="${W - 6}" y2="${base}" stroke="#475569"/>`;
+        groups.forEach((gr, gi) => {
+            const n = gr.b.length, bw = Math.min(30, (gw - 6 * n) / n), x0 = gi * gw + (gw - n * bw - (n - 1) * 6) / 2;
+            gr.b.forEach(([l, v, c], i) => { const h = Math.abs(v) / mx * (base - top), x = x0 + i * (bw + 6); s += `<rect x="${x}" y="${base - h}" width="${bw}" height="${Math.max(h, 0.5)}" rx="3" fill="${c}" opacity=".9"/><text x="${x + bw / 2}" y="${base - h - 4}" fill="#e2e8f0" font-size="9.5" text-anchor="middle" font-family="JetBrains Mono,monospace">${fx(v)}</text><text x="${x + bw / 2}" y="${base + 12}" fill="${c}" font-size="10" text-anchor="middle" font-weight="700" font-family="JetBrains Mono,monospace">${l}</text>`; });
+            s += `<text x="${gi * gw + gw / 2}" y="${H - 4}" fill="#94a3b8" font-size="10.5" text-anchor="middle" font-family="IBM Plex Sans,sans-serif">${gr.t}</text>`;
+            if (gi) s += `<line x1="${gi * gw}" y1="${top}" x2="${gi * gw}" y2="${base + 20}" stroke="#1e293b"/>`;
+        });
+        s += `<text x="8" y="12" fill="#64748b" font-size="10" font-family="JetBrains Mono,monospace">${unit}</text></svg>`;
+        return s + (note ? `<div class="vx-note">${note}</div>` : '');
+    }
+    const K = '#2dd4bf', U = '#f59e0b', TH = '#f43f5e', E = '#94a3b8';
+    function energy(m, p) {
+        if (m === 'energy') {
+            const E0 = p.m * g * p.L * (1 - Math.cos(p.th0 * D)), ok = Math.abs(p.thc) <= p.th0, Uc = ok ? p.m * g * p.L * (1 - Math.cos(p.thc * D)) : E0;
+            return bars([{ t: 'Release (θ₀)', b: [['K', 0, K], ['U', E0, U], ['E', E0, E]] }, { t: `Now (θ = ${p.thc}°)`, b: [['K', ok ? E0 - Uc : 0, K], ['U', ok ? Uc : E0, U], ['E', E0, E]] }, { t: 'Bottom (θ = 0)', b: [['K', E0, K], ['U', 0, U], ['E', E0, E]] }], 'J', ok ? 'K + U stays equal to E: no friction, so mechanical energy is conserved. U is measured from the bottom of the swing.' : `|θ| is past the release angle ${p.th0}°, so the bob never gets there; the bars show the turning point.`);
+        }
+        if (m === 'proj') {
+            const v0 = p.v0, th = p.th * D, vx = v0 * Math.cos(th), vy = v0 * Math.sin(th), H = vy * vy / (2 * g), vf2 = v0 * v0 + 2 * g * p.h0;
+            return bars([{ t: 'Launch', b: [['K', 0.5 * v0 * v0, K], ['U', g * p.h0, U], ['E', 0.5 * v0 * v0 + g * p.h0, E]] }, { t: 'Top of the path', b: [['K', 0.5 * vx * vx, K], ['U', g * (p.h0 + H), U], ['E', 0.5 * v0 * v0 + g * p.h0, E]] }, { t: 'Landing', b: [['K', 0.5 * vf2, K], ['U', 0, U], ['E', 0.5 * vf2, E]] }], 'J per kg', 'At the top K is not zero: the horizontal velocity v₀cos θ never changes. U is measured from the ground; air resistance is ignored.');
+        }
+        if (m === 'incline') {
+            const th = p.inc * D, W = p.m * g, N = W * Math.cos(th), holds = W * Math.sin(th) <= p.mus * N + 1e-9, dU = W * Math.sin(th), Wf = p.muk * N, dK = Math.max(0, dU - Wf);
+            if (holds) return bars([{ t: 'Block at rest', b: [['K', 0, K], ['ΔU', 0, U], ['Heat', 0, TH]] }], 'J', 'Static friction holds the block, so nothing moves and no energy changes form. Raise θ or lower μs until it slides.');
+            return bars([{ t: 'For each 1 m slid down the slope', b: [['−ΔU', dU, U], ['ΔK', dK, K], ['Heat', Wf, TH]] }], 'J', `Gravity releases mg sin θ = ${fx(dU)} J per meter; kinetic friction μk N turns ${fx(Wf)} J of it into heat and the rest becomes kinetic energy.`);
+        }
+        if (m === 'collide') {
+            const [u1, u2] = collide1D(p.cm1, p.cm2, p.cv1, p.cv2, p.ce), Kb1 = 0.5 * p.cm1 * p.cv1 ** 2, Kb2 = 0.5 * p.cm2 * p.cv2 ** 2, Ka1 = 0.5 * p.cm1 * u1 * u1, Ka2 = 0.5 * p.cm2 * u2 * u2, lost = Kb1 + Kb2 - Ka1 - Ka2;
+            return bars([{ t: 'Before', b: [['K₁', Kb1, K], ['K₂', Kb2, '#38bdf8'], ['ΣK', Kb1 + Kb2, E]] }, { t: 'After', b: [['K₁', Ka1, K], ['K₂', Ka2, '#38bdf8'], ['ΣK', Ka1 + Ka2, E], ['Lost', lost, TH]] }], 'J', p.ce >= 0.999 ? 'e = 1: elastic, so total kinetic energy is the same before and after.' : `e = ${p.ce}: ${fx(lost)} J of kinetic energy becomes heat, sound and deformation. Momentum is still conserved.`);
+        }
+        return '';
+    }
+    /* ---------- concept checks: [question, options, index of the right one, why] ---------- */
+    const Q = {
+        proj: [
+            ['At the very top of a projectile’s path, which is true?', ['v = 0 and a = 0', 'v_y = 0 but a = g downward', 'a = 0 but v ≠ 0', 'v_x = 0'], 1, 'Gravity never switches off, so a = g down the whole flight. Only the vertical velocity is zero at the top; v_x keeps its launch value.'],
+            ['Two balls leave a table at the same moment: one is dropped, one is shoved off horizontally. Which lands first?', ['The dropped one', 'The shoved one', 'They land together', 'It depends on the push'], 2, 'Vertical motion does not care about horizontal speed: both start with v_y = 0 and fall the same height under g.'],
+            ['On level ground, which launch angle gives the same range as 30°?', ['45°', '60°', '15°', '90°'], 1, 'R = v₀² sin 2θ / g, and sin 60° = sin 120°, so complementary angles (30° and 60°) give the same range.'],
+            ['Doubling the launch speed (same angle, level ground) multiplies the range by:', ['2', '4', '√2', '8'], 1, 'R ∝ v₀², so twice the speed gives four times the range.']
+        ],
+        circ: [
+            ['A ball on a string moves in a circle at constant speed. Its acceleration is:', ['zero, since the speed is constant', 'tangent to the circle', 'toward the center', 'away from the center'], 2, 'The direction of the velocity keeps changing, which takes a centripetal acceleration v²/r pointing toward the center.'],
+            ['The string breaks. The ball then moves:', ['straight outward from the center', 'along the tangent', 'in a smaller circle', 'in a spiral'], 1, 'With no net force it keeps its velocity, which was tangent to the circle at that instant.'],
+            ['Keep r fixed and double the speed. The required centripetal force:', ['doubles', 'quadruples', 'halves', 'stays the same'], 1, 'F = mv²/r, so it goes as v².'],
+            ['What supplies the centripetal force for a car on a flat curve?', ['the engine', 'static friction on the tires', 'the normal force', 'centrifugal force'], 1, 'Static friction from the road points toward the center. “Centrifugal force” is not a real force in the ground frame.']
+        ],
+        incline: [
+            ['A block sits at rest on a slope. The friction force on it equals:', ['μs N', 'mg sin θ', 'mg cos θ', 'μk N'], 1, 'At rest, ΣF along the slope is zero, so static friction balances mg sin θ. μs N is only its maximum.'],
+            ['The normal force on a block on a slope (no other pushes) is:', ['mg', 'mg cos θ', 'mg sin θ', 'mg / cos θ'], 1, 'Perpendicular to the slope, N balances the component mg cos θ.'],
+            ['Which mass slides down a rough slope with the larger acceleration?', ['the heavier one', 'the lighter one', 'they are equal', 'it depends on μs only'], 2, 'a = g(sin θ − μk cos θ): mass cancels, as long as μk is the same.'],
+            ['A block just starts to slip at angle θ. Then μs equals:', ['sin θ', 'cos θ', 'tan θ', '1/tan θ'], 2, 'At the point of slipping mg sin θ = μs mg cos θ, so μs = tan θ.']
+        ],
+        energy: [
+            ['A pendulum swings with no friction. At the lowest point:', ['U is largest', 'K is largest', 'K = U', 'E is largest'], 1, 'U is lowest at the bottom, so K is at its maximum there; E stays the same everywhere.'],
+            ['Double the mass of the bob (same release angle). The speed at the bottom:', ['doubles', 'halves', 'stays the same', 'goes up by √2'], 2, '½mv² = mgh: m cancels, so v = √(2gh) does not depend on mass.'],
+            ['Where is the bob’s speed zero?', ['at the bottom', 'at the release angles ±θ₀', 'halfway down', 'never'], 1, 'All the energy is potential at the turning points, so K = 0 there.'],
+            ['With air resistance, after many swings the total mechanical energy:', ['stays the same', 'goes up', 'goes down', 'oscillates'], 2, 'Air drag does negative work, turning mechanical energy into heat, so E falls and the swings shrink.']
+        ],
+        collide: [
+            ['In every collision with no outside force, what is always conserved?', ['kinetic energy', 'momentum', 'both', 'neither'], 1, 'Total momentum is conserved in every collision; kinetic energy only in elastic ones.'],
+            ['Two carts stick together after colliding. The collision is:', ['elastic', 'perfectly inelastic', 'superelastic', 'impossible to say'], 1, 'Sticking together (e = 0) loses the most kinetic energy that momentum conservation allows.'],
+            ['Equal masses, elastic, one at rest. After the head-on collision:', ['both move at v/2', 'they swap velocities', 'both stop', 'the first bounces back at v'], 1, 'For equal masses and e = 1 the moving cart stops and the other leaves with its velocity.'],
+            ['A truck and a fly collide head on. The force on the fly is ___ the force on the truck.', ['much larger than', 'equal in size to', 'much smaller than', 'zero compared with'], 1, 'Newton’s third law: equal and opposite forces. The fly’s much smaller mass gives it the huge acceleration.']
+        ],
+        torque: [
+            ['A seesaw balances when:', ['the masses are equal', 'the distances are equal', 'm₁ d₁ = m₂ d₂', 'm₁ + m₂ = 0'], 2, 'Balance needs the torques about the pivot to cancel: m₁g d₁ = m₂g d₂.'],
+            ['To loosen a stuck bolt most easily, push:', ['near the bolt, perpendicular to the wrench', 'at the end, along the wrench', 'at the end, perpendicular to the wrench', 'anywhere: torque is the same'], 2, 'τ = rF sin θ is largest for the largest r and θ = 90°.'],
+            ['A heavier child sits closer to the pivot to balance a lighter one because:', ['torque depends on weight and lever arm', 'heavier objects fall faster', 'friction is larger', 'it lowers the center of mass'], 0, 'Torque = weight × lever arm; a smaller arm makes up for a larger weight.'],
+            ['A force whose line of action passes through the pivot produces:', ['the most torque', 'zero torque', 'torque equal to F', 'a couple'], 1, 'Its lever arm (perpendicular distance from the pivot) is zero, so τ = 0.']
+        ],
+        inertia: [
+            ['A rod is easiest to spin about an axis through:', ['one end', 'its center', 'anywhere: I is the same', 'a point outside the rod'], 1, 'I is smallest about the center of mass (ML²/12 versus ML²/3 about an end).'],
+            ['Moving point masses farther from the axis makes I:', ['smaller', 'larger', 'unchanged', 'zero'], 1, 'I = Σmr²: each mass counts with the square of its distance.'],
+            ['The parallel-axis theorem says I about any axis equals:', ['I_cm − Md²', 'I_cm + Md²', 'I_cm · d²', 'Md² only'], 1, 'I = I_cm + Md², so the center-of-mass axis always gives the minimum.'],
+            ['A solid disk and a ring with equal mass and radius roll down a ramp. Which wins?', ['the ring', 'the disk', 'a tie', 'the heavier one'], 1, 'The disk has the smaller I (½MR² versus MR²), so less of its energy goes into spinning and it rolls faster.']
+        ]
+    };
+    let cur = { m: null, i: 0, done: false };
+    function quiz(m) {
+        const bank = Q[m]; if (!bank) return '';
+        if (cur.m !== m) cur = { m, i: Math.floor(Math.random() * bank.length), done: false };
+        const [q, opts] = bank[cur.i];
+        return `<div class="vx-h"><span>Concept check</span><button class="vx-btn" onclick="VX.nextQ()">Another question</button></div><div class="vx-q">${q}</div><div class="vx-opts">${opts.map((o, j) => `<button class="vx-opt" id="vx-o${j}" onclick="VX.pick(${j})">${o}</button>`).join('')}</div><div class="vx-why" id="vx-why"></div>`;
+    }
+    function pick(j) {
+        if (cur.done) return; cur.done = true; const [, , ans, why] = Q[cur.m][cur.i], ok = j === ans;
+        document.querySelectorAll('#vx-panel .vx-opt').forEach((b, k) => { b.disabled = true; if (k === ans) b.classList.add('ok'); else if (k === j) b.classList.add('no'); });
+        $('vx-why').innerHTML = `<b style="color:${ok ? '#34d399' : '#f43f5e'}">${ok ? 'Right.' : 'Not quite.'}</b> ${why}`;
+        try { if (typeof Hub !== 'undefined' && Hub.record) Hub.record(TOPIC[cur.m], ok, { src: 'concept' }); } catch (e) { }
+    }
+    function nextQ() { const n = Q[cur.m].length; let i; do { i = Math.floor(Math.random() * n); } while (n > 1 && i === cur.i); cur.i = i; cur.done = false; renderQuiz(); }
+    function renderQuiz() { const b = $('vx-quiz'); if (b) b.innerHTML = quiz(appState.vizMode); }
+    function render() {
+        const ctl = $('viz-controls'); if (!ctl) return;
+        let p = $('vx-panel'); if (!p) { p = document.createElement('div'); p.id = 'vx-panel'; p.className = 'space-y-3'; p.innerHTML = '<div id="vx-energy" class="bg-slate-950/90 border border-slate-800 rounded-xl p-3"></div><div id="vx-quiz" class="bg-slate-950/90 border border-slate-800 rounded-xl p-3"></div>'; ctl.insertAdjacentElement('afterend', p); }
+        const m = appState.vizMode, e = energy(m, appState.vp);
+        $('vx-energy').style.display = e ? '' : 'none'; if (e) $('vx-energy').innerHTML = `<div class="vx-h"><span>Energy bar chart</span></div>` + e;
+        if (cur.m !== m) renderQuiz();
+    }
+    function hook() {
+        if (typeof renderViz !== 'function' || window.__vxHooked) return; window.__vxHooked = true;
+        const r = renderViz; window.renderViz = function () { const o = r.apply(this, arguments); try { render(); } catch (e) { console.warn(e); } return o; };
+        try { render(); } catch (e) { }
+    }
+    window.addEventListener('load', () => setTimeout(hook, 200));
+    return { pick, nextQ, render, Q };
+})();
+</script>
 </body>
 </html>
