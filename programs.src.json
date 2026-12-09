@@ -437,7 +437,8 @@
           "v": "1.0.15",
           "date": "12/9/2026",
           "items": [
-            "Exam prep: every problem now shows the equations used to solve it (Equations used, open by default and shared with the Practice setting); the old Equations button, which showed the setup, is now called Setup"
+            "Exam prep: every problem now shows the equations used to solve it (Equations used, open by default and shared with the Practice setting); the old Equations button, which showed the setup, is now called Setup",
+            "Formula sheets list the equations used by each problem type: each Exam prep standard's sheet, the full Exam prep Formula sheet, and the Practice Reference sheet"
           ]
         },
         {
