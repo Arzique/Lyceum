@@ -19,8 +19,8 @@ The launcher lists every program here and lets you choose which ones to install,
 | | Program | Version | Updated | What it is | Download |
 |---|---|---|---|---|---|
 | <img src="assets/icons/calcmaster.png" width="40"> | **Euler** | v1.0.5 | 12/8/2026 | Mathematics from Pre-Calculus through Calculus III, following Stewart. Differential Equations, College Algebra, Introductory Statistics and Fundamental Concepts of Math coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/calcmaster/Euler.exe) 6.9 MB |
-| <img src="assets/icons/physicsmaster.png" width="40"> | **Newton** | v1.0.7 | 12/8/2026 | Physics 1 with lessons, exam prep by standard and a companion to Shankar. Physics 2 coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/physicsmaster/Newton.exe) 4.5 MB |
-| <img src="assets/icons/staticsmaster.png" width="40"> | **Varignon** | v1.0.9 | 12/8/2026 | Engineering Mechanics: Statics now, Dynamics coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/staticsmaster/Varignon.exe) 4.8 MB |
+| <img src="assets/icons/physicsmaster.png" width="40"> | **Newton** | v1.0.8 | 12/8/2026 | Physics 1 with lessons, exam prep by standard and a companion to Shankar. Physics 2 coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/physicsmaster/Newton.exe) 4.5 MB |
+| <img src="assets/icons/staticsmaster.png" width="40"> | **Varignon** | v1.0.10 | 12/8/2026 | Engineering Mechanics: Statics now, Dynamics coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/staticsmaster/Varignon.exe) 4.8 MB |
 | <img src="assets/icons/chemmaster.png" width="40"> | **Kekulé** | v1.0.4 | 12/8/2026 | Organic Chemistry I: drawn-structure practice, a timed practice exam, games and drills, notes and flashcards. General Chemistry and Organic Chemistry II coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/chemmaster/Kekule.exe) 9.7 MB |
 
 Every version is also kept on the [Releases page](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/releases) and in the history of the [`downloads`](downloads) folder.
@@ -36,11 +36,11 @@ Your progress is saved separately from the program file, so updating, moving or 
 ### Euler v1.0.5 (12/8/2026)
 - Practice: the graph now sits beside Useful formulas and Plan of attack instead of above them, so you reach Work it with much less scrolling
 
-### Newton v1.0.7 (12/8/2026)
-- Practice: Given & Required now sits in a narrow column on the right of the problem statement, so Useful equations moves up beside the diagram and the answers come sooner
+### Newton v1.0.8 (12/8/2026)
+- Practice: Given & Required sits beside the diagram again, and Useful equations now sits beside Your answers
 
-### Varignon v1.0.9 (12/8/2026)
-- Practice: Given & Required now sits in a narrow column on the right of the problem statement, so Useful equations moves up beside the diagram and the answers come sooner
+### Varignon v1.0.10 (12/8/2026)
+- Practice: Given & Required sits beside the diagram again, and Useful equations now sits beside Your answers
 
 ### Kekulé v1.0.4 (12/8/2026)
 - Your look and light or dark mode now reach every screen, including the course map and question figures; diagrams keep a dark board in light mode so they stay readable
