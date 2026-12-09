@@ -3470,7 +3470,7 @@ function generatePracticeProblem() {
     $('btn-prac-overlay').classList.toggle('opacity-40', !p.overlay);
     $('prac-inputs-grid').innerHTML = p.inputs.map(inp => `<div id="prac-card-${inp.id}" class="bg-slate-950/90 border border-slate-800 rounded-xl p-3 flex flex-col gap-1.5">
         <div class="flex items-center justify-between gap-2"><label for="prac-inp-${inp.id}" class="text-xs font-bold text-slate-200">${inp.label}</label><span id="prac-hint-${inp.id}" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-900 text-slate-500"></span></div>
-        <div class="relative flex items-center"><input id="prac-inp-${inp.id}" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="number or expression" onfocus="appState.activeInputId=this.id;document.getElementById('calc-target-indicator').textContent='Target: ${inp.label.replace(/'/g, '')}'" onkeydown="if(event.key==='Enter') checkPracticeAnswers()" class="w-full bg-slate-900 border border-slate-700 focus:border-teal-500 rounded-lg pl-3 pr-16 py-2 text-sm font-mono text-white focus:outline-none num pp-in"><span class="absolute right-3 pointer-events-none text-xs font-mono text-slate-400">${inp.unit}</span></div></div>`).join('');
+        <div class="relative flex items-center"><input id="prac-inp-${inp.id}" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="answer" title="A number or an expression, e.g. 12.5 or 3*sin(30)" onfocus="appState.activeInputId=this.id;document.getElementById('calc-target-indicator').textContent='Target: ${inp.label.replace(/'/g, '')}'" onkeydown="if(event.key==='Enter') checkPracticeAnswers()" class="w-full bg-slate-900 border border-slate-700 focus:border-teal-500 rounded-lg pl-3 pr-16 py-2 text-sm font-mono text-white focus:outline-none num pp-in"><span class="absolute right-3 pointer-events-none text-xs font-mono text-slate-400">${inp.unit}</span></div></div>`).join('');
     appState.activeInputId = `prac-inp-${p.inputs[0].id}`; $('calc-target-indicator').textContent = 'Target: first answer box';
     const sec = (n, t, items, cls = 'text-teal-300') => `<div><div class="${cls} font-bold">${n ? n + '. ' : ''}${t}</div>${items.map(s => `<div class="pl-3">${s}</div>`).join('')}</div>`;
     $('prac-setup-drawer').innerHTML = sec(2, 'Givens', p.givens) + sec(3, 'Required', p.required) + sec('', 'Key equations', p.eqs, 'text-slate-400');
@@ -6565,7 +6565,7 @@ const Hub2 = (() => {
             <span class="hb2-sp"></span>
             <button class="hb2-lb hb2-sim" onclick="Hub2.similar()" title="Same problem type with new numbers (S)">Similar problem</button>`;
         grid.parentNode.insertBefore(bar, grid);
-        [...document.querySelectorAll('#view-practice button')].filter(b => /togglePracticeSetup|togglePracticeSolution/.test(b.getAttribute('onclick') || '')).forEach(b => b.classList.add('hb2-hide'));
+        [...document.querySelectorAll('#view-practice button')].filter(b => !b.closest('#hb2-ladder') && /togglePracticeSetup|togglePracticeSolution/.test(b.getAttribute('onclick') || '')).forEach(b => b.classList.add('hb2-hide'));
         // after a fully correct check, add "same type again" beside the app's own Next button
         const banner = $('prac-feedback-banner');
         if (banner && typeof checkPracticeAnswers === 'function') {
@@ -6607,6 +6607,23 @@ const Hub2 = (() => {
     /* ---------- useful equations panel (physics and statics practice) ---------- */
     let usefulOn = true; try { usefulOn = localStorage.getItem('hb2useful') !== '0'; } catch (e) { }
     function topicList() { return typeof STATICS_TOPICS !== 'undefined' ? STATICS_TOPICS : (typeof TOPICS !== 'undefined' ? TOPICS : []); }
+    /* ---------- subscripts: P_slip -> P<sub>slip</sub>, μs -> μ<sub>s</sub> in practice text ---------- */
+    const SUBRE = /([A-Za-zα-ωΑ-Ω])_(?:\{([^}]*)\}|([A-Za-z0-9α-ωΑ-Ω]+))|([μφ])([sk])(?![A-Za-zα-ω])/g;
+    function subify(root) {
+        if (!root) return;
+        const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => n.parentElement && n.parentElement.closest('svg,sub,sup,code,script,style,textarea,input') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+        const hits = []; while (w.nextNode()) { SUBRE.lastIndex = 0; if (SUBRE.test(w.currentNode.data)) hits.push(w.currentNode); }
+        hits.forEach((n) => {
+            const s = n.data, f = document.createDocumentFragment(); let at = 0, m; SUBRE.lastIndex = 0;
+            while ((m = SUBRE.exec(s))) {
+                const base = m[1] || m[4], sub = m[2] != null ? m[2] : (m[3] || m[5]);
+                f.appendChild(document.createTextNode(s.slice(at, m.index) + base));
+                const el = document.createElement('sub'); el.textContent = sub; f.appendChild(el); at = m.index + m[0].length;
+            }
+            f.appendChild(document.createTextNode(s.slice(at))); n.parentNode.replaceChild(f, n);
+        });
+    }
+    function subifyPractice() { ['prac-title', 'prac-statement', 'prac-inputs-grid', 'prac-setup-drawer', 'prac-solution-drawer', 'hb2-gr', 'hb2-useful'].forEach((id) => { try { subify($(id)); } catch (e) { } }); }
     /* ---------- Given / Required quick view ---------- */
     let grOn = true; try { grOn = localStorage.getItem('hb2gr') !== '0'; } catch (e) { }
     function givensFromStatement(html) { // pull each highlighted value with the words just before it
@@ -6631,7 +6648,7 @@ const Hub2 = (() => {
             ${grOn ? `<div class="hb2-ub hb2-grb"><div class="hb2-ug"><div class="hb2-ul">Given</div><div class="hb2-eqs">${giv.length ? giv.map(g => `<div class="hb2-eq hb2-giv">${esc(g)}</div>`).join('') : ''}${!(p.givens && p.givens.length) ? '<span class="hb2-mini" style="align-self:center">+ dimensions on the diagram</span>' : ''}</div></div>
                 <div class="hb2-ug"><div class="hb2-ul">Required</div><div class="hb2-eqs">${req.map(r => `<div class="hb2-eq hb2-req">${esc(r)}</div>`).join('')}</div></div></div>` : ''}`;
     }
-    function toggleGR() { grOn = !grOn; try { localStorage.setItem('hb2gr', grOn ? '1' : '0'); } catch (e) { } givenRequired(); }
+    function toggleGR() { grOn = !grOn; try { localStorage.setItem('hb2gr', grOn ? '1' : '0'); } catch (e) { } givenRequired(); subify($('hb2-gr')); }
     function useful() {
         const grid = $('prac-inputs-grid'); if (!grid) return;
         let box = $('hb2-useful');
@@ -6652,12 +6669,13 @@ const Hub2 = (() => {
             </div>` : ''}`;
         givenRequired();
     }
-    function toggleUseful() { usefulOn = !usefulOn; try { localStorage.setItem('hb2useful', usefulOn ? '1' : '0'); } catch (e) { } useful(); }
+    function toggleUseful() { usefulOn = !usefulOn; try { localStorage.setItem('hb2useful', usefulOn ? '1' : '0'); } catch (e) { } useful(); subify($('hb2-useful')); subify($('hb2-gr')); }
     function openModule(id) { try { Hub.go('curriculum'); selectCurriculumTopic(id); window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { } }
     function hookUseful() {
         if (typeof generatePracticeProblem !== 'function' || !$('prac-inputs-grid')) return;
-        const _g = generatePracticeProblem; window.generatePracticeProblem = function () { const r = _g.apply(this, arguments); try { useful(); } catch (e) { console.warn(e); } return r; };
+        const _g = generatePracticeProblem; window.generatePracticeProblem = function () { const r = _g.apply(this, arguments); try { useful(); } catch (e) { console.warn(e); } subifyPractice(); return r; };
         try { useful(); } catch (e) { }
+        subifyPractice();
     }
     /* ---------- My mix: choose any set of modules to practice ---------- */
     let mix = null;
