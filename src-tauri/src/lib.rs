@@ -587,6 +587,39 @@ fn first_run_import(app: &AppHandle) {
     );
 }
 
+/* ---------- in-app updates: signed latest.json on the newest GitHub release ---------- */
+#[derive(Serialize)]
+struct UpdateInfo {
+    version: String,
+    notes: Option<String>,
+}
+
+#[tauri::command]
+async fn update_check(app: AppHandle) -> Res<Option<UpdateInfo>> {
+    use tauri_plugin_updater::UpdaterExt;
+    let found = app.updater().map_err(|e| e.to_string())?.check().await.map_err(|e| e.to_string())?;
+    Ok(found.map(|u| UpdateInfo { version: u.version.clone(), notes: u.body.clone() }))
+}
+
+#[tauri::command]
+async fn update_install(app: AppHandle) -> Res<bool> {
+    use tauri::Emitter;
+    use tauri_plugin_updater::UpdaterExt;
+    let Some(u) = app.updater().map_err(|e| e.to_string())?.check().await.map_err(|e| e.to_string())? else { return Ok(false) };
+    let (h, mut got) = (app.clone(), 0u64);
+    u.download_and_install(
+        move |chunk, total| {
+            got += chunk as u64;
+            let _ = h.emit("update-progress", (got, total));
+        },
+        || {},
+    )
+    .await
+    .map_err(|e| e.to_string())?;
+    // Windows: the installer has already closed Lyceum; macOS and Linux: start the new version
+    app.restart();
+}
+
 #[tauri::command]
 fn migration_report(app: AppHandle) -> Res<Option<String>> {
     Ok(fs::read_to_string(lyceum_dir(&app)?.join("migration.json")).ok())
@@ -606,6 +639,7 @@ pub fn run() {
         .plugin(tauri_plugin_window_state::Builder::default().with_state_flags(StateFlags::all() - StateFlags::VISIBLE).build())
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(Picked(Mutex::new(HashSet::new())))
         .setup(|app| {
             first_run_import(app.handle());
@@ -624,7 +658,7 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             storage_get, storage_set, storage_keys, storage_dump, fs_read_text, fs_write_text, fs_write_bytes, fs_mkdir, fs_stats, env_get,
             dialog_save, dialog_open, open_url, open_data_folder, app_info, ready, migrate_scan, migrate_pick, migrate_import, migration_report,
-            sync_config, sync_set, sync_pick_folder, sync_profiles, sync_read, sync_write
+            sync_config, sync_set, sync_pick_folder, sync_profiles, sync_read, sync_write, update_check, update_install
         ])
         .run(tauri::generate_context!())
         .expect("error while running Lyceum");

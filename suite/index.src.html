@@ -498,7 +498,7 @@ const LYH = window.LYH = (() => {
     function greeting() { const h = new Date().getHours(); return h < 5 ? 'Good evening' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; }
     function updBanner() {
         if (!upd || !upd.newer) return '';
-        return `<div class="banner"><span><b>Lyceum v${esc(upd.version)}</b> is available. ${esc(upd.note || '')}</span><span class="sp"></span><button class="btn sm pri" onclick="LYH.url('${esc(upd.url)}')">Download</button></div>`;
+        return `<div class="banner"><span><b>Lyceum v${esc(upd.version)}</b> is available. ${esc(upd.note || '')}</span><span class="sp"></span>${updButton()}</div>`;
     }
     /* What's new board: newest first. `run` opens the feature (see FEAT); one entry per thing worth trying. */
     const ART = {
@@ -598,7 +598,7 @@ const LYH = window.LYH = (() => {
             const hv = SUITE.history || [];
             h += `<div class="card"><div style="display:flex;gap:14px;align-items:center"><img src="${ICONS.launcher}" alt="" style="width:52px;height:52px;border-radius:12px"><div style="flex:1"><b style="font-size:16px">Lyceum v${esc(INFO.version || VERSION)}</b><div class="mut">The STEM Study Suite: Euler (mathematics), Newton (physics), Varignon (engineering mechanics) and Kekulé (chemistry), in one app.</div></div></div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" onclick="LYH.news()">What's new in Lyceum</button><button class="btn sm" onclick="LYH.checkUpdates(true)">${checking ? '<span class="spin"></span> Checking…' : 'Check for updates'}</button><button class="btn sm" onclick="LYH.url('https://github.com/${REPO}')">Open the repository</button></div>
-                ${upd ? `<span class="mut">${upd.error ? 'Could not reach GitHub. Lyceum keeps working offline.' : upd.newer ? `Lyceum v${esc(upd.version)} is available.` : 'You have the newest version.'}</span>` : ''}
+                ${upd ? `<span class="mut">${upd.error ? 'Could not reach GitHub. Lyceum keeps working offline.' : upd.newer ? `Lyceum v${esc(upd.version)} is available.${upd.native ? ' It installs in place and Lyceum restarts; your progress stays.' : ''}` : 'You have the newest version.'}</span>${upd.newer ? `<div>${updButton()}</div>` : ''}` : ''}
                 <label class="tog">Check for updates when Lyceum starts (needs the internet)<input type="checkbox" ${PREF.autoUpdate ? 'checked' : ''} onchange="LYH.autoUpdate(this.checked)"></label></div>
               <span class="eb" style="margin-bottom:-8px">Subjects</span>
               <div class="card" style="padding:4px 16px"><div class="list">${PROGRAMS.map(p => `<div class="row" style="${cvars(p)}"><img src="${icon(p)}" alt="" style="width:30px;height:30px;border-radius:8px"><div class="t"><b>${esc(p.name)} <span class="mut" style="font-weight:400">· ${esc(p.subject)}</span></b><span class="mut">v${esc(p.version)} · ${esc((p.courses || []).filter(c => c.ready).map(c => c.name).join(', '))}</span></div><button class="btn sm" onclick="LYH.subjectNews('${p.id}')">What's new</button></div>`).join('')}</div></div>`;
@@ -734,7 +734,18 @@ const LYH = window.LYH = (() => {
 
     /* ---------- updates (only when asked, or when turned on) ---------- */
     async function checkUpdates(manual) {
+        if (installing) return;
         checking = true; if (manual) render(false);
+        // the installed app asks its updater (signed latest.json on the newest release); the browser preview falls back to programs.json
+        if (SYS.real) {
+            try {
+                const u = await inv('update_check');
+                upd = u ? { version: u.version, newer: true, native: true, note: (u.notes || '').split('\n').map(x => x.replace(/^[-*#\s]+/, '').trim()).filter(Boolean)[0] || '' } : { newer: false };
+                checking = false; render(false);
+                if (manual) toast(upd.newer ? `Lyceum v${upd.version} is ready to install` : 'Lyceum is up to date');
+                return;
+            } catch (e) { console.warn('updater', e); }
+        }
         try {
             const r = await fetch(`https://raw.githubusercontent.com/${REPO}/main/programs.json?t=${Date.now()}`, { cache: 'no-store' });
             const m = await r.json(), s = m.suite || {};
@@ -744,6 +755,21 @@ const LYH = window.LYH = (() => {
         if (manual) toast(upd.error ? 'Offline: could not check for updates' : upd.newer ? `Lyceum v${upd.version} is available` : 'Lyceum is up to date');
     }
 
+    let installing = null;
+    async function installUpdate() {
+        if (installing || !upd || !upd.native) return;
+        installing = { got: 0, total: 0 }; render(false);
+        let off = null;
+        try { if (window.__TAURI__.event) off = await window.__TAURI__.event.listen('update-progress', (e) => { const [got, total] = e.payload || []; installing = { got, total: total || 0 }; const el = $('upd-prog'); if (el) el.textContent = installText(); }); } catch (e) { }
+        try { await inv('update_install'); }
+        catch (e) { installing = null; render(false); toast('The update could not be installed. Try again, or download it from GitHub.'); console.warn(e); }
+        finally { try { off && off(); } catch (e) { } }
+    }
+    const installText = () => installing && installing.total ? `Downloading… ${Math.round(100 * installing.got / installing.total)}%` : installing ? 'Downloading…' : '';
+    const updButton = () => upd && upd.native
+        ? `<button class="btn sm pri" onclick="LYH.installUpdate()" ${installing ? 'disabled' : ''}>${installing ? `<span class="spin"></span> <span id="upd-prog">${installText()}</span>` : 'Update now'}</button>`
+        : `<button class="btn sm pri" onclick="LYH.url('${esc((upd && upd.url) || `https://github.com/${REPO}/releases/latest`)}')">Download</button>`;
+
     /* ---------- small things ---------- */
     function historyModal(title, sub, hist) { modal(`<h3>${esc(title)}</h3><p class="mut">${esc(sub || '')}</p>${(hist || []).map(h => `<h4>v${esc(h.v)}<small>${esc(h.date)}</small></h4><ul class="notes">${(h.items || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}<div class="acts"><button class="btn" onclick="LYH.close()">Close</button></div>`); }
     function modal(html) { $('mbox').innerHTML = html; $('modal').classList.add('on'); }
@@ -751,7 +777,7 @@ const LYH = window.LYH = (() => {
     let toastT = null;
     function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2600); }
     return {
-        init, go, open, key, win, toast, close, quit: () => win('close'), checkUpdates, backupAll, restoreAll, scan, pick, importFound,
+        init, go, open, key, win, toast, close, quit: () => win('close'), checkUpdates, installUpdate, backupAll, restoreAll, scan, pick, importFound,
         syncNow: () => syncNow('manual'), syncPick, syncSet, _sync: () => SYNC,
         settings: (tab) => { if (tab) setTab = tab; go('settings'); }, setTab: (t) => { setTab = t; render(false); },
         ap: (p) => setAp(p), accent: (id, c) => { const a = Object.assign({}, AP.accents || {}); if (c) a[id] = c; else delete a[id]; setAp({ accents: a }); },
