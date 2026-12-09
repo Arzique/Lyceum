@@ -278,20 +278,24 @@
     }
     /* ---------------- practice layout ----------------
      * Newton and Varignon draw each practice diagram on a fixed 740x370 canvas and stretch it to the full column,
-     * so a small figure filled a tall box and pushed the answers far down. The diagram is cropped to what is drawn,
-     * capped in height, and on wide windows the problem and diagram sit on the left (staying in view) while the
-     * answers scroll on the right. */
+     * so a small figure filled a tall box and pushed the answers far down. Like Euler's practice page, the diagram
+     * is cropped to what is drawn and sits beside Given & Required and Useful equations, with the answers below. */
     function practiceLayout() {
         const v = $('view-practice'), svg = $('prac-svg');
         if (!v || !svg || v.dataset.lyp) return;
         v.dataset.lyp = 1;
-        const kids = [...v.children], dia = kids.find(k => k.contains(svg)), i = kids.indexOf(dia);
-        if (i > 0) {
-            const left = document.createElement('div'); left.className = 'lyp-left';
-            v.insertBefore(left, kids[0]); kids.slice(0, i + 1).forEach(k => left.appendChild(k));
-            dia.classList.add('lyp-dia'); v.classList.add('lyp');
-            const fit = () => v.classList.toggle('lyp-split', v.clientWidth >= 760);
-            new ResizeObserver(fit).observe(v); fit();
+        const dia = [...v.children].find(k => k.contains(svg));
+        if (dia) {
+            const row = document.createElement('div'); row.className = 'lyp-row';
+            const side = document.createElement('div'); side.className = 'lyp-side';
+            v.insertBefore(row, dia); row.appendChild(dia); row.appendChild(side); dia.classList.add('lyp-dia');
+            const pull = () => {
+                const gr = $('hb2-gr'), us = $('hb2-useful');
+                if (us && us.parentNode !== side) side.appendChild(us);
+                if (gr && gr.parentNode !== side) side.insertBefore(gr, side.firstChild);
+                row.classList.toggle('lyp-two', !!side.querySelector(':scope>:not(:empty)'));
+            };
+            new MutationObserver(pull).observe(v, { childList: true, subtree: true }); pull();
         }
         const VW = 740, VH = 370;
         const crop = () => {
@@ -305,7 +309,7 @@
                 x0 = Math.min(x0, a.x); y0 = Math.min(y0, a.y); x1 = Math.max(x1, c.x); y1 = Math.max(y1, c.y);
             });
             if (x1 <= x0) { svg.setAttribute('viewBox', `0 0 ${VW} ${VH}`); return; }
-            x0 -= 22; x1 += 22; y0 -= 40; y1 += 22;               // room for the axis note in the corner
+            x0 -= 22; x1 += 22; y0 -= 58; y1 += 22;               // room for the axis note in the corner
             const minW = 420, minH = 230;
             if (x1 - x0 < minW) { const d = (minW - (x1 - x0)) / 2; x0 -= d; x1 += d; }
             if (y1 - y0 < minH) { const d = (minH - (y1 - y0)) / 2; y0 -= d; y1 += d; }
