@@ -732,6 +732,7 @@ const ACTS = [
   ['hard', 'Challenge mode', 'Harder, multi-concept questions: multistep sequences, three stereocenters, rearrangements, E2 stereochemistry, tougher spectra.', '#f43f5e'],
   ['rush', 'Reaction Rush', 'Ninety seconds, three lives: predict products as fast as you can for a high score.', '#fb7185'],
   ['synth', 'Synthesis puzzles', 'Get from the starting material to the target in two or three steps by choosing each reagent.', '#2dd4bf'],
+  ['route', 'Synthesis roadmap', 'Plan multi-step routes between functional groups on a reaction map, or fill in the whole map’s reagents.', '#38bdf8'],
   ['mech', 'Mechanism arrows', 'Draw the curved arrows for S<sub>N</sub>1, S<sub>N</sub>2, E2, additions and rearrangements, one step at a time.', '#fbbf24'],
   ['tap', 'Tap the atoms', 'Find the chirality centers, the most acidic H, the sp carbons or the Markovnikov carbon by tapping the structure.', '#38bdf8'],
   ['names', 'Name it', 'Type the IUPAC name of the structure shown. Current and older styles both count.', '#34d399'],
@@ -751,7 +752,7 @@ function openAct(k) {
   document.querySelectorAll('.hb-nav .hb-btn[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === 'act'));
   stopRush(); window.scrollTo(0, 0);
   if (k === 'review') return startReview();
-  ({ hard: () => startPractice('all', null, '2'), daily: dailyStart, rush: rushStart, synth: synthNext, mech: () => mechStart(), tap: tapNext, names: nameNext, nmr: nmrNext, rank: rankNext, match: matchStart })[k]();
+  ({ hard: () => startPractice('all', null, '2'), daily: dailyStart, rush: rushStart, synth: synthNext, mech: () => mechStart(), route: () => routeStart(), tap: tapNext, names: nameNext, nmr: nmrNext, rank: rankNext, match: matchStart })[k]();
 }
 const back = (t, extra) => `<div class="row" style="margin-bottom:10px"><button class="btn" onclick="go('act')">← Activities</button><h2 style="margin:0 0 0 6px">${t}</h2><span style="margin-left:auto"></span>${extra || ''}</div>`;
 function setBest(k, v, higher = true) { const b = store.get('best', {}); if (b[k] == null || (higher ? v > b[k] : v < b[k])) { b[k] = v; store.set('best', b); return true; } return false; }
@@ -1654,6 +1655,110 @@ function mechHint() {
   MX.fb = `This step takes <b>${set.length}</b> arrow${set.length > 1 ? 's' : ''}. The first one starts at ${name(set[0].split('>')[0])}.`; mechShow();
 }
 function mechNext() { MX.step++; MX.arrows = []; MX.checked = null; MX.fb = ''; MX.sel = null; MX.shown = false; mechShow(); }
+</script>
+<!-- ============ SYNTHESIS ROADMAP: reaction map and multi-step route planning ============ -->
+<style>
+.rm-svg{width:100%;height:auto;display:block;background:var(--p1);border:1px solid var(--ln);border-radius:12px;user-select:none}
+.rm-svg .nd rect{fill:#0f172a;stroke:#334155;stroke-width:1.5}.rm-svg .nd text{font:600 17px "IBM Plex Sans",sans-serif;fill:#e2e8f0}
+.rm-svg .nd.cur rect{stroke:var(--acc);stroke-width:2.5}.rm-svg .nd.tgt rect{stroke:#fbbf24;stroke-width:2.5;stroke-dasharray:5 3}.rm-svg .nd.nb{cursor:pointer}.rm-svg .nd.nb rect{stroke:#38bdf8}.rm-svg .nd.nb:hover rect{fill:#13233a}
+.rm-svg .ed{fill:none;stroke:#334155;stroke-width:1.8}.rm-svg .ed.ok{stroke:var(--ok)}.rm-svg .ed.no{stroke:var(--bad)}.rm-svg .ed.on{stroke:var(--acc);stroke-width:2.6}.rm-svg .ed.path{stroke:var(--acc);stroke-width:3}
+.rm-svg .bd{cursor:pointer}.rm-svg .bd circle{fill:#111827;stroke:#64748b}.rm-svg .bd text{font:700 12px "JetBrains Mono",monospace;fill:#cbd5e1}
+.rm-svg .bd.ok circle{stroke:var(--ok);fill:#06281d}.rm-svg .bd.no circle{stroke:var(--bad);fill:#2a0b10}.rm-svg .bd.on circle{stroke:var(--acc);fill:#3a1220}
+.rm-route{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}.rm-route .st{padding:4px 10px;border-radius:99px;border:1px solid var(--ln2)}.rm-route .rg{color:var(--mut);font-size:12px}
+</style>
+<script>
+const RM_N = { alkane: ['Alkane', 70, 230], rx: ['Alkyl halide', 230, 110], alkene: ['Alkene', 400, 230], alkyne: ['Alkyne', 120, 410], dihal: ['Vicinal dihalide', 330, 410], oh: ['Alcohol', 600, 110], ether: ['Ether', 410, 35], halo: ['Halohydrin', 580, 410], epox: ['Epoxide', 815, 320], diol: ['Diol', 815, 420], co: ['Aldehyde / ketone', 800, 200], acid: ['Carboxylic acid', 800, 40] };
+const RM_E = [
+  ['alkane', 'rx', 'Br<sub>2</sub>, hν', 'Radical halogenation; Br is selective for the most substituted C–H.'],
+  ['rx', 'alkene', 't-BuOK, heat', 'E2 elimination; a bulky base favors the less substituted (Hofmann) alkene.'],
+  ['rx', 'oh', 'NaOH, H<sub>2</sub>O', 'S<sub>N</sub>2 substitution by hydroxide (S<sub>N</sub>1 with water for tertiary halides).'],
+  ['rx', 'ether', 'NaOCH<sub>3</sub>', 'Williamson ether synthesis: an alkoxide does S<sub>N</sub>2 on a methyl or primary halide.'],
+  ['alkene', 'rx', 'HBr', 'Markovnikov addition through the more stable carbocation.'],
+  ['alkene', 'oh', 'H<sub>2</sub>O, H<sub>2</sub>SO<sub>4</sub>', 'Acid-catalyzed hydration, Markovnikov (or BH<sub>3</sub> then H<sub>2</sub>O<sub>2</sub>/NaOH for anti-Markovnikov).'],
+  ['alkene', 'alkane', 'H<sub>2</sub>, Pd/C', 'Catalytic hydrogenation, syn addition of H<sub>2</sub>.'],
+  ['alkene', 'dihal', 'Br<sub>2</sub>, CH<sub>2</sub>Cl<sub>2</sub>', 'Anti addition of Br<sub>2</sub> through a bromonium ion.'],
+  ['alkene', 'halo', 'Br<sub>2</sub>, H<sub>2</sub>O', 'Water opens the bromonium ion at the more substituted carbon.'],
+  ['alkene', 'epox', 'mCPBA', 'A peroxy acid transfers one O to the π bond in one step.'],
+  ['alkene', 'diol', 'OsO<sub>4</sub>; NaHSO<sub>3</sub>', 'Syn dihydroxylation.'],
+  ['alkene', 'co', 'O<sub>3</sub>; (CH<sub>3</sub>)<sub>2</sub>S', 'Ozonolysis cleaves the C=C into two C=O.'],
+  ['dihal', 'alkyne', '2 NaNH<sub>2</sub>; H<sub>2</sub>O', 'Two E2 eliminations give the triple bond.'],
+  ['alkyne', 'alkene', 'H<sub>2</sub>, Lindlar catalyst', 'Stops at the cis alkene (Na/NH<sub>3</sub> gives the trans alkene).'],
+  ['alkyne', 'alkane', 'H<sub>2</sub> (2 equiv), Pd/C', 'Full hydrogenation past the alkene.'],
+  ['alkyne', 'co', 'H<sub>2</sub>O, H<sub>2</sub>SO<sub>4</sub>, HgSO<sub>4</sub>', 'Markovnikov hydration gives an enol that tautomerizes to a ketone.'],
+  ['oh', 'rx', 'PBr<sub>3</sub>', 'Converts a 1° or 2° alcohol to the bromide with inversion.'],
+  ['oh', 'alkene', 'H<sub>2</sub>SO<sub>4</sub>, heat', 'E1 dehydration to the more substituted (Zaitsev) alkene.'],
+  ['oh', 'co', 'PCC, CH<sub>2</sub>Cl<sub>2</sub>', 'Mild oxidation: 1° alcohol to aldehyde, 2° to ketone.'],
+  ['oh', 'acid', 'H<sub>2</sub>CrO<sub>4</sub> (Jones)', 'Strong oxidation takes a 1° alcohol all the way to the acid.'],
+  ['oh', 'ether', 'NaH; then CH<sub>3</sub>I', 'Make the alkoxide, then a Williamson S<sub>N</sub>2.'],
+  ['ether', 'rx', 'excess HBr, heat', 'Acidic cleavage of the ether into alkyl halides.'],
+  ['halo', 'epox', 'NaOH', 'The alkoxide does an intramolecular S<sub>N</sub>2 to close the ring.'],
+  ['epox', 'diol', 'H<sub>3</sub>O<sup>+</sup>', 'Acid-catalyzed ring opening gives the anti diol.'],
+  ['co', 'oh', 'NaBH<sub>4</sub>; H<sub>2</sub>O', 'Hydride reduction of the C=O back to the alcohol.'],
+  ['co', 'acid', 'H<sub>2</sub>CrO<sub>4</sub>', 'Aldehydes (not ketones) oxidize to carboxylic acids.']
+].map(([a, b, r, e], i) => ({ i, a, b, r, e }));
+let RM = null;
+const rmBase = (r) => r.replace(/<[^>]+>/g, '').replace(/\s*\(.*?\)\s*/g, '').trim();
+function rmOpts(e) { const others = RM_E.filter(x => x.r !== e.r && x.b !== e.b && rmBase(x.r) !== rmBase(e.r)), pool = shuf(others.map(x => x.r)).filter((v, i, s) => s.indexOf(v) === i).slice(0, 3); return shuf([e.r, ...pool]); }
+function rmEdgeGeo(e) {
+  const [, x1, y1] = RM_N[e.a], [, x2, y2] = RM_N[e.b], twin = RM_E.some(o => o.a === e.b && o.b === e.a), L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L;
+  const off = twin ? 16 : 0, nx = -uy * off, ny = ux * off, hw = (k) => Math.max(90, RM_N[k][0].length * 9.6 + 20) / 2, pad = (k, ux, uy) => Math.min(Math.abs(hw(k) / (ux || 1e-9)), Math.abs(24 / (uy || 1e-9)));
+  const p1 = pad(e.a, ux, uy) + 4, p2 = pad(e.b, ux, uy) + 8, sx = x1 + ux * p1 + nx, sy = y1 + uy * p1 + ny, ex = x2 - ux * p2 + nx, ey = y2 - uy * p2 + ny;
+  const a = Math.atan2(ey - sy, ex - sx), h = 9;
+  return { d: `M${sx.toFixed(1)} ${sy.toFixed(1)} L${ex.toFixed(1)} ${ey.toFixed(1)} M${(ex - h * Math.cos(a - .4)).toFixed(1)} ${(ey - h * Math.sin(a - .4)).toFixed(1)} L${ex.toFixed(1)} ${ey.toFixed(1)} L${(ex - h * Math.cos(a + .4)).toFixed(1)} ${(ey - h * Math.sin(a + .4)).toFixed(1)}`, mx: (sx + ex) / 2, my: (sy + ey) / 2 };
+}
+function rmSVG(o = {}) {
+  let s = '<svg class="rm-svg" viewBox="0 0 900 460">';
+  RM_E.forEach(e => { if (o.only && !o.only.includes(e.i)) return; const g = rmEdgeGeo(e), c = o.ecls ? o.ecls(e) : ''; s += `<path class="ed ${c}" d="${g.d}"/>`; });
+  Object.entries(RM_N).forEach(([k, [n, x, y]]) => { const w = Math.max(90, n.length * 9.6 + 20), c = o.ncls ? o.ncls(k) : ''; s += `<g class="nd ${c}" data-n="${k}"><rect x="${x - w / 2}" y="${y - 20}" width="${w}" height="40" rx="10"/><text x="${x}" y="${y + 6}" text-anchor="middle">${n}</text></g>`; });
+  if (o.badges) RM_E.forEach(e => { const g = rmEdgeGeo(e), c = o.bcls ? o.bcls(e) : ''; s += `<g class="bd ${c}" data-e="${e.i}"><circle cx="${g.mx}" cy="${g.my}" r="11"/><text x="${g.mx}" y="${g.my + 4}" text-anchor="middle">${e.i + 1}</text></g>`; });
+  return s + '</svg>';
+}
+/* ---------- mode 1: fill in the reaction map ---------- */
+function routeStart(mode) {
+  mode = mode || store.get('rmmode', 'plan'); store.set('rmmode', mode);
+  if (mode === 'map') { RM = { mode, pick: {}, opts: {}, cur: null, checked: false }; RM_E.forEach(e => RM.opts[e.i] = rmOpts(e)); }
+  else rmNewPlan();
+  rmShow();
+}
+function rmTabs() { return `<span class="row" style="gap:6px"><button class="btn ${RM.mode === 'plan' ? 'hot' : ''}" onclick="routeStart('plan')">Plan a route</button><button class="btn ${RM.mode === 'map' ? 'hot' : ''}" onclick="routeStart('map')">Fill the map</button></span>`; }
+function rmShow() {
+  if (RM.mode === 'map') return rmShowMap();
+  rmShowPlan();
+}
+function rmShowMap() {
+  const n = Object.keys(RM.pick).length, right = RM_E.filter(e => RM.pick[e.i] === e.r).length, e = RM.cur != null ? RM_E[RM.cur] : null;
+  const svg = rmSVG({ badges: true, ecls: (x) => RM.cur === x.i ? 'on' : RM.checked && RM.pick[x.i] != null ? (RM.pick[x.i] === x.r ? 'ok' : 'no') : '', bcls: (x) => RM.cur === x.i ? 'on' : RM.checked ? (RM.pick[x.i] === x.r ? 'ok' : RM.pick[x.i] != null ? 'no' : '') : RM.pick[x.i] != null ? 'ok' : '' });
+  $('v-act').innerHTML = back('Synthesis roadmap', rmTabs()) + `<div class="card"><div class="muted" style="font-size:13px;margin-bottom:8px">Every arrow is one reaction from chapters 5 to 10. Click a numbered arrow and choose its reagents. ${n} of ${RM_E.length} filled${RM.checked ? `, ${right} right` : ''}.</div>${svg}</div>
+    <div class="card" style="margin-top:12px">${e ? `<div class="k">Arrow ${e.i + 1}: ${RM_N[e.a][0]} → ${RM_N[e.b][0]}</div><div class="chs" style="margin-top:8px">${RM.opts[e.i].map(o => `<button class="ch ${RM.checked && o === e.r ? 'right' : RM.checked && RM.pick[e.i] === o && o !== e.r ? 'wrong' : RM.pick[e.i] === o ? 'right' : ''}" onclick="rmPick(${e.i}, this)" data-o="${encodeURIComponent(o)}"><span>${o}</span></button>`).join('')}</div>${RM.checked ? `<div class="fb on" style="margin-top:8px">${e.e}</div>` : ''}` : '<div class="muted">Pick an arrow on the map.</div>'}
+    <div class="row" style="margin-top:12px"><button class="btn hot" onclick="rmCheckMap()">Check the map</button><button class="btn" onclick="routeStart('map')">Start over</button></div>${RM.checked ? `<div class="stat" style="margin-top:10px">${right} of ${RM_E.length} reactions right.</div>` : ''}</div>`;
+  $('v-act').querySelectorAll('.bd').forEach(b => b.onclick = () => { RM.cur = +b.dataset.e; rmShowMap(); });
+}
+function rmPick(i, b) { RM.pick[i] = decodeURIComponent(b.dataset.o); if (!RM.checked) { const nx = RM_E.find(e => e.i > i && RM.pick[e.i] == null) || RM_E.find(e => RM.pick[e.i] == null); RM.cur = nx ? nx.i : i; } rmShowMap(); }
+function rmCheckMap() { RM.checked = true; const right = RM_E.filter(e => RM.pick[e.i] === e.r).length; setBest('rmmap', right); if (RM.cur == null) RM.cur = 0; rmShowMap(); }
+/* ---------- mode 2: plan a multi-step route between two groups ---------- */
+function rmDist(from) { const d = { [from]: 0 }, q = [from]; while (q.length) { const u = q.shift(); RM_E.filter(e => e.a === u).forEach(e => { if (d[e.b] == null) { d[e.b] = d[u] + 1; q.push(e.b); } }); } return d; }
+function rmNewPlan() {
+  const keys = Object.keys(RM_N); let s, t, d, tries = 0;
+  do { s = pickR(keys); d = rmDist(s); const far = keys.filter(k => d[k] >= 2 && d[k] <= 4); t = far.length ? pickR(far) : null; tries++; } while (!t && tries < 50);
+  RM = { mode: 'plan', s, t, best: d[t], path: [s], steps: [], choose: null, miss: 0, done: false };
+}
+function rmShowPlan() {
+  const cur = RM.path[RM.path.length - 1], nb = RM.done ? [] : RM_E.filter(e => e.a === cur).map(e => e.b), used = RM.steps.map(x => x.e);
+  const svg = rmSVG({ ecls: (e) => used.includes(e.i) ? 'path' : RM.choose && RM.choose.i === e.i ? 'on' : '', ncls: (k) => [k === cur ? 'cur' : '', k === RM.t ? 'tgt' : '', nb.includes(k) && !RM.choose ? 'nb' : ''].join(' ') });
+  const route = RM.path.map((k, j) => `<span class="st" style="${j === 0 ? 'border-color:var(--acc)' : k === RM.t ? 'border-color:#fbbf24' : ''}">${RM_N[k][0]}</span>${j < RM.steps.length ? `<span class="rg">→ ${RM.steps[j].r} →</span>` : ''}`).join('');
+  let panel;
+  if (RM.done) panel = `<div class="stat">Made it in ${RM.steps.length} step${RM.steps.length > 1 ? 's' : ''}${RM.steps.length === RM.best ? ', the shortest route' : ` (shortest is ${RM.best})`}${RM.miss ? `, ${RM.miss} wrong reagent pick${RM.miss > 1 ? 's' : ''}` : ''}.</div><div class="muted" style="margin-top:6px">${RM.steps.map((x, j) => `${j + 1}. ${RM_E[x.e].e}`).join('<br>')}</div><div class="row" style="margin-top:12px"><button class="btn hot" onclick="RM=null;routeStart('plan')">Next route</button></div>`;
+  else if (RM.choose) panel = `<div class="k">${RM_N[RM.choose.a][0]} → ${RM_N[RM.choose.b][0]}: which reagents?</div><div class="chs" style="margin-top:8px">${RM.choose.opts.map((o, j) => `<button class="ch" data-j="${j}" onclick="rmPlanPick(this, ${j})"><span>${o}</span></button>`).join('')}</div><div class="fb" id="rm-fb" style="margin-top:8px"></div><div class="row" style="margin-top:10px"><button class="btn" onclick="RM.choose=null;rmShowPlan()">Pick a different step</button></div>`;
+  else panel = `<div class="muted">Click a highlighted group (blue outline) that you can make from <b>${RM_N[cur][0]}</b> in one step.</div><div class="row" style="margin-top:10px">${RM.steps.length ? '<button class="btn" onclick="rmUndo()">Undo last step</button>' : ''}<button class="btn" onclick="RM=null;routeStart(\'plan\')">New route</button></div>`;
+  $('v-act').innerHTML = back('Synthesis roadmap', rmTabs()) + `<div class="card"><div style="font-weight:700;color:#fff">Turn an <span style="color:var(--acc)">${RM_N[RM.s][0].toLowerCase()}</span> into a <span style="color:#fbbf24">${RM_N[RM.t][0].toLowerCase()}</span></div><div class="muted" style="font-size:13px;margin-top:2px">Build the route one reaction at a time. Any route that works counts; the shortest takes ${RM.best} steps.</div><div class="rm-route" style="margin-top:10px">${route}</div><div style="margin-top:10px">${svg}</div></div><div class="card" style="margin-top:12px">${panel}</div>`;
+  if (!RM.done && !RM.choose) $('v-act').querySelectorAll('.nd.nb').forEach(g => g.onclick = () => { const e = RM_E.find(x => x.a === cur && x.b === g.dataset.n); RM.choose = { ...e, opts: rmOpts(e) }; rmShowPlan(); });
+}
+function rmPlanPick(b, j) {
+  const c = RM.choose, o = c.opts[j];
+  if (o === c.r) { RM.steps.push({ e: c.i, r: o }); RM.path.push(c.b); RM.choose = null; if (c.b === RM.t) { RM.done = true; const n = store.get('rmdone', 0) + 1; store.set('rmdone', n); setBest('route', n); } rmShowPlan(); return; }
+  RM.miss++; b.classList.add('wrong'); b.disabled = true; const w = RM_E.find(x => x.r === o), fb = $('rm-fb'); fb.classList.add('on'); fb.innerHTML = `<b class="no">Not that one.</b> ${w ? `${o} is for ${RM_N[w.a][0].toLowerCase()} → ${RM_N[w.b][0].toLowerCase()}.` : ''}`;
+}
+function rmUndo() { RM.steps.pop(); RM.path.pop(); RM.choose = null; rmShowPlan(); }
 </script>
 </body>
 </html>
