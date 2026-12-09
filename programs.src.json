@@ -11,7 +11,9 @@
         "date": "12/9/2026",
         "items": [
           "Fixes across the subjects: subscripts in Practice, all four Stuck? steps, readable diagram labels, Kekulé's Topic list, Euler's Pre-Calculus tile",
-          "Newton: course outcomes in Practice and Add a test, Equations used in Exam prep"
+          "Newton: course outcomes in Practice and Add a test, Equations used in Exam prep",
+          "Keyboard shortcuts match the new layout in every subject, and keys pressed while the title bar has focus reach the subject on screen",
+          "Show components in Newton and Varignon Practice now draws x and y components"
         ]
       },
       {
@@ -47,7 +49,8 @@
           "v": "1.0.1",
           "date": "12/9/2026",
           "items": [
-            "Pre-Calculus tile: the course line fits on one line"
+            "Pre-Calculus tile: the course line fits on one line",
+            "Keyboard: 1 to 5 open the sidebar sections (Home, Learn, Practice, Test, Tools), / opens the same search as Ctrl K, ? lists the shortcuts, F toggles the new focus mode"
           ]
         },
         {
@@ -262,7 +265,10 @@
             "Practice: subscripts show as subscripts (T_left reads T with a subscript left) in labels, Given & required and equations",
             "Practice: the Stuck? steps show all four (Setup & equations and Full solution were hidden)",
             "Practice: diagram labels are never smaller than 11 px",
-            "Practice: answer boxes say \"answer\" instead of a cut-off hint"
+            "Practice: answer boxes say \"answer\" instead of a cut-off hint",
+            "Practice: Show components now splits each angled force into dashed x and y components, and is greyed out when a diagram has none",
+            "Practice: subscripts in diagram labels too",
+            "Keyboard: 1 to 5 open the sidebar sections (Home, Learn, Practice, Test, Tools), / opens the same search as Ctrl K, ? lists the shortcuts, F toggles the new focus mode"
           ]
         },
         {
@@ -511,7 +517,10 @@
             "Practice: subscripts show as subscripts (P_slip, μs, Ī_x) in labels, Given & required and equations",
             "Practice: the Stuck? steps show all four, numbered 1 to 4 (Setup & equations and Full solution were hidden)",
             "Practice: diagram labels and dimensions are never smaller than 11 px",
-            "Practice: answer boxes say \"answer\" instead of a cut-off hint"
+            "Practice: answer boxes say \"answer\" instead of a cut-off hint",
+            "Practice: Show components now splits each angled force into dashed x and y components, and is greyed out when a diagram has none",
+            "Practice: subscripts in diagram labels too (M_c)",
+            "Keyboard: 1 to 5 open the sidebar sections (Home, Learn, Practice, Test, Tools), / opens the same search as Ctrl K, ? lists the shortcuts, F toggles the new focus mode"
           ]
         },
         {
@@ -751,7 +760,8 @@
           "v": "1.0.1",
           "date": "12/9/2026",
           "items": [
-            "Practice: the Topic list is filled the first time you open Practice"
+            "Practice: the Topic list is filled the first time you open Practice",
+            "Keyboard: 1 to 5 open the sidebar sections (Home, Learn, Practice, Test, Tools), / opens the same search as Ctrl K, ? lists the shortcuts, F toggles the new focus mode"
           ]
         },
         {
