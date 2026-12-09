@@ -425,7 +425,7 @@
       "id": "staticsmaster",
       "name": "Varignon",
       "subject": "Engineering Mechanics",
-      "version": "1.0.14",
+      "version": "1.0.15",
       "color": "#38bdf8",
       "icon": "assets/icons/staticsmaster.png",
       "tagline": "Engineering Mechanics: Statics now, Dynamics coming soon.",
@@ -433,6 +433,13 @@
       "file": "Varignon.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.0.15",
+          "date": "12/9/2026",
+          "items": [
+            "Exam prep: every problem now shows the equations used to solve it (Equations used, open by default and shared with the Practice setting); the old Equations button, which showed the setup, is now called Setup"
+          ]
+        },
         {
           "v": "1.0.14",
           "date": "12/8/2026",
