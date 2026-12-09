@@ -215,3 +215,7 @@ html.ly-on .lyp-prob #hb2-gr .hb2-ub{padding-top:4px;padding-bottom:8px}
 .lyp-tools>div>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .lyp-tools label{font-size:11px}
 html.ly-on .lyp-card>.lyp-prob{margin-top:0}
+
+.lyp-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 10px!important}
+.lyp-head>:first-child{flex:1;min-width:0;margin:0!important}
+.lyp-btns{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;margin-left:auto}

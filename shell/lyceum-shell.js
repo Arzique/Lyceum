@@ -299,6 +299,14 @@
             const row = document.createElement('div'); row.className = 'lyp-row lyp-prob';
             const side = document.createElement('div'); side.className = 'lyp-side lyp-left';
             st.parentElement.insertBefore(row, st); row.appendChild(side); side.appendChild(st); row.appendChild(dia); dia.classList.add('lyp-dia');
+            // the problem's buttons (Show components, Reference sheet, New problem) head the problem box, across from its tags,
+            // so the options beside the tabs stay on one line
+            const btns = ctrl && [...ctrl.children].find(k => k.querySelector('#btn-prac-overlay'));
+            if (btns) {
+                const head = document.createElement('div'); head.className = 'lyp-head';
+                const tags = st.firstElementChild && st.firstElementChild.querySelector('#prac-badge') ? st.firstElementChild : document.createElement('div');
+                row.parentElement.insertBefore(head, row); head.appendChild(tags); head.appendChild(btns); btns.classList.add('lyp-btns');
+            }
             // Given & Required beside the diagram; Useful equations beside Your answers
             const inp = $('prac-inputs-grid'), ans = inp && [...v.children].find(k => k.contains(inp));
             let row2 = null, side2 = null;
