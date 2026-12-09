@@ -24,12 +24,12 @@ The macOS and Linux versions are built from the same code but have not been test
 
 Everything is in one window. The tabs at the top switch between **Home** and the four subjects (Ctrl+1 to Ctrl+5, or Ctrl+Tab); each subject keeps your place while you are in another one.
 
-| | Subject | Field | Courses | Coming soon | Version |
-|---|---|---|---|---|---|
-| <img src="assets/icons/calcmaster.png" width="40"> | **Euler** | Mathematics | Pre-Calculus, Calculus I, Calculus II, Calculus III | Differential Equations, College Algebra, Introductory Statistics, Fundamental Concepts of Math | v1.0.2 |
-| <img src="assets/icons/physicsmaster.png" width="40"> | **Newton** | Physics | Physics 1 | Physics 2 | v1.0.2 |
-| <img src="assets/icons/staticsmaster.png" width="40"> | **Varignon** | Engineering Mechanics | Statics | Dynamics | v1.0.2 |
-| <img src="assets/icons/chemmaster.png" width="40"> | **Kekulé** | Chemistry | Organic Chemistry I | General Chemistry, Organic Chemistry II | v1.0.2 |
+| | Subject | Field | Courses | Coming soon |
+|---|---|---|---|---|
+| <img src="assets/icons/calcmaster.png" width="40"> | **Euler** | Mathematics | Pre-Calculus, Calculus I, Calculus II, Calculus III | Differential Equations, College Algebra, Introductory Statistics, Fundamental Concepts of Math |
+| <img src="assets/icons/physicsmaster.png" width="40"> | **Newton** | Physics | Physics 1 | Physics 2 |
+| <img src="assets/icons/staticsmaster.png" width="40"> | **Varignon** | Engineering Mechanics | Statics | Dynamics |
+| <img src="assets/icons/chemmaster.png" width="40"> | **Kekulé** | Chemistry | Organic Chemistry I | General Chemistry, Organic Chemistry II |
 
 - **Home** shows what to study next across every subject: where you left off, tests and assignments that are coming up with how ready you are, flashcards that are due and your weakest topics. Its buttons go straight to the review, practice or test prep.
 - **Each subject** has the same sidebar: Home, Learn, Practice, Test and Tools, with lessons, worked examples, practice problems with diagrams and the equations they use, quizzes, flashcards, exam prep and games.
