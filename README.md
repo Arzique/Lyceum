@@ -20,7 +20,7 @@ The launcher lists every program here and lets you choose which ones to install,
 |---|---|---|---|---|---|
 | <img src="assets/icons/calcmaster.png" width="40"> | **Euler** | v1.0.5 | 12/8/2026 | Mathematics from Pre-Calculus through Calculus III, following Stewart. Differential Equations, College Algebra, Introductory Statistics and Fundamental Concepts of Math coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/calcmaster/Euler.exe) 6.9 MB |
 | <img src="assets/icons/physicsmaster.png" width="40"> | **Newton** | v1.0.11 | 12/8/2026 | Physics 1 with lessons, exam prep by standard and a companion to Shankar. Physics 2 coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/physicsmaster/Newton.exe) 4.5 MB |
-| <img src="assets/icons/staticsmaster.png" width="40"> | **Varignon** | v1.0.13 | 12/8/2026 | Engineering Mechanics: Statics now, Dynamics coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/staticsmaster/Varignon.exe) 4.8 MB |
+| <img src="assets/icons/staticsmaster.png" width="40"> | **Varignon** | v1.0.14 | 12/8/2026 | Engineering Mechanics: Statics now, Dynamics coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/staticsmaster/Varignon.exe) 4.8 MB |
 | <img src="assets/icons/chemmaster.png" width="40"> | **Kekulé** | v1.0.4 | 12/8/2026 | Organic Chemistry I: drawn-structure practice, a timed practice exam, games and drills, notes and flashcards. General Chemistry and Organic Chemistry II coming soon. | [Windows (.exe)](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/chemmaster/Kekule.exe) 9.7 MB |
 
 Every version is also kept on the [Releases page](https://github.com/Arzique/Sams-Math-and-Engineering-Programs/releases) and in the history of the [`downloads`](downloads) folder.
@@ -39,9 +39,10 @@ Your progress is saved separately from the program file, so updating, moving or 
 ### Newton v1.0.11 (12/8/2026)
 - Practice: fixed diagrams drawn too small or cut off at the edge in some problems
 
-### Varignon v1.0.13 (12/8/2026)
-- Practice: 3D diagrams can be rotated by dragging them; Reset view (or a double-click) returns to the original angle
-- Practice: fixed diagrams drawn too small when axes or lines of action run past the edge, and 3D captions no longer shrink the drawing
+### Varignon v1.0.14 (12/8/2026)
+- Exam prep: standards now follow the course outcome list (s01 Units to s14 Friction), so they match Practice and Add a test
+- Exam prep: centroids by integration and composite areas are one standard (s07 Centroid); Joints is s08, Sections s09, and the new s10 Truss (CORE) mixes both methods
+- Exam prep: CORE marks moved to Resultant, Equilibrium, Truss and Friction; saved statuses carry over to the new numbers
 
 ### Kekulé v1.0.4 (12/8/2026)
 - Your look and light or dark mode now reach every screen, including the course map and question figures; diagrams keep a dark board in light mode so they stay readable
