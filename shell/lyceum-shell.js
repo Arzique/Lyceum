@@ -264,6 +264,15 @@
         main.appendChild(content);
         document.body.insertBefore(main, document.body.firstChild); document.body.insertBefore(side, main);
         const ex = document.createElement('button'); ex.id = 'ly-exitfocus'; ex.className = 'ly-btn'; ex.textContent = 'Exit focus mode (Esc)'; ex.onclick = () => focusMode(false); document.body.appendChild(ex);
+        // focus mode: the bar of tabs and filters at the top can fold away
+        const bb = document.createElement('button'); bb.id = 'ly-barbtn'; bb.className = 'ly-btn';
+        const barTxt = () => { bb.textContent = document.body.classList.contains('ly-barhide') ? 'Show top bar' : 'Hide top bar'; };
+        try { if (localStorage.getItem('ly:barhide') === '1') document.body.classList.add('ly-barhide'); } catch (e) { }
+        bb.onclick = () => { const on = document.body.classList.toggle('ly-barhide'); try { localStorage.setItem('ly:barhide', on ? '1' : '0'); } catch (e) { } barTxt(); };
+        barTxt(); document.body.appendChild(bb);
+        // panels open under the top bar: keep --ly-toph equal to its height (0 in focus mode)
+        const topH = () => { const t = $('ly-top'); document.documentElement.style.setProperty('--ly-toph', (t && t.offsetParent !== null ? t.offsetHeight : 0) + 'px'); };
+        topH(); if (window.ResizeObserver && $('ly-top')) new ResizeObserver(topH).observe($('ly-top')); window.addEventListener('resize', topH); new MutationObserver(topH).observe(document.body, { attributes: true, attributeFilter: ['class'] });
         acts.forEach(a => $('ly-moreacts').appendChild(a));
         side.querySelectorAll('.ly-nav[data-g]').forEach(b => b.onclick = () => { document.body.classList.remove('ly-sideopen'); closeOverlays(); openGroup(b.dataset.g); });
         $('ly-exit').onclick = () => exitSection();
@@ -399,6 +408,7 @@
         document.body.classList.toggle('ly-ovopen', !!open.length);
         if ($('ly-together')) $('ly-together').classList.toggle('on', co);
         markNav(co ? null : o ? o[2] : cur.group);
+        const x = $('ly-exit'); if (x && o) x.classList.remove('ly-hidden');
     }
     function watchOverlays() {
         const mo = new MutationObserver(() => overlaySync());

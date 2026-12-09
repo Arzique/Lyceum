@@ -139,6 +139,9 @@ body.ly-focus #ly-side{transform:translateX(-100%)}
 body.ly-focus #ly-main{margin-left:0}
 body.ly-focus #ly-top,body.ly-focus #ly-tabs{display:none}
 body.ly-focus #ly-exitfocus{display:inline-flex}
+#ly-barbtn{position:fixed;right:18px;bottom:62px;z-index:120;display:none}
+body.ly-focus #ly-barbtn{display:inline-flex}
+body.ly-focus.ly-barhide #ly-tabrow{display:none}
 /* ---- motion ---- */
 @keyframes ly-fade{from{opacity:0}to{opacity:1}}
 @keyframes ly-pop{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
@@ -159,7 +162,9 @@ html.ly-light [class*="bg-"][class*="-500"].text-white,html.ly-light [class*="bg
 html.ly-light canvas{border-radius:inherit}
 
 /* ---- full-window panels (book, exam prep, library, arcade, Study together) sit beside the sidebar ---- */
-body.ly-shell :is(#bk,#px,#mbk,#slib,#pg,#co){left:var(--ly-side)!important;width:auto!important;transition:left var(--ly-dur) var(--ly-ease)}
+body.ly-shell :is(#bk,#px,#mbk,#slib,#pg,#co,#gr,#vm){left:var(--ly-side)!important;width:auto!important;transition:left var(--ly-dur) var(--ly-ease)}
+/* full-window panels open under the top bar, so Exit, search and the sidebar stay in reach */
+body.ly-shell :is(#bk,#px,#mbk,#slib,#pg,#gr,#vm){top:var(--ly-toph,0px)!important;height:auto!important;bottom:0!important;transition:left var(--ly-dur) var(--ly-ease),top var(--ly-dur) var(--ly-ease)}
 body.ly-shell.ly-ovopen #ly-side{box-shadow:1px 0 0 var(--ly-line)}
 #ly-together.on{background:var(--ly-soft);font-weight:600;box-shadow:inset 3px 0 0 var(--ly-acc)}
 /* ---- Exit ---- */
