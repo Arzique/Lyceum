@@ -1,0 +1,23 @@
+{
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Lyceum",
+        "url": "index.html",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 760,
+        "minHeight": 540,
+        "center": true,
+        "resizable": true,
+        "decorations": true,
+        "titleBarStyle": "Overlay",
+        "hiddenTitle": true,
+        "visible": false,
+        "backgroundColor": "#0b0d14",
+        "zoomHotkeysEnabled": false
+      }
+    ]
+  }
+}

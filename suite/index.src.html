@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lyceum</title>
+<style>
+/*FONTS*/
+:root{--bg:#0b0d14;--panel:#12151f;--ink:#e8ebf2;--side:#0f121b;--line:#232838;--mut:#8b93a7;--soft:#181c28;--acc:#a5b4fc;--onacc:#0b0d14;--tint:#1a1d33;--warn:#fcd34d;--warnbg:#2a2210;--bad:#fca5a5;--r:12px;--r2:8px;--body:'IBM Plex Sans',system-ui,'Segoe UI',sans-serif;--head:'Space Grotesk','IBM Plex Sans',system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:14px;overflow:hidden}
+html.big{font-size:112.5%}
+button{font-family:inherit;color:inherit}
+h1,h2,h3,h4{font-family:var(--head);margin:0;letter-spacing:-.01em}
+/* sidebar */
+.sp{flex:1}
+/* main */
+#main{flex:1;min-width:0;overflow:auto;scroll-behavior:smooth}
+.page{padding:26px 30px 40px;display:flex;flex-direction:column;gap:18px;max-width:1100px}
+#subjects{width:300px;flex:none;background:var(--side);border-left:1px solid var(--line);overflow:auto;padding:22px 14px;display:flex;flex-direction:column;gap:10px}
+.eb{font:700 11px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.mut{color:var(--mut);font-size:12.5px;line-height:1.5}
+.crumb{color:var(--mut);font-size:13px}.crumb a{cursor:pointer}.crumb a:hover{color:var(--ink)}.crumb b{color:var(--ink);font-weight:600}
+.hrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hrow h2{font-size:26px;font-weight:700}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.btn{font-size:13px;font-weight:600;border-radius:var(--r2);padding:8px 14px;border:1px solid var(--line);background:var(--panel);cursor:pointer;white-space:nowrap;transition:border-color .15s,background .15s,transform .1s}
+.btn:hover:not(:disabled){border-color:var(--mut)}
+.btn:active:not(:disabled){transform:scale(.98)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.pri{background:var(--c,var(--acc));border-color:var(--c,var(--acc));color:var(--onc,var(--onacc))}
+.btn.pri:hover:not(:disabled){filter:brightness(1.08)}
+.btn.warn{background:var(--warnbg);border-color:var(--warn);color:var(--warn)}
+.btn.sm{padding:5px 10px;font-size:12px}
+.btn.ghost{background:transparent;border-color:transparent}.btn.ghost:hover{background:var(--soft)}
+.btn.danger{color:var(--bad)}
+.banner{border:1px solid var(--acc);background:var(--tint);border-radius:var(--r);padding:10px 14px;display:flex;gap:12px;align-items:center;font-size:13.5px}
+.banner.err{border-color:var(--bad);color:var(--bad);background:transparent}
+.hidden{display:none!important}
+/* continue */
+.hero{background:var(--tint);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;gap:22px;align-items:center}
+.hero img{width:64px;height:64px;border-radius:14px;flex:none}
+.hero h3{font-size:22px;font-weight:700;margin:4px 0}
+.hero .acts{display:flex;flex-direction:column;gap:8px}
+.bar{height:6px;border-radius:999px;background:var(--soft);overflow:hidden;max-width:380px}
+.bar>i{display:block;height:100%;width:0;background:var(--c,var(--acc));border-radius:inherit;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+/* rows */
+.list{display:flex;flex-direction:column}
+.row{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--c)}
+.row .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.row .t b{font-weight:600;font-size:14px}
+.row .pname{font-size:12px;font-weight:600;color:var(--c);white-space:nowrap}
+.when{font:600 12px 'JetBrains Mono',monospace;color:var(--mut);white-space:nowrap}
+.when.soon{color:var(--warn)}
+.empty{border:1px dashed var(--line);border-radius:var(--r);padding:16px;color:var(--mut);font-size:13px;line-height:1.5}
+/* subject tiles */
+.tile{padding:12px;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;background:var(--panel);display:flex;flex-direction:column;gap:6px;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.tile:hover{border-color:var(--c);transform:translateX(-2px)}
+.tile.on{border-color:var(--c);background:var(--ctint)}
+.tile .top{display:flex;align-items:center;gap:10px}
+.tile img{width:34px;height:34px;border-radius:9px;flex:none}
+.tile .nm{flex:1;min-width:0;display:flex;flex-direction:column}
+.tile .nm b{font-size:14.5px}
+.tile .nm span,.tile .cs{font-size:12px;color:var(--mut)}
+.tile .cs{color:var(--ink)}
+.tile .ft{display:flex;align-items:center;gap:8px}
+.chip{font:600 11px 'JetBrains Mono',monospace;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.chip.up{border-color:var(--warn);color:var(--warn)}
+.chip.ok{color:var(--c)}
+/* subject page */
+.shead{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.shead img{width:76px;height:76px;border-radius:18px}
+.shead h2{font-size:32px;font-weight:700}
+.shead .acts{display:flex;gap:8px;flex-wrap:wrap}
+.courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.course{border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;background:var(--panel);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.course.soon{border-style:dashed;background:transparent;color:var(--mut)}
+.course span{font-size:11px;font-weight:600;color:var(--c)}
+.course.soon span{color:var(--mut)}
+ul.notes{margin:0;padding-left:18px;font-size:13px;line-height:1.6}
+.link{color:var(--c,var(--acc));font-size:12.5px;font-weight:600;cursor:pointer;background:none;border:0;padding:0;text-align:left}
+.link:hover{text-decoration:underline}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:6px 0;border-bottom:1px solid var(--line)}
+.kv:last-child{border-bottom:0}
+.kv span{color:var(--mut)}
+/* settings */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.tabs button{font-size:13px;padding:8px 12px;border:0;background:transparent;color:var(--mut);border-bottom:2px solid transparent;cursor:pointer}
+.tabs button.on{color:var(--ink);font-weight:700;border-bottom-color:var(--acc)}
+.looks{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.look{display:flex;flex-direction:column;gap:8px;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;text-align:left;font-size:12.5px;font-weight:600}
+.look.on{border:2px solid var(--acc);padding:7px}
+.look .pv{display:block;height:58px;border-radius:6px;position:relative;border:1px solid var(--line)}
+.look .pv i{position:absolute;left:8px;height:7px;border-radius:3px}
+.seg{display:inline-flex;gap:4px;padding:3px;border-radius:10px;background:var(--soft)}
+.seg button{font-size:13px;font-weight:600;padding:7px 14px;border-radius:8px;border:0;background:transparent;cursor:pointer;color:var(--mut)}
+.seg button.on{background:var(--panel);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.sw{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sw button{width:22px;height:22px;border-radius:50%;border:2px solid var(--panel);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.sw button.on{box-shadow:0 0 0 2px var(--ink)}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13.5px;padding:8px 0;cursor:pointer}
+.tog input{appearance:none;width:38px;height:22px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;transition:background .2s;flex:none;margin:0}
+.tog input::after{content:"";position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+.tog input:checked{background:var(--acc)}
+.tog input:checked::after{transform:translateX(16px)}
+code{font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:3px 7px;word-break:break-all}
+/* modal */
+.modal{position:fixed;inset:0;background:rgb(0 0 0 / .55);display:none;align-items:center;justify-content:center;z-index:20;padding:24px}
+.modal.on{display:flex;animation:fade .18s ease}
+.mbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;max-width:640px;width:100%;max-height:85vh;overflow:auto;padding:20px 22px;animation:pop .22s cubic-bezier(.2,.8,.2,1)}
+.mbox h3{font-size:20px;margin-bottom:4px}
+.mbox h4{margin:16px 0 4px;font-size:14px}
+.mbox h4 small{color:var(--mut);font-weight:400;margin-left:6px}
+.mbox .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid var(--acc);border-top-color:transparent;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px}
+/* motion */
+@keyframes sp{to{transform:rotate(360deg)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.enter>*{animation:in .32s cubic-bezier(.2,.8,.2,1) both}
+.enter>*:nth-child(2){animation-delay:.04s}.enter>*:nth-child(3){animation-delay:.08s}.enter>*:nth-child(4){animation-delay:.12s}.enter>*:nth-child(5){animation-delay:.16s}.enter>*:nth-child(n+6){animation-delay:.2s}
+#subjects.enter>*{animation-name:fade}
+html.still *,html.still *::before,html.still *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html.sq{--r:4px;--r2:3px}
+@media (max-width:980px){#subjects{display:none}}
+/* ---------- the Lyceum window ---------- */
+body{display:flex;flex-direction:column;height:100vh}
+#tb{height:40px;flex:none;display:flex;align-items:stretch;background:var(--side);border-bottom:1px solid var(--line);position:relative;z-index:30}
+#tb .brand{display:flex;align-items:center;gap:8px;padding:0 14px 0 12px;font:700 14px var(--head);white-space:nowrap}
+#tb .brand img{width:20px;height:20px;border-radius:5px;pointer-events:none}
+#tabs{display:flex;align-items:stretch;gap:2px;padding:0 4px;min-width:0;overflow:hidden}
+.tab{display:flex;align-items:center;gap:8px;border:0;background:transparent;padding:0 12px;font-size:13px;color:var(--mut);cursor:pointer;position:relative;white-space:nowrap;transition:color .15s,background .15s}
+.tab:hover{color:var(--ink);background:var(--soft)}
+.tab.on{color:var(--ink);font-weight:600}
+.tab.on::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:2px;border-radius:2px 2px 0 0;background:var(--c,var(--acc));animation:grow .22s cubic-bezier(.2,.8,.2,1)}
+.tab img{width:18px;height:18px;border-radius:5px}
+.tab svg{width:16px;height:16px}
+.tab small{color:var(--mut);font-weight:400;font-size:11.5px}
+.tab .ld{width:6px;height:6px;border-radius:50%;background:var(--c);opacity:.0;transition:opacity .2s}
+.tab.open .ld{opacity:.9}
+#tb .drag{flex:1;min-width:24px}
+.tbi{width:40px;border:0;background:transparent;color:var(--mut);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s,color .15s}
+.tbi:hover{background:var(--soft);color:var(--ink)}
+.tbi.on{color:var(--ink)}
+.tbi svg{width:16px;height:16px}
+#wc{display:flex}
+#wc button{width:46px;border:0;background:transparent;color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:default;transition:background .12s}
+#wc button:hover{background:var(--soft)}
+#wc #wc-x:hover{background:#c42b1c;color:#fff}
+#wc svg{width:10px;height:10px}
+html.mac #wc{display:none}
+html.mac #tb .brand{padding-left:80px}
+html.web #wc{display:none}
+#stage{flex:1;min-height:0;position:relative}
+.view{position:absolute;inset:0;display:flex;visibility:hidden;opacity:0;transition:opacity .16s ease,visibility 0s linear .16s}
+.view.on{visibility:visible;opacity:1;transition:opacity .16s ease}
+iframe.view{border:0;width:100%;height:100%;background:var(--bg)}
+html.still .view{transition:none}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:40;box-shadow:0 8px 30px rgb(0 0 0 / .35)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.rz{position:fixed;z-index:50}
+.rz.n{top:0;left:6px;right:6px;height:4px;cursor:ns-resize}.rz.s{bottom:0;left:6px;right:6px;height:5px;cursor:ns-resize}
+.rz.e{right:0;top:6px;bottom:6px;width:5px;cursor:ew-resize}.rz.w{left:0;top:6px;bottom:6px;width:5px;cursor:ew-resize}
+.rz.ne{right:0;top:0;width:8px;height:8px;cursor:nesw-resize}.rz.nw{left:0;top:0;width:8px;height:8px;cursor:nwse-resize}
+.rz.se{right:0;bottom:0;width:10px;height:10px;cursor:nwse-resize}.rz.sw{left:0;bottom:0;width:10px;height:10px;cursor:nesw-resize}
+.found{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.found:last-child{border-bottom:0}
+.found img{width:28px;height:28px;border-radius:7px}
+.found .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.found code{font-size:11px}
+@keyframes grow{from{transform:scaleX(.3);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:1100px){.tab small{display:none}}
+@media (max-width:860px){.tab span.nm{display:none}.tab{padding:0 10px}}
+</style>
+</head>
+<body>
+<header id="tb" data-tauri-drag-region>
+  <div class="brand" data-tauri-drag-region><img src="/*ICON_launcher*/" alt=""><span data-tauri-drag-region>Lyceum</span></div>
+  <nav id="tabs" aria-label="Sections"></nav>
+  <div class="drag" data-tauri-drag-region></div>
+  <button class="tbi" id="tb-set" title="Lyceum settings" onclick="LYH.settings()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  <div id="wc">
+    <button id="wc-min" title="Minimize" onclick="LYH.win('min')"><svg viewBox="0 0 10 10"><path d="M0 5h10" stroke="currentColor" stroke-width="1"/></svg></button>
+    <button id="wc-max" title="Maximize" onclick="LYH.win('max')"><svg viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>
+    <button id="wc-x" title="Close" onclick="LYH.win('close')"><svg viewBox="0 0 10 10"><path d="M0 0l10 10M10 0L0 10" stroke="currentColor" stroke-width="1.1"/></svg></button>
+  </div>
+</header>
+<div id="stage">
+  <section class="view on" id="v-home"><main id="main"><div class="page" id="page"></div></main><aside id="subjects" aria-label="Your subjects"></aside></section>
+  <section class="view" id="v-settings"><main id="smain" style="flex:1;overflow:auto"><div class="page" id="spage"></div></main></section>
+</div>
+<div class="modal" id="modal" onclick="if(event.target===this)LYH.close()"><div class="mbox" id="mbox" role="dialog" aria-modal="true"></div></div>
+<div id="toast" role="status"></div>
+<script>
+/* =====================================================================
+ * Lyceum: one app for the whole STEM Study Suite.
+ * This page is the window: the title bar with a tab for Home and each
+ * subject, the Home page (what to study next across every subject),
+ * Lyceum settings (Appearance, your data, About) and one frame per
+ * subject. Each subject is the same page its separate program used,
+ * running inside its frame with suite/bridge.js; frames open the first
+ * time a subject is opened and stay open, so switching is instant.
+ * In a plain browser it runs with a simulated system so it can be tested.
+ * ===================================================================== */
+const VERSION = '/*VERSION*/';
+const REPO = 'Arzique/lyceum';
+const PROGRAMS = /*PROGRAMS*/;
+const SUITE = /*SUITE*/;
+const ICONS = /*ICONS*/;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const vcmp = (a, b) => { const x = String(a || '0').split('.').map(Number), y = String(b || '0').split('.').map(Number); for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d > 0 ? 1 : -1; } return 0; };
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+const T = window.__TAURI__ || null;
+
+/* ---------------- system layer ---------------- */
+const SYS = T ? {
+    real: true,
+    invoke: (c, a) => T.core.invoke(c, a || {}),
+    win: () => T.window.getCurrentWindow()
+} : (() => {
+    /* browser simulation, for previewing and testing the interface */
+    const files = {}, store = {};
+    const sim = {
+        app_info: () => ({ version: VERSION, platform: 'windows', dataDir: 'C:\\Users\\you\\AppData\\Local\\Lyceum' }),
+        env_get: () => 'C:\\Users\\you\\AppData\\Local',
+        fs_read_text: ({ path }) => { if (path in files) return files[path]; const m = path.match(/summary\\(\w+)\.json$/); if (m && localStorage.getItem('sim_summary_' + m[1])) return localStorage.getItem('sim_summary_' + m[1]); throw new Error('not found'); },
+        fs_write_text: ({ path, data }) => { files[path] = data; }, fs_mkdir: () => { }, fs_stats: () => ({ size: 0 }), fs_write_bytes: () => { },
+        storage_get: ({ subject, key }) => store[subject + '/' + key] ?? null, storage_set: ({ subject, key, value }) => { if (value == null) delete store[subject + '/' + key]; else store[subject + '/' + key] = value; },
+        storage_keys: ({ subject }) => Object.keys(store).filter(k => k.startsWith(subject + '/')).map(k => k.slice(subject.length + 1)),
+        storage_dump: ({ subject }) => Object.fromEntries(Object.entries(store).filter(([k]) => k.startsWith(subject + '/')).map(([k, v]) => [k.slice(subject.length + 1), v])),
+        dialog_save: ({ defaultPath }) => 'C:\\Users\\you\\Documents\\' + (defaultPath || 'file'), dialog_open: () => null,
+        open_url: ({ url }) => { window.__opened = url; }, open_data_folder: () => { }, ready: () => { },
+        migrate_scan: () => window.__simFound || [], migrate_pick: () => null, migrate_import: () => 3, migration_report: () => window.__simReport || null
+    };
+    window.__TAURI__ = { core: { invoke: async (c, a) => { if (!(c in sim)) throw new Error('no command ' + c); return sim[c](a || {}); } } };
+    document.documentElement.classList.add('web');
+    return { real: false, invoke: (c, a) => window.__TAURI__.core.invoke(c, a), win: () => null };
+})();
+const inv = SYS.invoke;
+
+/* ---------------- looks (shared with the subjects' shell) ---------------- */
+/*LOOKS*/
+const SWATCHES = ['#a78bfa', '#2dd4bf', '#38bdf8', '#fb7185', '#fbbf24', '#34d399', '#f472b6', '#818cf8'];
+const LIGHT_ACC = { calcmaster: '#6b4fd8', physicsmaster: '#0f7a70', staticsmaster: '#0a63a0', chemmaster: '#b4234a' };
+const hex = (h) => { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+const toHex = (a) => '#' + a.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
+const mix = (a, b, t) => { const x = hex(a), y = hex(b); return toHex(x.map((v, i) => v + (y[i] - v) * t)); };
+const lum = (h) => { const [r, g, b] = hex(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * r + .7152 * g + .0722 * b; };
+const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+function readable(acc, bg) { let c = acc; for (let i = 0; i < 12 && contrast(c, bg) < 4.5; i++) c = mix(c, lum(bg) > .5 ? '#000000' : '#ffffff', .12); return c; }
+const DEF_AP = { look: 'lyceum', mode: 'dark', big: false, still: false, accents: {} };
+
+/* ---------------- dates ---------------- */
+const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const daysTo = (date) => Math.round((new Date(date + 'T00:00') - new Date(todayStr() + 'T00:00')) / 864e5);
+const when = (date) => { const n = daysTo(date); return n < 0 ? `${-n} day${n === -1 ? '' : 's'} ago` : n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `In ${n} days`; };
+const fmtDate = (date) => new Date(date + 'T00:00').toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
+
+/* ---------------- the app ---------------- */
+const LYH = window.LYH = (() => {
+    let INFO = { version: VERSION, platform: 'windows', dataDir: '' }, LAD = '', SUM = {}, AP = Object.assign({}, DEF_AP);
+    let view = 'home', setTab = 'appearance', found = null, report = null, upd = null, checking = false;
+    const frames = {};
+    // the window's own settings, kept apart from the subjects' (their localStorage keys start with "<id>:")
+    const PREF_KEY = 'lyceum:prefs';
+    let PREF = (() => { try { return JSON.parse(localStorage.getItem(PREF_KEY) || '{}') || {}; } catch (e) { return {}; } })();
+    const setPref = (p) => { PREF = Object.assign({}, PREF, p); try { localStorage.setItem(PREF_KEY, JSON.stringify(PREF)); } catch (e) { } };
+    const P = (id) => PROGRAMS.find(p => p.id === id);
+    const icon = (p) => ICONS[p.id] || ICONS.launcher;
+    const sep = () => (INFO.platform === 'windows' ? '\\' : '/');
+    const andList = (a) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+    const sysName = () => INFO.platform === 'macos' ? 'macOS' : INFO.platform === 'windows' ? 'Windows' : 'the system';
+
+    /* ---------- appearance ---------- */
+    const isDark = () => AP.mode === 'system' ? matchMedia('(prefers-color-scheme: dark)').matches : AP.mode !== 'light';
+    function color(p) { const LK = LOOKS[AP.look] || LOOKS.lyceum, panel = (isDark() ? LK.dark : LK.light)[1]; return readable((AP.accents || {})[p.id] || (isDark() ? p.color : (LIGHT_ACC[p.id] || p.color)) || '#818cf8', panel); }
+    function cvars(p) { const c = color(p), LK = LOOKS[AP.look] || LOOKS.lyceum, panel = (isDark() ? LK.dark : LK.light)[1]; return `--c:${c};--onc:${lum(c) > .45 ? '#0b0d14' : '#ffffff'};--ctint:${mix(panel, c, isDark() ? .15 : .09)}`; }
+    function applyTheme() {
+        const dark = isDark(), LK = LOOKS[AP.look] || LOOKS.lyceum, [bg, panel, ink, side] = dark ? LK.dark : LK.light, r = document.documentElement, s = r.style;
+        const acc = readable(dark ? '#a5b4fc' : '#4f46e5', panel);
+        const v = { bg, panel, ink, side, line: LK.thick && !dark ? ink : mix(panel, ink, dark ? .13 : .12), mut: mix(panel, ink, .6), soft: mix(panel, ink, dark ? .07 : .05), acc, onacc: lum(acc) > .45 ? '#0b0d14' : '#ffffff', tint: mix(panel, acc, dark ? .15 : .09), warn: dark ? '#fcd34d' : '#8a5a00', warnbg: dark ? '#2a2210' : '#fff4d6', bad: dark ? '#fca5a5' : '#b42318' };
+        Object.entries(v).forEach(([k, x]) => s.setProperty('--' + k, x));
+        s.setProperty('--body', LK.body || "'IBM Plex Sans',system-ui,'Segoe UI',sans-serif");
+        s.setProperty('--head', LK.head || "'Space Grotesk','IBM Plex Sans',system-ui,sans-serif");
+        if (LK.r) { s.setProperty('--r', LK.r[0] + 'px'); s.setProperty('--r2', LK.r[1] + 'px'); } else { s.removeProperty('--r'); s.removeProperty('--r2'); }
+        r.classList.toggle('dark', dark); r.classList.toggle('sq', !!LK.sq); r.classList.toggle('big', !!AP.big); r.classList.toggle('still', !!AP.still);
+        r.style.colorScheme = dark ? 'dark' : 'light';
+    }
+    const apPath = () => LAD + sep() + 'appearance.json';
+    async function readAp() { try { AP = Object.assign({}, DEF_AP, JSON.parse(await inv('fs_read_text', { path: apPath() }))); } catch (e) { AP = Object.assign({}, DEF_AP); } }
+    async function setAp(patch) {
+        const wasClassic = !!AP.classic;
+        AP = Object.assign({}, AP, patch); applyTheme(); render(false);
+        try { await inv('fs_write_text', { path: apPath(), data: JSON.stringify(AP, null, 1) }); } catch (e) { }
+        // open subjects follow at once; switching the classic layout restarts them
+        for (const [id, f] of Object.entries(frames)) {
+            try { const w = f.contentWindow; if (!!AP.classic !== wasClassic) w.location.reload(); else if (w.LY && w.LY.syncShared) w.LY.syncShared(); } catch (e) { }
+        }
+    }
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (AP.mode === 'system') { applyTheme(); render(false); } });
+
+    /* ---------- progress summaries ---------- */
+    const sumPath = (id) => `${LAD}${sep()}summary${sep()}${id}.json`;
+    function live(id) { try { const w = frames[id] && frames[id].contentWindow; return w && w.LY && w.LY.summary ? w.LY.summary() : null; } catch (e) { return null; } }
+    async function readSummaries() {
+        const out = {};
+        for (const p of PROGRAMS) {
+            let s = live(p.id);
+            if (s) { try { await inv('fs_write_text', { path: sumPath(p.id), data: JSON.stringify(s) }); } catch (e) { } }
+            else { try { s = JSON.parse(await inv('fs_read_text', { path: sumPath(p.id) })); } catch (e) { s = null; } }
+            if (s && s.id === p.id) out[p.id] = s;
+        }
+        SUM = out;
+    }
+
+    /* ---------- start-up ---------- */
+    async function init() {
+        try { INFO = await inv('app_info'); } catch (e) { }
+        document.documentElement.classList.add(INFO.platform === 'macos' ? 'mac' : INFO.platform === 'linux' ? 'linux' : 'win');
+        try { LAD = (await inv('env_get', { key: 'LOCALAPPDATA' })) + sep() + 'Lyceum'; } catch (e) { }
+        await readAp(); applyTheme();
+        await readSummaries();
+        renderTabs(); render();
+        requestAnimationFrame(() => requestAnimationFrame(() => inv('ready').catch(() => { })));
+        try { report = JSON.parse(await inv('migration_report') || 'null'); } catch (e) { report = null; }
+        if (report && (report.imported || []).length && !PREF.migrationSeen) { setPref({ migrationSeen: true }); migrationNote(); }
+        windowControls();
+        document.addEventListener('keydown', (e) => { if (key(e)) { e.preventDefault(); e.stopPropagation(); } else if (e.key === 'Escape') close(); }, true);
+        window.addEventListener('focus', async () => { const before = JSON.stringify(AP); await readAp(); if (JSON.stringify(AP) !== before) { applyTheme(); render(false); } });
+        setInterval(async () => { if (view === 'home') { await readSummaries(); render(false); } }, 30000);
+        // the subject used last opens in the background, so it is ready when it is wanted
+        const last = PREF.last && P(PREF.last) ? PREF.last : null;
+        if (last) setTimeout(() => frame(last), 1200);
+        if (PREF.autoUpdate) setTimeout(() => checkUpdates(false), 4000);
+    }
+
+    /* ---------- title bar and window ---------- */
+    const HOME_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>';
+    function renderTabs() {
+        $('tabs').innerHTML = `<button class="tab${view === 'home' ? ' on' : ''}" data-v="home" onclick="LYH.go('home')" title="Home (Ctrl+1)">${HOME_SVG}<span class="nm">Home</span></button>` +
+            PROGRAMS.map((p, i) => `<button class="tab${view === p.id ? ' on' : ''}${frames[p.id] ? ' open' : ''}" data-v="${p.id}" style="${cvars(p)}" onclick="LYH.open('${p.id}')" title="${esc(p.name)}: ${esc(p.subject)} (Ctrl+${i + 2})"><img src="${icon(p)}" alt=""><span class="nm">${esc(p.name)} <small>${esc(p.subject)}</small></span><i class="ld"></i></button>`).join('');
+        $('tb-set').classList.toggle('on', view === 'settings');
+    }
+    function show(v) {
+        view = v;
+        // a subject's own Settings can change the shared look; the title bar follows when you switch
+        const before = JSON.stringify(AP); readAp().then(() => { if (JSON.stringify(AP) !== before) { applyTheme(); render(false); } });
+        document.querySelectorAll('#stage>.view').forEach(el => el.classList.toggle('on', el.dataset.v === v || el.id === 'v-' + v));
+        renderTabs();
+    }
+    async function windowControls() {
+        const W = SYS.win(); if (!W) return;
+        const maxIcon = async () => { let m = false; try { m = await W.isMaximized(); } catch (e) { } $('wc-max').title = m ? 'Restore' : 'Maximize'; $('wc-max').innerHTML = m ? '<svg viewBox="0 0 10 10"><path d="M2.5 .5h7v7M.5 2.5h7v7h-7z" fill="none" stroke="currentColor" stroke-width="1"/></svg>' : '<svg viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1"/></svg>'; };
+        maxIcon(); W.onResized(() => maxIcon());
+        // closing: let every subject finish saving, then close
+        W.onCloseRequested(async (ev) => { ev.preventDefault(); await flushAll(); await W.destroy(); });
+        if (INFO.platform === 'linux') {
+            // a window without the system frame has no edges to drag on Linux; add them
+            const dirs = { n: 'North', s: 'South', e: 'East', w: 'West', ne: 'NorthEast', nw: 'NorthWest', se: 'SouthEast', sw: 'SouthWest' };
+            Object.entries(dirs).forEach(([k, d]) => { const el = document.createElement('div'); el.className = 'rz ' + k; el.addEventListener('mousedown', (e) => { if (e.button === 0) { e.preventDefault(); W.startResizeDragging(d); } }); document.body.appendChild(el); });
+        }
+    }
+    async function win(a) {
+        const W = SYS.win(); if (!W) return;
+        if (a === 'min') W.minimize(); else if (a === 'max') W.toggleMaximize(); else if (a === 'close') W.close();
+    }
+    async function flushAll() {
+        try { const W = SYS.win(); if (W) await W.hide(); } catch (e) { }
+        for (const [id, f] of Object.entries(frames)) {
+            try { const s = live(id); if (s) await inv('fs_write_text', { path: sumPath(id), data: JSON.stringify(s) }); } catch (e) { }
+            try { f.contentWindow.dispatchEvent(new Event('beforeunload')); } catch (e) { }
+        }
+        await sleep(700); // the subjects save a moment after each change
+    }
+    // keyboard: Ctrl+1 Home, Ctrl+2..5 the subjects, Ctrl+Tab next section. Also called from inside the subjects.
+    function key(e) {
+        const mod = e.ctrlKey || e.metaKey, k = e.key;
+        if (mod && !e.shiftKey && !e.altKey && /^[1-5]$/.test(k)) { const n = +k; n === 1 ? go('home') : open(PROGRAMS[n - 2].id); return true; }
+        if (e.ctrlKey && k === 'Tab') { const order = ['home', ...PROGRAMS.map(p => p.id)], i = Math.max(0, order.indexOf(view)), j = (i + (e.shiftKey ? order.length - 1 : 1)) % order.length; order[j] === 'home' ? go('home') : open(order[j]); return true; }
+        return false;
+    }
+
+    /* ---------- subjects ---------- */
+    function frame(id) {
+        if (frames[id]) return frames[id];
+        const p = P(id), f = document.createElement('iframe');
+        f.className = 'view'; f.dataset.v = id; f.title = `${p.name}: ${p.subject}`; f.src = `subjects/${id}.html`;
+        $('stage').appendChild(f); frames[id] = f; renderTabs();
+        return f;
+    }
+    async function whenReady(f, ms = 20000) {
+        for (let t = 0; t < ms; t += 100) { try { const w = f.contentWindow; if (w.LY && w.document.documentElement.classList.contains('ly-ready')) return w; } catch (e) { } await sleep(100); }
+        return null;
+    }
+    // open a subject; `then` runs inside it once it is ready: 'review', 'practice:<topic>', 'prepare:<test id>', 'test'
+    async function open(id, then) {
+        const f = frame(id); show(id); setPref({ last: id });
+        setTimeout(() => { try { f.contentWindow.focus(); } catch (e) { } }, 60);
+        if (!then) return;
+        const w = await whenReady(f); if (!w) return;
+        const [a, arg] = then.split(':');
+        try { if (a === 'review') w.LY.review(); else if (a === 'practice') w.LY.practice(arg); else if (a === 'prepare') w.LY.prepare(arg); else if (a === 'test') w.LY.testPage(); } catch (e) { console.warn(e); }
+    }
+    async function go(page) {
+        if (page === 'home') { await readSummaries(); show('home'); render(); $('main').scrollTop = 0; }
+        else if (page === 'settings') { show('settings'); render(); $('smain').scrollTop = 0; }
+    }
+
+    /* ---------- pages ---------- */
+    function render(anim) {
+        if (anim === undefined) anim = true;
+        $('page').innerHTML = homeHTML();
+        $('subjects').innerHTML = `<span class="eb" style="padding:0 2px">Your subjects</span>` + PROGRAMS.map(tile).join('') + `<span class="sp"></span><span class="mut" style="padding:0 2px">Everything works offline. Your progress stays on this computer, in the Lyceum folder.</span>`;
+        $('spage').innerHTML = settingsHTML();
+        const pg = view === 'settings' ? $('spage') : $('page');
+        if (anim) { pg.classList.remove('enter'); void pg.offsetWidth; pg.classList.add('enter'); }
+        requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll('.bar>i[data-w]').forEach(i => i.style.width = i.dataset.w + '%')));
+        renderTabs();
+    }
+    const bar = (pct) => `<div class="bar"><i data-w="${Math.max(0, Math.min(100, Math.round(pct || 0)))}"></i></div>`;
+    function tile(p) {
+        const sm = SUM[p.id], ready = (p.courses || []).filter(c => c.ready).map(c => c.name), soon = (p.courses || []).filter(c => !c.ready).map(c => c.name);
+        return `<div class="tile" style="${cvars(p)}" onclick="LYH.open('${p.id}')" title="Open ${esc(p.name)}">
+            <div class="top"><img src="${icon(p)}" alt=""><div class="nm"><b>${esc(p.subject)}</b><span>${esc(p.name)}${sm && sm.course ? ' · ' + esc(sm.course) : ''}</span></div></div>
+            <div class="cs">${esc(ready.join(', ') || p.tagline || '')}</div>${soon.length ? `<div class="mut" style="font-size:11.5px">${esc(soon.length > 2 ? soon[0] + ' and ' + (soon.length - 1) + ' more' : soon.join(' and '))} coming soon</div>` : ''}
+            <div class="ft"><span class="chip ok">v${esc(p.version)}</span>${sm && sm.due ? `<span class="chip up">${sm.due} due</span>` : ''}<span class="sp"></span><button class="btn sm" onclick="event.stopPropagation();LYH.open('${p.id}')">Open</button></div></div>`;
+    }
+    function greeting() { const h = new Date().getHours(); return h < 5 ? 'Good evening' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; }
+    function updBanner() {
+        if (!upd || !upd.newer) return '';
+        return `<div class="banner"><span><b>Lyceum v${esc(upd.version)}</b> is available. ${esc(upd.note || '')}</span><span class="sp"></span><button class="btn sm pri" onclick="LYH.url('${esc(upd.url)}')">Download</button></div>`;
+    }
+    function homeHTML() {
+        const date = new Date().toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
+        let h = `<div class="hrow"><h2>${greeting()}</h2><span class="mut">${esc(date)}</span></div>${updBanner()}`;
+        const recent = PROGRAMS.filter(p => SUM[p.id]).sort((a, b) => String(SUM[b.id].updatedAt).localeCompare(String(SUM[a.id].updatedAt)))[0];
+        if (recent) {
+            const s = SUM[recent.id], st = s.continue || s.next || { title: 'Open ' + recent.name, detail: '' }, tp = s.topics || {};
+            h += `<div class="hero" style="${cvars(recent)}"><img src="${icon(recent)}" alt=""><div style="flex:1;min-width:0"><span class="eb" style="color:var(--c)">Continue · ${esc(recent.subject)}</span><h3>${esc(st.title)}</h3><div class="mut">${esc(recent.name)}${s.course ? ' · ' + esc(s.course) : ''}${st.detail ? ' · ' + esc(st.detail) : ''}</div>
+                ${tp.total ? `<div style="padding-top:8px">${bar(100 * (tp.started || 0) / tp.total)}</div><div class="mut" style="margin-top:4px">${tp.started || 0} of ${tp.total} topics started${tp.avg != null ? ` · ${tp.avg}% right on average` : ''}</div>` : ''}</div>
+                <div class="acts"><button class="btn pri" onclick="LYH.open('${recent.id}')">Continue</button></div></div>`;
+        } else {
+            h += `<div class="hero"><img src="${ICONS.launcher}" alt=""><div style="flex:1"><span class="eb" style="color:var(--acc)">Welcome to Lyceum</span><h3>Pick a subject to get started</h3><div class="mut">Euler for math, Newton for physics, Varignon for engineering mechanics and Kekulé for chemistry, all in this one app. Switch between them with the tabs at the top (or Ctrl+1 to Ctrl+5); each one keeps your place.</div></div><div class="acts">${PROGRAMS.map(p => `<button class="btn" style="${cvars(p)}" onclick="LYH.open('${p.id}')">${esc(p.name)}</button>`).join('')}</div></div>`;
+        }
+        const items = [];
+        PROGRAMS.forEach(p => ((SUM[p.id] || {}).upcoming || []).forEach(u => { if (u && u.date && daysTo(u.date) >= 0) items.push(Object.assign({ p }, u)); }));
+        items.sort((a, b) => a.date.localeCompare(b.date));
+        h += `<div class="hrow" style="margin-bottom:-8px"><span class="eb">Coming up</span><span class="sp"></span>${items.length ? `<span class="mut">${items.length} test${items.length === 1 ? '' : 's'} and assignment${items.length === 1 ? '' : 's'}</span>` : ''}</div>`;
+        h += items.length ? `<div class="card" style="padding:4px 16px"><div class="list">${items.slice(0, 8).map(u => { const n = daysTo(u.date); return `<div class="row" style="${cvars(u.p)}"><span class="dot"></span><div class="t"><b>${esc(u.name)}</b><span class="mut">${u.type === 'assignment' ? 'Assignment' : 'Test'} · ${esc(u.p.subject)}${u.notes ? ' · ' + esc(u.notes) : ''}${u.type !== 'assignment' && u.ready != null ? ` · ${u.ready}% ready` : ''}</span></div><span class="pname">${esc(u.p.name)}</span><span class="when${n <= 3 ? ' soon' : ''}" title="${esc(fmtDate(u.date))}">${esc(fmtDate(u.date))} · ${esc(when(u.date))}</span><button class="btn sm" onclick="LYH.open('${u.p.id}','${u.type === 'assignment' ? 'test' : 'prepare:' + esc(u.id || '')}')">${u.type === 'assignment' ? 'Open' : 'Prepare'}</button></div>`; }).join('')}</div></div>`
+            : `<div class="empty">No tests or assignments yet. In any subject, go to <b>Test</b> and add the date of a test or assignment; it shows up here with a countdown and how ready you are.</div>`;
+        const next = [];
+        PROGRAMS.forEach(p => {
+            const sm = SUM[p.id];
+            if (!sm) { next.push({ p, a: `Start ${p.name}`, d: `${p.subject} · your next step shows up here after you study`, b: 'Open', run: `LYH.open('${p.id}')` }); return; }
+            if (sm.due) next.push({ p, a: `Review ${sm.due} flashcard${sm.due === 1 ? '' : 's'}`, d: `${p.subject}${sm.course ? ' · ' + sm.course : ''} · about ${Math.max(1, Math.round(sm.due / 3))} min`, b: 'Review', run: `LYH.open('${p.id}','review')` });
+            const w0 = (sm.weak || [])[0], pr = w0 && w0.id && sm.next && String(sm.next.title).includes(w0.label);
+            if (sm.next) next.push({ p, a: sm.next.title, d: `${p.subject}${sm.course ? ' · ' + sm.course : ''}${sm.next.detail ? ' · ' + sm.next.detail : ''}`, b: pr ? 'Practice' : 'Start', run: pr ? `LYH.open('${p.id}','practice:${esc(w0.id)}')` : `LYH.open('${p.id}')` });
+            const w = (sm.weak || [])[0]; if (w && (!sm.next || !String(sm.next.title).includes(w.label))) next.push({ p, a: `Practice ${w.label}`, d: `${p.subject} · ${w.pct}% right so far`, b: 'Practice', run: w.id ? `LYH.open('${p.id}','practice:${esc(w.id)}')` : `LYH.open('${p.id}')` });
+        });
+        h += `<div class="hrow" style="margin-bottom:-8px"><span class="eb">Up next across your subjects</span></div><div class="card" style="padding:4px 16px"><div class="list">${next.slice(0, 8).map(x => `<div class="row" style="${cvars(x.p)}"><span class="dot"></span><div class="t"><b>${esc(x.a)}</b><span class="mut">${esc(x.d)}</span></div><span class="pname">${esc(x.p.name)}</span><button class="btn sm" onclick="${x.run}">${x.b}</button></div>`).join('')}</div></div>`;
+        return h;
+    }
+    function settingsHTML() {
+        const tabs = [['appearance', 'Appearance'], ['data', 'Your data'], ['about', 'About']];
+        let h = `<div class="hrow"><h2>Settings</h2></div><div class="tabs">${tabs.map(([k, l]) => `<button class="${setTab === k ? 'on' : ''}" onclick="LYH.setTab('${k}')">${l}</button>`).join('')}</div>`;
+        if (setTab === 'appearance') {
+            const d = isDark();
+            h += `<div style="display:flex;flex-direction:column;gap:8px"><b>Look</b><span class="mut">Fonts, corners and colors for Lyceum and every subject.</span><div class="looks">${Object.entries(LOOKS).map(([k, L2]) => { const [bg, panel, ink] = d ? L2.dark : L2.light; return `<button class="look${AP.look === k ? ' on' : ''}" onclick="LYH.ap({look:'${k}'})" style="font-family:${esc(L2.head || 'inherit')}"><span class="pv" style="background:${bg}"><i style="top:9px;width:42%;background:${ink}"></i><i style="top:23px;width:68%;background:${mix(panel, ink, .35)}"></i><i style="top:37px;width:30%;background:var(--acc)"></i></span>${esc(L2.name)}</button>`; }).join('')}</div></div>
+              <div class="hrow"><b>Mode</b><div class="seg">${[['dark', 'Dark'], ['light', 'Light'], ['system', 'Match ' + sysName()]].map(([k, l]) => `<button class="${AP.mode === k ? 'on' : ''}" onclick="LYH.ap({mode:'${k}'})">${l}</button>`).join('')}</div></div>
+              <div class="grid2"><div class="card"><b>Subject colors</b>${PROGRAMS.map(p => { const cur = (AP.accents || {})[p.id]; return `<div style="${cvars(p)};padding:8px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px"><div style="display:flex;align-items:center;gap:10px"><img src="${icon(p)}" alt="" style="width:24px;height:24px;border-radius:6px"><b style="font-size:13px">${esc(p.subject)} · ${esc(p.name)}</b></div><div class="sw">${SWATCHES.map(c => `<button title="${c}" style="background:${c}" class="${(cur || p.color) === c ? 'on' : ''}" onclick="LYH.accent('${p.id}','${c}')"></button>`).join('')}${cur ? `<button class="link" style="width:auto;height:auto;box-shadow:none;border:0;background:none" onclick="LYH.accent('${p.id}',null)">Reset</button>` : ''}</div></div>`; }).join('')}</div>
+              <div class="card"><b>Comfort</b><label class="tog">Larger text<input type="checkbox" ${AP.big ? 'checked' : ''} onchange="LYH.ap({big:this.checked})"></label><label class="tog">Reduce motion (no animations)<input type="checkbox" ${AP.still ? 'checked' : ''} onchange="LYH.ap({still:this.checked})"></label><label class="tog">Classic layout in the subjects (their original screens, no sidebar)<input type="checkbox" ${AP.classic ? 'checked' : ''} onchange="LYH.ap({classic:this.checked})"></label>
+                <span class="mut">Every subject follows these settings. A subject can keep its own look instead: turn off "Use these settings in every Lyceum program" in that subject's Settings.</span></div></div>`;
+        } else if (setTab === 'data') {
+            const imp = (report && report.imported) || [];
+            h += `<div class="card"><b>Where your progress is kept</b><code>${esc(INFO.dataDir || LAD)}</code><span class="mut">Lyceum works offline and keeps everything on this computer. Each subject saves as you go.</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" onclick="LYH.openFolder()">Open the folder</button></div></div>
+              <div class="grid2"><div class="card"><b>Back up everything</b><span class="mut">One file with the progress, notes, tests and settings of all four subjects. Keep it somewhere safe, or use it to move to another computer.</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm pri" onclick="LYH.backupAll()">Save a backup…</button><button class="btn sm" onclick="LYH.restoreAll()">Restore from a backup…</button></div><span class="mut">${PREF.lastBackup ? 'Last backup: ' + esc(new Date(PREF.lastBackup).toLocaleString()) : 'No backup saved yet.'} Backups made inside one subject restore here too.</span></div>
+              <div class="card"><b>Progress from the separate programs</b><span class="mut">Before the Lyceum app (v1.0.0), each subject was its own program. When Lyceum first started, it copied the progress they left on this computer.</span>${imp.length ? `<div>${imp.map(x => { const p = P(x.subject); return p ? `<div class="found"><img src="${icon(p)}" alt=""><div class="t"><b>${esc(p.name)}</b><code>${esc(x.from)}</code></div><span class="chip ok">${x.keys} item${x.keys === 1 ? '' : 's'}</span></div>` : ''; }).join('')}</div>` : `<span class="mut"><i>Nothing was found to copy on first start.</i></span>`}
+                <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" onclick="LYH.scan()">Look again</button><button class="btn sm" onclick="LYH.pick()">Choose a folder…</button></div>${found ? foundHTML() : ''}</div></div>`;
+        } else {
+            const hv = SUITE.history || [];
+            h += `<div class="card"><div style="display:flex;gap:14px;align-items:center"><img src="${ICONS.launcher}" alt="" style="width:52px;height:52px;border-radius:12px"><div style="flex:1"><b style="font-size:16px">Lyceum v${esc(INFO.version || VERSION)}</b><div class="mut">The STEM Study Suite: Euler (mathematics), Newton (physics), Varignon (engineering mechanics) and Kekulé (chemistry), in one app.</div></div></div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" onclick="LYH.news()">What's new in Lyceum</button><button class="btn sm" onclick="LYH.checkUpdates(true)">${checking ? '<span class="spin"></span> Checking…' : 'Check for updates'}</button><button class="btn sm" onclick="LYH.url('https://github.com/${REPO}')">Open the repository</button></div>
+                ${upd ? `<span class="mut">${upd.error ? 'Could not reach GitHub. Lyceum keeps working offline.' : upd.newer ? `Lyceum v${esc(upd.version)} is available.` : 'You have the newest version.'}</span>` : ''}
+                <label class="tog">Check for updates when Lyceum starts (needs the internet)<input type="checkbox" ${PREF.autoUpdate ? 'checked' : ''} onchange="LYH.autoUpdate(this.checked)"></label></div>
+              <span class="eb" style="margin-bottom:-8px">Subjects</span>
+              <div class="card" style="padding:4px 16px"><div class="list">${PROGRAMS.map(p => `<div class="row" style="${cvars(p)}"><img src="${icon(p)}" alt="" style="width:30px;height:30px;border-radius:8px"><div class="t"><b>${esc(p.name)} <span class="mut" style="font-weight:400">· ${esc(p.subject)}</span></b><span class="mut">v${esc(p.version)} · ${esc((p.courses || []).filter(c => c.ready).map(c => c.name).join(', '))}</span></div><button class="btn sm" onclick="LYH.subjectNews('${p.id}')">What's new</button></div>`).join('')}</div></div>`;
+        }
+        return h;
+    }
+    function foundHTML() {
+        if (!found.length) return `<span class="mut">No progress from the separate programs was found there.</span>`;
+        return `<div>${found.map((x, i) => { const p = P(x.subject); return `<div class="found"><img src="${icon(p)}" alt=""><div class="t"><b>${esc(p.name)} <span class="mut" style="font-weight:400">· ${x.keys} item${x.keys === 1 ? '' : 's'}${x.modified ? ' · last used ' + esc(new Date(x.modified).toLocaleDateString()) : ''}</span></b><code>${esc(x.dir)}</code></div><button class="btn sm" onclick="LYH.importFound(${i})">Bring over</button></div>`; }).join('')}</div>`;
+    }
+
+    /* ---------- your data ---------- */
+    const SUBJ_LOCAL = (id) => { const out = {}, pre = id + ':'; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith(pre)) out[k.slice(pre.length)] = localStorage.getItem(k); } return out; };
+    async function backupAll() {
+        const o = { lyceumSuiteBackup: 1, version: INFO.version || VERSION, at: new Date().toISOString(), appearance: AP, subjects: {} };
+        for (const [id, f] of Object.entries(frames)) { try { f.contentWindow.dispatchEvent(new Event('beforeunload')); } catch (e) { } }
+        await sleep(400);
+        for (const p of PROGRAMS) o.subjects[p.id] = { name: p.name, version: p.version, storage: await inv('storage_dump', { subject: p.id }).catch(() => ({})), local: SUBJ_LOCAL(p.id) };
+        const path = await inv('dialog_save', { title: 'Save a Lyceum backup', defaultPath: `Lyceum-backup-${todayStr()}.json`, filters: [{ name: 'Lyceum backup', extensions: ['json'] }] }).catch(() => null);
+        if (!path) return;
+        try { await inv('fs_write_text', { path, data: JSON.stringify(o) }); setPref({ lastBackup: Date.now() }); toast('Backup saved'); render(false); }
+        catch (e) { toast('Could not save the backup: ' + (e.message || e)); }
+    }
+    async function restoreAll() {
+        const path = await inv('dialog_open', { title: 'Choose a Lyceum backup', filters: [{ name: 'Lyceum backup', extensions: ['json'] }] }).catch(() => null);
+        if (!path) return;
+        let o = null; try { o = JSON.parse(await inv('fs_read_text', { path })); } catch (e) { }
+        let subj = null;
+        if (o && o.lyceumSuiteBackup && o.subjects) subj = o.subjects;
+        else if (o && o.lyceumBackup && P(o.app)) subj = { [o.app]: { storage: o.storage || {}, local: o.local || {} } };
+        if (!subj) { modal(`<h3>That is not a Lyceum backup</h3><p class="mut">Choose a file made with Save a backup, or with Back up progress inside a subject.</p><div class="acts"><button class="btn" onclick="LYH.close()">OK</button></div>`); return; }
+        const names = Object.keys(subj).filter(P).map(id => P(id).name);
+        modal(`<h3>Restore this backup?</h3><p class="mut">From ${esc(new Date(o.at).toLocaleString())}. It replaces the progress of ${esc(andList(names))} on this computer, then ${names.length > 1 ? 'those subjects restart' : 'that subject restarts'}.</p><div class="acts"><button class="btn" onclick="LYH.close()">Cancel</button><button class="btn pri" id="rgo">Restore</button></div>`);
+        $('rgo').onclick = async () => {
+            close();
+            for (const [id, d] of Object.entries(subj)) {
+                if (!P(id)) continue;
+                for (const [k, v] of Object.entries(d.storage || {})) { try { await inv('storage_set', { subject: id, key: k, value: v }); } catch (e) { } }
+                Object.entries(d.local || {}).forEach(([k, v]) => { try { localStorage.setItem(id + ':' + k, v); } catch (e) { } });
+                if (frames[id]) { try { frames[id].contentWindow.location.reload(); } catch (e) { } }
+            }
+            if (o.appearance) await setAp(o.appearance);
+            toast('Backup restored');
+        };
+    }
+    function migrationNote() {
+        const imp = report.imported.map(x => P(x.subject)).filter(Boolean);
+        modal(`<span class="eb" style="color:var(--acc)">Welcome to the Lyceum app</span><h3>All four subjects are in one app now</h3><p class="mut">Use the tabs at the top to switch between Home, ${esc(andList(PROGRAMS.map(p => p.name)))}. Each subject keeps your place while you switch.</p><p class="mut">Your progress from ${esc(andList(imp.map(p => p.name)))} was copied in from the separate programs. They are not needed any more; you can remove them once you have checked that everything is here.</p><div class="acts"><button class="btn" onclick="LYH.close();LYH.settings('data')">Details</button><button class="btn pri" onclick="LYH.close()">Got it</button></div>`);
+    }
+    async function scan() { found = await inv('migrate_scan').catch(() => []); render(false); }
+    async function pick() { const r = await inv('migrate_pick').catch(() => null); if (r) { found = r; render(false); } }
+    async function importFound(i) {
+        const x = found[i], p = P(x.subject); if (!x || !p) return;
+        const has = (await inv('storage_keys', { subject: p.id }).catch(() => [])).length > 0;
+        const go = async () => {
+            close();
+            try { const n = await inv('migrate_import', { dir: x.dir, subject: p.id, replace: true }); if (frames[p.id]) frames[p.id].contentWindow.location.reload(); toast(`Brought over ${n} item${n === 1 ? '' : 's'} into ${p.name}`); }
+            catch (e) { toast(String(e.message || e)); }
+        };
+        if (!has) return go();
+        modal(`<h3>Replace ${esc(p.name)}'s progress?</h3><p class="mut">${esc(p.name)} already has progress in Lyceum. Bringing this over replaces it with the copy from <code>${esc(x.dir)}</code>. Save a backup first if you are not sure.</p><div class="acts"><button class="btn" onclick="LYH.close()">Cancel</button><button class="btn warn" id="igo">Replace</button></div>`);
+        $('igo').onclick = go;
+    }
+
+    /* ---------- updates (only when asked, or when turned on) ---------- */
+    async function checkUpdates(manual) {
+        checking = true; if (manual) render(false);
+        try {
+            const r = await fetch(`https://raw.githubusercontent.com/${REPO}/main/programs.json?t=${Date.now()}`, { cache: 'no-store' });
+            const m = await r.json(), s = m.suite || {};
+            upd = { version: s.version, newer: !!s.version && vcmp(s.version, INFO.version || VERSION) > 0, note: (s.notes || [])[0] || '', url: s.page || `https://github.com/${REPO}/releases/latest` };
+        } catch (e) { upd = { error: true }; }
+        checking = false; render(false);
+        if (manual) toast(upd.error ? 'Offline: could not check for updates' : upd.newer ? `Lyceum v${upd.version} is available` : 'Lyceum is up to date');
+    }
+
+    /* ---------- small things ---------- */
+    function historyModal(title, sub, hist) { modal(`<h3>${esc(title)}</h3><p class="mut">${esc(sub || '')}</p>${(hist || []).map(h => `<h4>v${esc(h.v)}<small>${esc(h.date)}</small></h4><ul class="notes">${(h.items || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}<div class="acts"><button class="btn" onclick="LYH.close()">Close</button></div>`); }
+    function modal(html) { $('mbox').innerHTML = html; $('modal').classList.add('on'); }
+    function close() { $('modal').classList.remove('on'); }
+    let toastT = null;
+    function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2600); }
+    return {
+        init, go, open, key, win, toast, close, quit: () => win('close'), checkUpdates, backupAll, restoreAll, scan, pick, importFound,
+        settings: (tab) => { if (tab) setTab = tab; go('settings'); }, setTab: (t) => { setTab = t; render(false); },
+        ap: (p) => setAp(p), accent: (id, c) => { const a = Object.assign({}, AP.accents || {}); if (c) a[id] = c; else delete a[id]; setAp({ accents: a }); },
+        autoUpdate: (on) => { setPref({ autoUpdate: on }); if (on) checkUpdates(false); },
+        openFolder: () => inv('open_data_folder').catch(e => toast(String(e))), url: (u) => inv('open_url', { url: u }),
+        news: () => historyModal('Lyceum', 'The STEM Study Suite', SUITE.history), subjectNews: (id) => { const p = P(id); historyModal(p.name, p.tagline, p.history); },
+        _frames: () => frames, _sum: () => SUM
+    };
+})();
+LYH.init();
+</script>
+</body>
+</html>

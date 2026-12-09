@@ -1,12 +1,33 @@
 {
   "title": "Lyceum: STEM Study Suite",
   "repo": "Arzique/Sams-Math-and-Engineering-Programs",
+  "suite": {
+    "repo": "Arzique/lyceum",
+    "version": "1.0.0",
+    "name": "Lyceum",
+    "history": [
+      {
+        "v": "1.0.0",
+        "date": "12/9/2026",
+        "items": [
+          "Lyceum is now one app: Euler, Newton, Varignon and Kekulé are tabs in the same window instead of four programs and a launcher",
+          "Built with Tauri, so it is smaller and starts faster, and the same app can be built for Windows, macOS and Linux",
+          "Feels like a real app: its own title bar with minimize, maximize and close, no browser right-click menu, zoom, text selection or page bounce, and it reopens at the size and place you left it",
+          "Backups and exports use the system's Save and Open dialogs; Settings > Your data backs up all four subjects in one file",
+          "Progress from the separate programs is copied in the first time Lyceum starts, and Settings > Your data can bring it over again from any folder",
+          "Home shows what to study next across every subject; its buttons go straight to flashcard review, practice of a weak topic or test prep",
+          "Works offline; checking for updates only happens when you ask, or when you turn it on in Settings > About",
+          "Version numbers start again at 1.0.0 with this app; the separate programs' and launcher's earlier 1.0.x releases are renumbered 0.x.y"
+        ]
+      }
+    ]
+  },
   "programs": [
     {
       "id": "calcmaster",
       "name": "Euler",
       "subject": "Mathematics",
-      "version": "1.0.5",
+      "version": "1.0.0",
       "color": "#a78bfa",
       "icon": "assets/icons/calcmaster.png",
       "tagline": "Mathematics from Pre-Calculus through Calculus III, following Stewart. Differential Equations, College Algebra, Introductory Statistics and Fundamental Concepts of Math coming soon.",
@@ -15,14 +36,22 @@
       "other": [],
       "history": [
         {
-          "v": "1.0.5",
+          "v": "1.0.0",
+          "date": "12/9/2026",
+          "items": [
+            "Euler is now part of the Lyceum app: one window with Home and a tab for each subject, built with Tauri. Your progress carries over.",
+            "Earlier versions are renumbered: the separate program's 1.0.x releases are now 0.5.x"
+          ]
+        },
+        {
+          "v": "0.5.5",
           "date": "12/8/2026",
           "items": [
             "Practice: the graph now sits beside Useful formulas and Plan of attack instead of above them, so you reach Work it with much less scrolling"
           ]
         },
         {
-          "v": "1.0.4",
+          "v": "0.5.4",
           "date": "12/8/2026",
           "items": [
             "Your look and light or dark mode now reach every screen, including the subject picker, flashcards and the 3D lab panels; graphs keep a dark board in light mode so they stay readable",
@@ -31,14 +60,14 @@
           ]
         },
         {
-          "v": "1.0.3",
+          "v": "0.5.3",
           "date": "12/8/2026",
           "items": [
             "Settings > Appearance > Layout: switch to the Classic layout (the original screens and colors, without the sidebar) and back with the New layout button"
           ]
         },
         {
-          "v": "1.0.2",
+          "v": "0.5.2",
           "date": "12/8/2026",
           "items": [
             "The app now opens straight into the new layout: a short loading screen shows while it starts instead of the old layout",
@@ -46,7 +75,7 @@
           ]
         },
         {
-          "v": "1.0.1",
+          "v": "0.5.1",
           "date": "12/8/2026",
           "items": [
             "Fix: switching subjects from Home or the Test page now opens the subject screen properly (it stayed invisible, so the app looked stuck); Study together, the book and other full-screen panels open from any page too",
@@ -54,7 +83,7 @@
           ]
         },
         {
-          "v": "1.0.0",
+          "v": "0.5.0",
           "date": "12/8/2026",
           "items": [
             "New look: a sidebar with Home, Learn, Practice, Test and Tools, a Home screen that shows your next step, and smooth transitions between screens",
@@ -161,7 +190,7 @@
           ]
         }
       ],
-      "date": "12/8/2026",
+      "date": "12/9/2026",
       "courses": [
         {
           "name": "Pre-Calculus",
@@ -201,7 +230,7 @@
       "id": "physicsmaster",
       "name": "Newton",
       "subject": "Physics",
-      "version": "1.0.12",
+      "version": "1.0.0",
       "color": "#2dd4bf",
       "icon": "assets/icons/physicsmaster.png",
       "tagline": "Physics 1 with lessons, exam prep by standard and a companion to Shankar. Physics 2 coming soon.",
@@ -210,28 +239,36 @@
       "other": [],
       "history": [
         {
-          "v": "1.0.12",
+          "v": "1.0.0",
+          "date": "12/9/2026",
+          "items": [
+            "Newton is now part of the Lyceum app: one window with Home and a tab for each subject, built with Tauri. Your progress carries over.",
+            "Earlier versions are renumbered: the separate program's 1.0.x releases are now 0.4.x"
+          ]
+        },
+        {
+          "v": "0.4.12",
           "date": "12/9/2026",
           "items": [
             "Exam prep and Practice: answer box labels with subscripts (such as Rₓ (N)) stay on one line instead of breaking into pieces"
           ]
         },
         {
-          "v": "1.0.11",
+          "v": "0.4.11",
           "date": "12/8/2026",
           "items": [
             "Practice: fixed diagrams drawn too small or cut off at the edge in some problems"
           ]
         },
         {
-          "v": "1.0.10",
+          "v": "0.4.10",
           "date": "12/8/2026",
           "items": [
             "Practice: the diagram fills its side of the problem box, as tall as the problem beside it, and the drawing is scaled up to use the space"
           ]
         },
         {
-          "v": "1.0.9",
+          "v": "0.4.9",
           "date": "12/8/2026",
           "items": [
             "Practice: the diagram sits inside the problem box beside the problem, with Given & Required under the problem statement",
@@ -239,28 +276,28 @@
           ]
         },
         {
-          "v": "1.0.8",
+          "v": "0.4.8",
           "date": "12/8/2026",
           "items": [
             "Practice: Given & Required sits beside the diagram again, and Useful equations now sits beside Your answers"
           ]
         },
         {
-          "v": "1.0.7",
+          "v": "0.4.7",
           "date": "12/8/2026",
           "items": [
             "Practice: Given & Required now sits in a narrow column on the right of the problem statement, so Useful equations moves up beside the diagram and the answers come sooner"
           ]
         },
         {
-          "v": "1.0.6",
+          "v": "0.4.6",
           "date": "12/8/2026",
           "items": [
             "Practice: a roomier layout like Euler's. The problem spans the full width, the cropped diagram sits beside Given & Required and Useful equations, and the answers follow below"
           ]
         },
         {
-          "v": "1.0.5",
+          "v": "0.4.5",
           "date": "12/8/2026",
           "items": [
             "Practice: each diagram is cropped to what it shows instead of stretching across a tall box",
@@ -269,7 +306,7 @@
           ]
         },
         {
-          "v": "1.0.4",
+          "v": "0.4.4",
           "date": "12/8/2026",
           "items": [
             "Your look and light or dark mode now reach every screen, including the Book companion and Exam prep; diagrams keep a dark board in light mode so they stay readable",
@@ -278,21 +315,21 @@
           ]
         },
         {
-          "v": "1.0.3",
+          "v": "0.4.3",
           "date": "12/8/2026",
           "items": [
             "Settings > Appearance > Layout: switch to the Classic layout (the original screens and colors, without the sidebar) and back with the New layout button"
           ]
         },
         {
-          "v": "1.0.2",
+          "v": "0.4.2",
           "date": "12/8/2026",
           "items": [
             "The app now opens straight into the new layout: a short loading screen shows while it starts instead of the old layout"
           ]
         },
         {
-          "v": "1.0.1",
+          "v": "0.4.1",
           "date": "12/8/2026",
           "items": [
             "Fix: switching subjects from Home or the Test page now opens the subject screen properly (it stayed invisible, so the app looked stuck); Study together, the book and other full-screen panels open from any page too",
@@ -300,7 +337,7 @@
           ]
         },
         {
-          "v": "1.0.0",
+          "v": "0.4.0",
           "date": "12/8/2026",
           "items": [
             "New look: a sidebar with Home, Learn, Practice, Test and Tools, a Home screen that shows your next step, and smooth transitions between screens",
@@ -416,7 +453,7 @@
           ]
         }
       ],
-      "date": "12/8/2026",
+      "date": "12/9/2026",
       "courses": [
         {
           "name": "Physics 1",
@@ -432,7 +469,7 @@
       "id": "staticsmaster",
       "name": "Varignon",
       "subject": "Engineering Mechanics",
-      "version": "1.0.16",
+      "version": "1.0.0",
       "color": "#38bdf8",
       "icon": "assets/icons/staticsmaster.png",
       "tagline": "Engineering Mechanics: Statics now, Dynamics coming soon.",
@@ -441,14 +478,22 @@
       "other": [],
       "history": [
         {
-          "v": "1.0.16",
+          "v": "1.0.0",
+          "date": "12/9/2026",
+          "items": [
+            "Varignon is now part of the Lyceum app: one window with Home and a tab for each subject, built with Tauri. Your progress carries over.",
+            "Earlier versions are renumbered: the separate program's 1.0.x releases are now 0.5.x"
+          ]
+        },
+        {
+          "v": "0.5.16",
           "date": "12/9/2026",
           "items": [
             "Exam prep and Practice: answer box labels with subscripts (such as Rₓ (N)) stay on one line instead of breaking into pieces"
           ]
         },
         {
-          "v": "1.0.15",
+          "v": "0.5.15",
           "date": "12/9/2026",
           "items": [
             "Exam prep: every problem now shows the equations used to solve it (Equations used, open by default and shared with the Practice setting); the old Equations button, which showed the setup, is now called Setup",
@@ -456,7 +501,7 @@
           ]
         },
         {
-          "v": "1.0.14",
+          "v": "0.5.14",
           "date": "12/8/2026",
           "items": [
             "Exam prep: standards now follow the course outcome list (s01 Units to s14 Friction), so they match Practice and Add a test",
@@ -465,7 +510,7 @@
           ]
         },
         {
-          "v": "1.0.13",
+          "v": "0.5.13",
           "date": "12/8/2026",
           "items": [
             "Practice: 3D diagrams can be rotated by dragging them; Reset view (or a double-click) returns to the original angle",
@@ -473,14 +518,14 @@
           ]
         },
         {
-          "v": "1.0.12",
+          "v": "0.5.12",
           "date": "12/8/2026",
           "items": [
             "Practice: the diagram fills its side of the problem box, as tall as the problem beside it, and the drawing is scaled up to use the space"
           ]
         },
         {
-          "v": "1.0.11",
+          "v": "0.5.11",
           "date": "12/8/2026",
           "items": [
             "Practice: the diagram sits inside the problem box beside the problem, with Given & Required under the problem statement",
@@ -488,28 +533,28 @@
           ]
         },
         {
-          "v": "1.0.10",
+          "v": "0.5.10",
           "date": "12/8/2026",
           "items": [
             "Practice: Given & Required sits beside the diagram again, and Useful equations now sits beside Your answers"
           ]
         },
         {
-          "v": "1.0.9",
+          "v": "0.5.9",
           "date": "12/8/2026",
           "items": [
             "Practice: Given & Required now sits in a narrow column on the right of the problem statement, so Useful equations moves up beside the diagram and the answers come sooner"
           ]
         },
         {
-          "v": "1.0.8",
+          "v": "0.5.8",
           "date": "12/8/2026",
           "items": [
             "Practice: a roomier layout like Euler's. The problem spans the full width, the cropped diagram sits beside Given & Required and Useful equations, and the answers follow below"
           ]
         },
         {
-          "v": "1.0.7",
+          "v": "0.5.7",
           "date": "12/8/2026",
           "items": [
             "Practice: each diagram is cropped to what it shows instead of stretching across a tall box",
@@ -518,14 +563,14 @@
           ]
         },
         {
-          "v": "1.0.6",
+          "v": "0.5.6",
           "date": "12/8/2026",
           "items": [
             "Outcomes in Practice and in Add a test now follow the course list: s08 Joints, s09 Sections, s10 Truss, s11 Members, with CORE marked on Resultant, Equilibrium, Truss and Friction"
           ]
         },
         {
-          "v": "1.0.5",
+          "v": "0.5.5",
           "date": "12/8/2026",
           "items": [
             "Your look and light or dark mode now reach every screen, including the Book companion, the Library and Exam prep; diagrams keep a dark board in light mode so they stay readable",
@@ -534,7 +579,7 @@
           ]
         },
         {
-          "v": "1.0.4",
+          "v": "0.5.4",
           "date": "12/8/2026",
           "items": [
             "Practice: Useful equations now lists the actual equations used to solve each of the 168 problem types, with a short note only where it helps",
@@ -544,21 +589,21 @@
           ]
         },
         {
-          "v": "1.0.3",
+          "v": "0.5.3",
           "date": "12/8/2026",
           "items": [
             "Settings > Appearance > Layout: switch to the Classic layout (the original screens and colors, without the sidebar) and back with the New layout button"
           ]
         },
         {
-          "v": "1.0.2",
+          "v": "0.5.2",
           "date": "12/8/2026",
           "items": [
             "The app now opens straight into the new layout: a short loading screen shows while it starts instead of the old layout"
           ]
         },
         {
-          "v": "1.0.1",
+          "v": "0.5.1",
           "date": "12/8/2026",
           "items": [
             "Fix: switching subjects from Home or the Test page now opens the subject screen properly (it stayed invisible, so the app looked stuck); Study together, the book and other full-screen panels open from any page too",
@@ -566,7 +611,7 @@
           ]
         },
         {
-          "v": "1.0.0",
+          "v": "0.5.0",
           "date": "12/8/2026",
           "items": [
             "New look: a sidebar with Home, Learn, Practice, Test and Tools, a Home screen that shows your next step, and smooth transitions between screens",
@@ -641,7 +686,7 @@
           ]
         }
       ],
-      "date": "12/8/2026",
+      "date": "12/9/2026",
       "courses": [
         {
           "name": "Statics",
@@ -657,7 +702,7 @@
       "id": "chemmaster",
       "name": "Kekulé",
       "subject": "Chemistry",
-      "version": "1.0.4",
+      "version": "1.0.0",
       "color": "#fb7185",
       "icon": "assets/icons/chemmaster.png",
       "tagline": "Organic Chemistry I: drawn-structure practice, a timed practice exam, games and drills, notes and flashcards. General Chemistry and Organic Chemistry II coming soon.",
@@ -666,7 +711,15 @@
       "other": [],
       "history": [
         {
-          "v": "1.0.4",
+          "v": "1.0.0",
+          "date": "12/9/2026",
+          "items": [
+            "Kekulé is now part of the Lyceum app: one window with Home and a tab for each subject, built with Tauri. Your progress carries over.",
+            "Earlier versions are renumbered: the separate program's 1.0.x releases are now 0.2.x"
+          ]
+        },
+        {
+          "v": "0.2.4",
           "date": "12/8/2026",
           "items": [
             "Your look and light or dark mode now reach every screen, including the course map and question figures; diagrams keep a dark board in light mode so they stay readable",
@@ -675,21 +728,21 @@
           ]
         },
         {
-          "v": "1.0.3",
+          "v": "0.2.3",
           "date": "12/8/2026",
           "items": [
             "Settings > Appearance > Layout: switch to the Classic layout (the original screens and colors, without the sidebar) and back with the New layout button"
           ]
         },
         {
-          "v": "1.0.2",
+          "v": "0.2.2",
           "date": "12/8/2026",
           "items": [
             "The app now opens straight into the new layout: a short loading screen shows while it starts instead of the old layout"
           ]
         },
         {
-          "v": "1.0.1",
+          "v": "0.2.1",
           "date": "12/8/2026",
           "items": [
             "Fix: switching subjects from Home or the Test page now opens the subject screen properly (it stayed invisible, so the app looked stuck); Study together, the book and other full-screen panels open from any page too",
@@ -697,7 +750,7 @@
           ]
         },
         {
-          "v": "1.0.0",
+          "v": "0.2.0",
           "date": "12/8/2026",
           "items": [
             "New look: a sidebar with Home, Learn, Practice, Test and Tools, a Home screen that shows your next step, and smooth transitions between screens",
@@ -762,7 +815,7 @@
           ]
         }
       ],
-      "date": "12/8/2026",
+      "date": "12/9/2026",
       "courses": [
         {
           "name": "Organic Chemistry I",
@@ -780,18 +833,18 @@
     }
   ],
   "launcher": {
-    "version": "1.0.1",
+    "version": "0.3.1",
     "file": "Lyceum.exe",
     "history": [
       {
-        "v": "1.0.1",
+        "v": "0.3.1",
         "date": "12/8/2026",
         "items": [
           "Settings > Appearance has a Classic layout switch that turns every program back to its original screens"
         ]
       },
       {
-        "v": "1.0.0",
+        "v": "0.3.0",
         "date": "12/8/2026",
         "items": [
           "New look: a sidebar with Home, Updates and Settings, with dark mode by default and smooth transitions",

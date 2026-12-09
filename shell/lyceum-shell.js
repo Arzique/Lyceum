@@ -4,7 +4,7 @@
  * assignment planner, Ctrl+K search, Appearance settings (look, light or
  * dark, subject color), focus mode, backup and restore, a first-run
  * welcome, "What's new" after updates, and a progress summary that the
- * Lyceum launcher reads. Each program supplies an adapter (window.LY_AD)
+ * Lyceum Home reads. Each program supplies an adapter (window.LY_AD)
  * and its settings (window.LY_CFG); the build injects both.
  * ===================================================================== */
 (function () {
@@ -489,7 +489,7 @@
             <div class="ly-hero"><div><span class="ly-eb acc">${esc(ns.eb || 'Next step')}</span><h3 class="ly-h" style="font-size:22px">${esc(ns.title)}</h3><span class="ly-mut">${esc(ns.detail || '')}</span></div><button class="ly-btn pri" id="ly-nextgo">Start</button><button class="ly-btn" onclick="LY.palette()">Choose something else</button></div>
             <div class="ly-grid3">
               <div class="ly-card"><span class="ly-eb">Flashcards due</span><div class="ly-num">${due}</div><span class="ly-mut">${due ? 'About ' + Math.max(1, Math.round(due / 3)) + ' minutes' : 'Nothing due right now'}</span>${AD.reviewDue ? `<div><button class="ly-btn sm" onclick="LY.review()">${due ? 'Review now' : 'Open flashcards'}</button></div>` : ''}</div>
-              <div class="ly-card"><span class="ly-eb">${nt ? (nt.type === 'test' ? 'Next test' : 'Next assignment') : 'Upcoming'}</span>${nt ? `<div class="ly-num" style="font-size:22px">${esc(nt.name)}</div><span class="ly-mut">${fmtDate(nt.date)} · ${when(nt.date)}</span>${r !== null ? `${bar(r)}<span class="ly-mut">${r}% ready, from your practice on its topics</span>` : ''}` : `<div class="ly-mut">No tests or assignments yet. Add one so ${esc(CFG.name)} and the Lyceum launcher can remind you.</div>`}<div><button class="ly-btn sm" onclick="LY.addItem()">Add a test or assignment</button></div></div>
+              <div class="ly-card"><span class="ly-eb">${nt ? (nt.type === 'test' ? 'Next test' : 'Next assignment') : 'Upcoming'}</span>${nt ? `<div class="ly-num" style="font-size:22px">${esc(nt.name)}</div><span class="ly-mut">${fmtDate(nt.date)} · ${when(nt.date)}</span>${r !== null ? `${bar(r)}<span class="ly-mut">${r}% ready, from your practice on its topics</span>` : ''}` : `<div class="ly-mut">No tests or assignments yet. Add one so ${esc(CFG.name)} and Lyceum Home can remind you.</div>`}<div><button class="ly-btn sm" onclick="LY.addItem()">Add a test or assignment</button></div></div>
               <div class="ly-card" style="grid-row:span 2"><span class="ly-eb">Up next</span><div>${up.length ? up.slice(0, 5).map(u => `<div class="ly-row"><div><b>${esc(u.t)}</b><span class="ly-mut">${esc(u.d)}</span></div><button class="ly-btn sm" onclick="${u.run}">${u.b}</button></div>`).join('') : '<div class="ly-empty">Practice a few problems and suggestions show up here.</div>'}</div></div>
               <div class="ly-card" style="grid-column:span 2"><div style="display:flex;align-items:center;gap:8px"><span class="ly-eb">Topics</span><span class="ly-mut" style="margin-left:auto">Bar = share of your answers that were right</span></div>
                 <div class="ly-units">${shown.map(t => { const a = acc(t); return `<button class="ly-unit" onclick="LY.practice('${esc(t.id)}')" title="Practice ${esc(t.label)}"><span class="ly-mut" style="font-size:11.5px">${a === null ? 'Not started' : Math.round(100 * a) + '% · ' + t.n + ' tries'}</span><b>${esc(t.label)}</b>${bar(a === null ? 0 : 100 * a)}</button>`; }).join('') || '<div class="ly-empty">No topics found.</div>'}</div>
@@ -507,7 +507,7 @@
     function openTestPage() {
         cur = { group: 'test', mode: '__plan', page: 'test' }; ST.last.test = '__plan'; save(); markNav('test'); tabs(groupTabs('test'), '__plan'); crumb(['Test', 'Plan']);
         const el = $('ly-testpage'), list = topics(), w = weak(list).slice(0, 6), tm = MODES.filter(m => m.group === 'test');
-        el.innerHTML = `<div style="display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap"><div style="flex:1;min-width:260px"><h2 class="ly-h">Tests and assignments</h2><span class="ly-mut">Add your real dates. ${esc(CFG.name)} works out how ready you are and what to practice first, and the Lyceum launcher shows what is coming up.</span></div><button class="ly-btn pri" onclick="LY.addItem()">Add a test or assignment</button></div>
+        el.innerHTML = `<div style="display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap"><div style="flex:1;min-width:260px"><h2 class="ly-h">Tests and assignments</h2><span class="ly-mut">Add your real dates. ${esc(CFG.name)} works out how ready you are and what to practice first, and Lyceum Home shows what is coming up.</span></div><button class="ly-btn pri" onclick="LY.addItem()">Add a test or assignment</button></div>
             <div class="ly-card">${planHTML(plan())}</div>
             <div class="ly-grid2">
               <div class="ly-card"><span class="ly-eb">Weakest topics</span>${w.length ? w.map(t => `<div class="ly-row"><div><b>${esc(t.label)}</b><span class="ly-mut">${Math.round(100 * acc(t))}% correct · ${t.n} tries</span>${bar(100 * acc(t))}</div><button class="ly-btn sm" onclick="LY.practice('${esc(t.id)}')">Practice</button></div>`).join('') : '<div class="ly-empty">Topics where you get under 70% right (after 3 tries) show up here.</div>'}</div>
@@ -517,7 +517,7 @@
     }
     function addItem() {
         const tl = topics(), canTopics = !!AD.addTest && tl.length, outs = (canTopics && call(AD.outcomes)) || [];
-        modal(`<h3>Add a test or assignment</h3><p class="ly-mut" style="margin:0 0 10px">It shows on Today, under Test, and in the Lyceum launcher.</p>
+        modal(`<h3>Add a test or assignment</h3><p class="ly-mut" style="margin:0 0 10px">It shows on Today, under Test, and on Lyceum Home.</p>
             <div class="ly-seg" id="ly-itype"><button class="on" data-t="test">Test</button><button data-t="assignment">Assignment</button></div>
             <div style="display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-top:12px"><label class="ly-mut">Name<input class="ly-input" id="ly-iname" style="width:100%" placeholder="Test 2"></label><label class="ly-mut">Date<input class="ly-input" id="ly-idate" type="date" style="width:100%" min="${todayStr()}"></label></div>
             <label class="ly-mut" style="display:block;margin-top:10px">Notes (optional)<input class="ly-input" id="ly-inotes" style="width:100%" placeholder="Chapters, problem numbers, room…"></label>
@@ -606,7 +606,7 @@
                 ${ST.lastBackup ? `<p class="ly-mut">Last backup: ${new Date(ST.lastBackup).toLocaleString()}</p>` : ''}
                 <h4>Welcome tour</h4><div class="ly-acts" style="justify-content:flex-start"><button class="ly-btn sm" onclick="LY.close();LY.welcome()">Show the welcome again</button></div>`,
             keys: `<h4>Keyboard shortcuts</h4>${[['Ctrl K', 'Search sections, topics and actions'], ['Alt 1 to 5', 'Home, Learn, Practice, Test, Tools'], ['Ctrl Shift F', 'Focus mode on or off'], ['Ctrl ,', 'Settings'], ['Esc', 'Close a window or leave focus mode']].map(([k, d]) => `<div class="ly-row"><div><b>${d}</b></div><span class="ly-kbd">${k}</span></div>`).join('')}${CFG.moreKeys ? `<p class="ly-mut">${esc(CFG.moreKeys)}</p>` : ''}`,
-            about: `<p><b>${esc(CFG.name)} v${esc(CFG.version)}</b> · ${esc(CFG.subject || '')}</p><p class="ly-mut">Part of Lyceum, the STEM study suite. Updates come through the Lyceum launcher.</p>${(CFG.history || []).slice(0, 3).map(h => `<h4>v${esc(h.v)} <span class="ly-mut" style="font-weight:400">${esc(h.date || '')}</span></h4><ul>${(h.items || []).map(i => `<li>${esc(i)}</li>`).join('')}</ul>`).join('')}`
+            about: `<p><b>${esc(CFG.name)} v${esc(CFG.version)}</b> · ${esc(CFG.subject || '')}</p><p class="ly-mut">Part of Lyceum, the STEM study suite. Updates come with the Lyceum app.</p>${(CFG.history || []).slice(0, 3).map(h => `<h4>v${esc(h.v)} <span class="ly-mut" style="font-weight:400">${esc(h.date || '')}</span></h4><ul>${(h.items || []).map(i => `<li>${esc(i)}</li>`).join('')}</ul>`).join('')}`
         };
         const box = modal(`<div style="display:flex;align-items:center;gap:10px"><h3 style="flex:1">Settings</h3><button class="ly-btn sm ghost" onclick="LY.close()" aria-label="Close">✕</button></div>
             <div class="ly-seg" style="margin:8px 0 4px">${T.map(([k, l]) => `<button data-tab="${k}" class="${setTab === k ? 'on' : ''}">${l}</button>`).join('')}</div><div id="ly-setbody">${body[setTab]}</div>`);
@@ -684,7 +684,7 @@
         const steps = () => [
             `<h3>Welcome to ${esc(CFG.name)}</h3><p class="ly-mut">${esc(CFG.tagline || '')}</p><p style="font-size:14px;line-height:1.6">Everything is in five places on the left:</p><ul><li><b>Home</b>: your next step, flashcards due, upcoming tests and how each topic is going.</li><li><b>Learn</b>: notes, worked examples and formulas.</li><li><b>Practice</b>: problems, quizzes, flashcards and games.</li><li><b>Test</b>: your tests and assignments, readiness and practice tests.</li><li><b>Tools</b>: solvers, labs and references.</li></ul><p class="ly-mut">Press Ctrl K anywhere to search.</p>`,
             `<h3>Pick a look</h3><p class="ly-mut">You can change this any time in Settings. It applies to every Lyceum program.</p><div class="ly-looks">${Object.entries(LOOKS).map(([k, l]) => { const p = isDark(appearance()) ? l.dark : l.light; return `<button class="ly-look ${appearance().look === k ? 'on' : ''}" data-look="${k}" style="font-family:${l.head || 'inherit'}"><i style="background:${p[0]};--a:${p[2]}"></i>${esc(l.name)}</button>`; }).join('')}</div><h4>Mode</h4><div class="ly-seg">${[['dark', 'Dark'], ['light', 'Light'], ['system', 'Match Windows']].map(([k, l]) => `<button data-mode="${k}" class="${appearance().mode === k ? 'on' : ''}">${l}</button>`).join('')}</div>`,
-            `<h3>Your tests and assignments</h3><p class="ly-mut">Add the dates you know. ${esc(CFG.name)} shows a countdown and how ready you are, and the Lyceum launcher lists them across all of your subjects.</p><div class="ly-acts" style="justify-content:flex-start"><button class="ly-btn" onclick="LY.close();LY.addItem()">Add one now</button></div>${AD.pickCourse ? `<h4>Course</h4><p class="ly-mut">You are on ${esc(call(AD.course) || '')}. Switch any time from the box under the ${esc(CFG.name)} name.</p>` : ''}`
+            `<h3>Your tests and assignments</h3><p class="ly-mut">Add the dates you know. ${esc(CFG.name)} shows a countdown and how ready you are, and Lyceum Home lists them across all of your subjects.</p><div class="ly-acts" style="justify-content:flex-start"><button class="ly-btn" onclick="LY.close();LY.addItem()">Add one now</button></div>${AD.pickCourse ? `<h4>Course</h4><p class="ly-mut">You are on ${esc(call(AD.course) || '')}. Switch any time from the box under the ${esc(CFG.name)} name.</p>` : ''}`
         ];
         const draw = () => {
             const s = steps(), box = modal(`<div class="ly-steps">${s.map((x, i) => `<i class="${i <= step ? 'on' : ''}"></i>`).join('')}</div>${s[step]}<div class="ly-acts"><button class="ly-btn ghost" id="ly-wskip">${step < s.length - 1 ? 'Skip' : 'Close'}</button>${step ? '<button class="ly-btn" id="ly-wback">Back</button>' : ''}<button class="ly-btn pri" id="ly-wnext">${step < s.length - 1 ? 'Next' : 'Start studying'}</button></div>`);
@@ -706,7 +706,7 @@
     /* ---------------- focus mode ---------------- */
     function focusMode(on) { document.body.classList.toggle('ly-focus', on); if (on) toast('Focus mode: press Esc to leave'); }
 
-    /* ---------------- summary for the launcher ---------------- */
+    /* ---------------- summary for Lyceum Home ---------------- */
     let sumT = null, lastSum = '';
     function summarySoon() { clearTimeout(sumT); sumT = setTimeout(writeSummary, 1500); }
     function summary() {
@@ -714,8 +714,8 @@
         return {
             id: CFG.id, name: CFG.name, subject: CFG.subject, version: CFG.version, course: call(AD.course) || CFG.course || '', updatedAt: new Date().toISOString(),
             continue: last ? { title: last.title, detail: last.detail || '' } : null, next: { title: ns.title, detail: ns.detail || '' }, due: call(AD.due) || 0,
-            weak: w.slice(0, 3).map(t => ({ label: t.label, pct: Math.round(100 * acc(t)) })),
-            upcoming: plan().filter(x => daysTo(x.date) >= 0).slice(0, 6).map(x => ({ name: x.name, type: x.type, date: x.date, ready: x.type === 'test' ? readiness(x, list) : null, notes: x.notes || '' })),
+            weak: w.slice(0, 3).map(t => ({ id: t.id, label: t.label, pct: Math.round(100 * acc(t)) })),
+            upcoming: plan().filter(x => daysTo(x.date) >= 0).slice(0, 6).map(x => ({ id: x.id, name: x.name, type: x.type, date: x.date, ready: x.type === 'test' ? readiness(x, list) : null, notes: x.notes || '' })),
             topics: { total: list.length, started: started.length, avg: started.length ? Math.round(100 * started.reduce((s, t) => s + t.ok / t.n, 0) / started.length) : null }
         };
     }
@@ -767,13 +767,14 @@
         document.addEventListener('visibilitychange', () => { if (document.hidden) { writeSummary(); if (CFG.mirror) mirror(false); } });
         window.addEventListener('beforeunload', () => { if (CFG.mirror) mirror(false); });
         if (AD.onRecord) call(AD.onRecord, summarySoon);
-        // the launcher can change the shared look while this program is open
-        window.addEventListener('focus', async () => { if (ST.own) return; const n = await readShared(); if (n && n.classic) { location.reload(); return; } if (JSON.stringify(n) !== JSON.stringify(shared)) { shared = n; applyTheme(); } });
+        // Lyceum's settings (or the old launcher) can change the shared look while this subject is open
+        window.addEventListener('focus', syncShared);
     }
+    async function syncShared() { if (ST.own) return; const n = await readShared(); if (n && n.classic) { location.reload(); return; } if (JSON.stringify(n) !== JSON.stringify(shared)) { shared = n; applyTheme(); } }
     window.LY = {
         palette, settings, close, addItem, delItem, prepare, welcome, backup, restore, toast, refresh,
         practice: (id) => call(AD.practice, id), review: () => call(AD.reviewDue), quiz: () => call(AD.quiz), mode: openMode, testPage: openTestPage, today: openToday, exit: exitSection, overlays: () => openOverlays().map(o => o[0]),
-        toggleAll: () => { showAll = !showAll; openToday(true); }, oldSettings: () => call(AD.oldSettings), focus: focusMode, summary, applyTheme, _st: () => ST
+        toggleAll: () => { showAll = !showAll; openToday(true); }, syncShared, oldSettings: () => call(AD.oldSettings), focus: focusMode, summary, applyTheme, _st: () => ST
     };
     // reveal the new layout (the build hides the page behind a loading screen until now)
     function ready() { const r = document.documentElement; if (r.classList.contains('ly-ready')) return; r.classList.add('ly-ready'); setTimeout(() => { const s = $('ly-splash'); if (s) s.remove(); }, 400); }
