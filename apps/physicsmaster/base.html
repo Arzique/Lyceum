@@ -1517,7 +1517,26 @@ function exportProgressJSON() {
 /* =====================================================================
  * 5. SVG PRIMITIVES
  * ===================================================================== */
+/* Show components: every solid, angled force arrow drawn in a practice diagram is logged so it can be split into dashed x and y components */
+let ARW_LOG = null;
+function compOverlay(list) {
+    const seen = new Set(); let s = '';
+    (list || []).forEach((a) => {
+        const dx = a.x2 - a.x1, dy = a.y2 - a.y1, L = Math.hypot(dx, dy); if (a.width < 2.5 || L < 30) return;
+        const ang = (Math.abs(Math.atan2(dy, dx)) * 180 / Math.PI) % 90; if (ang < 5 || ang > 85) return;
+        const k = [a.x1, a.y1, a.x2, a.y2].map(Math.round).join(','); if (seen.has(k)) return; seen.add(k);
+        s += `<g class="ly-comp" opacity="0.9">` + svgArrow(a.x1, a.y1, a.x2, a.y1, a.color, 2, true) + svgArrow(a.x2, a.y1, a.x2, a.y2, a.color, 2, true) +
+            T((a.x1 + a.x2) / 2, a.y1 + (dy < 0 ? 15 : -6), 'x', a.color, 11, 'middle', 'bold') + T(a.x2 + (dx < 0 ? -6 : 6), (a.y1 + a.y2) / 2 + 4, 'y', a.color, 11, dx < 0 ? 'end' : 'start', 'bold') + `</g>`;
+    });
+    return s;
+}
+function pracOverlayState(own, comps) {
+    const b = $('btn-prac-overlay'); if (!b) return; const can = !!(own || comps);
+    b.classList.toggle('opacity-40', !can);
+    b.title = own ? 'Show the worked components on the diagram' : can ? 'Split each angled force into dashed x and y components' : 'This diagram has no angled forces to split into components';
+}
 function svgArrow(x1, y1, x2, y2, color, width = 3, dashed = false) {
+    if (ARW_LOG && !dashed) ARW_LOG.push({ x1, y1, x2, y2, color, width });
     const ang = Math.atan2(y2 - y1, x2 - x1), hl = 9 + width;
     const hx1 = x2 - hl * Math.cos(ang - 0.4), hy1 = y2 - hl * Math.sin(ang - 0.4), hx2 = x2 - hl * Math.cos(ang + 0.4), hy2 = y2 - hl * Math.sin(ang + 0.4);
     const ex = x2 - 0.7 * hl * Math.cos(ang), ey = y2 - 0.7 * hl * Math.sin(ang);
@@ -3508,7 +3527,15 @@ function generatePracticeProblem() {
     $('prac-solution-drawer').innerHTML = sec(4, 'Work', p.work, 'text-purple-300') + `<div><div class="text-purple-300 font-bold">5. Solution</div><div class="pl-3 flex flex-wrap gap-2 pt-1">${sol}</div></div>` + sec(6, 'Verify', [p.verify], 'text-purple-300');
     renderPracticeSVG();
 }
-function renderPracticeSVG() { if (currentPracProblem) $('prac-svg').innerHTML = currentPracProblem.draw(showPracOverlay && currentPracProblem.overlay); }
+function renderPracticeSVG() {
+    if (!currentPracProblem) return;
+    let html = ''; ARW_LOG = [];
+    html = currentPracProblem.draw(showPracOverlay && currentPracProblem.overlay);
+    const own = !!currentPracProblem.overlay, comps = own || /3D/.test(currentPracProblem.dimLabel || '') ? '' : compOverlay(ARW_LOG); ARW_LOG = null;
+    if (showPracOverlay && comps) html += comps;
+    pracOverlayState(own, comps);
+    $('prac-svg').innerHTML = html;
+}
 function checkPracticeAnswers() {
     let all = true;
     currentPracProblem.inputs.forEach(inp => {
@@ -6649,7 +6676,7 @@ const Hub2 = (() => {
     }
     function hookSvgText() {
         const svg = $('prac-svg'); if (!svg || svg.dataset.rt) return; svg.dataset.rt = '1';
-        let q = 0; const later = () => { if (q) return; q = requestAnimationFrame(() => { q = 0; try { readableSvgText(); } catch (e) { } }); };
+        let q = 0; const later = () => { if (q) return; q = requestAnimationFrame(() => { q = 0; try { subify(svg); readableSvgText(); } catch (e) { } }); };
         new MutationObserver(later).observe(svg, { childList: true, attributes: true, attributeFilter: ['viewBox'] });
         if (window.ResizeObserver) new ResizeObserver(later).observe(svg);
         later();
@@ -6658,19 +6685,19 @@ const Hub2 = (() => {
     const SUBRE = /([A-Za-zÀ-ɏα-ωΑ-Ω][\u0300-\u036f]*)_(?:\{([^}]*)\}|([A-Za-z0-9α-ωΑ-Ω]+))|([μφ])([sk])(?![A-Za-zα-ω])/g;
     function subify(root) {
         if (!root) return;
-        const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => n.parentElement && n.parentElement.closest('svg,sub,sup,code,script,style,textarea,input') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+        const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => n.parentElement && n.parentElement.closest('sub,sup,tspan,code,script,style,textarea,input') || (n.parentElement.closest('svg') && !n.parentElement.closest('text')) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
         const hits = []; while (w.nextNode()) { SUBRE.lastIndex = 0; if (SUBRE.test(w.currentNode.data)) hits.push(w.currentNode); }
         hits.forEach((n) => {
             const s = n.data, f = document.createDocumentFragment(); let at = 0, m; SUBRE.lastIndex = 0;
             while ((m = SUBRE.exec(s))) {
                 const base = m[1] || m[4], sub = m[2] != null ? m[2] : (m[3] || m[5]);
                 f.appendChild(document.createTextNode(s.slice(at, m.index) + base));
-                const el = document.createElement('sub'); el.textContent = sub; f.appendChild(el); at = m.index + m[0].length;
+                const inSvg = !!n.parentElement.closest('svg'), el = inSvg ? document.createElementNS('http://www.w3.org/2000/svg', 'tspan') : document.createElement('sub'); if (inSvg) { el.setAttribute('baseline-shift', 'sub'); el.setAttribute('font-size', '75%'); } el.textContent = sub; f.appendChild(el); at = m.index + m[0].length;
             }
             f.appendChild(document.createTextNode(s.slice(at))); n.parentNode.replaceChild(f, n);
         });
     }
-    function subifyPractice() { ['prac-title', 'prac-statement', 'prac-inputs-grid', 'prac-setup-drawer', 'prac-solution-drawer', 'hb2-gr', 'hb2-useful'].forEach((id) => { try { subify($(id)); } catch (e) { } }); }
+    function subifyPractice() { ['prac-title', 'prac-statement', 'prac-svg', 'prac-inputs-grid', 'prac-setup-drawer', 'prac-solution-drawer', 'hb2-gr', 'hb2-useful'].forEach((id) => { try { subify($(id)); } catch (e) { } }); }
     /* ---------- Given / Required quick view ---------- */
     let grOn = true; try { grOn = localStorage.getItem('hb2gr') !== '0'; } catch (e) { }
     function givensFromStatement(html) { // pull each highlighted value with the words just before it
