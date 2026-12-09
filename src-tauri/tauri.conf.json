@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Lyceum",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "identifier": "io.github.arzique.lyceum",
   "build": {
     "frontendDist": "../build/suite",
@@ -64,7 +64,7 @@
   },
   "plugins": {
     "updater": {
-      "pubkey": "REPLACE_WITH_THE_CONTENTS_OF_lyceum.key.pub",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEQ1NDE4Rjg2QzZFRTM0MDUKUldRRk5PN0dobzlCMVhuVjlwTzFUTU50YWpvK2pXRy9lVitYWitSU2c1TlI0eGtGTmhhZW9vZlYK",
       "endpoints": [
         "https://github.com/Arzique/Lyceum/releases/latest/download/latest.json"
       ],
