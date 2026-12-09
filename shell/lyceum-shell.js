@@ -289,10 +289,16 @@
             const row = document.createElement('div'); row.className = 'lyp-row';
             const side = document.createElement('div'); side.className = 'lyp-side';
             v.insertBefore(row, dia); row.appendChild(dia); row.appendChild(side); dia.classList.add('lyp-dia');
+            // Given & Required sits in a narrow column on the right of the problem statement
+            const title = $('prac-title'), st = title && title.parentElement;
+            let stmt = null;
+            if (st && st.parentElement) { stmt = document.createElement('div'); stmt.className = 'lyp-stmt'; st.parentElement.insertBefore(stmt, st); stmt.appendChild(st); st.classList.add('lyp-text'); }
             const pull = () => {
                 const gr = $('hb2-gr'), us = $('hb2-useful');
                 if (us && us.parentNode !== side) side.appendChild(us);
-                if (gr && gr.parentNode !== side) side.insertBefore(gr, side.firstChild);
+                const home = stmt || side;
+                if (gr && gr.parentNode !== home) home.appendChild(gr);
+                if (stmt) stmt.classList.toggle('lyp-gr', !!(gr && gr.innerHTML.trim()));
                 row.classList.toggle('lyp-two', !!side.querySelector(':scope>:not(:empty)'));
             };
             new MutationObserver(pull).observe(v, { childList: true, subtree: true }); pull();

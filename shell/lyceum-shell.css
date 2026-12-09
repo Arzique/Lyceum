@@ -193,3 +193,9 @@ html.ly-on #prac-body{container-type:inline-size}
   #prac-body article [id$="-viz"] canvas.w-full{height:280px!important}
 }
 html.ly-on #prac-topic-select,html.ly-on #prac-out-select{max-width:min(250px,100%);text-overflow:ellipsis}
+html.ly-on .lyp-stmt>#hb2-gr{margin:12px 0 0!important}
+@container (min-width:700px){
+  .lyp-stmt.lyp-gr{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,32%);gap:18px;align-items:start}
+  .lyp-stmt.lyp-gr>#hb2-gr{margin:0!important}
+  .lyp-stmt .hb2-grb{grid-template-columns:minmax(0,1fr)!important}
+}
