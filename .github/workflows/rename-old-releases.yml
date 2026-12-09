@@ -1,0 +1,19 @@
+name: Rename old release titles to 0.x.y
+
+# One-off, started by hand (Actions > Rename old release titles to 0.x.y > Run workflow).
+# Retitles the separate programs' releases to their renumbered versions; tags stay the same.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/rename_releases.py
