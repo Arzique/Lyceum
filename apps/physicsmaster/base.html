@@ -594,6 +594,7 @@ body.hb-focus #primary-viewport { grid-column: span 12 / span 12 !important; }
 .hb-qin { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; margin-top: 8px; }
 .hb-qin label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: #cbd5e1; font-weight: 600; }
 .hb-qin label span.u { font-weight: 400; color: #94a3b8; }
+.hb-qin label sub { line-height: 0; }
 .hb-rev summary { cursor: pointer; padding: 6px 4px; font-size: 13.5px; }
 .hb-rev.bad summary { color: #fecdd3; } .hb-rev.ok summary { color: #d1fae5; }
 .hb-revbody { padding: 6px 10px 12px 26px; font-size: 13px; line-height: 1.6; }
@@ -6439,7 +6440,7 @@ function HubNumericAdapter(cfg) {
         renderQuizProblem(host, p) {
             host.innerHTML = `<div class="hb-mini">${esc(strip(p.badge || ''))}</div><div class="hb-qstmt"><b>${esc(strip(p.title || ''))}.</b> ${p.statement}</div>` +
                 (p.draw ? `<div class="hb-qsvg"><svg viewBox="0 0 740 370">${(() => { try { return p.draw(false); } catch (e) { return ''; } })()}</svg></div>` : '') +
-                `<div class="hb-qin">${p.inputs.map(inp => `<label>${esc(inp.label)} <span class="u">${esc(inp.unit)}</span><input class="hb-in pp-in" id="hb-q-${inp.id}" inputmode="decimal" autocomplete="off" placeholder="number or expression"></label>`).join('')}</div>`;
+                `<div class="hb-qin">${p.inputs.map(inp => `<label><span class="hb-lbl">${esc(inp.label)} <span class="u">${esc(inp.unit)}</span></span><input class="hb-in pp-in" id="hb-q-${inp.id}" inputmode="decimal" autocomplete="off" placeholder="number or expression"></label>`).join('')}</div>`;
             const first = host.querySelector('input'); if (first) setTimeout(() => first.focus(), 60);
         },
         judgeQuizProblem(p, it) {
@@ -7621,6 +7622,7 @@ const PX = (() => {
 :is(#px,.px-scope) .px-fig { margin: 10px 0 4px; background: #0a1020; border: 1px solid #1e293b; border-radius: 10px; }
 :is(#px,.px-scope) .px-ans { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
 :is(#px,.px-scope) .px-ans label { display: flex; flex-direction: column; gap: 3px; font: 600 11px "JetBrains Mono", monospace; color: #94a3b8; }
+:is(#px,.px-scope) .px-ans label sub { line-height: 0; }
 :is(#px,.px-scope) .px-ans input { width: 150px; height: 40px; border-radius: 10px; border: 1px solid #334155; background: #0b1222; color: #fff; font: 600 15px "JetBrains Mono", monospace; padding: 0 10px; }
 :is(#px,.px-scope) .px-ans input.ok { border-color: #34d399; background: rgba(52,211,153,.08); }
 :is(#px,.px-scope) .px-ans input.bad { border-color: #fb7185; background: rgba(251,113,133,.08); }
@@ -7663,7 +7665,7 @@ const PX = (() => {
     function probHTML(P, opts = {}) {
         const id = 'pxq' + (++uid); PROBS[id] = P;
         return `<div class="px-card ${opts.past ? 'px-past' : ''}" id="${id}">${opts.head ? `<div class="px-h">${opts.head}</div>` : ''}<div class="px-q">${P.t}</div>${P.fig || ''}
-            <div class="px-ans">${P.ans.map((a, i) => `<label>${a.l}${a.u ? ' (' + a.u + ')' : ''}<input id="${id}-a${i}" inputmode="decimal" autocomplete="off" onkeydown="if(event.key==='Enter')PX.check('${id}')"></label>`).join('')}</div>
+            <div class="px-ans">${P.ans.map((a, i) => `<label><span class="px-lbl">${a.l}${a.u ? ' (' + a.u + ')' : ''}</span><input id="${id}-a${i}" inputmode="decimal" autocomplete="off" onkeydown="if(event.key==='Enter')PX.check('${id}')"></label>`).join('')}</div>
             <div class="px-row px-noprint" style="margin-top:10px">${opts.noCheck ? '' : `<button class="px-btn hot" onclick="PX.check('${id}')">Check</button>`}<button class="px-btn" onclick="PX.hint('${id}')">Equations</button><button class="px-btn" onclick="PX.sol('${id}')">Solution</button>${typeof CO !== 'undefined' && !opts.noShare ? `<button class="px-btn" data-co-skip="1" onclick="CO.shareX('${id}')">Share</button>` : ''}<span class="px-res" id="${id}-res"></span></div>
             <div id="${id}-hint"></div><div id="${id}-sol"></div>${opts.keyAns ? `<div class="px-note" id="${id}-key" style="display:none">Answer key: ${opts.keyAns}</div>` : ''}</div>`;
     }
