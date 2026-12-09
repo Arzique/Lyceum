@@ -172,3 +172,35 @@ html.ly-sq #ly-content :is(.rounded-xl,.rounded-2xl,.rounded-lg,.panel,.card),ht
 html.ly-on select,html.ly-on input:not([type=checkbox]):not([type=radio]):not([type=range]),html.ly-on textarea{color-scheme:inherit}
 html.ly-light .ly-board{--s950:var(--d950);--s900:var(--d900);--s800:var(--d800);--s700:var(--d700);--s600:var(--d600);--s500:var(--d500);--s400:var(--d400);--s300:var(--d300);--s200:var(--d200);--s100:var(--d100);--s50:var(--d50);--s950r:var(--d950r);--s900r:var(--d900r);--s800r:var(--d800r);--s700r:var(--d700r);--s600r:var(--d600r);--s500r:var(--d500r);--s400r:var(--d400r);--s300r:var(--d300r);--s200r:var(--d200r);--s100r:var(--d100r);--s50r:var(--d50r);--ly-hi:#fff;--ly-ink:var(--d50);--ly-tkc:100%;color:var(--d200);color-scheme:dark}
 #ly-menu svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+/* ---- practice layout (Newton, Varignon): cropped diagram; problem + diagram stay in view beside the answers ---- */
+html.ly-on #prac-svg{display:block;margin:0 auto;max-height:min(38vh,340px)}
+html.ly-on #view-practice.lyp>.lyp-left{display:flex;flex-direction:column;gap:16px}
+html.ly-on #view-practice.lyp>.lyp-left>*{margin:0!important}
+html.ly-on #view-practice.lyp-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:16px;align-items:start}
+html.ly-on #view-practice.lyp-split>*{margin:0!important;grid-column:2}
+html.ly-on #view-practice.lyp-split>.lyp-left{grid-column:1;grid-row:1 / span 30;position:sticky;top:84px;max-height:calc(100vh - 100px);overflow-y:auto;scrollbar-width:thin}
+html.ly-on #view-practice.lyp-split #prac-svg{max-height:min(40vh,380px)}
+/* ---- practice layout (Euler): the graph sits beside the formulas and plan instead of above them ---- */
+html.ly-on #prac-body{container-type:inline-size}
+@container (min-width:600px){
+  #prac-body article:has(>div>[id$="-viz"]:not(.hidden)){display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:14px;align-items:start}
+  #prac-body article:has(>div>[id$="-viz"]:not(.hidden))>*{grid-column:1 / -1}
+  #prac-body article>div:has(>[id$="-viz"]:not(.hidden)){grid-column:1}
+  #prac-body article>div:has(>[id$="-viz"]:not(.hidden))+div.grid{grid-column:2;grid-template-columns:minmax(0,1fr)!important;margin-top:.75rem}
+  #prac-body article [id$="-viz"] canvas.w-full{height:280px!important}
+}
+/* answer boxes right under Given & Required; Stuck? and Useful equations follow them */
+html.ly-on #view-practice div:has(>#hb2-useful):has(>#prac-inputs-grid){display:flex;flex-direction:column;gap:14px}
+html.ly-on #view-practice div:has(>#hb2-useful):has(>#prac-inputs-grid)>*{margin:0!important}
+html.ly-on #view-practice div:has(>#prac-inputs-grid)>#hb2-gr{order:1}
+html.ly-on #view-practice div:has(>#prac-inputs-grid)>#prac-inputs-grid{order:2}
+html.ly-on #view-practice div:has(>#prac-inputs-grid)>#hb-stepbox{order:3}
+html.ly-on #view-practice div:has(>#prac-inputs-grid)>#prac-feedback-banner{order:4}
+html.ly-on #view-practice div:has(>#prac-inputs-grid)>#prac-setup-drawer{order:5}
+html.ly-on #view-practice div:has(>#prac-inputs-grid)>#prac-solution-drawer{order:6}
+html.ly-on #view-practice div:has(>#prac-inputs-grid)>#hb2-ladder{order:7}
+html.ly-on #view-practice div:has(>#prac-inputs-grid)>#hb2-useful{order:8}
+html.ly-on #view-practice div:has(>#prac-inputs-grid)>.hidden{display:none!important}
+html.ly-on #view-practice .lyp-left select{max-width:100%;min-width:0}
+html.ly-on #view-practice .lyp-left .flex>*{min-width:0}
+html.ly-on #view-practice.lyp-split #prac-inputs-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important}

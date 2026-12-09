@@ -274,7 +274,47 @@
         $('ly-focusbtn').onclick = () => focusMode(true);
         $('ly-menu').onclick = () => document.body.classList.toggle('ly-sideopen');
         document.body.classList.add('ly-shell');
-        watchOverlays();
+        watchOverlays(); practiceLayout();
+    }
+    /* ---------------- practice layout ----------------
+     * Newton and Varignon draw each practice diagram on a fixed 740x370 canvas and stretch it to the full column,
+     * so a small figure filled a tall box and pushed the answers far down. The diagram is cropped to what is drawn,
+     * capped in height, and on wide windows the problem and diagram sit on the left (staying in view) while the
+     * answers scroll on the right. */
+    function practiceLayout() {
+        const v = $('view-practice'), svg = $('prac-svg');
+        if (!v || !svg || v.dataset.lyp) return;
+        v.dataset.lyp = 1;
+        const kids = [...v.children], dia = kids.find(k => k.contains(svg)), i = kids.indexOf(dia);
+        if (i > 0) {
+            const left = document.createElement('div'); left.className = 'lyp-left';
+            v.insertBefore(left, kids[0]); kids.slice(0, i + 1).forEach(k => left.appendChild(k));
+            dia.classList.add('lyp-dia'); v.classList.add('lyp');
+            const fit = () => v.classList.toggle('lyp-split', v.clientWidth >= 760);
+            new ResizeObserver(fit).observe(v); fit();
+        }
+        const VW = 740, VH = 370;
+        const crop = () => {
+            const r = svg.getBoundingClientRect(), m = svg.getScreenCTM && svg.getScreenCTM();
+            if (!r.width || !m) return;
+            const inv = m.inverse(); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+            svg.querySelectorAll(':scope > *').forEach(el => {
+                const b = el.getBoundingClientRect(); if (!b.width && !b.height) return;
+                const a = new DOMPoint(b.left, b.top).matrixTransform(inv), c = new DOMPoint(b.right, b.bottom).matrixTransform(inv);
+                if (c.x - a.x >= VW * .95 || c.y - a.y >= VH * .95) return;   // backgrounds and full-width ground lines
+                x0 = Math.min(x0, a.x); y0 = Math.min(y0, a.y); x1 = Math.max(x1, c.x); y1 = Math.max(y1, c.y);
+            });
+            if (x1 <= x0) { svg.setAttribute('viewBox', `0 0 ${VW} ${VH}`); return; }
+            x0 -= 22; x1 += 22; y0 -= 40; y1 += 22;               // room for the axis note in the corner
+            const minW = 420, minH = 230;
+            if (x1 - x0 < minW) { const d = (minW - (x1 - x0)) / 2; x0 -= d; x1 += d; }
+            if (y1 - y0 < minH) { const d = (minH - (y1 - y0)) / 2; y0 -= d; y1 += d; }
+            svg.setAttribute('viewBox', [x0, y0, x1 - x0, y1 - y0].map(n => Math.round(n)).join(' '));
+        };
+        let t = null; const soon = () => { cancelAnimationFrame(t); t = requestAnimationFrame(() => { svg.setAttribute('viewBox', `0 0 ${VW} ${VH}`); crop(); }); };
+        new MutationObserver(soon).observe(svg, { childList: true, subtree: true, characterData: true });
+        new ResizeObserver(() => { if (svg.getBoundingClientRect().width && !svg.dataset.lyc) { svg.dataset.lyc = 1; soon(); } }).observe(svg);
+        soon();
     }
     /* full-window panels of the programs: id, how to close it, the sidebar section it belongs to */
     const OVERLAYS = [['bk', 'BK.hide', 'learn'], ['mbk', 'MBK.hide', 'learn'], ['slib', 'SLIB.hide', 'learn'], ['px', 'PX.close', 'test'], ['pg', 'PG.close', 'practice'], ['co', 'CO.hide', null]];
