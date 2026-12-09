@@ -9332,7 +9332,7 @@ const Hub2 = (() => {
         later();
     }
     /* ---------- subscripts: P_slip -> P<sub>slip</sub>, μs -> μ<sub>s</sub> in practice text ---------- */
-    const SUBRE = /([A-Za-zα-ωΑ-Ω][\u0300-\u036f]*)_(?:\{([^}]*)\}|([A-Za-z0-9α-ωΑ-Ω]+))|([μφ])([sk])(?![A-Za-zα-ω])/g;
+    const SUBRE = /([A-Za-zÀ-ɏα-ωΑ-Ω][\u0300-\u036f]*)_(?:\{([^}]*)\}|([A-Za-z0-9α-ωΑ-Ω]+))|([μφ])([sk])(?![A-Za-zα-ω])/g;
     function subify(root) {
         if (!root) return;
         const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => n.parentElement && n.parentElement.closest('svg,sub,sup,code,script,style,textarea,input') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
