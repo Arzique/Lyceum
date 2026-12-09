@@ -332,19 +332,37 @@
             svg.querySelectorAll(':scope > *').forEach(el => {
                 const b = el.getBoundingClientRect(); if (!b.width && !b.height) return;
                 const a = new DOMPoint(b.left, b.top).matrixTransform(inv), c = new DOMPoint(b.right, b.bottom).matrixTransform(inv);
-                if (c.x - a.x >= VW * .95 || c.y - a.y >= VH * .95) return;   // backgrounds and full-width ground lines
+                if (c.x - a.x >= VW * .95 || (c.y - a.y >= VH * .95 && c.x - a.x >= VW * .6)) return;   // backgrounds and full-width ground lines
                 x0 = Math.min(x0, a.x); y0 = Math.min(y0, a.y); x1 = Math.max(x1, c.x); y1 = Math.max(y1, c.y);
             });
             if (x1 <= x0) { svg.setAttribute('viewBox', `0 0 ${VW} ${VH}`); return; }
+            // beside the problem (wide windows) the diagram fills its side of the box: the box is as tall as the problem
+            // beside it, never shorter than the diagram at full width (up to 46% of the window), and the drawing is scaled
+            // up into that space (at most as large as a 300-unit-wide crop) with room left for the axis note in the corner
+            const d = svg.closest('.lyp-dia');
+            if (d && getComputedStyle(svg).position === 'absolute') {
+                const side = d.parentElement.querySelector('.lyp-left'), W = d.clientWidth, cw = x1 - x0, ch = y1 - y0;
+                const PX = 22, TOP = 50, BOT = 20;
+                const nat = (W - 2 * PX) * ch / cw + TOP + BOT;
+                const H = Math.round(Math.max(240, side ? side.offsetHeight : 0, Math.min(nat, innerHeight * .46, 420)));
+                d.style.minHeight = H + 'px';
+                const s = Math.min((W - 2 * PX) / cw, (H - TOP - BOT) / ch, W / 300);
+                const vw = W / s, vh = H / s, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2 - (TOP - BOT) / 2 / s;
+                svg.setAttribute('viewBox', [cx - vw / 2, cy - vh / 2, vw, vh].map(n => Math.round(n)).join(' '));
+                return;
+            }
             x0 -= 22; x1 += 22; y0 -= 58; y1 += 22;               // room for the axis note in the corner
             const minW = 420, minH = 230;
-            if (x1 - x0 < minW) { const d = (minW - (x1 - x0)) / 2; x0 -= d; x1 += d; }
-            if (y1 - y0 < minH) { const d = (minH - (y1 - y0)) / 2; y0 -= d; y1 += d; }
+            if (x1 - x0 < minW) { const k = (minW - (x1 - x0)) / 2; x0 -= k; x1 += k; }
+            if (y1 - y0 < minH) { const k = (minH - (y1 - y0)) / 2; y0 -= k; y1 += k; }
             svg.setAttribute('viewBox', [x0, y0, x1 - x0, y1 - y0].map(n => Math.round(n)).join(' '));
         };
         let t = null; const soon = () => { cancelAnimationFrame(t); t = requestAnimationFrame(() => { svg.setAttribute('viewBox', `0 0 ${VW} ${VH}`); crop(); }); };
         new MutationObserver(soon).observe(svg, { childList: true, subtree: true, characterData: true });
         new ResizeObserver(() => { if (svg.getBoundingClientRect().width && !svg.dataset.lyc) { svg.dataset.lyc = 1; soon(); } }).observe(svg);
+        { let lw = 0, lh = 0; const left = v.querySelector('.lyp-left');
+          if (left) new ResizeObserver(() => { const w = svg.closest('.lyp-dia') ? svg.closest('.lyp-dia').clientWidth : 0, h = left.offsetHeight; if (w !== lw || h !== lh) { lw = w; lh = h; soon(); } }).observe(left); }
+        addEventListener('resize', soon);
         soon();
     }
     /* full-window panels of the programs: id, how to close it, the sidebar section it belongs to */

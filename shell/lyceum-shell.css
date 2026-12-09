@@ -202,7 +202,8 @@ html.ly-on #view-practice>.lyp-row2{margin-top:1rem}
 html.ly-on .lyp-prob{margin-top:4px}
 @container (min-width:700px){
   .lyp-prob.lyp-two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:18px}
-  .lyp-prob .lyp-dia{align-self:start}
+  .lyp-prob .lyp-dia{align-self:stretch;position:relative;min-height:240px}
+  .lyp-prob .lyp-dia #prac-svg{position:absolute;inset:0;width:100%!important;height:100%!important;max-height:none}
   .lyp-prob #prac-statement{max-width:none}
 }
 html.ly-on .lyp-prob .hb2-grb{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)!important}
