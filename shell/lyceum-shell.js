@@ -289,17 +289,20 @@
             const row = document.createElement('div'); row.className = 'lyp-row';
             const side = document.createElement('div'); side.className = 'lyp-side';
             v.insertBefore(row, dia); row.appendChild(dia); row.appendChild(side); dia.classList.add('lyp-dia');
-            // Given & Required sits in a narrow column on the right of the problem statement
-            const title = $('prac-title'), st = title && title.parentElement;
-            let stmt = null;
-            if (st && st.parentElement) { stmt = document.createElement('div'); stmt.className = 'lyp-stmt'; st.parentElement.insertBefore(stmt, st); stmt.appendChild(st); st.classList.add('lyp-text'); }
+            // Given & Required beside the diagram; Useful equations beside Your answers
+            const inp = $('prac-inputs-grid'), ans = inp && [...v.children].find(k => k.contains(inp));
+            let row2 = null, side2 = null;
+            if (ans) {
+                row2 = document.createElement('div'); row2.className = 'lyp-row lyp-row2';
+                side2 = document.createElement('div'); side2.className = 'lyp-side';
+                v.insertBefore(row2, ans); row2.appendChild(ans); row2.appendChild(side2); ans.classList.add('lyp-ans');
+            }
             const pull = () => {
-                const gr = $('hb2-gr'), us = $('hb2-useful');
-                if (us && us.parentNode !== side) side.appendChild(us);
-                const home = stmt || side;
-                if (gr && gr.parentNode !== home) home.appendChild(gr);
-                if (stmt) stmt.classList.toggle('lyp-gr', !!(gr && gr.innerHTML.trim()));
+                const gr = $('hb2-gr'), us = $('hb2-useful'), uhome = side2 || side;
+                if (us && us.parentNode !== uhome) uhome.appendChild(us);
+                if (gr && gr.parentNode !== side) side.insertBefore(gr, side.firstChild);
                 row.classList.toggle('lyp-two', !!side.querySelector(':scope>:not(:empty)'));
+                if (row2) row2.classList.toggle('lyp-two', !!side2.querySelector(':scope>:not(:empty)'));
             };
             new MutationObserver(pull).observe(v, { childList: true, subtree: true }); pull();
         }

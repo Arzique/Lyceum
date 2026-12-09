@@ -201,7 +201,7 @@
       "id": "physicsmaster",
       "name": "Newton",
       "subject": "Physics",
-      "version": "1.0.7",
+      "version": "1.0.8",
       "color": "#2dd4bf",
       "icon": "assets/icons/physicsmaster.png",
       "tagline": "Physics 1 with lessons, exam prep by standard and a companion to Shankar. Physics 2 coming soon.",
@@ -209,6 +209,13 @@
       "file": "Newton.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.0.8",
+          "date": "12/8/2026",
+          "items": [
+            "Practice: Given & Required sits beside the diagram again, and Useful equations now sits beside Your answers"
+          ]
+        },
         {
           "v": "1.0.7",
           "date": "12/8/2026",
@@ -396,7 +403,7 @@
       "id": "staticsmaster",
       "name": "Varignon",
       "subject": "Engineering Mechanics",
-      "version": "1.0.9",
+      "version": "1.0.10",
       "color": "#38bdf8",
       "icon": "assets/icons/staticsmaster.png",
       "tagline": "Engineering Mechanics: Statics now, Dynamics coming soon.",
@@ -404,6 +411,13 @@
       "file": "Varignon.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.0.10",
+          "date": "12/8/2026",
+          "items": [
+            "Practice: Given & Required sits beside the diagram again, and Useful equations now sits beside Your answers"
+          ]
+        },
         {
           "v": "1.0.9",
           "date": "12/8/2026",
