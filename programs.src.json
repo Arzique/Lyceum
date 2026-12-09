@@ -201,7 +201,7 @@
       "id": "physicsmaster",
       "name": "Newton",
       "subject": "Physics",
-      "version": "1.0.8",
+      "version": "1.0.9",
       "color": "#2dd4bf",
       "icon": "assets/icons/physicsmaster.png",
       "tagline": "Physics 1 with lessons, exam prep by standard and a companion to Shankar. Physics 2 coming soon.",
@@ -209,6 +209,14 @@
       "file": "Newton.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.0.9",
+          "date": "12/8/2026",
+          "items": [
+            "Practice: the diagram sits inside the problem box beside the problem, with Given & Required under the problem statement",
+            "Practice: Module and the other options sit beside the Practice / Arcade switch, and Show components, Reference sheet and New problem head the problem box"
+          ]
+        },
         {
           "v": "1.0.8",
           "date": "12/8/2026",
@@ -403,7 +411,7 @@
       "id": "staticsmaster",
       "name": "Varignon",
       "subject": "Engineering Mechanics",
-      "version": "1.0.10",
+      "version": "1.0.11",
       "color": "#38bdf8",
       "icon": "assets/icons/staticsmaster.png",
       "tagline": "Engineering Mechanics: Statics now, Dynamics coming soon.",
@@ -411,6 +419,14 @@
       "file": "Varignon.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.0.11",
+          "date": "12/8/2026",
+          "items": [
+            "Practice: the diagram sits inside the problem box beside the problem, with Given & Required under the problem statement",
+            "Practice: Module, Outcome, 2D/3D and the other options sit beside the Practice / Arcade switch, and Show components, Reference sheet and New problem head the problem box"
+          ]
+        },
         {
           "v": "1.0.10",
           "date": "12/8/2026",
