@@ -1037,6 +1037,8 @@ html.hb2-large .hb2-sl { font-size: 13.5px; } html.hb2-xl .hb2-sl { font-size: 1
                         <div class="flex flex-wrap items-center gap-2">
                             <label for="prac-topic-select" class="text-xs font-mono uppercase text-slate-400">Module</label>
                             <select id="prac-topic-select" onchange="generatePracticeProblem()" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white font-semibold focus:outline-none focus:border-teal-500 max-w-full"></select>
+                            <label for="prac-out-select" class="text-xs font-mono uppercase text-slate-400">Outcome</label>
+                            <select id="prac-out-select" onchange="pracPickOutcome(this.value)" title="Practice every problem type for one course outcome" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white font-semibold focus:outline-none focus:border-teal-500 max-w-full"><option value="">Any outcome</option></select>
                         </div>
                         <div class="flex items-center gap-2">
                             <button onclick="togglePracticeHintOverlay()" id="btn-prac-overlay" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-medium">Show components</button>
@@ -1515,7 +1517,26 @@ function exportProgressJSON() {
 /* =====================================================================
  * 5. SVG PRIMITIVES
  * ===================================================================== */
+/* Show components: every solid, angled force arrow drawn in a practice diagram is logged so it can be split into dashed x and y components */
+let ARW_LOG = null;
+function compOverlay(list) {
+    const seen = new Set(); let s = '';
+    (list || []).forEach((a) => {
+        const dx = a.x2 - a.x1, dy = a.y2 - a.y1, L = Math.hypot(dx, dy); if (a.width < 2.5 || L < 30) return;
+        const ang = (Math.abs(Math.atan2(dy, dx)) * 180 / Math.PI) % 90; if (ang < 5 || ang > 85) return;
+        const k = [a.x1, a.y1, a.x2, a.y2].map(Math.round).join(','); if (seen.has(k)) return; seen.add(k);
+        s += `<g class="ly-comp" opacity="0.9">` + svgArrow(a.x1, a.y1, a.x2, a.y1, a.color, 2, true) + svgArrow(a.x2, a.y1, a.x2, a.y2, a.color, 2, true) +
+            T((a.x1 + a.x2) / 2, a.y1 + (dy < 0 ? 15 : -6), 'x', a.color, 11, 'middle', 'bold') + T(a.x2 + (dx < 0 ? -6 : 6), (a.y1 + a.y2) / 2 + 4, 'y', a.color, 11, dx < 0 ? 'end' : 'start', 'bold') + `</g>`;
+    });
+    return s;
+}
+function pracOverlayState(own, comps) {
+    const b = $('btn-prac-overlay'); if (!b) return; const can = !!(own || comps);
+    b.classList.toggle('opacity-40', !can);
+    b.title = own ? 'Show the worked components on the diagram' : can ? 'Split each angled force into dashed x and y components' : 'This diagram has no angled forces to split into components';
+}
 function svgArrow(x1, y1, x2, y2, color, width = 3, dashed = false) {
+    if (ARW_LOG && !dashed) ARW_LOG.push({ x1, y1, x2, y2, color, width });
     const ang = Math.atan2(y2 - y1, x2 - x1), hl = 9 + width;
     const hx1 = x2 - hl * Math.cos(ang - 0.4), hy1 = y2 - hl * Math.sin(ang - 0.4), hx2 = x2 - hl * Math.cos(ang + 0.4), hy2 = y2 - hl * Math.sin(ang + 0.4);
     const ex = x2 - 0.7 * hl * Math.cos(ang), ey = y2 - 0.7 * hl * Math.sin(ang);
@@ -1589,10 +1610,36 @@ function inertiaVizSVG(p) {
     o.push(T(gx0 + (gx1 - gx0) * xc / L, GY(Imin) + 13, 'min at CM', '#2dd4bf', 9, 'middle'));
     return o.join('');
 }
+/* Course outcomes (the exam standards p01 to p17) and the practice modules each one draws on */
+const PRAC_OUTCOMES = [
+    ['p01', '1D', '1D motion with constant acceleration', ['oned']],
+    ['p02', 'Vectors', 'Adding and subtracting vectors by components', ['twod']],
+    ['p03', 'Projectile', 'Projectile motion', ['proj'], true],
+    ['p04', 'Circular', 'Uniform circular motion', ['circ']],
+    ['p05', 'Newton', 'Newton’s second law with a free-body diagram', ['newton']],
+    ['p06', 'Friction', 'Static and kinetic friction', ['friction']],
+    ['p07', 'Equilibrium', 'Particle equilibrium', ['equil']],
+    ['p08', 'Work', 'Work by constant and variable forces', ['work']],
+    ['p09', 'Energy', 'Conservation of energy', ['energy'], true],
+    ['p10', 'Center', 'Center of mass', ['com']],
+    ['p11', 'Collision', 'Momentum in collisions', ['collide'], true],
+    ['p12', 'Angular', 'Rotational kinematics', ['angular'], true],
+    ['p13', 'Torque', 'Torque', ['torque']],
+    ['p14', 'Inertia', 'Moment of inertia', ['inertia']],
+    ['p15', 'Static', 'Static equilibrium of a rigid body', ['static'], true],
+    ['p16', 'Bernoulli', 'Fluid flow: continuity and Bernoulli’s equation', ['fluid']],
+    ['p17', 'Heat', 'Heat: specific heat, phase change and calorimetry', ['heat']]
+].map(([id, short, title, topics, core]) => ({ id, short, title: title + (core ? ' (CORE)' : ''), topics, core: !!core }));
+const pracOutcome = (id) => PRAC_OUTCOMES.find(o => o.id === id);
+function pracPickOutcome(id) { const sel = $('prac-topic-select'); sel.value = id ? 'OUT:' + id : 'ALL'; generatePracticeProblem(); }
+function pracSyncOutcome() { const o = $('prac-out-select'), v = ($('prac-topic-select') || {}).value || ''; if (o) o.value = v.startsWith('OUT:') && pracOutcome(v.slice(4)) ? v.slice(4) : ''; }
+window.BOOK_SCOPE = (v) => { const o = v.startsWith('OUT:') && pracOutcome(v.slice(4)); return o ? o.topics.slice() : TOPICS.map(t => t.id); };
 function initCurriculum() {
     $('curriculum-topic-pills').innerHTML = TOPICS.map(t => `<button onclick="selectCurriculumTopic('${t.id}')" id="curr-pill-${t.id}" class="px-2.5 py-2 rounded-lg text-left text-xs font-medium transition border"><span class="block font-mono text-[10px] opacity-70">${t.ch}</span>${t.short}</button>`).join('');
     const opts = TOPICS.map(t => `<option value="${t.id}">${t.ch} · ${t.short}</option>`).join('');
-    $('prac-topic-select').innerHTML = `<option value="ALL">All modules (mixed)</option><option value="MIX">My mix (choose modules)…</option><option value="BOOK">Book exercises (Shankar, all chapters)</option>` + opts;
+    $('prac-topic-select').innerHTML = `<option value="ALL">All modules (mixed)</option><option value="MIX">My mix (choose modules)…</option><option value="BOOK">Book exercises (Shankar, all chapters)</option>` +
+        `<optgroup label="By course outcome">${PRAC_OUTCOMES.map(o => `<option value="OUT:${o.id}">Outcome ${o.id} · ${o.title}</option>`).join('')}</optgroup><optgroup label="By module">${opts}</optgroup>`;
+    { const os = $('prac-out-select'); if (os) os.innerHTML = '<option value="">Any outcome</option>' + PRAC_OUTCOMES.map(o => `<option value="${o.id}">${o.id} · ${o.title}</option>`).join(''); }
     $('fc-topic-filter').innerHTML = `<option value="ALL">All modules (${FLASHCARDS_DATA.length} cards)</option>` + TOPICS.map(t => `<option value="${t.id}">${t.short} (${FLASHCARDS_DATA.filter(c => c.topic === t.id).length})</option>`).join('');
     $('viz-tabs').innerHTML = VIZ.map(([k, l]) => `<button onclick="setVizMode('${k}')" id="viz-tab-${k}" class="px-2 py-1 rounded text-[11px] font-mono">${l}</button>`).join('');
     selectCurriculumTopic('oned');
@@ -3462,7 +3509,9 @@ function togglePracticeSolution() { $('prac-solution-drawer').classList.toggle('
 function togglePracticeSetup() { $('prac-setup-drawer').classList.toggle('hidden'); }
 function pracMixHas(g) { return typeof Hub2 !== 'undefined' && Hub2.mixHas ? Hub2.mixHas(g) : true; }
 function generatePracticeProblem() {
-    const topic = $('prac-topic-select').value, pool = GENS.filter(g => topic === 'ALL' || (topic === 'MIX' ? pracMixHas(g) : topic === 'BOOK' ? !!g.book : g.topics.includes(topic)));
+    const topic = $('prac-topic-select').value, out = topic.startsWith('OUT:') ? pracOutcome(topic.slice(4)) : null; pracSyncOutcome();
+    let pool = GENS.filter(g => topic === 'ALL' || (out ? g.topics.some(t => out.topics.includes(t)) : topic === 'MIX' ? pracMixHas(g) : topic === 'BOOK' ? !!g.book : g.topics.includes(topic)));
+    if (!pool.length) pool = GENS.slice();
     let gen = pickRand(pool); if (pool.length > 1 && currentPracProblem && gen === currentPracProblem._gen) gen = pickRand(pool.filter(g => g !== gen));
     const p = gen.make(); p._gen = gen; currentPracProblem = p; pracAwarded = false;
     ['prac-feedback-banner', 'prac-solution-drawer', 'prac-setup-drawer'].forEach(id => $(id).classList.add('hidden'));
@@ -3470,7 +3519,7 @@ function generatePracticeProblem() {
     $('btn-prac-overlay').classList.toggle('opacity-40', !p.overlay);
     $('prac-inputs-grid').innerHTML = p.inputs.map(inp => `<div id="prac-card-${inp.id}" class="bg-slate-950/90 border border-slate-800 rounded-xl p-3 flex flex-col gap-1.5">
         <div class="flex items-center justify-between gap-2"><label for="prac-inp-${inp.id}" class="text-xs font-bold text-slate-200">${inp.label}</label><span id="prac-hint-${inp.id}" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-900 text-slate-500"></span></div>
-        <div class="relative flex items-center"><input id="prac-inp-${inp.id}" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="number or expression" onfocus="appState.activeInputId=this.id;document.getElementById('calc-target-indicator').textContent='Target: ${inp.label.replace(/'/g, '')}'" onkeydown="if(event.key==='Enter') checkPracticeAnswers()" class="w-full bg-slate-900 border border-slate-700 focus:border-teal-500 rounded-lg pl-3 pr-16 py-2 text-sm font-mono text-white focus:outline-none num pp-in"><span class="absolute right-3 pointer-events-none text-xs font-mono text-slate-400">${inp.unit}</span></div></div>`).join('');
+        <div class="relative flex items-center"><input id="prac-inp-${inp.id}" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="answer" title="A number or an expression, e.g. 12.5 or 3*sin(30)" onfocus="appState.activeInputId=this.id;document.getElementById('calc-target-indicator').textContent='Target: ${inp.label.replace(/'/g, '')}'" onkeydown="if(event.key==='Enter') checkPracticeAnswers()" class="w-full bg-slate-900 border border-slate-700 focus:border-teal-500 rounded-lg pl-3 pr-16 py-2 text-sm font-mono text-white focus:outline-none num pp-in"><span class="absolute right-3 pointer-events-none text-xs font-mono text-slate-400">${inp.unit}</span></div></div>`).join('');
     appState.activeInputId = `prac-inp-${p.inputs[0].id}`; $('calc-target-indicator').textContent = 'Target: first answer box';
     const sec = (n, t, items, cls = 'text-teal-300') => `<div><div class="${cls} font-bold">${n ? n + '. ' : ''}${t}</div>${items.map(s => `<div class="pl-3">${s}</div>`).join('')}</div>`;
     $('prac-setup-drawer').innerHTML = sec(2, 'Givens', p.givens) + sec(3, 'Required', p.required) + sec('', 'Key equations', p.eqs, 'text-slate-400');
@@ -3478,7 +3527,15 @@ function generatePracticeProblem() {
     $('prac-solution-drawer').innerHTML = sec(4, 'Work', p.work, 'text-purple-300') + `<div><div class="text-purple-300 font-bold">5. Solution</div><div class="pl-3 flex flex-wrap gap-2 pt-1">${sol}</div></div>` + sec(6, 'Verify', [p.verify], 'text-purple-300');
     renderPracticeSVG();
 }
-function renderPracticeSVG() { if (currentPracProblem) $('prac-svg').innerHTML = currentPracProblem.draw(showPracOverlay && currentPracProblem.overlay); }
+function renderPracticeSVG() {
+    if (!currentPracProblem) return;
+    let html = ''; ARW_LOG = [];
+    html = currentPracProblem.draw(showPracOverlay && currentPracProblem.overlay);
+    const own = !!currentPracProblem.overlay, comps = own || /3D/.test(currentPracProblem.dimLabel || '') ? '' : compOverlay(ARW_LOG); ARW_LOG = null;
+    if (showPracOverlay && comps) html += comps;
+    pracOverlayState(own, comps);
+    $('prac-svg').innerHTML = html;
+}
 function checkPracticeAnswers() {
     let all = true;
     currentPracProblem.inputs.forEach(inp => {
@@ -6565,7 +6622,7 @@ const Hub2 = (() => {
             <span class="hb2-sp"></span>
             <button class="hb2-lb hb2-sim" onclick="Hub2.similar()" title="Same problem type with new numbers (S)">Similar problem</button>`;
         grid.parentNode.insertBefore(bar, grid);
-        [...document.querySelectorAll('#view-practice button')].filter(b => /togglePracticeSetup|togglePracticeSolution/.test(b.getAttribute('onclick') || '')).forEach(b => b.classList.add('hb2-hide'));
+        [...document.querySelectorAll('#view-practice button')].filter(b => !b.closest('#hb2-ladder') && /togglePracticeSetup|togglePracticeSolution/.test(b.getAttribute('onclick') || '')).forEach(b => b.classList.add('hb2-hide'));
         // after a fully correct check, add "same type again" beside the app's own Next button
         const banner = $('prac-feedback-banner');
         if (banner && typeof checkPracticeAnswers === 'function') {
@@ -6607,6 +6664,40 @@ const Hub2 = (() => {
     /* ---------- useful equations panel (physics and statics practice) ---------- */
     let usefulOn = true; try { usefulOn = localStorage.getItem('hb2useful') !== '0'; } catch (e) { }
     function topicList() { return typeof STATICS_TOPICS !== 'undefined' ? STATICS_TOPICS : (typeof TOPICS !== 'undefined' ? TOPICS : []); }
+    /* ---------- practice diagram: keep label text readable (at least 11 px on screen) ---------- */
+    function readableSvgText() {
+        const svg = $('prac-svg'); if (!svg || !svg.getScreenCTM) return;
+        svg.querySelectorAll('text').forEach((t) => {
+            if (t.dataset.fs != null) t.style.fontSize = t.dataset.fs;
+            const m = t.getScreenCTM(); if (!m) return; const k = Math.hypot(m.a, m.b); if (!k) return;
+            const fs = parseFloat(getComputedStyle(t).fontSize); if (!fs) return;
+            if (fs * k < 11) { if (t.dataset.fs == null) t.dataset.fs = t.style.fontSize || ''; t.style.fontSize = (11 / k).toFixed(2) + 'px'; }
+        });
+    }
+    function hookSvgText() {
+        const svg = $('prac-svg'); if (!svg || svg.dataset.rt) return; svg.dataset.rt = '1';
+        let q = 0; const later = () => { if (q) return; q = requestAnimationFrame(() => { q = 0; try { subify(svg); readableSvgText(); } catch (e) { } }); };
+        new MutationObserver(later).observe(svg, { childList: true, attributes: true, attributeFilter: ['viewBox'] });
+        if (window.ResizeObserver) new ResizeObserver(later).observe(svg);
+        later();
+    }
+    /* ---------- subscripts: P_slip -> P<sub>slip</sub>, μs -> μ<sub>s</sub> in practice text ---------- */
+    const SUBRE = /([A-Za-zÀ-ɏα-ωΑ-Ω][\u0300-\u036f]*)_(?:\{([^}]*)\}|([A-Za-z0-9α-ωΑ-Ω]+))|([μφ])([sk])(?![A-Za-zα-ω])/g;
+    function subify(root) {
+        if (!root) return;
+        const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => n.parentElement && n.parentElement.closest('sub,sup,tspan,code,script,style,textarea,input') || (n.parentElement.closest('svg') && !n.parentElement.closest('text')) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+        const hits = []; while (w.nextNode()) { SUBRE.lastIndex = 0; if (SUBRE.test(w.currentNode.data)) hits.push(w.currentNode); }
+        hits.forEach((n) => {
+            const s = n.data, f = document.createDocumentFragment(); let at = 0, m; SUBRE.lastIndex = 0;
+            while ((m = SUBRE.exec(s))) {
+                const base = m[1] || m[4], sub = m[2] != null ? m[2] : (m[3] || m[5]);
+                f.appendChild(document.createTextNode(s.slice(at, m.index) + base));
+                const inSvg = !!n.parentElement.closest('svg'), el = inSvg ? document.createElementNS('http://www.w3.org/2000/svg', 'tspan') : document.createElement('sub'); if (inSvg) { el.setAttribute('baseline-shift', 'sub'); el.setAttribute('font-size', '75%'); } el.textContent = sub; f.appendChild(el); at = m.index + m[0].length;
+            }
+            f.appendChild(document.createTextNode(s.slice(at))); n.parentNode.replaceChild(f, n);
+        });
+    }
+    function subifyPractice() { ['prac-title', 'prac-statement', 'prac-svg', 'prac-inputs-grid', 'prac-setup-drawer', 'prac-solution-drawer', 'hb2-gr', 'hb2-useful'].forEach((id) => { try { subify($(id)); } catch (e) { } }); }
     /* ---------- Given / Required quick view ---------- */
     let grOn = true; try { grOn = localStorage.getItem('hb2gr') !== '0'; } catch (e) { }
     function givensFromStatement(html) { // pull each highlighted value with the words just before it
@@ -6631,7 +6722,7 @@ const Hub2 = (() => {
             ${grOn ? `<div class="hb2-ub hb2-grb"><div class="hb2-ug"><div class="hb2-ul">Given</div><div class="hb2-eqs">${giv.length ? giv.map(g => `<div class="hb2-eq hb2-giv">${esc(g)}</div>`).join('') : ''}${!(p.givens && p.givens.length) ? '<span class="hb2-mini" style="align-self:center">+ dimensions on the diagram</span>' : ''}</div></div>
                 <div class="hb2-ug"><div class="hb2-ul">Required</div><div class="hb2-eqs">${req.map(r => `<div class="hb2-eq hb2-req">${esc(r)}</div>`).join('')}</div></div></div>` : ''}`;
     }
-    function toggleGR() { grOn = !grOn; try { localStorage.setItem('hb2gr', grOn ? '1' : '0'); } catch (e) { } givenRequired(); }
+    function toggleGR() { grOn = !grOn; try { localStorage.setItem('hb2gr', grOn ? '1' : '0'); } catch (e) { } givenRequired(); subify($('hb2-gr')); }
     function useful() {
         const grid = $('prac-inputs-grid'); if (!grid) return;
         let box = $('hb2-useful');
@@ -6652,12 +6743,13 @@ const Hub2 = (() => {
             </div>` : ''}`;
         givenRequired();
     }
-    function toggleUseful() { usefulOn = !usefulOn; try { localStorage.setItem('hb2useful', usefulOn ? '1' : '0'); } catch (e) { } useful(); }
+    function toggleUseful() { usefulOn = !usefulOn; try { localStorage.setItem('hb2useful', usefulOn ? '1' : '0'); } catch (e) { } useful(); subify($('hb2-useful')); subify($('hb2-gr')); }
     function openModule(id) { try { Hub.go('curriculum'); selectCurriculumTopic(id); window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { } }
     function hookUseful() {
         if (typeof generatePracticeProblem !== 'function' || !$('prac-inputs-grid')) return;
-        const _g = generatePracticeProblem; window.generatePracticeProblem = function () { const r = _g.apply(this, arguments); try { useful(); } catch (e) { console.warn(e); } return r; };
+        const _g = generatePracticeProblem; window.generatePracticeProblem = function () { const r = _g.apply(this, arguments); try { useful(); } catch (e) { console.warn(e); } subifyPractice(); return r; };
         try { useful(); } catch (e) { }
+        subifyPractice(); try { hookSvgText(); } catch (e) { }
     }
     /* ---------- My mix: choose any set of modules to practice ---------- */
     let mix = null;
@@ -6740,6 +6832,7 @@ const Hub2 = (() => {
         const sel = $('prac-topic-select'), v = sel ? sel.value : 'ALL', all = topicList().map(t => t.id);
         if (v === 'MIX') { mixLoad(); return mix.size ? [...mix] : all; }
         if (v && v !== 'ALL' && all.includes(v)) return [v];
+        if (v && typeof window.BOOK_SCOPE === 'function' && /^OUT:/.test(v)) return window.BOOK_SCOPE(v);
         return all;
     }
     function sheet(ids) {
@@ -7330,6 +7423,13 @@ const PX = (() => {
     /* ---------- problem types: make(p) → { t, fig, given, req, sym, num, ans:[{l, u, v, tol?}] } ---------- */
     const T = {};
     const def = (key, std, title, make) => { T[key] = { key, std, title, make: (p) => { const P = make(p); P.key = key; return P; } }; };
+    /* Equations used by each problem type (keyed by type), shown under each problem and on the formula sheets */
+    const EQS = {"bridge": ["v_f² = vᵢ² + 2gh  (down +)", "vᵢ = √(v_f² − 2gh)"], "twoTimes": ["Δy = vᵢΔt − ½g(Δt)²", "Δt = [vᵢ ± √(vᵢ² − 2gΔy)] / g"], "fallMore": ["v_f² = vᵢ² + 2gh  (down +)", "v_f = √(vᵢ² + 2gh)"], "billDrop": ["h = ½g(Δt)²  (from rest)", "Δt = √(2h/g)"], "meetMe": ["C = A − B", "C_x = A_x − B_x,  C_y = A_y − B_y", "|C| = √(C_x² + C_y²)", "θ = tan⁻¹(|C_y| / |C_x|)"], "threeLegs": ["R = A + B + C", "R_x = A_x + B_x + C_x,  R_y = A_y + B_y + C_y", "|R| = √(R_x² + R_y²)"], "findB": ["B = C − A", "B_x = C_x − A_x,  B_y = C_y − A_y", "|B| = √(B_x² + B_y²),  θ = tan⁻¹(|B_y| / |B_x|)"], "speedDir": ["|v| = √(v_x² + v_y²)", "θ = tan⁻¹(|v_y| / |v_x|)"], "tableRoll": ["h = ½g(Δt)²  →  Δt = √(2h/g)", "d = vᵢΔt  →  vᵢ = d / √(2h/g)"], "dart": ["Δt = d / vᵢ", "h = ½g(Δt)² = ½g(d/vᵢ)²"], "cliffCar": ["v_{yf}² = 2gh,  v_x = vᵢ", "v_f² = vᵢ² + 2gh  →  vᵢ = √(v_f² − 2gh)"], "apexX": ["At the peak v_y = 0:  Δt = vᵢ sin θ / g", "d = vᵢ cos θ · Δt = vᵢ² sin θ cos θ / g"], "golf": ["v_{xi} = v_{xf}  (a_x = 0)", "v_{yf}² = v_{yi}² − 2gΔy", "v_{yi} = √(v_{yf}² + 2gh)"], "whereAt": ["v_{xi} = vᵢ cos θ,  v_{yi} = vᵢ sin θ", "Δx = v_{xi}Δt", "Δy = v_{yi}Δt − ½g(Δt)²"], "centrifuge": ["R = l₁ + l₂", "v = ωR  (ω in rad/s)", "a_c = v²/R = ω²R"], "sling": ["T = mv²/R", "v = √(RT/m)"], "loopSide": ["ΣF_c = ma_c:  N = mv²/R"], "rampPush": ["ΣF_x = F cos θ − mg sin θ = ma_x", "a_x = (F cos θ − mg sin θ) / m"], "terminal": ["ΣF_y = F_D − mg = 0", "F_D = Dv²  →  v_t = √(mg/D)"], "slideFric": ["ΣF_x = mg sin θ − f = ma", "f = mg sin θ − ma"], "fbd3": ["ΣF_x = ma_x:  F₁ cos θ − F₂ = ma_x", "ΣF_y = ma_y:  F₁ sin θ − F₃ = ma_y"], "wall": ["N = F", "f = mg", "f = μ_s N  →  μ_s = mg/F"], "pushDown": ["N = mg + F sin θ", "f_{s,max} = μ_s N", "Slides if F cos θ > f_{s,max}", "a_x = [F cos θ − μ_k(mg + F sin θ)] / m"], "muK": ["N = mg cos θ", "mg sin θ − μ_k N = ma", "μ_k = (mg sin θ − ma) / (mg cos θ)"], "muKDecel": ["N = mg cos θ", "mg sin θ − μ_k N = −ma", "μ_k = (g sin θ + a) / (g cos θ)"], "ring": ["ΣF_x = 0:  F sin θ = F₂", "ΣF_y = 0:  F cos θ = F₁", "tan θ = F₂ / F₁"], "pulleyIncline": ["T = m₂g", "T − m₁g sin θ = 0", "m₂ = m₁ sin θ"], "cylCable": ["ΣF_x = 0:  T cos θ₂ − mg sin θ₁ = 0", "T = mg sin θ₁ / cos θ₂"], "elevator": ["ΣF_y = T − f − mg = 0  (constant speed)", "W_T = TΔy = (f + mg)Δy"], "varForce": ["W = ∫ F dy  (from yᵢ to y_f)"], "wagon": ["W = Fd cos θ"], "stopDist": ["W_{net} = ΔK", "−f_k d = 0 − ½mvᵢ²", "d = mvᵢ² / (2f_k)"], "spring": ["½k(Δx)² = ½mv_f²", "v_f = Δx √(k/m)"], "dE": ["E = K + U = ½mv² + mgy", "ΔE = (K_f + U_f) − (Kᵢ + Uᵢ)"], "coaster": ["Kᵢ + Uᵢ = K_f + U_f", "½vᵢ² + ghᵢ = ½v_f² + gh_f", "v_f = √(vᵢ² + 2g(hᵢ − h_f))"], "springRamp": ["½k(Δx)² + mgh = ½mv_f²", "h = s sin θ", "v_f = √((k(Δx)² + 2mgh) / m)"], "balance3": ["x̄ = Σmᵢxᵢ / Σmᵢ", "(m₁ + m₂ + m₃)(L/2) = m₂L + m₃d"], "rect3": ["x̄ = Σmᵢxᵢ / M", "ȳ = Σmᵢyᵢ / M"], "putty": ["p_i = p_f", "m₁v_{1i} = (m₁ + m₂ + m₃)v_f"], "cars2D": ["Σp_x:  m₁v₁ + m₂v₂ sin θ = (m₁ + m₂)v_{fx}", "Σp_y:  m₂v₂ cos θ = (m₁ + m₂)v_{fy}", "|v_f| = √(v_{fx}² + v_{fy}²)"], "bike": ["v_T = ωR  →  ω = v_T / R", "α = (ω_f − ωᵢ) / Δt"], "discus": ["ω_f = v_f / R", "ω_f² = ωᵢ² + 2αΔθ", "α = ω_f² / (2Δθ)"], "wrench": ["τ = F⊥ d,  F⊥ = F cos θ", "d = τ / (F cos θ)"], "torqueF": ["τ = rF sin θ"], "branch": ["τ = rW sin θ"], "inertia3": ["I = Σmᵢrᵢ²", "I = m₁W² + m₂L² + m₃(W² + L²)"], "barMasses": ["I = Σmᵢrᵢ² = m₁r₁² + m₂r₂² + m₃r₃²"], "flagpole": ["Στ_G = 0:  T sin θ · h₂ − F h₁ = 0", "F_{max} = T_{max} sin θ · h₂ / h₁"], "beamSupport": ["Στ_A = 0:  N_B L − W(L/2) − Px = 0", "ΣF_y = 0:  N_A + N_B − W − P = 0"], "rectFBD": ["ΣF_x = 0:  −A_x + F cos θ = 0", "Στ_A = 0:  F sin θ (a + b) − B_y a = 0", "ΣF_y = 0:  A_y − B_y + F sin θ = 0"], "towerP": ["P₁ + ½ρv₁² + ρgy₁ = P₂ + ½ρv₂² + ρgy₂", "P_{tower} = P_{atm} + ½ρv² − ρgh"], "pipeB": ["A₁v₁ = A₂v₂  →  v₂ = v₁(d₁/d₂)²", "P₁ + ½ρv₁² + ρgy₁ = P₂ + ½ρv₂² + ρgy₂"], "tankHole": ["v = √(2g(H − y))  (Torricelli)", "t = √(2y/g),  x = vt"], "venturi": ["v₂ = v₁(d₁/d₂)²", "P₁ − P₂ = ½ρ(v₂² − v₁²)", "Q = A₁v₁"], "mixMetal": ["ΣQ = 0,  Q = mcΔT", "T_f = (m_m c_m T_m + m_w c_w T_w) / (m_m c_m + m_w c_w)"], "iceMelt": ["Q = mcΔT,  Q = mL_f", "m_w c_w (T_w − T_f) = m_i L_f + m_i c_w T_f"], "iceToWater": ["Q = mcΔT,  Q = mL_f", "Q = m c_{ice}(0 − Tᵢ) + mL_f + m c_w(T_f − 0)"]};
+    const sb = (x) => String(x).replace(/_\{([^}]*)\}|_([A-Za-z0-9λθ]+)/g, (m, a, b) => '<sub>' + (a || b) + '</sub>');
+    let eqOn = true; try { eqOn = localStorage.getItem('hb2useful') !== '0'; } catch (e) { }
+    const eqHTML = (id, P) => { const e = EQS[P.key]; if (!e) return ''; return `<div class="px-eqs" id="${id}-eqs"><button class="px-eqt" onclick="PX.toggleEqs()" aria-expanded="${eqOn}"><span>${eqOn ? '▾' : '▸'}</span> Equations used</button>${eqOn ? `<div class="px-eqb">${e.map(x => `<span class="px-eq">${sb(x)}</span>`).join('')}</div>` : ''}</div>`; };
+    const typeEqHTML = (s) => { const ks = (s.types || []).filter(k => EQS[k] && T[k]); return ks.length ? `<div class="px-tq"><div class="px-tqh">Equations used by each problem type</div>${ks.map(k => `<div class="px-tqt">${T[k].title}</div>${EQS[k].map(x => `<div>${sb(x)}</div>`).join('')}`).join('')}</div>` : ''; };
+    function toggleEqs() { eqOn = !eqOn; try { localStorage.setItem('hb2useful', eqOn ? '1' : '0'); } catch (e) { } document.querySelectorAll('.px-eqs').forEach(el => { const id = el.id.replace(/-eqs$/, ''), P = PROBS[id]; if (P) el.outerHTML = eqHTML(id, P); }); }
     // p01 · 1D
     def('bridge', 'p01', 'Thrown down off a bridge', (p) => { p = p || { h: r(15, 40), vf: r(20, 32) }; if (p.vf * p.vf < 2 * g * p.h + 25) p.vf = Math.ceil(Math.sqrt(2 * g * p.h + 25)) + r(0, 6); const { h, vf } = p, v = Math.sqrt(vf * vf - 2 * g * h);
         return { p, t: `In order to make a big splash you throw a stone downward off a ${h} m bridge into the water below. The splash indicates your stone was going ${vf} m/s when it hit the water. At what speed did you throw it toward the water?`,
@@ -7619,6 +7719,13 @@ const PX = (() => {
 :is(#px,.px-scope) .px-btn.hot { background: #fbbf24; border-color: #fbbf24; color: #06101a; }
 :is(#px,.px-scope) .px-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 :is(#px,.px-scope) .px-q { font-size: 15px; line-height: 1.55; color: #f1f5f9; }
+:is(#px,.px-scope) .px-eqs { margin-top: 10px; border: 1px solid color-mix(in srgb, var(--hb-acc, #2dd4bf) 35%, #1e293b); border-radius: 10px; background: rgb(2 6 23 / .55); padding: 6px 10px; }
+:is(#px,.px-scope) .px-eqt { font: 700 12px "JetBrains Mono", ui-monospace, monospace; letter-spacing: .07em; text-transform: uppercase; color: var(--hb-acc, #2dd4bf); background: none; border: 0; padding: 2px 0; display: inline-flex; gap: 6px; cursor: pointer; }
+:is(#px,.px-scope) .px-tq { margin-top: 8px; border-top: 1px solid #cbd5e1; padding-top: 6px; }
+:is(#px,.px-scope) .px-tqh { font: 700 11px "IBM Plex Sans", sans-serif; text-transform: uppercase; letter-spacing: .06em; color: #475569; }
+:is(#px,.px-scope) .px-tqt { font: 600 12.5px "IBM Plex Sans", sans-serif; color: #334155; margin-top: 5px; }
+:is(#px,.px-scope) .px-eqb { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 0 4px; }
+:is(#px,.px-scope) .px-eq { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12.5px; color: #f1f5f9; background: #0f172a; border: 1px solid #1e293b; border-radius: 7px; padding: 4px 9px; line-height: 1.45; }
 :is(#px,.px-scope) .px-fig { margin: 10px 0 4px; background: #0a1020; border: 1px solid #1e293b; border-radius: 10px; }
 :is(#px,.px-scope) .px-ans { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
 :is(#px,.px-scope) .px-ans label { display: flex; flex-direction: column; gap: 3px; font: 600 11px "JetBrains Mono", monospace; color: #94a3b8; }
@@ -7654,7 +7761,7 @@ const PX = (() => {
         view = 'board'; cur = null; $('px-title').textContent = 'Exam prep by standard'; $('px-sub').textContent = 'Physics 1 · past exams 1 to 6';
         const need = STD.filter(s => stOf(s.id) !== 'complete');
         $('px-main').innerHTML = `<div class="px-card"><div class="px-h">How the exams work</div><div class="px-mini">Each exam page is one standard (p01 to p17), graded Complete, Fix or Retry, and later exams retest every standard you have not completed. CORE standards are marked. Set each standard's status from your graded exams; the mock exam then targets what still needs work. Solutions follow a two-page exam layout: the left page is Given, Req'd, the diagram and the algebra; the right page plugs in numbers to a boxed answer.</div>
-            <div class="px-row" style="margin-top:10px"><button class="px-btn hot" onclick="PX.mockSetup()">Mock exam (${need.length} standard${need.length === 1 ? '' : 's'} not complete)</button><span class="px-mini">${STD.filter(s => stOf(s.id) === 'complete').length} of ${STD.length} complete${S.lastMock ? ` · last mock ${S.lastMock.n}/${S.lastMock.of}${S.lastMock.miss.length ? ', missed ' + S.lastMock.miss.join(', ') : ''}` : ''}</span></div></div>
+            <div class="px-row" style="margin-top:10px"><button class="px-btn hot" onclick="PX.mockSetup()">Mock exam (${need.length} standard${need.length === 1 ? '' : 's'} not complete)</button><button class="px-btn" onclick="PX.sheet()">Formula sheet</button><span class="px-mini">${STD.filter(s => stOf(s.id) === 'complete').length} of ${STD.length} complete${S.lastMock ? ` · last mock ${S.lastMock.n}/${S.lastMock.of}${S.lastMock.miss.length ? ', missed ' + S.lastMock.miss.join(', ') : ''}` : ''}</span></div></div>
             <div class="px-card"><div class="px-h">Standards</div><div class="px-grid">${STD.map(s => { const n = PAST.filter(q => q.std === s.id).length, sv = S.solved[s.id] || 0; return `<button class="px-tile" onclick="PX.open('${s.id}')"><span class="px-id">${s.id}${s.core ? ' <span class="px-core">CORE</span>' : ''}</span><b>${s.short}</b><span class="px-mini">${s.name}</span><span class="px-st"><span class="px-chip ${stOf(s.id)}">${stLbl[stOf(s.id)]}</span>${n} past · ${sv} solved</span></button>`; }).join('')}</div></div>`;
         $('px-main').parentElement.scrollTop = 0;
     }
@@ -7664,7 +7771,7 @@ const PX = (() => {
     }
     function probHTML(P, opts = {}) {
         const id = 'pxq' + (++uid); PROBS[id] = P;
-        return `<div class="px-card ${opts.past ? 'px-past' : ''}" id="${id}">${opts.head ? `<div class="px-h">${opts.head}</div>` : ''}<div class="px-q">${P.t}</div>${P.fig || ''}
+        return `<div class="px-card ${opts.past ? 'px-past' : ''}" id="${id}">${opts.head ? `<div class="px-h">${opts.head}</div>` : ''}<div class="px-q">${P.t}</div>${P.fig || ''}${eqHTML(id, P)}
             <div class="px-ans">${P.ans.map((a, i) => `<label><span class="px-lbl">${a.l}${a.u ? ' (' + a.u + ')' : ''}</span><input id="${id}-a${i}" inputmode="decimal" autocomplete="off" onkeydown="if(event.key==='Enter')PX.check('${id}')"></label>`).join('')}</div>
             <div class="px-row px-noprint" style="margin-top:10px">${opts.noCheck ? '' : `<button class="px-btn hot" onclick="PX.check('${id}')">Check</button>`}<button class="px-btn" onclick="PX.hint('${id}')">Equations</button><button class="px-btn" onclick="PX.sol('${id}')">Solution</button>${typeof CO !== 'undefined' && !opts.noShare ? `<button class="px-btn" data-co-skip="1" onclick="CO.shareX('${id}')">Share</button>` : ''}<span class="px-res" id="${id}-res"></span></div>
             <div id="${id}-hint"></div><div id="${id}-sol"></div>${opts.keyAns ? `<div class="px-note" id="${id}-key" style="display:none">Answer key: ${opts.keyAns}</div>` : ''}</div>`;
@@ -7674,7 +7781,8 @@ const PX = (() => {
         $('px-title').textContent = `${s.id} · ${s.short}`; $('px-sub').textContent = s.core ? 'CORE standard' : 'Standard';
         const past = PAST.filter(q => q.std === sid);
         $('px-main').innerHTML = `<div class="px-card"><div class="px-h">${s.id} ${s.short}${s.core ? ' <span class="px-core">CORE</span>' : ''}</div><div class="px-mini">${s.name}. Problem types seen on past exams: ${s.types.map(k => T[k].title.toLowerCase()).join('; ')}.</div>
-            <div class="px-row" style="margin-top:10px"><span class="px-mini">Your status:</span><span class="px-seg">${['', 'complete', 'fix', 'retry'].map(k => `<button class="${stOf(sid) === k ? 'on' : ''}" onclick="PX.setStatus('${sid}','${k}')">${stLbl[k]}</button>`).join('')}</span></div></div>
+            <div class="px-row" style="margin-top:10px"><span class="px-mini">Your status:</span><span class="px-seg">${['', 'complete', 'fix', 'retry'].map(k => `<button class="${stOf(sid) === k ? 'on' : ''}" onclick="PX.setStatus('${sid}','${k}')">${stLbl[k]}</button>`).join('')}</span></div>
+            <details style="margin-top:10px"><summary>Formula sheet for ${s.id}</summary><div class="px-page" style="margin-top:6px">${typeEqHTML(s)}</div></details></div>
             <div class="px-card"><div class="px-h">New problem <span class="px-row" style="gap:6px">${s.types.map(k => `<button class="px-btn" onclick="PX.newProb('${sid}','${k}')">${T[k].title}</button>`).join('')}<button class="px-btn hot" onclick="PX.newProb('${sid}')">Random</button></span></div><div id="px-new"></div></div>
             <div class="px-h" style="margin:6px 2px 0">From past exams (${past.length})</div>
             ${past.map(q => probHTML(T[q.key].make(JSON.parse(JSON.stringify(q.p))), { past: true, head: `Exam ${q.ex} · ${q.std} ${s.short}`, keyAns: q.key_ans })).join('') || '<div class="px-mini">Not on an exam yet.</div>'}`;
@@ -7691,6 +7799,11 @@ const PX = (() => {
     }
     function hint(id) { const P = PROBS[id], h = $(`${id}-hint`); h.innerHTML = h.innerHTML ? '' : `<div class="px-page" style="margin-top:10px"><h5>Setup (not the answer)</h5><div class="px-gv"><b>GIVEN:</b> ${P.given.join(', ')}<br><b>REQ'D:</b> ${P.req}</div>${P.sym.map(x => `<div>${x}</div>`).join('')}</div>`; }
     function sol(id) { const P = PROBS[id], s = $(`${id}-sol`); s.innerHTML = s.innerHTML ? '' : solHTML(P); const k = $(`${id}-key`); if (k) k.style.display = 'block'; }
+    function sheet() {
+        build(); ov.classList.add('open'); view = 'sheet'; $('px-title').textContent = 'Formula sheet'; $('px-sub').textContent = 'Equations used by each problem type, p01 to p17';
+        $('px-main').innerHTML = `<div class="px-card"><div class="px-row px-noprint" style="margin-bottom:8px"><button class="px-btn" onclick="window.print()">Print</button></div><div class="px-page" style="columns:2 300px;column-gap:24px">${STD.map(s => `<div style="break-inside:avoid;margin-bottom:10px"><h5>${s.id} ${s.short}${s.core ? ' (CORE)' : ''}</h5>${typeEqHTML(s)}</div>`).join('')}</div></div>`;
+        $('px-main').parentElement.scrollTop = 0;
+    }
     function setStatus(sid, k) { S.status[sid] = k; save(); open(sid); }
     function mockSetup() {
         build(); ov.classList.add('open'); view = 'mockSetup'; $('px-title').textContent = 'Mock exam'; $('px-sub').textContent = 'One page per standard, like the real thing';
@@ -7708,7 +7821,7 @@ const PX = (() => {
         mock = { t0: Date.now(), ids: [], graded: false }; view = 'mock'; $('px-title').textContent = `Mock exam · ${ids.length} standard${ids.length > 1 ? 's' : ''}`;
         const cards = ids.map(sid => { const s = STD.find(x => x.id === sid), past = PAST.filter(q => q.std === sid); let P; if (useP && past.length) { const q = pick(past); P = T[q.key].make(JSON.parse(JSON.stringify(q.p))); } else P = T[pick(s.types)].make(); P.std = sid; const h = probHTML(P, { head: `${sid} ${s.short}${s.core ? ' · CORE' : ''}`, noCheck: true }); mock.ids.push('pxq' + uid); return h; });
         $('px-main').innerHTML = `<div class="px-card px-noprint"><div class="px-row"><span class="px-mini" id="px-timer">0:00</span><span class="px-mini">Work each page on paper, then enter answers. Solutions stay hidden until you grade.</span><button class="px-btn" onclick="window.print()">Print</button></div></div>${cards.join('')}<div class="px-card px-noprint"><div class="px-row"><button class="px-btn hot" onclick="PX.mockGrade()">Grade the exam</button><span id="px-score" class="px-res"></span></div></div>`;
-        document.querySelectorAll('#px-main .px-row button').forEach(b => { if (/^(Equations|Solution)$/.test(b.textContent)) b.style.display = 'none'; });
+        document.querySelectorAll('#px-main .px-row button').forEach(b => { if (/^(Equations|Solution)$/.test(b.textContent)) b.style.display = 'none'; }); document.querySelectorAll('#px-main .px-eqs').forEach(e => { e.style.display = 'none'; });
         clearInterval(mock.tm); mock.tm = setInterval(() => { const e = $('px-timer'); if (!e || view !== 'mock') return clearInterval(mock.tm); const s = Math.floor((Date.now() - mock.t0) / 1000); e.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }, 1000);
         $('px-main').parentElement.scrollTop = 0;
     }
@@ -7721,7 +7834,7 @@ const PX = (() => {
         S.lastMock = { when: Date.now(), n, of: mock.ids.length, miss: retry }; save();
         mock.res = res; mock.graded = true;
     }
-        function back() { if (view === 'std' || view === 'mockSetup' || view === 'mock') return board(), true; close(); return true; }
+        function back() { if (view === 'std' || view === 'mockSetup' || view === 'mock' || view === 'sheet') return board(), true; close(); return true; }
     function show() { build(); ov.classList.add('open'); board(); }
     function close() { if (ov) ov.classList.remove('open'); view = 'board'; if (mock) clearInterval(mock.tm); }
     const isOpen = () => !!(ov && ov.classList.contains('open'));
@@ -7731,7 +7844,7 @@ const PX = (() => {
         const home = document.getElementById('view-hub'); if (home && !document.getElementById('px-homecard')) { const c = document.createElement('div'); c.id = 'px-homecard'; c.className = 'hb-card'; c.style.cssText = 'border-color:rgba(251,191,36,.45);margin-bottom:14px;cursor:pointer'; c.onclick = show; const need = STD.filter(s => stOf(s.id) !== 'complete').length; c.innerHTML = `<div class="hb-h2" style="color:#fbbf24">Exam prep · standards p01 to p17</div><div class="hb-mini">Every problem from six past exams with solutions in the Given, Required, diagram and algebra layout, new versions of each type, and a mock exam. ${need} standard${need === 1 ? '' : 's'} not marked Complete.</div>`; home.insertBefore(c, home.firstChild); }
     }
     window.addEventListener('load', () => setTimeout(mount, 300));
-    return { build, probHTML, prob: (id) => PROBS[id], solved: (id) => !!(PROBS[id] && PROBS[id]._ok), show, open, close, back, board, newProb, check, hint, sol, setStatus, mockSetup, mockPick, mockStart, mockGrade, isOpen, mount, T, STD, PAST, val };
+    return { build, probHTML, prob: (id) => PROBS[id], solved: (id) => !!(PROBS[id] && PROBS[id]._ok), show, open, close, back, board, newProb, toggleEqs, sheet, EQS, check, hint, sol, setStatus, mockSetup, mockPick, mockStart, mockGrade, isOpen, mount, T, STD, PAST, val };
 })();
 </script>
 <script>
@@ -9408,6 +9521,134 @@ const SP = (() => {
     window.addEventListener('load', () => setTimeout(mount, 450));
 })();
 
+</script>
+<!-- ============ VISUALIZER EXTRAS: energy bar charts and concept checks beside the sims ============ -->
+<style>
+#vx-panel .vx-h { font: 700 11px "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .08em; color: #2dd4bf; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+#vx-panel .vx-q { font-size: 13px; color: #e2e8f0; line-height: 1.5; margin-bottom: 8px; }
+#vx-panel .vx-opts { display: grid; gap: 6px; }
+#vx-panel .vx-opt { text-align: left; background: #0b1220; border: 1px solid #334155; color: #e2e8f0; border-radius: 8px; padding: 6px 10px; font-size: 12.5px; cursor: pointer; }
+#vx-panel .vx-opt:hover:not([disabled]) { border-color: #2dd4bf; }
+#vx-panel .vx-opt.ok { border-color: #34d399; background: rgb(52 211 153 / .12); } #vx-panel .vx-opt.no { border-color: #f43f5e; background: rgb(244 63 94 / .12); }
+#vx-panel .vx-why { margin-top: 8px; font-size: 12px; color: #cbd5e1; line-height: 1.5; }
+#vx-panel .vx-btn { background: none; border: 1px solid #334155; color: #94a3b8; border-radius: 6px; padding: 2px 8px; font: 600 11px "IBM Plex Sans", sans-serif; cursor: pointer; text-transform: none; letter-spacing: 0; }
+#vx-panel .vx-btn:hover { color: #fff; border-color: #2dd4bf; }
+#vx-panel .vx-note { font-size: 11px; color: #94a3b8; margin-top: 4px; }
+</style>
+<script>
+const VX = (() => {
+    const $ = (id) => document.getElementById(id), g = 9.8, D = Math.PI / 180;
+    const fx = (v) => { if (!Number.isFinite(v)) return '—'; const a = Math.abs(v); return a >= 1000 ? v.toFixed(0) : a >= 100 ? v.toFixed(1) : String(+v.toFixed(2)); };
+    const TOPIC = { proj: 'proj', circ: 'circ', incline: 'friction', energy: 'energy', collide: 'collide', torque: 'torque', inertia: 'inertia' };
+    /* ---------- energy bars: groups of [label, value, colour] ---------- */
+    function bars(groups, unit, note) {
+        const all = groups.flatMap(gr => gr.b.map(b => Math.abs(b[1]))), mx = Math.max(1e-9, ...all), W = 300, H = 170, base = 140, top = 22, gw = W / groups.length;
+        let s = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img" aria-label="Energy bar chart"><line x1="6" y1="${base}" x2="${W - 6}" y2="${base}" stroke="#475569"/>`;
+        groups.forEach((gr, gi) => {
+            const n = gr.b.length, bw = Math.min(30, (gw - 6 * n) / n), x0 = gi * gw + (gw - n * bw - (n - 1) * 6) / 2;
+            gr.b.forEach(([l, v, c], i) => { const h = Math.abs(v) / mx * (base - top), x = x0 + i * (bw + 6); s += `<rect x="${x}" y="${base - h}" width="${bw}" height="${Math.max(h, 0.5)}" rx="3" fill="${c}" opacity=".9"/><text x="${x + bw / 2}" y="${base - h - 4}" fill="#e2e8f0" font-size="9.5" text-anchor="middle" font-family="JetBrains Mono,monospace">${fx(v)}</text><text x="${x + bw / 2}" y="${base + 12}" fill="${c}" font-size="10" text-anchor="middle" font-weight="700" font-family="JetBrains Mono,monospace">${l}</text>`; });
+            s += `<text x="${gi * gw + gw / 2}" y="${H - 4}" fill="#94a3b8" font-size="10.5" text-anchor="middle" font-family="IBM Plex Sans,sans-serif">${gr.t}</text>`;
+            if (gi) s += `<line x1="${gi * gw}" y1="${top}" x2="${gi * gw}" y2="${base + 20}" stroke="#1e293b"/>`;
+        });
+        s += `<text x="8" y="12" fill="#64748b" font-size="10" font-family="JetBrains Mono,monospace">${unit}</text></svg>`;
+        return s + (note ? `<div class="vx-note">${note}</div>` : '');
+    }
+    const K = '#2dd4bf', U = '#f59e0b', TH = '#f43f5e', E = '#94a3b8';
+    function energy(m, p) {
+        if (m === 'energy') {
+            const E0 = p.m * g * p.L * (1 - Math.cos(p.th0 * D)), ok = Math.abs(p.thc) <= p.th0, Uc = ok ? p.m * g * p.L * (1 - Math.cos(p.thc * D)) : E0;
+            return bars([{ t: 'Release (θ₀)', b: [['K', 0, K], ['U', E0, U], ['E', E0, E]] }, { t: `Now (θ = ${p.thc}°)`, b: [['K', ok ? E0 - Uc : 0, K], ['U', ok ? Uc : E0, U], ['E', E0, E]] }, { t: 'Bottom (θ = 0)', b: [['K', E0, K], ['U', 0, U], ['E', E0, E]] }], 'J', ok ? 'K + U stays equal to E: no friction, so mechanical energy is conserved. U is measured from the bottom of the swing.' : `|θ| is past the release angle ${p.th0}°, so the bob never gets there; the bars show the turning point.`);
+        }
+        if (m === 'proj') {
+            const v0 = p.v0, th = p.th * D, vx = v0 * Math.cos(th), vy = v0 * Math.sin(th), H = vy * vy / (2 * g), vf2 = v0 * v0 + 2 * g * p.h0;
+            return bars([{ t: 'Launch', b: [['K', 0.5 * v0 * v0, K], ['U', g * p.h0, U], ['E', 0.5 * v0 * v0 + g * p.h0, E]] }, { t: 'Top of the path', b: [['K', 0.5 * vx * vx, K], ['U', g * (p.h0 + H), U], ['E', 0.5 * v0 * v0 + g * p.h0, E]] }, { t: 'Landing', b: [['K', 0.5 * vf2, K], ['U', 0, U], ['E', 0.5 * vf2, E]] }], 'J per kg', 'At the top K is not zero: the horizontal velocity v₀cos θ never changes. U is measured from the ground; air resistance is ignored.');
+        }
+        if (m === 'incline') {
+            const th = p.inc * D, W = p.m * g, N = W * Math.cos(th), holds = W * Math.sin(th) <= p.mus * N + 1e-9, dU = W * Math.sin(th), Wf = p.muk * N, dK = Math.max(0, dU - Wf);
+            if (holds) return bars([{ t: 'Block at rest', b: [['K', 0, K], ['ΔU', 0, U], ['Heat', 0, TH]] }], 'J', 'Static friction holds the block, so nothing moves and no energy changes form. Raise θ or lower μs until it slides.');
+            return bars([{ t: 'For each 1 m slid down the slope', b: [['−ΔU', dU, U], ['ΔK', dK, K], ['Heat', Wf, TH]] }], 'J', `Gravity releases mg sin θ = ${fx(dU)} J per meter; kinetic friction μk N turns ${fx(Wf)} J of it into heat and the rest becomes kinetic energy.`);
+        }
+        if (m === 'collide') {
+            const [u1, u2] = collide1D(p.cm1, p.cm2, p.cv1, p.cv2, p.ce), Kb1 = 0.5 * p.cm1 * p.cv1 ** 2, Kb2 = 0.5 * p.cm2 * p.cv2 ** 2, Ka1 = 0.5 * p.cm1 * u1 * u1, Ka2 = 0.5 * p.cm2 * u2 * u2, lost = Kb1 + Kb2 - Ka1 - Ka2;
+            return bars([{ t: 'Before', b: [['K₁', Kb1, K], ['K₂', Kb2, '#38bdf8'], ['ΣK', Kb1 + Kb2, E]] }, { t: 'After', b: [['K₁', Ka1, K], ['K₂', Ka2, '#38bdf8'], ['ΣK', Ka1 + Ka2, E], ['Lost', lost, TH]] }], 'J', p.ce >= 0.999 ? 'e = 1: elastic, so total kinetic energy is the same before and after.' : `e = ${p.ce}: ${fx(lost)} J of kinetic energy becomes heat, sound and deformation. Momentum is still conserved.`);
+        }
+        return '';
+    }
+    /* ---------- concept checks: [question, options, index of the right one, why] ---------- */
+    const Q = {
+        proj: [
+            ['At the very top of a projectile’s path, which is true?', ['v = 0 and a = 0', 'v_y = 0 but a = g downward', 'a = 0 but v ≠ 0', 'v_x = 0'], 1, 'Gravity never switches off, so a = g down the whole flight. Only the vertical velocity is zero at the top; v_x keeps its launch value.'],
+            ['Two balls leave a table at the same moment: one is dropped, one is shoved off horizontally. Which lands first?', ['The dropped one', 'The shoved one', 'They land together', 'It depends on the push'], 2, 'Vertical motion does not care about horizontal speed: both start with v_y = 0 and fall the same height under g.'],
+            ['On level ground, which launch angle gives the same range as 30°?', ['45°', '60°', '15°', '90°'], 1, 'R = v₀² sin 2θ / g, and sin 60° = sin 120°, so complementary angles (30° and 60°) give the same range.'],
+            ['Doubling the launch speed (same angle, level ground) multiplies the range by:', ['2', '4', '√2', '8'], 1, 'R ∝ v₀², so twice the speed gives four times the range.']
+        ],
+        circ: [
+            ['A ball on a string moves in a circle at constant speed. Its acceleration is:', ['zero, since the speed is constant', 'tangent to the circle', 'toward the center', 'away from the center'], 2, 'The direction of the velocity keeps changing, which takes a centripetal acceleration v²/r pointing toward the center.'],
+            ['The string breaks. The ball then moves:', ['straight outward from the center', 'along the tangent', 'in a smaller circle', 'in a spiral'], 1, 'With no net force it keeps its velocity, which was tangent to the circle at that instant.'],
+            ['Keep r fixed and double the speed. The required centripetal force:', ['doubles', 'quadruples', 'halves', 'stays the same'], 1, 'F = mv²/r, so it goes as v².'],
+            ['What supplies the centripetal force for a car on a flat curve?', ['the engine', 'static friction on the tires', 'the normal force', 'centrifugal force'], 1, 'Static friction from the road points toward the center. “Centrifugal force” is not a real force in the ground frame.']
+        ],
+        incline: [
+            ['A block sits at rest on a slope. The friction force on it equals:', ['μs N', 'mg sin θ', 'mg cos θ', 'μk N'], 1, 'At rest, ΣF along the slope is zero, so static friction balances mg sin θ. μs N is only its maximum.'],
+            ['The normal force on a block on a slope (no other pushes) is:', ['mg', 'mg cos θ', 'mg sin θ', 'mg / cos θ'], 1, 'Perpendicular to the slope, N balances the component mg cos θ.'],
+            ['Which mass slides down a rough slope with the larger acceleration?', ['the heavier one', 'the lighter one', 'they are equal', 'it depends on μs only'], 2, 'a = g(sin θ − μk cos θ): mass cancels, as long as μk is the same.'],
+            ['A block just starts to slip at angle θ. Then μs equals:', ['sin θ', 'cos θ', 'tan θ', '1/tan θ'], 2, 'At the point of slipping mg sin θ = μs mg cos θ, so μs = tan θ.']
+        ],
+        energy: [
+            ['A pendulum swings with no friction. At the lowest point:', ['U is largest', 'K is largest', 'K = U', 'E is largest'], 1, 'U is lowest at the bottom, so K is at its maximum there; E stays the same everywhere.'],
+            ['Double the mass of the bob (same release angle). The speed at the bottom:', ['doubles', 'halves', 'stays the same', 'goes up by √2'], 2, '½mv² = mgh: m cancels, so v = √(2gh) does not depend on mass.'],
+            ['Where is the bob’s speed zero?', ['at the bottom', 'at the release angles ±θ₀', 'halfway down', 'never'], 1, 'All the energy is potential at the turning points, so K = 0 there.'],
+            ['With air resistance, after many swings the total mechanical energy:', ['stays the same', 'goes up', 'goes down', 'oscillates'], 2, 'Air drag does negative work, turning mechanical energy into heat, so E falls and the swings shrink.']
+        ],
+        collide: [
+            ['In every collision with no outside force, what is always conserved?', ['kinetic energy', 'momentum', 'both', 'neither'], 1, 'Total momentum is conserved in every collision; kinetic energy only in elastic ones.'],
+            ['Two carts stick together after colliding. The collision is:', ['elastic', 'perfectly inelastic', 'superelastic', 'impossible to say'], 1, 'Sticking together (e = 0) loses the most kinetic energy that momentum conservation allows.'],
+            ['Equal masses, elastic, one at rest. After the head-on collision:', ['both move at v/2', 'they swap velocities', 'both stop', 'the first bounces back at v'], 1, 'For equal masses and e = 1 the moving cart stops and the other leaves with its velocity.'],
+            ['A truck and a fly collide head on. The force on the fly is ___ the force on the truck.', ['much larger than', 'equal in size to', 'much smaller than', 'zero compared with'], 1, 'Newton’s third law: equal and opposite forces. The fly’s much smaller mass gives it the huge acceleration.']
+        ],
+        torque: [
+            ['A seesaw balances when:', ['the masses are equal', 'the distances are equal', 'm₁ d₁ = m₂ d₂', 'm₁ + m₂ = 0'], 2, 'Balance needs the torques about the pivot to cancel: m₁g d₁ = m₂g d₂.'],
+            ['To loosen a stuck bolt most easily, push:', ['near the bolt, perpendicular to the wrench', 'at the end, along the wrench', 'at the end, perpendicular to the wrench', 'anywhere: torque is the same'], 2, 'τ = rF sin θ is largest for the largest r and θ = 90°.'],
+            ['A heavier child sits closer to the pivot to balance a lighter one because:', ['torque depends on weight and lever arm', 'heavier objects fall faster', 'friction is larger', 'it lowers the center of mass'], 0, 'Torque = weight × lever arm; a smaller arm makes up for a larger weight.'],
+            ['A force whose line of action passes through the pivot produces:', ['the most torque', 'zero torque', 'torque equal to F', 'a couple'], 1, 'Its lever arm (perpendicular distance from the pivot) is zero, so τ = 0.']
+        ],
+        inertia: [
+            ['A rod is easiest to spin about an axis through:', ['one end', 'its center', 'anywhere: I is the same', 'a point outside the rod'], 1, 'I is smallest about the center of mass (ML²/12 versus ML²/3 about an end).'],
+            ['Moving point masses farther from the axis makes I:', ['smaller', 'larger', 'unchanged', 'zero'], 1, 'I = Σmr²: each mass counts with the square of its distance.'],
+            ['The parallel-axis theorem says I about any axis equals:', ['I_cm − Md²', 'I_cm + Md²', 'I_cm · d²', 'Md² only'], 1, 'I = I_cm + Md², so the center-of-mass axis always gives the minimum.'],
+            ['A solid disk and a ring with equal mass and radius roll down a ramp. Which wins?', ['the ring', 'the disk', 'a tie', 'the heavier one'], 1, 'The disk has the smaller I (½MR² versus MR²), so less of its energy goes into spinning and it rolls faster.']
+        ]
+    };
+    let cur = { m: null, i: 0, done: false };
+    function quiz(m) {
+        const bank = Q[m]; if (!bank) return '';
+        if (cur.m !== m) cur = { m, i: Math.floor(Math.random() * bank.length), done: false };
+        const [q, opts] = bank[cur.i];
+        return `<div class="vx-h"><span>Concept check</span><button class="vx-btn" onclick="VX.nextQ()">Another question</button></div><div class="vx-q">${q}</div><div class="vx-opts">${opts.map((o, j) => `<button class="vx-opt" id="vx-o${j}" onclick="VX.pick(${j})">${o}</button>`).join('')}</div><div class="vx-why" id="vx-why"></div>`;
+    }
+    function pick(j) {
+        if (cur.done) return; cur.done = true; const [, , ans, why] = Q[cur.m][cur.i], ok = j === ans;
+        document.querySelectorAll('#vx-panel .vx-opt').forEach((b, k) => { b.disabled = true; if (k === ans) b.classList.add('ok'); else if (k === j) b.classList.add('no'); });
+        $('vx-why').innerHTML = `<b style="color:${ok ? '#34d399' : '#f43f5e'}">${ok ? 'Right.' : 'Not quite.'}</b> ${why}`;
+        try { if (typeof Hub !== 'undefined' && Hub.record) Hub.record(TOPIC[cur.m], ok, { src: 'concept' }); } catch (e) { }
+    }
+    function nextQ() { const n = Q[cur.m].length; let i; do { i = Math.floor(Math.random() * n); } while (n > 1 && i === cur.i); cur.i = i; cur.done = false; renderQuiz(); }
+    function renderQuiz() { const b = $('vx-quiz'); if (b) b.innerHTML = quiz(appState.vizMode); }
+    function render() {
+        const ctl = $('viz-controls'); if (!ctl) return;
+        let p = $('vx-panel'); if (!p) { p = document.createElement('div'); p.id = 'vx-panel'; p.className = 'space-y-3'; p.innerHTML = '<div id="vx-energy" class="bg-slate-950/90 border border-slate-800 rounded-xl p-3"></div><div id="vx-quiz" class="bg-slate-950/90 border border-slate-800 rounded-xl p-3"></div>'; ctl.insertAdjacentElement('afterend', p); }
+        const m = appState.vizMode, e = energy(m, appState.vp);
+        $('vx-energy').style.display = e ? '' : 'none'; if (e) $('vx-energy').innerHTML = `<div class="vx-h"><span>Energy bar chart</span></div>` + e;
+        if (cur.m !== m) renderQuiz();
+    }
+    function hook() {
+        if (typeof renderViz !== 'function' || window.__vxHooked) return; window.__vxHooked = true;
+        const r = renderViz; window.renderViz = function () { const o = r.apply(this, arguments); try { render(); } catch (e) { console.warn(e); } return o; };
+        try { render(); } catch (e) { }
+    }
+    window.addEventListener('load', () => setTimeout(hook, 200));
+    return { pick, nextQ, render, Q };
+})();
 </script>
 </body>
 </html>

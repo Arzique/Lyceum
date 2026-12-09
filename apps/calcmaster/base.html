@@ -7967,7 +7967,7 @@ const PROF = (() => {
  * ===================================================================== */
 const CM = (() => {
     const SUBJ = [
-        { id: 'pc', name: 'Pre-Calculus', code: 'Precalculus · Stewart Ch 1 and appendixes', c: '#38bdf8', blurb: 'Functions and their graphs, polynomials, exponentials and logarithms, trigonometry, identities and equations, vectors in the plane.' },
+        { id: 'pc', name: 'Pre-Calculus', code: 'Stewart Ch 1 + appendixes', c: '#38bdf8', blurb: 'Functions and their graphs, polynomials, exponentials and logarithms, trigonometry, identities and equations, vectors in the plane.' },
         { id: 'c1', name: 'Calculus I', code: 'Stewart Ch 2 to 6', c: '#34d399', blurb: 'Limits and continuity, the derivative and its rules, applications of derivatives, the definite integral and the Fundamental Theorem.' },
         { id: 'c2', name: 'Calculus II', code: 'Stewart Ch 6 to 12', c: '#f5b544', blurb: 'Applications and techniques of integration, sequences and series, parametric and polar curves, vectors, lines and planes, plus optional differential equations.' },
         { id: 'c3', name: 'Calculus III', code: 'Stewart Ch 12 to 16', c: '#a78bfa', blurb: 'Vectors and space curves, partial derivatives and optimization, multiple integrals, and vector calculus through Stokes and Gauss.' }];
@@ -8802,6 +8802,174 @@ const CO = (() => {
     window.addEventListener('load', () => setTimeout(mount, 450));
 })();
 
+</script>
+<!-- ============ GRAPHER: 2D graphing tool (f, f′, tangent line, area, sliders) ============ -->
+<style>
+#gr { position: fixed; inset: 0; z-index: 85; background: #060a12; color: #e2e8f0; display: none; flex-direction: column; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+#gr.open { display: flex; }
+#gr .gr-top { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid #1e293b; }
+#gr .gr-top b { font-size: 16px; } #gr .gr-top small { display: block; font: 600 11px "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .08em; color: #a78bfa; }
+#gr .gr-top button { background: none; border: 0; color: #94a3b8; font-size: 20px; cursor: pointer; padding: 2px 8px; border-radius: 8px; }
+#gr .gr-top button:hover { color: #fff; background: #1e293b; }
+#gr .gr-body { flex: 1; display: grid; grid-template-columns: 330px 1fr; min-height: 0; }
+#gr .gr-side { border-right: 1px solid #1e293b; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+#gr .gr-main { position: relative; min-width: 0; min-height: 0; }
+#gr canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+#gr canvas.drag { cursor: grabbing; }
+#gr .gr-l { font: 700 11px "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .07em; color: #94a3b8; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+#gr .gr-in { width: 100%; background: #0b1220; border: 1px solid #334155; border-radius: 8px; color: #f8fafc; padding: 7px 10px; font: 14px "JetBrains Mono", monospace; }
+#gr .gr-in:focus { outline: none; border-color: #a78bfa; } #gr .gr-in.bad { border-color: #f43f5e; }
+#gr .gr-sw { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+#gr .gr-card { background: #0b1220; border: 1px solid #1e293b; border-radius: 10px; padding: 10px; }
+#gr .gr-tg { display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; user-select: none; }
+#gr .gr-tg input { accent-color: #a78bfa; }
+#gr .gr-sl { display: grid; grid-template-columns: 28px 1fr 64px; gap: 8px; align-items: center; font: 13px "JetBrains Mono", monospace; margin-top: 6px; }
+#gr .gr-sl input[type=range] { accent-color: #a78bfa; width: 100%; }
+#gr .gr-sl input[type=number] { width: 64px; background: #060a12; border: 1px solid #334155; border-radius: 6px; color: #f8fafc; padding: 3px 5px; font: 12px "JetBrains Mono", monospace; }
+#gr .gr-ro { font: 13px "JetBrains Mono", monospace; line-height: 1.7; color: #cbd5e1; }
+#gr .gr-ro b { color: #f8fafc; font-weight: 600; }
+#gr .gr-pre { display: flex; flex-wrap: wrap; gap: 5px; }
+#gr .gr-btn { background: #111827; border: 1px solid #334155; color: #e2e8f0; border-radius: 7px; padding: 4px 9px; font: 12px "JetBrains Mono", monospace; cursor: pointer; }
+#gr .gr-btn:hover { border-color: #a78bfa; color: #fff; }
+#gr .gr-zoom { position: absolute; right: 12px; top: 12px; display: flex; flex-direction: column; gap: 6px; }
+#gr .gr-zoom .gr-btn { width: 34px; height: 34px; font-size: 16px; padding: 0; }
+#gr .gr-tip { position: absolute; left: 12px; bottom: 10px; font: 12px "JetBrains Mono", monospace; color: #94a3b8; background: rgb(6 10 18 / .8); padding: 4px 8px; border-radius: 6px; pointer-events: none; }
+#gr .gr-mini { font-size: 12px; color: #94a3b8; line-height: 1.5; }
+@media (max-width: 760px) { #gr .gr-body { grid-template-columns: 1fr; grid-template-rows: auto 60vh; } #gr .gr-side { border-right: 0; border-bottom: 1px solid #1e293b; max-height: 45vh; } }
+</style>
+<script>
+const GR = (() => {
+    const $ = (id) => document.getElementById(id);
+    const COL = { f: '#a78bfa', g: '#38bdf8', d: '#f59e0b', t: '#34d399', area: 'rgba(167,139,250,.22)', neg: 'rgba(244,63,94,.22)' };
+    const PARAMS = ['a', 'b', 'c', 'k', 'm', 'n', 'p', 'q', 'r', 's', 'w'];
+    const PRESETS = [['x^2', 'x²'], ['x^3-3x', 'x³ − 3x'], ['sin(x)', 'sin x'], ['e^x', 'eˣ'], ['ln(x)', 'ln x'], ['1/x', '1/x'], ['sqrt(x)', '√x'], ['a*sin(b*x)', 'a sin(bx)'], ['a*x^2+b*x+c', 'ax² + bx + c']];
+    const def = { f: 'x^3-3x', g: '', dOn: true, tOn: true, aOn: true, x0: 1.5, A: -1, B: 2, P: {}, view: { cx: 0, cy: 0, s: 50 } };
+    let S; try { S = Object.assign({}, def, JSON.parse(localStorage.getItem('gr_state') || '{}')); } catch (e) { S = Object.assign({}, def); }
+    S.P = S.P || {}; S.view = S.view || Object.assign({}, def.view);
+    const save = () => { try { localStorage.setItem('gr_state', JSON.stringify(S)); } catch (e) { } };
+    let ov, cv, ctx, W = 0, H = 0, dpr = 1, F = null, G = null, pf = [], pg = [], hover = null;
+    const fmt = (v) => { if (!Number.isFinite(v)) return 'undefined'; if (Math.abs(v) < 5e-10) return '0'; const a = Math.abs(v); return a >= 1e5 || a < 1e-3 ? v.toExponential(3) : String(+v.toPrecision(5)); };
+    const sgn = (v) => (v < 0 ? ' − ' : ' + ') + fmt(Math.abs(v));
+    /* expressions: find slider parameters, compile in radians */
+    function paramsIn(src) { const t = ' ' + src.replace(/[A-Za-z_]{2,}/g, ' ') + ' '; return PARAMS.filter(p => new RegExp('[^A-Za-z_]' + p + '[^A-Za-z_(]').test(t)); }
+    function compile(src) {
+        src = (src || '').trim().replace(/^\s*(?:[fgy]\s*\(\s*x\s*\)|y)\s*=/, '').trim(); if (!src) return { fn: null, ps: [] };
+        const s = typeof normIn === 'function' ? normIn(src) : src, ps = paramsIn(s);
+        const fn = fnRad(s, ['x', ...ps]); fn({ x: 0.5, ...Object.fromEntries(ps.map(p => [p, 1])) });
+        return { fn: (x) => { const e = { x }; ps.forEach(p => e[p] = S.P[p] ?? 1); return fn(e); }, ps };
+    }
+    const deriv = (fn, x) => { const h = 1e-4 * Math.max(1, Math.abs(x)); const a = fn(x + h), b = fn(x - h); return (a - b) / (2 * h); };
+    function simpson(fn, a, b, n = 600) { if (a === b) return { net: 0, abs: 0 }; const h = (b - a) / n; let net = 0, abs = 0; for (let i = 0; i <= n; i++) { const x = a + i * h, w = i === 0 || i === n ? 1 : i % 2 ? 4 : 2, y = fn(x); if (!Number.isFinite(y)) return { net: NaN, abs: NaN }; net += w * y; abs += w * Math.abs(y); } return { net: net * h / 3, abs: Math.abs(abs * h / 3) }; }
+    /* view */
+    const X = (x) => W / 2 + (x - S.view.cx) * S.view.s, Y = (y) => H / 2 - (y - S.view.cy) * S.view.s;
+    const iX = (px) => S.view.cx + (px - W / 2) / S.view.s, iY = (py) => S.view.cy - (py - H / 2) / S.view.s;
+    function step() { const raw = 80 / S.view.s, m = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 5, 10].map(k => k * m).find(v => v >= raw); }
+    function resize() { if (!cv) return; const r = cv.getBoundingClientRect(); dpr = window.devicePixelRatio || 1; W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); draw(); }
+    function path(fn, color, width = 2.2, dash) {
+        ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(dash || []); ctx.beginPath(); let pen = false, py = null;
+        for (let px = 0; px <= W; px += 1) { const y = fn(iX(px)); if (!Number.isFinite(y)) { pen = false; continue; } const sy = Y(y); if (pen && py !== null && Math.abs(sy - py) > H * 2) pen = false; if (sy < -H * 4 || sy > H * 5) { pen = false; py = sy; continue; } pen ? ctx.lineTo(px, sy) : ctx.moveTo(px, sy); pen = true; py = sy; }
+        ctx.stroke(); ctx.setLineDash([]);
+    }
+    function draw() {
+        if (!ctx || !W) return; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#060a12'; ctx.fillRect(0, 0, W, H);
+        const st = step(), x0 = Math.floor(iX(0) / st) * st, y0 = Math.floor(iY(H) / st) * st;
+        ctx.lineWidth = 1; ctx.font = '11px "JetBrains Mono", monospace';
+        for (let x = x0; X(x) <= W; x += st) { ctx.strokeStyle = Math.abs(x) < st / 2 ? '#64748b' : '#141c2e'; ctx.beginPath(); ctx.moveTo(X(x), 0); ctx.lineTo(X(x), H); ctx.stroke(); }
+        for (let y = y0; Y(y) >= 0; y += st) { ctx.strokeStyle = Math.abs(y) < st / 2 ? '#64748b' : '#141c2e'; ctx.beginPath(); ctx.moveTo(0, Y(y)); ctx.lineTo(W, Y(y)); ctx.stroke(); }
+        const ax = Math.min(Math.max(Y(0), 12), H - 6), ay = Math.min(Math.max(X(0), 6), W - 30);
+        ctx.fillStyle = '#64748b'; ctx.textAlign = 'center';
+        for (let x = x0; X(x) <= W; x += st) if (Math.abs(x) > st / 2) ctx.fillText(fmt(+x.toPrecision(8)), X(x), ax + 14 > H ? ax - 6 : ax + 14);
+        ctx.textAlign = 'left';
+        for (let y = y0; Y(y) >= 0; y += st) if (Math.abs(y) > st / 2) ctx.fillText(fmt(+y.toPrecision(8)), ay + 5, Y(y) - 4);
+        if (!F) return;
+        /* area under f (or between f and g) from A to B */
+        if (S.aOn) {
+            const a = Math.min(S.A, S.B), b = Math.max(S.A, S.B), lo = G || (() => 0);
+            for (let px = Math.max(0, Math.floor(X(a))); px <= Math.min(W, Math.ceil(X(b))); px++) { const x = iX(px), y1 = F(x), y2 = lo(x); if (!Number.isFinite(y1) || !Number.isFinite(y2)) continue; ctx.fillStyle = y1 >= y2 ? COL.area : COL.neg; const t = Y(Math.max(y1, y2)), u = Y(Math.min(y1, y2)); ctx.fillRect(px, t, 1.2, u - t); }
+            ctx.strokeStyle = '#a78bfa88'; ctx.setLineDash([4, 4]); [a, b].forEach(x => { ctx.beginPath(); ctx.moveTo(X(x), 0); ctx.lineTo(X(x), H); ctx.stroke(); }); ctx.setLineDash([]);
+        }
+        if (G) path(G, COL.g);
+        if (S.dOn) path((x) => deriv(F, x), COL.d, 1.8, [6, 5]);
+        path(F, COL.f, 2.6);
+        if (S.tOn) {
+            const y0 = F(S.x0), m = deriv(F, S.x0);
+            if (Number.isFinite(y0) && Number.isFinite(m)) { path((x) => y0 + m * (x - S.x0), COL.t, 1.8); ctx.fillStyle = COL.t; ctx.beginPath(); ctx.arc(X(S.x0), Y(y0), 5, 0, 7); ctx.fill(); }
+        }
+        if (hover) { const y = F(hover); if (Number.isFinite(y)) { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(X(hover), Y(y), 4, 0, 7); ctx.fill(); } }
+    }
+    /* side panel readouts */
+    function readout() {
+        const out = $('gr-ro'); if (!out) return; if (!F) { out.innerHTML = '<span class="gr-mini">Type a function of x to start.</span>'; return; }
+        const r = []; const y0 = F(S.x0), m = deriv(F, S.x0);
+        if (S.tOn || S.dOn) r.push(`f(${fmt(S.x0)}) = <b>${fmt(y0)}</b>`, `f′(${fmt(S.x0)}) = <b>${fmt(m)}</b>`);
+        if (S.tOn && Number.isFinite(y0) && Number.isFinite(m)) r.push(`Tangent: <b>y = ${fmt(m)}(x${sgn(-S.x0)})${sgn(y0)}</b>`);
+        if (S.aOn) {
+            const a = S.A, b = S.B, h = G ? (x) => F(x) - G(x) : F, I = simpson(h, a, b);
+            r.push(`${G ? '∫ (f − g) dx' : '∫ f dx'} from ${fmt(a)} to ${fmt(b)} = <b>${fmt(I.net)}</b>`, `Total area (counting below as +) = <b>${fmt(I.abs)}</b>`);
+        }
+        out.innerHTML = r.map(x => `<div>${x}</div>`).join('');
+    }
+    function sliders() {
+        const box = $('gr-params'); if (!box) return; const ps = [...new Set([...(pf || []), ...(pg || [])])];
+        box.innerHTML = ps.length ? `<div class="gr-l">Sliders</div>` + ps.map(p => { const v = S.P[p] ?? 1; return `<div class="gr-sl"><span>${p}</span><input type="range" min="-10" max="10" step="0.1" value="${v}" oninput="GR.setP('${p}', this.value)"><input type="number" step="0.1" value="${v}" onchange="GR.setP('${p}', this.value)" id="gr-pn-${p}"></div>`; }).join('') : '';
+    }
+    function rebuild() {
+        let ok = true;
+        try { const c = compile(S.f); F = c.fn; pf = c.ps; $('gr-f').classList.remove('bad'); } catch (e) { F = null; pf = []; ok = false; $('gr-f').classList.add('bad'); }
+        try { const c = compile(S.g); G = c.fn; pg = c.ps; $('gr-g').classList.remove('bad'); } catch (e) { G = null; pg = []; $('gr-g').classList.add('bad'); }
+        sliders(); readout(); draw(); save(); return ok;
+    }
+    const slRow = (id, lbl, key, min, max) => `<div class="gr-sl"><span>${lbl}</span><input type="range" id="gr-r-${id}" min="${min}" max="${max}" step="0.01" value="${S[key]}" oninput="GR.set('${key}', this.value)"><input type="number" id="gr-n-${id}" step="0.1" value="${S[key]}" onchange="GR.set('${key}', this.value)"></div>`;
+    function build() {
+        if (ov) return; ov = document.createElement('div'); ov.id = 'gr'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Grapher');
+        ov.innerHTML = `<div class="gr-top"><button onclick="GR.close()" aria-label="Close">←</button><div style="flex:1"><small>Tool</small><b>Grapher</b></div><button onclick="GR.close()" aria-label="Close">✕</button></div>
+            <div class="gr-body"><div class="gr-side">
+                <div><div class="gr-l"><span class="gr-sw" style="background:${COL.f}"></span>f(x) =</div><input id="gr-f" class="gr-in" value="" spellcheck="false" autocomplete="off" placeholder="x^3 - 3x"></div>
+                <div><div class="gr-l"><span class="gr-sw" style="background:${COL.g}"></span>g(x) = <span style="text-transform:none;letter-spacing:0;font-weight:400">(optional)</span></div><input id="gr-g" class="gr-in" value="" spellcheck="false" autocomplete="off" placeholder="leave blank, or e.g. x"></div>
+                <div class="gr-pre">${PRESETS.map(([v, l]) => `<button class="gr-btn" onclick="GR.preset('${v}')">${l}</button>`).join('')}</div>
+                <div id="gr-params"></div>
+                <div class="gr-card"><label class="gr-tg"><input type="checkbox" id="gr-dOn" onchange="GR.set('dOn', this.checked)"> <span class="gr-sw" style="background:${COL.d}"></span> Show f′(x)</label></div>
+                <div class="gr-card"><label class="gr-tg"><input type="checkbox" id="gr-tOn" onchange="GR.set('tOn', this.checked)"> <span class="gr-sw" style="background:${COL.t}"></span> Tangent line at x₀</label>${slRow('x0', 'x₀', 'x0', -10, 10)}</div>
+                <div class="gr-card"><label class="gr-tg"><input type="checkbox" id="gr-aOn" onchange="GR.set('aOn', this.checked)"> <span class="gr-sw" style="background:#a78bfa66"></span> Area from a to b</label>${slRow('A', 'a', 'A', -10, 10)}${slRow('B', 'b', 'B', -10, 10)}<div class="gr-mini" style="margin-top:6px">With g(x) set, it shades the area between f and g. Red is where the curve is below.</div></div>
+                <div class="gr-card gr-ro" id="gr-ro"></div>
+                <div class="gr-mini">Drag to pan, scroll to zoom, click the graph to move x₀. Write powers as x^2, roots as sqrt(x), and e^x, ln(x), sin(x). Any letter like a, b, c or k becomes a slider.</div>
+            </div><div class="gr-main"><canvas id="gr-cv" aria-label="Graph"></canvas>
+                <div class="gr-zoom"><button class="gr-btn" onclick="GR.zoom(1.25)" title="Zoom in">+</button><button class="gr-btn" onclick="GR.zoom(0.8)" title="Zoom out">−</button><button class="gr-btn" onclick="GR.home()" title="Reset view">⌂</button></div>
+                <div class="gr-tip" id="gr-tip"></div></div></div>`;
+        document.body.appendChild(ov);
+        $('gr-f').value = S.f; $('gr-g').value = S.g; ['dOn', 'tOn', 'aOn'].forEach(k => $('gr-' + k).checked = !!S[k]);
+        $('gr-f').oninput = (e) => { S.f = e.target.value; rebuild(); }; $('gr-g').oninput = (e) => { S.g = e.target.value; rebuild(); };
+        cv = $('gr-cv'); ctx = cv.getContext('2d');
+        let drag = null, moved = false;
+        cv.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, cx: S.view.cx, cy: S.view.cy }; moved = false; cv.setPointerCapture(e.pointerId); cv.classList.add('drag'); });
+        cv.addEventListener('pointermove', (e) => {
+            const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+            if (drag) { const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 3) moved = true; S.view.cx = drag.cx - dx / S.view.s; S.view.cy = drag.cy + dy / S.view.s; }
+            hover = iX(px); const y = F ? F(hover) : NaN; $('gr-tip').textContent = `x = ${fmt(hover)}   ${F ? 'f(x) = ' + fmt(y) : ''}   (cursor y = ${fmt(iY(py))})`; draw();
+        });
+        cv.addEventListener('pointerup', (e) => { cv.classList.remove('drag'); if (drag && !moved) { const r = cv.getBoundingClientRect(); set('x0', +iX(e.clientX - r.left).toFixed(2)); } drag = null; save(); });
+        cv.addEventListener('pointerleave', () => { hover = null; $('gr-tip').textContent = ''; draw(); });
+        cv.addEventListener('wheel', (e) => { e.preventDefault(); const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top, x = iX(px), y = iY(py); S.view.s = Math.min(5000, Math.max(2, S.view.s * (e.deltaY < 0 ? 1.12 : 1 / 1.12))); S.view.cx = x - (px - W / 2) / S.view.s; S.view.cy = y + (py - H / 2) / S.view.s; draw(); save(); }, { passive: false });
+        new ResizeObserver(resize).observe(cv.parentElement);
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ov.classList.contains('open') && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) close(); });
+    }
+    function set(k, v) {
+        S[k] = typeof v === 'boolean' ? v : +v; if (!Number.isFinite(S[k]) && typeof v !== 'boolean') return;
+        const id = { x0: 'x0', A: 'A', B: 'B' }[k]; if (id) { const r = $('gr-r-' + id), n = $('gr-n-' + id); if (r && +r.value !== S[k]) r.value = S[k]; if (n && +n.value !== S[k]) n.value = S[k]; }
+        readout(); draw(); save();
+    }
+    function setP(p, v) { v = +v; if (!Number.isFinite(v)) return; S.P[p] = v; const n = $('gr-pn-' + p); if (n && +n.value !== v) n.value = v; const r = n && n.previousElementSibling; if (r && +r.value !== v) r.value = v; readout(); draw(); save(); }
+    function preset(v) { S.f = v; $('gr-f').value = v; rebuild(); }
+    function zoom(k) { S.view.s = Math.min(5000, Math.max(2, S.view.s * k)); draw(); save(); }
+    function home() { S.view = Object.assign({}, def.view); draw(); save(); }
+    function show(f) { build(); ov.classList.add('open'); if (f) { S.f = f; $('gr-f').value = f; } rebuild(); requestAnimationFrame(resize); }
+    function close() { if (ov) ov.classList.remove('open'); }
+    function mount() {
+        const nav = document.querySelector('.hb-nav'); if (nav && !$('gr-navbtn')) { const b = document.createElement('button'); b.id = 'gr-navbtn'; b.textContent = 'Grapher'; b.className = 'hb-btn hb-sm'; b.style.cssText = 'border-color:#a78bfa;color:#a78bfa'; b.onclick = () => show(); nav.appendChild(b); }
+    }
+    window.addEventListener('load', () => setTimeout(mount, 320));
+    return { show, close, set, setP, preset, zoom, home, mount, isOpen: () => !!(ov && ov.classList.contains('open')), _state: () => S, _calc: () => ({ F, G, simpson, deriv }) };
+})();
 </script>
 </body>
 </html>

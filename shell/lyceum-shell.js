@@ -383,7 +383,7 @@
         soon();
     }
     /* full-window panels of the programs: id, how to close it, the sidebar section it belongs to */
-    const OVERLAYS = [['bk', 'BK.hide', 'learn'], ['mbk', 'MBK.hide', 'learn'], ['slib', 'SLIB.hide', 'learn'], ['px', 'PX.close', 'test'], ['pg', 'PG.close', 'practice'], ['co', 'CO.hide', null]];
+    const OVERLAYS = [['bk', 'BK.hide', 'learn'], ['mbk', 'MBK.hide', 'learn'], ['slib', 'SLIB.hide', 'learn'], ['px', 'PX.close', 'test'], ['pg', 'PG.close', 'practice'], ['gr', 'GR.close', 'tools'], ['vm', 'VM.close', 'practice'], ['co', 'CO.hide', null]];
     const shown = (el) => !!el && getComputedStyle(el).display !== 'none' && getComputedStyle(el).visibility !== 'hidden';
     function openOverlays() { return OVERLAYS.filter(([id]) => shown($(id))); }
     function closeOverlays() {
@@ -605,7 +605,7 @@
                 <div class="ly-acts" style="justify-content:flex-start"><button class="ly-btn pri" onclick="LY.backup()">Back up progress…</button><button class="ly-btn" onclick="LY.restore()">Restore from a backup…</button></div>
                 ${ST.lastBackup ? `<p class="ly-mut">Last backup: ${new Date(ST.lastBackup).toLocaleString()}</p>` : ''}
                 <h4>Welcome tour</h4><div class="ly-acts" style="justify-content:flex-start"><button class="ly-btn sm" onclick="LY.close();LY.welcome()">Show the welcome again</button></div>`,
-            keys: `<h4>Keyboard shortcuts</h4>${[['Ctrl K', 'Search sections, topics and actions'], ['Alt 1 to 5', 'Home, Learn, Practice, Test, Tools'], ['Ctrl Shift F', 'Focus mode on or off'], ['Ctrl ,', 'Settings'], ['Esc', 'Close a window or leave focus mode']].map(([k, d]) => `<div class="ly-row"><div><b>${d}</b></div><span class="ly-kbd">${k}</span></div>`).join('')}${CFG.moreKeys ? `<p class="ly-mut">${esc(CFG.moreKeys)}</p>` : ''}`,
+            keys: `<h4>Keyboard shortcuts</h4>${[['Ctrl K  or  /', 'Search sections, topics and actions'], ['1 to 5', 'Home, Learn, Practice, Test, Tools (Alt 1 to 5 also works while typing)'], ['N', 'New problem in Practice'], ['F  or  Ctrl Shift F', 'Focus mode on or off'], ['Ctrl ,', 'Settings'], ['?', 'This list'], ['Esc', 'Close a window or leave focus mode']].concat(inSuite() ? [['Ctrl 1 to 5', 'Lyceum Home, then each subject'], ['Ctrl Tab', 'Next subject (Ctrl Shift Tab: previous)']] : []).map(([k, d]) => `<div class="ly-row"><div><b>${d}</b></div><span class="ly-kbd">${k}</span></div>`).join('')}${CFG.moreKeys ? `<p class="ly-mut">${esc(CFG.moreKeys)}</p>` : ''}`,
             about: `<p><b>${esc(CFG.name)} v${esc(CFG.version)}</b> · ${esc(CFG.subject || '')}</p><p class="ly-mut">Part of Lyceum, the STEM study suite. Updates come with the Lyceum app.</p>${(CFG.history || []).slice(0, 3).map(h => `<h4>v${esc(h.v)} <span class="ly-mut" style="font-weight:400">${esc(h.date || '')}</span></h4><ul>${(h.items || []).map(i => `<li>${esc(i)}</li>`).join('')}</ul>`).join('')}`
         };
         const box = modal(`<div style="display:flex;align-items:center;gap:10px"><h3 style="flex:1">Settings</h3><button class="ly-btn sm ghost" onclick="LY.close()" aria-label="Close">✕</button></div>
@@ -704,6 +704,7 @@
     }
 
     /* ---------------- focus mode ---------------- */
+    function inSuite() { try { return window.parent !== window && !!window.parent.LYH; } catch (e) { return false; } }
     function focusMode(on) { document.body.classList.toggle('ly-focus', on); if (on) toast('Focus mode: press Esc to leave'); }
 
     /* ---------------- summary for Lyceum Home ---------------- */
@@ -732,6 +733,14 @@
         if ((e.ctrlKey || e.metaKey) && k === 'k') { e.preventDefault(); e.stopImmediatePropagation(); palette(); return; }
         if ((e.ctrlKey || e.metaKey) && e.shiftKey && k === 'f') { e.preventDefault(); e.stopImmediatePropagation(); focusMode(!document.body.classList.contains('ly-focus')); return; }
         if ((e.ctrlKey || e.metaKey) && k === ',') { e.preventDefault(); settings(); return; }
+        // plain keys (not while typing): the same sections as the sidebar, one search, one focus mode
+        if (!typing && !e.ctrlKey && !e.metaKey && !e.altKey && !ovEl && !$('ly-cmenu') && !openOverlays().length) {
+            const stop = () => { e.preventDefault(); e.stopImmediatePropagation(); };
+            if (e.key === '/') { stop(); palette(); return; }
+            if (e.key === '?') { stop(); settings('keys'); return; }
+            if (/^[1-9]$/.test(e.key)) { stop(); const g = GROUPS[+e.key - 1]; if (g && document.querySelector(`.ly-nav[data-g="${g[0]}"]`)) openGroup(g[0]); return; }
+            if (k === 'f' && !e.shiftKey) { stop(); focusMode(!document.body.classList.contains('ly-focus')); return; }
+        }
         if (e.altKey && /^[1-5]$/.test(e.key)) { const g = GROUPS[+e.key - 1]; if (g && document.querySelector(`.ly-nav[data-g="${g[0]}"]`)) { e.preventDefault(); openGroup(g[0]); } return; }
         if (k === 'escape' && $('ly-cmenu')) { $('ly-cmenu').remove(); return; }
         if (k === 'escape') {

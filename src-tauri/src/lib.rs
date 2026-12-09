@@ -11,6 +11,9 @@
 //! * fs_*: reading and writing files, limited to the Lyceum data folder and
 //!   to files the person picked in a save or open dialog.
 //! * dialog_*: the system's own save, open and folder dialogs.
+//! * sync_*: optional sync across devices through a folder the person picks
+//!   (OneDrive, Dropbox, iCloud Drive, Google Drive...). The page decides what
+//!   to copy; these commands only read and write `<folder>/Lyceum Sync/<profile>/`.
 //! * migrate_*: finds the progress the old separate programs left behind and
 //!   copies it in (automatically on first start, and on request in Settings).
 //!
@@ -134,6 +137,120 @@ fn storage_dump(app: AppHandle, subject: String) -> Res<BTreeMap<String, String>
         .into_iter()
         .filter_map(|k| fs::read_to_string(dir.join(format!("{k}{EXT}"))).ok().map(|v| (k, v)))
         .collect())
+}
+
+/* ---------------- sync through a folder the person picks ---------------- */
+
+#[derive(Serialize, serde::Deserialize, Default, Clone)]
+struct SyncCfg {
+    folder: Option<String>,
+    profile: String,
+    device: String,
+}
+fn sync_cfg_path(app: &AppHandle) -> Res<PathBuf> {
+    Ok(lyceum_dir(app)?.join("sync.json"))
+}
+fn read_sync_cfg(app: &AppHandle) -> SyncCfg {
+    let mut c: SyncCfg = sync_cfg_path(app).ok().and_then(|p| fs::read_to_string(p).ok()).and_then(|t| serde_json::from_str(&t).ok()).unwrap_or_default();
+    if c.profile.trim().is_empty() {
+        c.profile = "Me".into();
+    }
+    if c.device.trim().is_empty() {
+        c.device = std::env::var("COMPUTERNAME").or_else(|_| std::env::var("HOSTNAME")).unwrap_or_else(|_| "This computer".into());
+    }
+    c
+}
+fn write_sync_cfg(app: &AppHandle, c: &SyncCfg) -> Res<()> {
+    let p = sync_cfg_path(app)?;
+    fs::create_dir_all(p.parent().unwrap()).map_err(err)?;
+    fs::write(p, serde_json::to_string_pretty(c).map_err(err)?).map_err(err)
+}
+fn name_ok(n: &str, max: usize) -> bool {
+    let t = n.trim();
+    !t.is_empty() && t.len() <= max && t.chars().all(|c| c.is_alphanumeric() || c == ' ' || c == '-' || c == '_' || c == '.') && !t.starts_with('.') && !t.contains("..")
+}
+/// `<folder>/Lyceum Sync/<profile>`, only once a folder has been picked.
+fn sync_dir(app: &AppHandle) -> Res<PathBuf> {
+    let c = read_sync_cfg(app);
+    let f = c.folder.ok_or("no sync folder chosen")?;
+    if !name_ok(&c.profile, 40) {
+        return Err("invalid profile name".into());
+    }
+    Ok(PathBuf::from(f).join("Lyceum Sync").join(c.profile.trim()))
+}
+
+#[tauri::command]
+fn sync_config(app: AppHandle) -> Res<SyncCfg> {
+    Ok(read_sync_cfg(&app))
+}
+
+#[tauri::command]
+fn sync_set(app: AppHandle, profile: Option<String>, device: Option<String>, off: Option<bool>) -> Res<SyncCfg> {
+    let mut c = read_sync_cfg(&app);
+    if let Some(p) = profile {
+        if !name_ok(&p, 40) {
+            return Err("Use letters, numbers, spaces, - or _ for the profile name.".into());
+        }
+        c.profile = p.trim().into();
+    }
+    if let Some(d) = device {
+        if !name_ok(&d, 60) {
+            return Err("Use letters, numbers, spaces, - or _ for the device name.".into());
+        }
+        c.device = d.trim().into();
+    }
+    if off == Some(true) {
+        c.folder = None;
+    }
+    write_sync_cfg(&app, &c)?;
+    Ok(c)
+}
+
+#[tauri::command]
+async fn sync_pick_folder(app: AppHandle) -> Res<Option<SyncCfg>> {
+    match app.dialog().file().set_title("Choose a folder that syncs between your computers").blocking_pick_folder() {
+        Some(fp) => {
+            let p = fp.into_path().map_err(err)?;
+            let mut c = read_sync_cfg(&app);
+            c.folder = Some(p.to_string_lossy().into_owned());
+            write_sync_cfg(&app, &c)?;
+            Ok(Some(c))
+        }
+        None => Ok(None),
+    }
+}
+
+/// Profiles already in the sync folder (other people or other setups sharing it).
+#[tauri::command]
+fn sync_profiles(app: AppHandle) -> Res<Vec<String>> {
+    let c = read_sync_cfg(&app);
+    let Some(f) = c.folder else { return Ok(vec![]) };
+    let mut out: Vec<String> = fs::read_dir(PathBuf::from(f).join("Lyceum Sync"))
+        .map(|rd| rd.filter_map(|e| e.ok()).filter(|e| e.path().is_dir()).filter_map(|e| e.file_name().to_str().map(String::from)).collect())
+        .unwrap_or_default();
+    out.sort();
+    Ok(out)
+}
+
+#[tauri::command]
+fn sync_read(app: AppHandle, name: String) -> Res<Option<String>> {
+    if !name_ok(&name, 80) || !name.ends_with(".json") {
+        return Err(format!("invalid sync file {name}"));
+    }
+    Ok(fs::read_to_string(sync_dir(&app)?.join(name)).ok())
+}
+
+#[tauri::command]
+fn sync_write(app: AppHandle, name: String, data: String) -> Res<()> {
+    if !name_ok(&name, 80) || !name.ends_with(".json") {
+        return Err(format!("invalid sync file {name}"));
+    }
+    let dir = sync_dir(&app)?;
+    fs::create_dir_all(&dir).map_err(err)?;
+    // write beside it, then swap, so a sync client never uploads half a file
+    let tmp = dir.join(format!(".{name}.tmp"));
+    fs::write(&tmp, data).map_err(err)?;
+    fs::rename(&tmp, dir.join(name)).map_err(err)
 }
 
 /* ---------------- files (Neutralino.filesystem) ---------------- */
@@ -506,7 +623,8 @@ pub fn run() {
         })
         .invoke_handler(tauri::generate_handler![
             storage_get, storage_set, storage_keys, storage_dump, fs_read_text, fs_write_text, fs_write_bytes, fs_mkdir, fs_stats, env_get,
-            dialog_save, dialog_open, open_url, open_data_folder, app_info, ready, migrate_scan, migrate_pick, migrate_import, migration_report
+            dialog_save, dialog_open, open_url, open_data_folder, app_info, ready, migrate_scan, migrate_pick, migrate_import, migration_report,
+            sync_config, sync_set, sync_pick_folder, sync_profiles, sync_read, sync_write
         ])
         .run(tauri::generate_context!())
         .expect("error while running Lyceum");

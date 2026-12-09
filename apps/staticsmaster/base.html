@@ -1538,7 +1538,26 @@ function exportProgressJSON() {
 /* =====================================================================
  * 5. SVG DRAWING PRIMITIVES
  * ===================================================================== */
+/* Show components: every solid, angled force arrow drawn in a practice diagram is logged so it can be split into dashed x and y components */
+let ARW_LOG = null;
+function compOverlay(list) {
+    const seen = new Set(); let s = '';
+    (list || []).forEach((a) => {
+        const dx = a.x2 - a.x1, dy = a.y2 - a.y1, L = Math.hypot(dx, dy); if (a.width < 2.5 || L < 30) return;
+        const ang = (Math.abs(Math.atan2(dy, dx)) * 180 / Math.PI) % 90; if (ang < 5 || ang > 85) return;
+        const k = [a.x1, a.y1, a.x2, a.y2].map(Math.round).join(','); if (seen.has(k)) return; seen.add(k);
+        s += `<g class="ly-comp" opacity="0.9">` + svgArrow(a.x1, a.y1, a.x2, a.y1, a.color, 2, true) + svgArrow(a.x2, a.y1, a.x2, a.y2, a.color, 2, true) +
+            T((a.x1 + a.x2) / 2, a.y1 + (dy < 0 ? 15 : -6), 'x', a.color, 11, 'middle', 'bold') + T(a.x2 + (dx < 0 ? -6 : 6), (a.y1 + a.y2) / 2 + 4, 'y', a.color, 11, dx < 0 ? 'end' : 'start', 'bold') + `</g>`;
+    });
+    return s;
+}
+function pracOverlayState(own, comps) {
+    const b = $('btn-prac-overlay'); if (!b) return; const can = !!(own || comps);
+    b.classList.toggle('opacity-40', !can);
+    b.title = own ? 'Show the worked components on the diagram' : can ? 'Split each angled force into dashed x and y components' : 'This diagram has no angled forces to split into components';
+}
 function svgArrow(x1, y1, x2, y2, color, width = 3, dashed = false) {
+    if (ARW_LOG && !dashed) ARW_LOG.push({ x1, y1, x2, y2, color, width });
     const ang = Math.atan2(y2 - y1, x2 - x1), hl = 10 + width;
     const hx1 = x2 - hl * Math.cos(ang - 0.4), hy1 = y2 - hl * Math.sin(ang - 0.4);
     const hx2 = x2 - hl * Math.cos(ang + 0.4), hy2 = y2 - hl * Math.sin(ang + 0.4);
@@ -6217,7 +6236,7 @@ function generatePracticeProblem() {
         <div id="prac-card-${inp.id}" class="bg-slate-950/90 border border-slate-800 rounded-xl p-3 flex flex-col justify-between gap-1.5">
             <div class="flex items-center justify-between gap-2"><label for="prac-inp-${inp.id}" class="text-xs font-bold text-slate-200">${inp.label}</label><span id="prac-hint-${inp.id}" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-900 text-slate-400 text-right">${inp.hint}</span></div>
             <div class="relative flex items-center">
-                <input id="prac-inp-${inp.id}" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="number or expression" onfocus="appState.activeInputId=this.id;document.getElementById('calc-target-indicator').textContent='Target: ${inp.label.replace(/'/g, '')}'" onkeydown="if(event.key==='Enter') checkPracticeAnswers()"
+                <input id="prac-inp-${inp.id}" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="answer" title="A number or an expression, e.g. 12.5 or 3*sin(30)" onfocus="appState.activeInputId=this.id;document.getElementById('calc-target-indicator').textContent='Target: ${inp.label.replace(/'/g, '')}'" onkeydown="if(event.key==='Enter') checkPracticeAnswers()"
                     class="w-full bg-slate-900 border border-slate-700 focus:border-sky-500 rounded-lg pl-3 pr-16 py-2 text-sm font-mono text-white focus:outline-none num pp-in">
                 <span class="absolute right-3 text-xs font-mono text-slate-400 pointer-events-none">${inp.unit}</span>
             </div>
@@ -6233,7 +6252,11 @@ function renderPracticeSVG() {
     if (!currentPracProblem) return;
     let html = '';
     PRAC_ROT.on = true; PRAC_ROT.used = false;
+    ARW_LOG = [];
     try { html = currentPracProblem.draw(showPracOverlay && currentPracProblem.overlay); } finally { PRAC_ROT.on = false; }
+    const own = !!currentPracProblem.overlay, comps = own || /3D/.test(currentPracProblem.dimLabel || '') ? '' : compOverlay(ARW_LOG); ARW_LOG = null;
+    if (showPracOverlay && comps) html += comps;
+    pracOverlayState(own, comps);
     $('prac-svg').innerHTML = html;
     pracRotSetup();
 }
@@ -9272,7 +9295,7 @@ const Hub2 = (() => {
             <span class="hb2-sp"></span>
             <button class="hb2-lb hb2-sim" onclick="Hub2.similar()" title="Same problem type with new numbers (S)">Similar problem</button>`;
         grid.parentNode.insertBefore(bar, grid);
-        [...document.querySelectorAll('#view-practice button')].filter(b => /togglePracticeSetup|togglePracticeSolution/.test(b.getAttribute('onclick') || '')).forEach(b => b.classList.add('hb2-hide'));
+        [...document.querySelectorAll('#view-practice button')].filter(b => !b.closest('#hb2-ladder') && /togglePracticeSetup|togglePracticeSolution/.test(b.getAttribute('onclick') || '')).forEach(b => b.classList.add('hb2-hide'));
         // after a fully correct check, add "same type again" beside the app's own Next button
         const banner = $('prac-feedback-banner');
         if (banner && typeof checkPracticeAnswers === 'function') {
@@ -9314,6 +9337,40 @@ const Hub2 = (() => {
     /* ---------- useful equations panel (physics and statics practice) ---------- */
     let usefulOn = true; try { usefulOn = localStorage.getItem('hb2useful') !== '0'; } catch (e) { }
     function topicList() { return typeof STATICS_TOPICS !== 'undefined' ? STATICS_TOPICS : (typeof TOPICS !== 'undefined' ? TOPICS : []); }
+    /* ---------- practice diagram: keep label text readable (at least 11 px on screen) ---------- */
+    function readableSvgText() {
+        const svg = $('prac-svg'); if (!svg || !svg.getScreenCTM) return;
+        svg.querySelectorAll('text').forEach((t) => {
+            if (t.dataset.fs != null) t.style.fontSize = t.dataset.fs;
+            const m = t.getScreenCTM(); if (!m) return; const k = Math.hypot(m.a, m.b); if (!k) return;
+            const fs = parseFloat(getComputedStyle(t).fontSize); if (!fs) return;
+            if (fs * k < 11) { if (t.dataset.fs == null) t.dataset.fs = t.style.fontSize || ''; t.style.fontSize = (11 / k).toFixed(2) + 'px'; }
+        });
+    }
+    function hookSvgText() {
+        const svg = $('prac-svg'); if (!svg || svg.dataset.rt) return; svg.dataset.rt = '1';
+        let q = 0; const later = () => { if (q) return; q = requestAnimationFrame(() => { q = 0; try { subify(svg); readableSvgText(); } catch (e) { } }); };
+        new MutationObserver(later).observe(svg, { childList: true, attributes: true, attributeFilter: ['viewBox'] });
+        if (window.ResizeObserver) new ResizeObserver(later).observe(svg);
+        later();
+    }
+    /* ---------- subscripts: P_slip -> P<sub>slip</sub>, μs -> μ<sub>s</sub> in practice text ---------- */
+    const SUBRE = /([A-Za-zÀ-ɏα-ωΑ-Ω][\u0300-\u036f]*)_(?:\{([^}]*)\}|([A-Za-z0-9α-ωΑ-Ω]+))|([μφ])([sk])(?![A-Za-zα-ω])/g;
+    function subify(root) {
+        if (!root) return;
+        const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => n.parentElement && n.parentElement.closest('sub,sup,tspan,code,script,style,textarea,input') || (n.parentElement.closest('svg') && !n.parentElement.closest('text')) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+        const hits = []; while (w.nextNode()) { SUBRE.lastIndex = 0; if (SUBRE.test(w.currentNode.data)) hits.push(w.currentNode); }
+        hits.forEach((n) => {
+            const s = n.data, f = document.createDocumentFragment(); let at = 0, m; SUBRE.lastIndex = 0;
+            while ((m = SUBRE.exec(s))) {
+                const base = m[1] || m[4], sub = m[2] != null ? m[2] : (m[3] || m[5]);
+                f.appendChild(document.createTextNode(s.slice(at, m.index) + base));
+                const inSvg = !!n.parentElement.closest('svg'), el = inSvg ? document.createElementNS('http://www.w3.org/2000/svg', 'tspan') : document.createElement('sub'); if (inSvg) { el.setAttribute('baseline-shift', 'sub'); el.setAttribute('font-size', '75%'); } el.textContent = sub; f.appendChild(el); at = m.index + m[0].length;
+            }
+            f.appendChild(document.createTextNode(s.slice(at))); n.parentNode.replaceChild(f, n);
+        });
+    }
+    function subifyPractice() { ['prac-title', 'prac-statement', 'prac-svg', 'prac-inputs-grid', 'prac-setup-drawer', 'prac-solution-drawer', 'hb2-gr', 'hb2-useful'].forEach((id) => { try { subify($(id)); } catch (e) { } }); }
     /* ---------- Given / Required quick view ---------- */
     let grOn = true; try { grOn = localStorage.getItem('hb2gr') !== '0'; } catch (e) { }
     function givensFromStatement(html) { // pull each highlighted value with the words just before it
@@ -9338,7 +9395,7 @@ const Hub2 = (() => {
             ${grOn ? `<div class="hb2-ub hb2-grb"><div class="hb2-ug"><div class="hb2-ul">Given</div><div class="hb2-eqs">${giv.length ? giv.map(g => `<div class="hb2-eq hb2-giv">${esc(g)}</div>`).join('') : ''}${!(p.givens && p.givens.length) ? '<span class="hb2-mini" style="align-self:center">+ dimensions on the diagram</span>' : ''}</div></div>
                 <div class="hb2-ug"><div class="hb2-ul">Required</div><div class="hb2-eqs">${req.map(r => `<div class="hb2-eq hb2-req">${esc(r)}</div>`).join('')}</div></div></div>` : ''}`;
     }
-    function toggleGR() { grOn = !grOn; try { localStorage.setItem('hb2gr', grOn ? '1' : '0'); } catch (e) { } givenRequired(); }
+    function toggleGR() { grOn = !grOn; try { localStorage.setItem('hb2gr', grOn ? '1' : '0'); } catch (e) { } givenRequired(); subify($('hb2-gr')); }
     function useful() {
         const grid = $('prac-inputs-grid'); if (!grid) return;
         let box = $('hb2-useful');
@@ -9360,12 +9417,13 @@ const Hub2 = (() => {
             </div>` : ''}`;
         givenRequired();
     }
-    function toggleUseful() { usefulOn = !usefulOn; try { localStorage.setItem('hb2useful', usefulOn ? '1' : '0'); } catch (e) { } useful(); }
+    function toggleUseful() { usefulOn = !usefulOn; try { localStorage.setItem('hb2useful', usefulOn ? '1' : '0'); } catch (e) { } useful(); subify($('hb2-useful')); subify($('hb2-gr')); }
     function openModule(id) { try { Hub.go('curriculum'); selectCurriculumTopic(id); window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { } }
     function hookUseful() {
         if (typeof generatePracticeProblem !== 'function' || !$('prac-inputs-grid')) return;
-        const _g = generatePracticeProblem; window.generatePracticeProblem = function () { const r = _g.apply(this, arguments); try { useful(); } catch (e) { console.warn(e); } return r; };
+        const _g = generatePracticeProblem; window.generatePracticeProblem = function () { const r = _g.apply(this, arguments); try { useful(); } catch (e) { console.warn(e); } subifyPractice(); return r; };
         try { useful(); } catch (e) { }
+        subifyPractice(); try { hookSvgText(); } catch (e) { }
     }
     /* ---------- My mix: choose any set of modules to practice ---------- */
     let mix = null;
@@ -11398,6 +11456,162 @@ const SP = (() => {
     window.addEventListener('load', () => setTimeout(mount, 450));
 })();
 
+</script>
+<!-- ============ BEAM DIAGRAMS: graded sketching of shear and moment diagrams ============ -->
+<style>
+#vm { position: fixed; inset: 0; z-index: 85; background: #060a12; color: #e2e8f0; display: none; flex-direction: column; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+#vm.open { display: flex; }
+#vm .vm-top { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid #1e293b; }
+#vm .vm-top b { font-size: 16px; } #vm .vm-top small { display: block; font: 600 11px "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .08em; color: #38bdf8; }
+#vm .vm-x { background: none; border: 0; color: #94a3b8; font-size: 20px; cursor: pointer; padding: 2px 8px; border-radius: 8px; } #vm .vm-x:hover { color: #fff; background: #1e293b; }
+#vm .vm-main { flex: 1; overflow-y: auto; padding: 16px; }
+#vm .vm-wrap { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+#vm .vm-card { background: #0b1220; border: 1px solid #1e293b; border-radius: 12px; padding: 12px 14px; }
+#vm .vm-h { font: 700 11px "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .08em; color: #94a3b8; display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+#vm .vm-q { font-size: 15px; line-height: 1.55; }
+#vm .vm-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+#vm .vm-btn { background: #111827; border: 1px solid #334155; color: #e2e8f0; border-radius: 8px; padding: 6px 12px; font: 600 13px "IBM Plex Sans", sans-serif; cursor: pointer; }
+#vm .vm-btn:hover { border-color: #38bdf8; } #vm .vm-btn.hot { background: #0369a1; border-color: #0ea5e9; color: #fff; }
+#vm select.vm-btn { padding: 5px 8px; }
+#vm svg { display: block; width: 100%; height: auto; user-select: none; }
+#vm .vm-h2 { cursor: ns-resize; } #vm .vm-h2:focus { outline: none; }
+#vm .vm-res { font: 600 13px "IBM Plex Sans", sans-serif; }
+#vm .vm-mini { font-size: 12.5px; color: #94a3b8; line-height: 1.5; }
+#vm .vm-ed { display: inline-flex; align-items: center; gap: 6px; font: 13px "JetBrains Mono", monospace; }
+#vm .vm-ed input { width: 90px; background: #060a12; border: 1px solid #334155; border-radius: 6px; color: #f8fafc; padding: 4px 6px; font: 13px "JetBrains Mono", monospace; }
+#vm .vm-steps div { font: 13px "JetBrains Mono", monospace; line-height: 1.7; color: #cbd5e1; }
+</style>
+<script>
+const VM = (() => {
+    const $ = (id) => document.getElementById(id);
+    const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), pick = (a) => a[ri(0, a.length - 1)];
+    const r3 = (v) => Math.abs(v) < 1e-9 ? 0 : +v.toFixed(3), f2 = (v) => { v = r3(v); return String(+v.toFixed(2)); };
+    let st; try { st = JSON.parse(localStorage.getItem('vm_state') || '{}'); } catch (e) { st = {}; } st.n = st.n || 0; st.ok = st.ok || 0; st.kind = st.kind || 'any';
+    const saveSt = () => { try { localStorage.setItem('vm_state', JSON.stringify(st)); } catch (e) { } };
+    let ov, B = null, U = null, sel = null, checked = null, showAns = false;
+    /* ---------- a random beam: supports, loads, reactions, exact V(x) and M(x) ---------- */
+    function makeBeam(kind) {
+        kind = kind === 'any' ? pick(['ss', 'ss', 'cant', 'over']) : kind;
+        const L = ri(6, 10), loads = [];
+        let sup;
+        if (kind === 'cant') sup = [{ x: 0, t: 'fixed' }];
+        else if (kind === 'over') { const o = ri(1, 2); sup = [{ x: 0, t: 'pin' }, { x: L - o, t: 'roller' }]; }
+        else sup = [{ x: 0, t: 'pin' }, { x: L, t: 'roller' }];
+        const free = () => { let x, n = 0; do { x = ri(1, L - 1); n++; } while (n < 30 && (sup.some(s => s.x === x) || loads.some(l => l.x === x || l.a === x))); return x; };
+        const nP = ri(1, 2); for (let i = 0; i < nP; i++) loads.push({ t: 'P', x: free(), P: ri(2, 12) * (kind === 'cant' ? 1 : 1) });
+        if (Math.random() < 0.6) { const a = ri(0, Math.max(0, L - 4)), b = Math.min(L, a + ri(2, Math.min(6, L - a))); loads.push({ t: 'w', a, b, w: ri(1, 6) }); }
+        if (Math.random() < 0.3) loads.push({ t: 'C', x: free(), C: ri(2, 10) * pick([1, -1]) });
+        // reactions (upward + ; counterclockwise couple +)
+        const Fy = loads.reduce((s, l) => s + (l.t === 'P' ? l.P : l.t === 'w' ? l.w * (l.b - l.a) : 0), 0);
+        const MO = (x0) => loads.reduce((s, l) => s + (l.t === 'P' ? -l.P * (l.x - x0) : l.t === 'w' ? -l.w * (l.b - l.a) * ((l.a + l.b) / 2 - x0) : l.C), 0); // moment of loads about x0, CCW +
+        let R;
+        if (kind === 'cant') R = [{ x: 0, F: Fy, M: -MO(0) }];
+        else { const xb = sup[1].x, Rb = -MO(0) / xb, Ra = Fy - Rb; R = [{ x: 0, F: Ra }, { x: xb, F: Rb }]; }
+        const forces = R.map(r => ({ t: 'P', x: r.x, P: -r.F, R: true })).concat(loads); // P positive = downward
+        const couples = loads.filter(l => l.t === 'C').concat(R.filter(r => r.M).map(r => ({ t: 'C', x: 0, C: r.M, R: true })));
+        // V(x⁺) = sum of upward forces left of or at x; M(x) from left piece, sagging +
+        const V = (x, side) => { let v = 0; forces.forEach(f => { if (f.t === 'P' && (side === 'L' ? f.x < x - 1e-9 : f.x <= x + 1e-9)) v -= f.P; if (f.t === 'w') v -= f.w * Math.max(0, Math.min(x, f.b) - f.a); }); return v; };
+        const M = (x, side) => { let m = 0; forces.forEach(f => { if (f.t === 'P' && (side === 'L' ? f.x < x - 1e-9 : f.x <= x + 1e-9)) m -= f.P * (x - f.x); if (f.t === 'w' && x > f.a) { const e = Math.min(x, f.b), q = f.w * (e - f.a); m -= q * (x - (f.a + e) / 2); } }); couples.forEach(c => { if (side === 'L' ? c.x < x - 1e-9 : c.x <= x + 1e-9) m -= c.C; }); return m; };
+        // key points and handles
+        const keys = [...new Set([0, L, ...sup.map(s => s.x), ...loads.flatMap(l => l.t === 'w' ? [l.a, l.b] : [l.x])])].sort((a, b) => a - b);
+        const vH = [], mH = [];
+        for (let i = 0; i < keys.length - 1; i++) { const a = keys[i], b = keys[i + 1]; vH.push({ x: a, side: 'R', v: r3(V(a, 'R')), seg: i }, { x: b, side: 'L', v: r3(V(b, 'L')), seg: i }); }
+        keys.forEach(x => { const jump = couples.some(c => Math.abs(c.x - x) < 1e-9) && x > 0 && x < L; if (jump) mH.push({ x, side: 'L', v: r3(M(x, 'L')) }, { x, side: 'R', v: r3(M(x, 'R')) }); else mH.push({ x, side: x === L ? 'L' : 'R', v: r3(M(x, x === L ? 'L' : 'R')) }); });
+        // a moment max inside a loaded segment where V crosses zero
+        for (let i = 0; i < keys.length - 1; i++) { const a = keys[i], b = keys[i + 1], va = V(a, 'R'), vb = V(b, 'L'); if (va * vb < 0) { const x = r3(a + (b - a) * va / (va - vb)); if (Math.abs(x - a) > 1e-6 && Math.abs(x - b) > 1e-6) mH.push({ x, side: 'R', v: r3(M(x, 'R')), zero: true }); } }
+        mH.sort((p, q) => p.x - q.x || (p.side === 'L' ? -1 : 1));
+        return { kind, L, sup, loads, R, V, M, keys, vH, mH, Fy };
+    }
+    /* ---------- drawing ---------- */
+    const PW = 900, PAD = 60, sx = (x) => PAD + (x / B.L) * (PW - 2 * PAD);
+    function beamSVG() {
+        const y = 70, ar = (x, y1, y2, c) => `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2 - 6}" stroke="${c}" stroke-width="2.4"/><polygon points="${x},${y2} ${x - 5},${y2 - 9} ${x + 5},${y2 - 9}" fill="${c}"/>`;
+        let s = `<svg viewBox="0 0 ${PW} 170"><rect x="${sx(0)}" y="${y}" width="${sx(B.L) - sx(0)}" height="10" rx="2" fill="#334155" stroke="#94a3b8"/>`;
+        B.sup.forEach(p => { const x = sx(p.x); if (p.t === 'fixed') s += `<rect x="${x - 10}" y="${y - 30}" width="10" height="70" fill="#1e293b" stroke="#64748b"/>`; else s += `<polygon points="${x},${y + 10} ${x - 11},${y + 30} ${x + 11},${y + 30}" fill="#1e293b" stroke="#94a3b8"/>` + (p.t === 'roller' ? `<line x1="${x - 13}" y1="${y + 35}" x2="${x + 13}" y2="${y + 35}" stroke="#94a3b8"/>` : ''); s += `<text x="${x}" y="${y + 52}" fill="#94a3b8" font-size="11" text-anchor="middle">${p.t}</text>`; });
+        B.loads.forEach(l => {
+            if (l.t === 'P') s += ar(sx(l.x), y - 50, y, '#f59e0b') + `<text x="${sx(l.x) + 6}" y="${y - 40}" fill="#f59e0b" font-size="12" font-weight="600">${l.P} kN</text>`;
+            if (l.t === 'w') { const a = sx(l.a), b = sx(l.b); s += `<rect x="${a}" y="${y - 28}" width="${b - a}" height="22" fill="rgba(56,189,248,.12)" stroke="#38bdf8"/>`; for (let i = 0; i <= 6; i++) { const x = a + (b - a) * i / 6; s += ar(x, y - 28, y, '#38bdf8'); } s += `<text x="${(a + b) / 2}" y="${y - 34}" fill="#38bdf8" font-size="12" font-weight="600" text-anchor="middle">${l.w} kN/m</text>`; }
+            if (l.t === 'C') { const x = sx(l.x), cw = l.C > 0; s += `<path d="M ${x + 16} ${y + 5} A 16 16 0 1 ${cw ? 0 : 1} ${x - 16} ${y + 5}" fill="none" stroke="#f472b6" stroke-width="2.2"/><polygon points="${cw ? x - 16 : x + 16},${y + 11} ${cw ? x - 21 : x + 11},${y + 1} ${cw ? x - 11 : x + 21},${y + 1}" fill="#f472b6"/><text x="${x}" y="${y - 18}" fill="#f472b6" font-size="12" font-weight="600" text-anchor="middle">${Math.abs(l.C)} kN·m ${l.C > 0 ? '↺' : '↻'}</text>`; }
+        });
+        B.keys.forEach(x => s += `<line x1="${sx(x)}" y1="${y + 60}" x2="${sx(x)}" y2="${y + 66}" stroke="#64748b"/><text x="${sx(x)}" y="${y + 80}" fill="#64748b" font-size="11" text-anchor="middle">${x} m</text>`);
+        return s + '</svg>';
+    }
+    function plotSVG(which) {
+        const H = which === 'v' ? B.vH : B.mH, us = U[which], H0 = 230, mid = H0 / 2;
+        const vals = H.map(h => h.v).concat(us.filter(v => v !== null)), mx = Math.max(1, ...vals.map(Math.abs)) * 1.15, Y = (v) => mid - v / mx * (mid - 22);
+        let s = `<svg viewBox="0 0 ${PW} ${H0}" id="vm-${which}svg" data-mx="${mx}">`;
+        s += `<line x1="${sx(0)}" y1="${mid}" x2="${sx(B.L)}" y2="${mid}" stroke="#64748b"/>` + B.keys.map(x => `<line x1="${sx(x)}" y1="12" x2="${sx(x)}" y2="${H0 - 8}" stroke="#141c2e"/>`).join('');
+        s += `<text x="${PAD - 10}" y="18" fill="#94a3b8" font-size="12" text-anchor="end">${which === 'v' ? 'V (kN)' : 'M (kN·m)'}</text>`;
+        // the true curve under the answer
+        if (showAns) { let d = ''; for (let i = 0; i <= 400; i++) { const x = B.L * i / 400, v = which === 'v' ? B.V(x, 'R') : B.M(x, 'R'); d += (i ? 'L' : 'M') + sx(x).toFixed(1) + ' ' + Y(v).toFixed(1); } s += `<path d="${d}" fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="6 4"/>`; }
+        // the student's sketch: straight lines between handles in order, vertical jumps where x repeats
+        const pts = H.map((h, i) => [sx(h.x), Y(us[i] ?? 0)]);
+        s += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('')} L ${sx(B.L)} ${mid} M ${sx(0)} ${mid} L ${pts[0][0]} ${pts[0][1]}" fill="none" stroke="${which === 'v' ? '#38bdf8' : '#a78bfa'}" stroke-width="2.4"/>`;
+        H.forEach((h, i) => {
+            const [x, y] = pts[i], ok = checked && checked[which][i], c = checked ? (ok ? '#34d399' : '#f43f5e') : (sel && sel.w === which && sel.i === i ? '#fff' : (which === 'v' ? '#38bdf8' : '#a78bfa'));
+            const dx = h.side === 'L' ? -5 : h.side === 'R' && H.some((o, j) => j !== i && o.x === h.x) ? 5 : 0;
+            s += `<circle class="vm-h2" data-w="${which}" data-i="${i}" cx="${x + dx}" cy="${y}" r="${sel && sel.w === which && sel.i === i ? 8 : 6.5}" fill="${c}" stroke="#060a12" stroke-width="2" tabindex="0"><title>${h.zero ? 'Where V = 0' : (h.side === 'L' ? 'just left of ' : 'just right of ') + h.x + ' m'}</title></circle>`;
+            if (us[i] !== null && (sel && sel.w === which && sel.i === i || checked)) s += `<text x="${x + dx}" y="${y + (us[i] >= 0 ? -12 : 20)}" fill="#e2e8f0" font-size="11" text-anchor="middle">${f2(us[i])}</text>`;
+            if (h.zero) s += `<text x="${x}" y="${H0 - 4}" fill="#64748b" font-size="10" text-anchor="middle">V = 0</text>`;
+        });
+        return s + '</svg>';
+    }
+    function render() {
+        if (!B) return;
+        const ld = B.loads.slice().sort((p, q) => (p.x ?? p.a) - (q.x ?? q.a)).map(l => l.t === 'P' ? `${l.P} kN down at x = ${l.x} m` : l.t === 'w' ? `${l.w} kN/m from x = ${l.a} to ${l.b} m` : `a ${Math.abs(l.C)} kN·m ${l.C > 0 ? 'counterclockwise' : 'clockwise'} couple at x = ${l.x} m`).join('; ');
+        const kind = { ss: 'simply supported', cant: 'cantilever (fixed at the left end)', over: 'overhanging' }[B.kind];
+        $('vm-q').innerHTML = `${B.L === 8 ? 'An' : 'A'} ${B.L} m ${kind} beam carries ${ld}. Sketch the shear and bending-moment diagrams: drag each point to its value (or click it and type), then Check.`;
+        $('vm-beam').innerHTML = beamSVG(); $('vm-v').innerHTML = plotSVG('v'); $('vm-m').innerHTML = plotSVG('m');
+        const ed = $('vm-ed'); if (sel) { const H = sel.w === 'v' ? B.vH : B.mH, h = H[sel.i]; ed.innerHTML = `<span>${sel.w === 'v' ? 'V' : 'M'} ${h.zero ? 'where V = 0' : (h.side === 'L' ? 'just left of' : 'just right of') + ' x = ' + h.x + ' m'}</span><input id="vm-in" inputmode="decimal" value="${U[sel.w][sel.i] ?? ''}" onkeydown="if(event.key==='Enter')VM.type(this.value)" onchange="VM.type(this.value)"><span>${sel.w === 'v' ? 'kN' : 'kN·m'}</span>`; } else ed.innerHTML = '<span class="vm-mini">Click a point to type its value.</span>';
+        $('vm-stat').textContent = st.n ? `${st.ok} of ${st.n} beams fully right` : '';
+        document.querySelectorAll('#vm .vm-h2').forEach(c => { c.onpointerdown = (e) => startDrag(e, c.dataset.w, +c.dataset.i); c.onkeydown = (e) => { const d = e.key === 'ArrowUp' ? 1 : e.key === 'ArrowDown' ? -1 : 0; if (d) { e.preventDefault(); sel = { w: c.dataset.w, i: +c.dataset.i }; U[sel.w][sel.i] = r3((U[sel.w][sel.i] || 0) + d * (e.shiftKey ? 0.1 : 0.5)); checked = null; render(); const n = document.querySelector(`#vm .vm-h2[data-w="${sel.w}"][data-i="${sel.i}"]`); if (n) n.focus(); } }; });
+    }
+    function startDrag(e, w, i) {
+        e.preventDefault(); sel = { w, i }; checked = null; const mx = +$('vm-' + w + 'svg').dataset.mx, H0 = 230, mid = H0 / 2;
+        const move = (ev) => { const r = $('vm-' + w + 'svg').getBoundingClientRect(), y = (ev.clientY - r.top) * (H0 / r.height), v = (mid - y) / (mid - 22) * mx, snap = mx > 20 ? 1 : 0.5; U[w][i] = r3(Math.round(v / snap) * snap); render(); };
+        const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); render(); const inp = $('vm-in'); if (inp) inp.select(); };
+        addEventListener('pointermove', move); addEventListener('pointerup', up); render();
+    }
+    function type(v) { if (!sel) return; const n = parseFloat(String(v).replace('−', '-')); if (!Number.isFinite(n)) return; U[sel.w][sel.i] = r3(n); checked = null; const H = sel.w === 'v' ? B.vH : B.mH; if (sel.i < H.length - 1) sel = { w: sel.w, i: sel.i + 1 }; else if (sel.w === 'v') sel = { w: 'm', i: 0 }; render(); const inp = $('vm-in'); if (inp) { inp.focus(); inp.select(); } }
+    function check() {
+        const tolOf = (H) => Math.max(0.26, 0.03 * Math.max(...H.map(h => Math.abs(h.v))));
+        checked = { v: B.vH.map((h, i) => U.v[i] !== null && Math.abs(U.v[i] - h.v) <= tolOf(B.vH)), m: B.mH.map((h, i) => U.m[i] !== null && Math.abs(U.m[i] - h.v) <= tolOf(B.mH)) };
+        const nv = checked.v.filter(Boolean).length, nm = checked.m.filter(Boolean).length, all = nv === B.vH.length && nm === B.mH.length;
+        if (!B.done) { B.done = true; st.n++; if (all) st.ok++; saveSt(); try { if (typeof Hub !== 'undefined' && Hub.record) Hub.record('internal', all, { src: 'vm' }); } catch (e) { } }
+        $('vm-res').innerHTML = all ? '<span style="color:#34d399">All points right. Nice sketch.</span>' : `<span style="color:#f59e0b">Shear ${nv}/${B.vH.length}, moment ${nm}/${B.mH.length} points right. Red points are off; fix them and Check again, or show the answer.</span>`;
+        render();
+    }
+    function answer() {
+        showAns = !showAns; if (showAns && !B.done) { B.done = true; st.n++; saveSt(); }
+        const r = B.R.map(r => `${r.x === 0 ? 'A' : 'B'} (x = ${r.x} m): R = ${f2(r.F)} kN${r.M !== undefined ? `, M = ${f2(r.M)} kN·m (${r.M >= 0 ? 'CCW' : 'CW'})` : ''}`);
+        $('vm-sol').innerHTML = showAns ? `<div class="vm-card vm-steps"><div class="vm-h">Answer</div><div>ΣF_y = 0 and ΣM = 0 give the reactions:</div>${r.map(x => `<div>${x}</div>`).join('')}<div style="margin-top:6px">V jumps by each point load and reaction, falls at w over a distributed load, and is flat elsewhere.</div><div>M changes by the area under V, peaks where V = 0, and jumps by each couple (clockwise couple → jump up).</div><div style="margin-top:6px">Shear: ${B.vH.map(h => `${h.side === 'L' ? h.x + '⁻' : h.x + '⁺'}: ${f2(h.v)}`).join(', ')} kN</div><div>Moment: ${B.mH.map(h => `${h.zero ? 'max at ' + f2(h.x) : h.x}: ${f2(h.v)}`).join(', ')} kN·m</div><div class="vm-mini" style="margin-top:6px">The dashed green lines on the plots are the exact diagrams (M is curved under a distributed load).</div></div>` : '';
+        render();
+    }
+    function next() { B = makeBeam(st.kind); U = { v: B.vH.map(() => 0), m: B.mH.map(() => 0) }; sel = { w: 'v', i: 0 }; checked = null; showAns = false; $('vm-res').innerHTML = ''; $('vm-sol').innerHTML = ''; render(); }
+    function setKind(k) { st.kind = k; saveSt(); next(); }
+    function build() {
+        if (ov) return; ov = document.createElement('div'); ov.id = 'vm'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Beam diagrams');
+        ov.innerHTML = `<div class="vm-top"><button class="vm-x" onclick="VM.close()" aria-label="Close">←</button><div style="flex:1"><small>Practice · s13 Effects</small><b>Shear and moment diagrams</b></div><span class="vm-mini" id="vm-stat"></span><button class="vm-x" onclick="VM.close()" aria-label="Close">✕</button></div>
+            <div class="vm-main"><div class="vm-wrap">
+                <div class="vm-card"><div class="vm-row" style="justify-content:space-between"><div class="vm-h" style="margin:0">Beam</div><div class="vm-row"><select class="vm-btn" onchange="VM.setKind(this.value)">${[['any', 'Any beam'], ['ss', 'Simply supported'], ['cant', 'Cantilever'], ['over', 'Overhanging']].map(([k, l]) => `<option value="${k}" ${st.kind === k ? 'selected' : ''}>${l}</option>`).join('')}</select><button class="vm-btn" onclick="VM.next()">New beam</button></div></div>
+                    <div class="vm-q" id="vm-q" style="margin-top:6px"></div><div id="vm-beam"></div></div>
+                <div class="vm-card"><div class="vm-h"><span style="width:10px;height:10px;border-radius:3px;background:#38bdf8;display:inline-block"></span>Shear V(x): two points per segment, just right of its start and just left of its end</div><div id="vm-v"></div></div>
+                <div class="vm-card"><div class="vm-h"><span style="width:10px;height:10px;border-radius:3px;background:#a78bfa;display:inline-block"></span>Moment M(x): one point at each key x (two at a couple), plus the peak where V = 0</div><div id="vm-m"></div></div>
+                <div class="vm-card"><div class="vm-row"><span class="vm-ed" id="vm-ed"></span><span style="flex:1"></span><button class="vm-btn hot" onclick="VM.check()">Check</button><button class="vm-btn" onclick="VM.answer()">Show answer</button></div><div class="vm-res" id="vm-res" style="margin-top:8px"></div>
+                    <div class="vm-mini" style="margin-top:6px">Sign convention: shear is positive when the left piece is pushed up, moment is positive when the beam sags. Drag points (snaps to 0.5), use ↑/↓ on a selected point, or type a value and press Enter to move on to the next point.</div></div>
+                <div id="vm-sol"></div>
+            </div></div>`;
+        document.body.appendChild(ov);
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ov.classList.contains('open') && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) close(); });
+    }
+    function show() { build(); ov.classList.add('open'); if (!B) next(); else render(); }
+    function close() { if (ov) ov.classList.remove('open'); }
+    function mount() {
+        const nav = document.querySelector('.hb-nav'); if (nav && !$('vm-navbtn')) { const b = document.createElement('button'); b.id = 'vm-navbtn'; b.textContent = 'Beam diagrams'; b.className = 'hb-btn hb-sm'; b.style.cssText = 'border-color:#38bdf8;color:#38bdf8'; b.onclick = show; nav.appendChild(b); }
+    }
+    window.addEventListener('load', () => setTimeout(mount, 330));
+    return { show, close, next, check, answer, type, setKind, mount, isOpen: () => !!(ov && ov.classList.contains('open')), _beam: () => B, _set: (w, i, v) => { U[w][i] = v; }, _make: makeBeam };
+})();
 </script>
 </body>
 </html>

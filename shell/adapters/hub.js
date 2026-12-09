@@ -20,8 +20,8 @@
             (A().modes || []).forEach(m => { if (!visible(m.id)) return; const k = m.group + '|' + m.label; if (seen.has(k)) return; seen.add(k); out.push({ id: m.id, label: m.label, group: m.group, desc: m.desc }); });
             document.querySelectorAll('.hb-nav button[id$="-navbtn"]').forEach(b => {
                 if (b.id === 'co-navbtn') return; const l = b.textContent.trim();
-                out.push({ id: '@' + b.id, label: l, overlay: true, group: /exam/i.test(l) ? 'test' : /book|library|glossary/i.test(l) ? 'learn' : 'tools',
-                    desc: /exam/i.test(l) ? 'Past exams by standard, new versions of each problem, a Complete / Fix / Retry tracker and timed mock exams.' : /book/i.test(l) ? 'A study page for every section of the textbook: key ideas, equations and common traps.' : 'Every note, lesson, worked example and reference page, cross-linked and searchable.' });
+                out.push({ id: '@' + b.id, label: l, overlay: true, group: /diagram/i.test(l) ? 'practice' : /exam/i.test(l) ? 'test' : /book|library|glossary/i.test(l) ? 'learn' : 'tools',
+                    desc: /diagram/i.test(l) ? 'Sketch shear and moment diagrams for a random beam by dragging points, then check them point by point.' : /graph/i.test(l) ? 'Plot f(x) and g(x) with f′, a tangent line, the area between a and b, and sliders for any constant.' : /exam/i.test(l) ? 'Past exams by standard, new versions of each problem, a Complete / Fix / Retry tracker and timed mock exams.' : /book/i.test(l) ? 'A study page for every section of the textbook: key ideas, equations and common traps.' : 'Every note, lesson, worked example and reference page, cross-linked and searchable.' });
             });
             return out;
         },
