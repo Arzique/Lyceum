@@ -196,3 +196,14 @@ html.ly-on #prac-topic-select,html.ly-on #prac-out-select{max-width:min(250px,10
 html.ly-on .lyp-row2>.lyp-ans{margin:0!important}
 html.ly-on #view-practice>.lyp-row2{margin-top:1rem}
 @container (min-width:700px){.lyp-row2.lyp-two #prac-inputs-grid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))!important}}
+/* preview: diagram inside the problem box */
+html.ly-on .lyp-prob{margin-top:4px}
+@container (min-width:700px){
+  .lyp-prob.lyp-two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:18px}
+  .lyp-prob .lyp-dia{align-self:start}
+  .lyp-prob #prac-statement{max-width:none}
+}
+html.ly-on .lyp-prob .hb2-grb{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)!important}
+html.ly-on .lyp-prob #hb2-gr .hb2-eq{font-size:12px;padding:3px 8px;line-height:1.35}
+html.ly-on .lyp-prob #hb2-gr .hb2-eqs{gap:5px}
+html.ly-on .lyp-prob #hb2-gr .hb2-ub{padding-top:4px;padding-bottom:8px}

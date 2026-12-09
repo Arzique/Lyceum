@@ -286,9 +286,11 @@
         v.dataset.lyp = 1;
         const dia = [...v.children].find(k => k.contains(svg));
         if (dia) {
-            const row = document.createElement('div'); row.className = 'lyp-row';
-            const side = document.createElement('div'); side.className = 'lyp-side';
-            v.insertBefore(row, dia); row.appendChild(dia); row.appendChild(side); dia.classList.add('lyp-dia');
+            // the problem box: statement with Given & Required under it on the left, the diagram on the right
+            const title = $('prac-title'), st = title && title.parentElement;
+            const row = document.createElement('div'); row.className = 'lyp-row lyp-prob';
+            const side = document.createElement('div'); side.className = 'lyp-side lyp-left';
+            st.parentElement.insertBefore(row, st); row.appendChild(side); side.appendChild(st); row.appendChild(dia); dia.classList.add('lyp-dia');
             // Given & Required beside the diagram; Useful equations beside Your answers
             const inp = $('prac-inputs-grid'), ans = inp && [...v.children].find(k => k.contains(inp));
             let row2 = null, side2 = null;
@@ -300,8 +302,8 @@
             const pull = () => {
                 const gr = $('hb2-gr'), us = $('hb2-useful'), uhome = side2 || side;
                 if (us && us.parentNode !== uhome) uhome.appendChild(us);
-                if (gr && gr.parentNode !== side) side.insertBefore(gr, side.firstChild);
-                row.classList.toggle('lyp-two', !!side.querySelector(':scope>:not(:empty)'));
+                if (gr && gr.parentNode !== side) side.appendChild(gr);
+                row.classList.add('lyp-two');
                 if (row2) row2.classList.toggle('lyp-two', !!side2.querySelector(':scope>:not(:empty)'));
             };
             new MutationObserver(pull).observe(v, { childList: true, subtree: true }); pull();
