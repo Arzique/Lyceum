@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "commit": "b281110cbb62cfde209a6ebaf2f2475818f5ccc2",
+  "commit": "5bf20ffc8928abaf5cd64a1c898877ba46de10cc",
   "title": "Lyceum: STEM Study Suite",
   "repo": "Arzique/Sams-Math-and-Engineering-Programs",
   "updated": "2026-12-09",
@@ -202,7 +202,7 @@
       "windows": {
         "file": "Euler.exe",
         "tag": "calcmaster-v1.0.5",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/b281110cbb62cfde209a6ebaf2f2475818f5ccc2/downloads/calcmaster/Euler.exe",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/5bf20ffc8928abaf5cd64a1c898877ba46de10cc/downloads/calcmaster/Euler.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/calcmaster/Euler.exe",
         "sha256": "eb1c99351f6253268dc4c482939fc09e2a3d1d53056d32850ea45377962d09a2",
         "size": 7227392
@@ -213,12 +213,20 @@
       "id": "physicsmaster",
       "name": "Newton",
       "subject": "Physics",
-      "version": "6.8",
+      "version": "6.9",
       "color": "#2dd4bf",
       "icon": "assets/icons/physicsmaster.png",
       "tagline": "Physics 1 with lessons, exam prep by standard and a companion to Shankar. Physics 2 coming soon.",
       "description": "Choose your course on the start screen: Physics 1 now, Physics 2 coming soon. Exam prep for standards p01 to p17 with six past exams and new versions of every problem type, timed mock exams, 109 randomized problems modeled on the book's end-of-chapter exercises, lessons including Heat & Thermodynamics, a section-by-section companion to Shankar's Fundamentals of Physics, physics games and Study together.",
       "history": [
+        {
+          "v": "1.0.9",
+          "date": "12/8/2026",
+          "items": [
+            "Practice: the diagram sits inside the problem box beside the problem, with Given & Required under the problem statement",
+            "Practice: Module and the other options sit beside the Practice / Arcade switch, and Show components, Reference sheet and New problem head the problem box"
+          ]
+        },
         {
           "v": "1.0.8",
           "date": "12/8/2026",
@@ -408,15 +416,15 @@
           "ready": false
         }
       ],
-      "label": "1.6.8",
-      "release": "1.0.8",
+      "label": "1.6.9",
+      "release": "1.0.9",
       "windows": {
         "file": "Newton.exe",
-        "tag": "physicsmaster-v1.0.8",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/b281110cbb62cfde209a6ebaf2f2475818f5ccc2/downloads/physicsmaster/Newton.exe",
+        "tag": "physicsmaster-v1.0.9",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/5bf20ffc8928abaf5cd64a1c898877ba46de10cc/downloads/physicsmaster/Newton.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/physicsmaster/Newton.exe",
-        "sha256": "ea8ba364b8e455858f2e479a260759a3eab0970e8c1b040fd10998b2340914c7",
-        "size": 4730880
+        "sha256": "d8ebf11ce6dc37624147e1f32baec738951a9a432bda71581ebd5797beb0b8f5",
+        "size": 4733952
       },
       "other": []
     },
@@ -424,12 +432,20 @@
       "id": "staticsmaster",
       "name": "Varignon",
       "subject": "Engineering Mechanics",
-      "version": "6.10",
+      "version": "6.11",
       "color": "#38bdf8",
       "icon": "assets/icons/staticsmaster.png",
       "tagline": "Engineering Mechanics: Statics now, Dynamics coming soon.",
       "description": "Choose your course on the start screen: Statics now, Dynamics coming soon. A 272-page searchable library, a book companion for every Meriam & Kraige article, exam prep by standard built from five real exams with mock exams, 169 practice types with hints and a challenge level, plus a truss solver, drag-and-drop FBDs, games and Study together.",
       "history": [
+        {
+          "v": "1.0.11",
+          "date": "12/8/2026",
+          "items": [
+            "Practice: the diagram sits inside the problem box beside the problem, with Given & Required under the problem statement",
+            "Practice: Module, Outcome, 2D/3D and the other options sit beside the Practice / Arcade switch, and Show components, Reference sheet and New problem head the problem box"
+          ]
+        },
         {
           "v": "1.0.10",
           "date": "12/8/2026",
@@ -595,15 +611,15 @@
           "ready": false
         }
       ],
-      "label": "1.6.10",
-      "release": "1.0.10",
+      "label": "1.6.11",
+      "release": "1.0.11",
       "windows": {
         "file": "Varignon.exe",
-        "tag": "staticsmaster-v1.0.10",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/b281110cbb62cfde209a6ebaf2f2475818f5ccc2/downloads/staticsmaster/Varignon.exe",
+        "tag": "staticsmaster-v1.0.11",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/5bf20ffc8928abaf5cd64a1c898877ba46de10cc/downloads/staticsmaster/Varignon.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/staticsmaster/Varignon.exe",
-        "sha256": "53a26edf2eefebd0b5407c352d8a675e0c417948cd58a94ef500f25fe5a6c890",
-        "size": 5045248
+        "sha256": "207367b7ef85b92741cac9679ac302ecbaf7e60baf5b7a34c11e1a44c0e6b26f",
+        "size": 5048832
       },
       "other": []
     },
@@ -734,7 +750,7 @@
       "windows": {
         "file": "Kekule.exe",
         "tag": "chemmaster-v1.0.4",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/b281110cbb62cfde209a6ebaf2f2475818f5ccc2/downloads/chemmaster/Kekule.exe",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/5bf20ffc8928abaf5cd64a1c898877ba46de10cc/downloads/chemmaster/Kekule.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/chemmaster/Kekule.exe",
         "sha256": "88f72ae4d3edbed0e44aef04bb0d1153a10fdb3d9ddcb5b7678f7eb084edb8aa",
         "size": 10204160
@@ -788,7 +804,7 @@
     ],
     "file": "Lyceum.exe",
     "tag": "launcher-v1.0.1",
-    "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/b281110cbb62cfde209a6ebaf2f2475818f5ccc2/downloads/launcher/Lyceum.exe",
+    "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/5bf20ffc8928abaf5cd64a1c898877ba46de10cc/downloads/launcher/Lyceum.exe",
     "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/launcher/Lyceum.exe",
     "sha256": "a3f1591fddde9268dd658c488b2e68a7330e05dd1ff05067197cdfe3c778f2a3",
     "size": 3350016
