@@ -18,7 +18,6 @@ h1,h2,h3,h4{font-family:var(--head);margin:0;letter-spacing:-.01em}
 /* main */
 #main{flex:1;min-width:0;overflow:auto;scroll-behavior:smooth}
 .page{padding:26px 30px 40px;display:flex;flex-direction:column;gap:18px;max-width:1100px}
-#subjects{width:300px;flex:none;background:var(--side);border-left:1px solid var(--line);overflow:auto;padding:22px 14px;display:flex;flex-direction:column;gap:10px}
 .eb{font:700 11px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
 .mut{color:var(--mut);font-size:12.5px;line-height:1.5}
 .crumb{color:var(--mut);font-size:13px}.crumb a{cursor:pointer}.crumb a:hover{color:var(--ink)}.crumb b{color:var(--ink);font-weight:600}
@@ -126,11 +125,55 @@ code{font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--soft
 @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .enter>*{animation:in .32s cubic-bezier(.2,.8,.2,1) both}
 .enter>*:nth-child(2){animation-delay:.04s}.enter>*:nth-child(3){animation-delay:.08s}.enter>*:nth-child(4){animation-delay:.12s}.enter>*:nth-child(5){animation-delay:.16s}.enter>*:nth-child(n+6){animation-delay:.2s}
-#subjects.enter>*{animation-name:fade}
 html.still *,html.still *::before,html.still *::after{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 html.sq{--r:4px;--r2:3px}
-@media (max-width:980px){#subjects{display:none}}
+/* home (1.0.1): subject strip, two columns, news board */
+.page.home{max-width:1240px}
+.hstats{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.hstat{display:flex;align-items:baseline;gap:6px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:12.5px;color:var(--mut)}
+.hstat b{font:700 15px var(--head);color:var(--ink)}
+.subs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sc{position:relative;padding:14px 14px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);display:flex;flex-direction:column;gap:8px;cursor:pointer;overflow:hidden;transition:border-color .15s,transform .15s,background .15s}
+.sc::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--c)}
+.sc:hover{border-color:var(--c);transform:translateY(-2px);background:var(--ctint)}
+.sc .top{display:flex;align-items:center;gap:10px}
+.sc img{width:32px;height:32px;border-radius:9px;flex:none}
+.sc .nm{flex:1;min-width:0;display:flex;flex-direction:column}
+.sc .nm b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc .nm span{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc .bar{max-width:none;height:5px}
+.sc .ft{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--mut);min-height:20px}
+.hcols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:18px;align-items:start}
+.hcol{display:flex;flex-direction:column;gap:18px;min-width:0}
+.hero.sm{padding:18px;gap:16px}.hero.sm img{width:52px;height:52px}.hero.sm h3{font-size:19px}
+.sech{display:flex;align-items:center;gap:10px;margin-bottom:-8px}
+.agenda .row{gap:14px}
+.dblk{width:44px;flex:none;border-radius:9px;background:var(--ctint);border:1px solid var(--line);text-align:center;padding:4px 0;line-height:1.1}
+.dblk small{display:block;font:700 9.5px 'JetBrains Mono',monospace;letter-spacing:.08em;color:var(--c);text-transform:uppercase}
+.dblk b{font:700 18px var(--head)}
+.news{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.news .nh{display:flex;align-items:center;gap:10px;padding:14px 16px 10px}
+.news .nh h3{font-size:16px}
+.nf{margin:0 12px 6px;border-radius:12px;background:var(--ctint);border:1px solid var(--line);overflow:hidden;cursor:pointer;transition:border-color .15s}
+.nf:hover{border-color:var(--c)}
+.nf .art{height:118px;display:flex;align-items:center;justify-content:center;color:var(--c);background:linear-gradient(135deg,transparent,color-mix(in srgb,var(--c) 14%,transparent))}
+.nf .art svg{height:96px;width:auto}
+.nf .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px}
+.nf h4{font-size:17px}
+.ntag{display:inline-flex;align-items:center;gap:6px;font:700 10.5px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.ntag .new{background:var(--c);color:var(--onc);border-radius:999px;padding:1px 7px;letter-spacing:.04em}
+.ni{display:flex;gap:12px;align-items:center;padding:10px 16px;border-top:1px solid var(--line);cursor:pointer;transition:background .15s}
+.ni:hover{background:var(--soft)}
+.ni .th{width:58px;height:40px;flex:none;border-radius:8px;background:var(--ctint);color:var(--c);display:flex;align-items:center;justify-content:center}
+.ni .th svg{height:30px;width:auto}
+.ni .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.ni .t b{font-size:13.5px;font-weight:600}
+.ni .t>span:last-child{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ni .go{color:var(--mut);font-size:16px}
+.news .nfoot{padding:10px 16px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center}
+@media (max-width:1060px){.hcols{grid-template-columns:1fr}}
+@media (max-width:860px){.subs{grid-template-columns:repeat(2,minmax(0,1fr))}.hstats{margin-left:0}}
 /* ---------- the Lyceum window ---------- */
 body{display:flex;flex-direction:column;height:100vh}
 #tb{height:40px;flex:none;display:flex;align-items:stretch;background:var(--side);border-bottom:1px solid var(--line);position:relative;z-index:30}
@@ -194,7 +237,7 @@ html.still .view{transition:none}
   </div>
 </header>
 <div id="stage">
-  <section class="view on" id="v-home"><main id="main"><div class="page" id="page"></div></main><aside id="subjects" aria-label="Your subjects"></aside></section>
+  <section class="view on" id="v-home"><main id="main"><div class="page home" id="page"></div></main></section>
   <section class="view" id="v-settings"><main id="smain" style="flex:1;overflow:auto"><div class="page" id="spage"></div></main></section>
 </div>
 <div class="modal" id="modal" onclick="if(event.target===this)LYH.close()"><div class="mbox" id="mbox" role="dialog" aria-modal="true"></div></div>
@@ -415,6 +458,11 @@ const LYH = window.LYH = (() => {
         for (let t = 0; t < ms; t += 100) { try { const w = f.contentWindow; if (w.LY && w.document.documentElement.classList.contains('ly-ready')) return w; } catch (e) { } await sleep(100); }
         return null;
     }
+    // features a news item can open inside a subject
+    const FEAT = {   // the subjects' feature modules are script-level consts, so reach them through the frame's eval
+        grapher: (w) => w.eval('GR.show()'), beams: (w) => w.eval('VM.show()'), mech: (w) => { try { w.LY.mode('act'); } catch (e) { } w.eval("openAct('mech')"); }, route: (w) => { try { w.LY.mode('act'); } catch (e) { } w.eval("openAct('route')"); },
+        energy: (w) => { try { w.LY.mode('curriculum'); } catch (e) { w.eval("switchMode('curriculum')"); } setTimeout(() => { try { w.eval("setVizMode('energy')"); w.document.getElementById('viz-controls').scrollIntoView({ block: 'center' }); } catch (e) { } }, 250); }
+    };
     // open a subject; `then` runs inside it once it is ready: 'review', 'practice:<topic>', 'prepare:<test id>', 'test'
     async function open(id, then) {
         const f = frame(id); show(id); setPref({ last: id });
@@ -422,7 +470,7 @@ const LYH = window.LYH = (() => {
         if (!then) return;
         const w = await whenReady(f); if (!w) return;
         const [a, arg] = then.split(':');
-        try { if (a === 'review') w.LY.review(); else if (a === 'practice') w.LY.practice(arg); else if (a === 'prepare') w.LY.prepare(arg); else if (a === 'test') w.LY.testPage(); } catch (e) { console.warn(e); }
+        try { if (a === 'feat') { if (FEAT[arg]) FEAT[arg](w); } else if (a === 'review') w.LY.review(); else if (a === 'practice') w.LY.practice(arg); else if (a === 'prepare') w.LY.prepare(arg); else if (a === 'test') w.LY.testPage(); } catch (e) { console.warn(e); }
     }
     async function go(page) {
         if (page === 'home') { await readSummaries(); show('home'); render(); $('main').scrollTop = 0; }
@@ -433,7 +481,6 @@ const LYH = window.LYH = (() => {
     function render(anim) {
         if (anim === undefined) anim = true;
         $('page').innerHTML = homeHTML();
-        $('subjects').innerHTML = `<span class="eb" style="padding:0 2px">Your subjects</span>` + PROGRAMS.map(tile).join('') + `<span class="sp"></span><span class="mut" style="padding:0 2px">Everything works offline. Your progress stays on this computer, in the Lyceum folder.</span>`;
         $('spage').innerHTML = settingsHTML();
         const pg = view === 'settings' ? $('spage') : $('page');
         if (anim) { pg.classList.remove('enter'); void pg.offsetWidth; pg.classList.add('enter'); }
@@ -453,24 +500,67 @@ const LYH = window.LYH = (() => {
         if (!upd || !upd.newer) return '';
         return `<div class="banner"><span><b>Lyceum v${esc(upd.version)}</b> is available. ${esc(upd.note || '')}</span><span class="sp"></span><button class="btn sm pri" onclick="LYH.url('${esc(upd.url)}')">Download</button></div>`;
     }
+    /* What's new board: newest first. `run` opens the feature (see FEAT); one entry per thing worth trying. */
+    const ART = {
+        grapher: '<svg viewBox="0 0 120 72" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 62H114M18 68V6" opacity=".35"/><path d="M30 60V40Q44 18 60 20T88 44V60Z" fill="currentColor" opacity=".18" stroke="none"/><path d="M14 58Q44 2 64 22T112 50"/><path d="M24 48L92 6" stroke-dasharray="5 5" opacity=".8"/><circle cx="52" cy="23" r="4" fill="currentColor"/></svg>',
+        beams: '<svg viewBox="0 0 120 72" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12H110" stroke-width="4"/><path d="M10 12l-6 9h12zM110 12l-6 9h12z" fill="currentColor" stroke="none" opacity=".6"/><path d="M52 2v8M68 2v8" opacity=".7"/><path d="M10 30H110M10 54H110" opacity=".3"/><path d="M10 30V24H60V36H110V30" /><path d="M10 54Q35 40 60 42T110 54" fill="currentColor" fill-opacity=".18"/></svg>',
+        mech: '<svg viewBox="0 0 120 72" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="24" cy="46" r="12" opacity=".5"/><circle cx="92" cy="46" r="12" opacity=".5"/><path d="M36 46H80" opacity=".35"/><path d="M28 30Q56 -2 88 28"/><path d="M80 22l9 7-11 2" fill="currentColor"/><circle cx="20" cy="30" r="2.6" fill="currentColor" stroke="none"/><circle cx="28" cy="30" r="2.6" fill="currentColor" stroke="none"/></svg>',
+        route: '<svg viewBox="0 0 120 72" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M22 20L56 14M60 18L90 34M58 20L40 52M44 54L90 40" opacity=".45"/><path d="M22 20L56 14L90 36" stroke-width="3.2"/><circle cx="18" cy="20" r="8" fill="currentColor" fill-opacity=".25"/><circle cx="58" cy="14" r="8" fill="currentColor" fill-opacity=".25"/><circle cx="94" cy="38" r="9" fill="currentColor"/><circle cx="38" cy="56" r="8" fill="currentColor" fill-opacity=".12"/></svg>',
+        energy: '<svg viewBox="0 0 120 72" fill="currentColor"><rect x="16" y="40" width="18" height="26" rx="3" opacity=".55"/><rect x="42" y="20" width="18" height="46" rx="3" opacity=".8"/><rect x="68" y="52" width="18" height="14" rx="3" opacity=".4"/><rect x="94" y="6" width="18" height="60" rx="3"/><path d="M8 67H116" stroke="currentColor" stroke-width="2" opacity=".4"/></svg>',
+        outcomes: '<svg viewBox="0 0 120 72" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="6" width="80" height="60" rx="8" opacity=".4"/><path d="M32 22l5 5 9-10M32 42l5 5 9-10" /><path d="M56 23H88M56 43H84" opacity=".6"/><path d="M33 60H88" opacity=".25"/></svg>',
+        sync: '<svg viewBox="0 0 120 72" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="22" width="34" height="24" rx="4"/><path d="M2 52H44"/><rect x="80" y="22" width="34" height="24" rx="4"/><path d="M76 52H118"/><path d="M46 26Q60 10 74 26"/><path d="M70 18l4 8-9 1"/><path d="M74 44Q60 60 46 44"/><path d="M50 52l-4-8 9-1"/></svg>',
+        fixes: '<svg viewBox="0 0 120 72" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="36" r="26" fill="currentColor" fill-opacity=".14"/><path d="M47 37l9 9 18-20" stroke-width="4"/></svg>'
+    };
+    const NEWS = [
+        { v: '1.0.1', id: 'grapher', p: 'calcmaster', art: 'grapher', title: 'Graph anything in Euler', text: 'Plot f and g with f′, a tangent line you can slide, the area under or between curves, and sliders for any parameter.', run: 'feat:grapher' },
+        { v: '1.0.1', id: 'beams', p: 'staticsmaster', art: 'beams', title: 'Sketch shear and moment diagrams', text: 'Varignon gives you a beam; drag the V and M diagrams into place and get each point checked.', run: 'feat:beams' },
+        { v: '1.0.1', id: 'mech', p: 'chemmaster', art: 'mech', title: 'Push the electrons', text: 'Mechanism arrows in Kekulé: draw each curved arrow from electrons to where they go, nine mechanisms to start.', run: 'feat:mech' },
+        { v: '1.0.1', id: 'route', p: 'chemmaster', art: 'route', title: 'Plan a synthesis route', text: 'Get from one functional group to another step by step, or fill in the reaction map from memory.', run: 'feat:route' },
+        { v: '1.0.1', id: 'energy', p: 'physicsmaster', art: 'energy', title: 'Watch the energy move', text: 'Energy bar charts now run beside Newton’s simulations, with quick concept checks for each one.', run: 'feat:energy' },
+        { v: '1.0.1', id: 'outcomes', p: 'physicsmaster', art: 'outcomes', title: 'Practice by course outcome', text: 'Newton now picks problems by course outcome, lists the equations each exam-prep problem uses and has a formula sheet.', run: 'practice:' },
+        { v: '1.0.1', id: 'sync', p: null, art: 'sync', title: 'Take your progress with you', text: 'Point Lyceum at OneDrive, Dropbox or iCloud Drive and your progress follows you to your other computers.', run: 'settings:data' },
+        { v: '1.0.1', id: 'fixes', p: null, art: 'fixes', title: 'Plus fixes in every subject', text: 'Clearer labels, steadier pages and a long list of small fixes across all four subjects.', run: 'news' }
+    ];
+    // run a news item: inside a subject (feat:<name>, practice:...) or here (settings:<tab>, news)
+    function newsGo(id) {
+        const n = NEWS.find(x => x.id === id); if (!n) return;
+        setPref({ newsSeen: Array.from(new Set([...(PREF.newsSeen || []), id])) });
+        const [a, arg] = n.run.split(':');
+        if (a === 'settings') { setTab = arg || 'appearance'; go('settings'); }
+        else if (a === 'news') historyModal('Lyceum', 'The STEM Study Suite', SUITE.history);
+        else open(n.p, n.run);
+        if (view === 'home') render(false);
+    }
+    function newsHTML() {
+        const seen = new Set(PREF.newsSeen || []), cur = NEWS.filter(n => n.v === NEWS[0].v), feat = cur.find(n => !seen.has(n.id)) || cur[0];
+        const who = (n) => { const p = n.p && P(n.p); return { p, st: p ? cvars(p) : '--c:var(--acc);--onc:var(--onacc);--ctint:var(--tint)', lab: p ? `${p.name} · ${p.subject}` : 'Lyceum' }; };
+        const f = who(feat);
+        let h = `<div class="news"><div class="nh"><h3>What’s new</h3><span class="mut">Lyceum ${esc(feat.v)}</span><span class="sp"></span><button class="btn sm ghost" onclick="LYH.news()">All updates</button></div>`;
+        h += `<div class="nf" style="${f.st}" onclick="LYH.newsGo('${feat.id}')"><div class="art">${ART[feat.art] || ''}</div><div class="bd"><span class="ntag">${seen.has(feat.id) ? '' : '<span class="new">New</span>'}${esc(f.lab)}</span><h4>${esc(feat.title)}</h4><span class="mut">${esc(feat.text)}</span><div><button class="btn sm pri" onclick="event.stopPropagation();LYH.newsGo('${feat.id}')">Try it</button></div></div></div>`;
+        h += cur.filter(n => n !== feat).map(n => { const w = who(n); return `<div class="ni" style="${w.st}" onclick="LYH.newsGo('${n.id}')" title="${esc(n.text)}"><div class="th">${ART[n.art] || ''}</div><div class="t"><span class="ntag">${seen.has(n.id) ? '' : '<span class="new">New</span>'}${esc(w.p ? w.p.name : 'Lyceum')}</span><b>${esc(n.title)}</b><span>${esc(n.text)}</span></div><span class="go">›</span></div>`; }).join('');
+        return h + `</div>`;
+    }
+    function subCard(p) {
+        const sm = SUM[p.id], tp = (sm && sm.topics) || {};
+        return `<div class="sc" style="${cvars(p)}" onclick="LYH.open('${p.id}')" title="Open ${esc(p.name)}"><div class="top"><img src="${icon(p)}" alt=""><div class="nm"><b>${esc(p.subject)}</b><span>${esc(p.name)}${sm && sm.course ? ' · ' + esc(sm.course) : ' · ' + esc(((p.courses || []).find(c => c.ready) || {}).name || '')}</span></div></div>
+            ${bar(tp.total ? 100 * (tp.started || 0) / tp.total : 0)}<div class="ft">${tp.total ? `<span>${tp.started || 0}/${tp.total} topics</span>` : '<span>Not started yet</span>'}<span class="sp"></span>${sm && sm.due ? `<span class="chip up">${sm.due} due</span>` : ''}</div></div>`;
+    }
     function homeHTML() {
         const date = new Date().toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
-        let h = `<div class="hrow"><h2>${greeting()}</h2><span class="mut">${esc(date)}</span></div>${updBanner()}`;
-        const recent = PROGRAMS.filter(p => SUM[p.id]).sort((a, b) => String(SUM[b.id].updatedAt).localeCompare(String(SUM[a.id].updatedAt)))[0];
-        if (recent) {
-            const s = SUM[recent.id], st = s.continue || s.next || { title: 'Open ' + recent.name, detail: '' }, tp = s.topics || {};
-            h += `<div class="hero" style="${cvars(recent)}"><img src="${icon(recent)}" alt=""><div style="flex:1;min-width:0"><span class="eb" style="color:var(--c)">Continue · ${esc(recent.subject)}</span><h3>${esc(st.title)}</h3><div class="mut">${esc(recent.name)}${s.course ? ' · ' + esc(s.course) : ''}${st.detail ? ' · ' + esc(st.detail) : ''}</div>
-                ${tp.total ? `<div style="padding-top:8px">${bar(100 * (tp.started || 0) / tp.total)}</div><div class="mut" style="margin-top:4px">${tp.started || 0} of ${tp.total} topics started${tp.avg != null ? ` · ${tp.avg}% right on average` : ''}</div>` : ''}</div>
-                <div class="acts"><button class="btn pri" onclick="LYH.open('${recent.id}')">Continue</button></div></div>`;
-        } else {
-            h += `<div class="hero"><img src="${ICONS.launcher}" alt=""><div style="flex:1"><span class="eb" style="color:var(--acc)">Welcome to Lyceum</span><h3>Pick a subject to get started</h3><div class="mut">Euler for math, Newton for physics, Varignon for engineering mechanics and Kekulé for chemistry, all in this one app. Switch between them with the tabs at the top (or Ctrl+1 to Ctrl+5); each one keeps your place.</div></div><div class="acts">${PROGRAMS.map(p => `<button class="btn" style="${cvars(p)}" onclick="LYH.open('${p.id}')">${esc(p.name)}</button>`).join('')}</div></div>`;
-        }
         const items = [];
         PROGRAMS.forEach(p => ((SUM[p.id] || {}).upcoming || []).forEach(u => { if (u && u.date && daysTo(u.date) >= 0) items.push(Object.assign({ p }, u)); }));
         items.sort((a, b) => a.date.localeCompare(b.date));
-        h += `<div class="hrow" style="margin-bottom:-8px"><span class="eb">Coming up</span><span class="sp"></span>${items.length ? `<span class="mut">${items.length} test${items.length === 1 ? '' : 's'} and assignment${items.length === 1 ? '' : 's'}</span>` : ''}</div>`;
-        h += items.length ? `<div class="card" style="padding:4px 16px"><div class="list">${items.slice(0, 8).map(u => { const n = daysTo(u.date); return `<div class="row" style="${cvars(u.p)}"><span class="dot"></span><div class="t"><b>${esc(u.name)}</b><span class="mut">${u.type === 'assignment' ? 'Assignment' : 'Test'} · ${esc(u.p.subject)}${u.notes ? ' · ' + esc(u.notes) : ''}${u.type !== 'assignment' && u.ready != null ? ` · ${u.ready}% ready` : ''}</span></div><span class="pname">${esc(u.p.name)}</span><span class="when${n <= 3 ? ' soon' : ''}" title="${esc(fmtDate(u.date))}">${esc(fmtDate(u.date))} · ${esc(when(u.date))}</span><button class="btn sm" onclick="LYH.open('${u.p.id}','${u.type === 'assignment' ? 'test' : 'prepare:' + esc(u.id || '')}')">${u.type === 'assignment' ? 'Open' : 'Prepare'}</button></div>`; }).join('')}</div></div>`
-            : `<div class="empty">No tests or assignments yet. In any subject, go to <b>Test</b> and add the date of a test or assignment; it shows up here with a countdown and how ready you are.</div>`;
+        const due = PROGRAMS.reduce((t, p) => t + ((SUM[p.id] || {}).due || 0), 0), week = items.filter(u => daysTo(u.date) <= 7).length, started = PROGRAMS.reduce((t, p) => t + (((SUM[p.id] || {}).topics || {}).started || 0), 0);
+        let h = `<div class="hrow"><h2>${greeting()}</h2><span class="mut">${esc(date)}</span><div class="hstats"><span class="hstat"><b>${due}</b>card${due === 1 ? '' : 's'} due</span><span class="hstat"><b>${week}</b>due this week</span><span class="hstat"><b>${started}</b>topic${started === 1 ? '' : 's'} started</span></div></div>${updBanner()}`;
+        h += `<div class="subs">${PROGRAMS.map(subCard).join('')}</div>`;
+        let L = '';
+        const recent = PROGRAMS.filter(p => SUM[p.id]).sort((a, b) => String(SUM[b.id].updatedAt).localeCompare(String(SUM[a.id].updatedAt)))[0];
+        if (recent) {
+            const s = SUM[recent.id], st = s.continue || s.next || { title: 'Open ' + recent.name, detail: '' };
+            L += `<div class="hero sm" style="${cvars(recent)}"><img src="${icon(recent)}" alt=""><div style="flex:1;min-width:0"><span class="eb" style="color:var(--c)">Continue · ${esc(recent.subject)}</span><h3>${esc(st.title)}</h3><div class="mut">${esc(recent.name)}${s.course ? ' · ' + esc(s.course) : ''}${st.detail ? ' · ' + esc(st.detail) : ''}</div></div><button class="btn pri" onclick="LYH.open('${recent.id}')">Continue</button></div>`;
+        } else {
+            L += `<div class="hero sm"><img src="${ICONS.launcher}" alt=""><div style="flex:1;min-width:0"><span class="eb" style="color:var(--acc)">Welcome to Lyceum</span><h3>Pick a subject to get started</h3><div class="mut">Click a subject above, or switch with the tabs at the top (Ctrl+1 to Ctrl+5). Each one keeps your place.</div></div></div>`;
+        }
         const next = [];
         PROGRAMS.forEach(p => {
             const sm = SUM[p.id];
@@ -480,7 +570,11 @@ const LYH = window.LYH = (() => {
             if (sm.next) next.push({ p, a: sm.next.title, d: `${p.subject}${sm.course ? ' · ' + sm.course : ''}${sm.next.detail ? ' · ' + sm.next.detail : ''}`, b: pr ? 'Practice' : 'Start', run: pr ? `LYH.open('${p.id}','practice:${esc(w0.id)}')` : `LYH.open('${p.id}')` });
             const w = (sm.weak || [])[0]; if (w && (!sm.next || !String(sm.next.title).includes(w.label))) next.push({ p, a: `Practice ${w.label}`, d: `${p.subject} · ${w.pct}% right so far`, b: 'Practice', run: w.id ? `LYH.open('${p.id}','practice:${esc(w.id)}')` : `LYH.open('${p.id}')` });
         });
-        h += `<div class="hrow" style="margin-bottom:-8px"><span class="eb">Up next across your subjects</span></div><div class="card" style="padding:4px 16px"><div class="list">${next.slice(0, 8).map(x => `<div class="row" style="${cvars(x.p)}"><span class="dot"></span><div class="t"><b>${esc(x.a)}</b><span class="mut">${esc(x.d)}</span></div><span class="pname">${esc(x.p.name)}</span><button class="btn sm" onclick="${x.run}">${x.b}</button></div>`).join('')}</div></div>`;
+        L += `<div class="sech"><span class="eb">Coming up</span><span class="sp"></span>${items.length ? `<span class="mut">${items.length} test${items.length === 1 ? '' : 's'} and assignment${items.length === 1 ? '' : 's'}</span>` : ''}</div>`;
+        L += items.length ? `<div class="card agenda" style="padding:4px 16px"><div class="list">${items.slice(0, 6).map(u => { const n = daysTo(u.date), d = new Date(u.date + 'T00:00'); return `<div class="row" style="${cvars(u.p)}"><div class="dblk"><small>${esc(d.toLocaleDateString([], { month: 'short' }))}</small><b>${d.getDate()}</b></div><div class="t"><b>${esc(u.name)}</b><span class="mut">${u.type === 'assignment' ? 'Assignment' : 'Test'} · ${esc(u.p.name)}${u.type !== 'assignment' && u.ready != null ? ` · ${u.ready}% ready` : ''}</span></div><span class="when${n <= 3 ? ' soon' : ''}">${esc(when(u.date))}</span><button class="btn sm" onclick="LYH.open('${u.p.id}','${u.type === 'assignment' ? 'test' : 'prepare:' + esc(u.id || '')}')">${u.type === 'assignment' ? 'Open' : 'Prepare'}</button></div>`; }).join('')}</div></div>`
+            : `<div class="empty">No tests or assignments yet. In any subject, open <b>Test</b> and add a date; it shows up here with a countdown and how ready you are.</div>`;
+        L += `<div class="sech"><span class="eb">Up next</span></div><div class="card" style="padding:4px 16px"><div class="list">${next.slice(0, 5).map(x => `<div class="row" style="${cvars(x.p)}"><span class="dot"></span><div class="t"><b>${esc(x.a)}</b><span class="mut">${esc(x.d)}</span></div><button class="btn sm" onclick="${x.run}">${x.b}</button></div>`).join('')}</div></div>`;
+        h += `<div class="hcols"><div class="hcol">${L}</div><div class="hcol">${newsHTML()}<span class="mut" style="padding:0 4px">Everything works offline. Your progress stays on this computer${SYNC.cfg && SYNC.cfg.folder ? ' and syncs through your folder' : ''}.</span></div></div>`;
         return h;
     }
     function settingsHTML() {
@@ -663,7 +757,7 @@ const LYH = window.LYH = (() => {
         ap: (p) => setAp(p), accent: (id, c) => { const a = Object.assign({}, AP.accents || {}); if (c) a[id] = c; else delete a[id]; setAp({ accents: a }); },
         autoUpdate: (on) => { setPref({ autoUpdate: on }); if (on) checkUpdates(false); },
         openFolder: () => inv('open_data_folder').catch(e => toast(String(e))), url: (u) => inv('open_url', { url: u }),
-        news: () => historyModal('Lyceum', 'The STEM Study Suite', SUITE.history), subjectNews: (id) => { const p = P(id); historyModal(p.name, p.tagline, p.history); },
+        newsGo, news: () => historyModal('Lyceum', 'The STEM Study Suite', SUITE.history), subjectNews: (id) => { const p = P(id); historyModal(p.name, p.tagline, p.history); },
         _frames: () => frames, _sum: () => SUM
     };
 })();
