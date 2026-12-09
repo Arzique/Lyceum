@@ -259,7 +259,7 @@
             <button class="ly-search" id="ly-searchbtn">${svg('search').replace('<svg', '<svg width="15" height="15" style="stroke:currentColor;fill:none;stroke-width:2"')}<span>Search ${esc(CFG.name)}</span><kbd>Ctrl K</kbd></button>
             <div class="ly-moreacts" id="ly-moreacts"></div>
             <button class="ly-btn sm ghost" id="ly-focusbtn" title="Focus mode (Ctrl+Shift+F)">${svg('focus').replace('<svg', '<svg width="16" height="16" style="stroke:currentColor;fill:none;stroke-width:2;vertical-align:-3px"')} Focus</button></div>
-            <div id="ly-tabs" role="tablist"></div>
+            <div id="ly-tabrow"><div id="ly-tabs" role="tablist"></div><div id="ly-tabtools"></div></div>
             <div id="ly-today" class="ly-page ly-hidden"></div><div id="ly-testpage" class="ly-page ly-hidden"></div>`;
         main.appendChild(content);
         document.body.insertBefore(main, document.body.firstChild); document.body.insertBefore(side, main);
@@ -285,6 +285,14 @@
         if (!v || !svg || v.dataset.lyp) return;
         v.dataset.lyp = 1;
         const dia = [...v.children].find(k => k.contains(svg));
+        // the practice options (module, outcome, new problem...) move up beside the Practice / Arcade tabs
+        const sel = v.querySelector('select'), card = sel && [...v.children].find(k => k.contains(sel)), ctrl = card && [...card.children].find(k => k.contains(sel));
+        if (ctrl && $('ly-tabtools')) {
+            const tools = document.createElement('div'); tools.className = 'lyp-tools'; tools.appendChild(ctrl); $('ly-tabtools').appendChild(tools);
+            card.classList.add('lyp-card');
+            const vis = () => { tools.style.display = !v.classList.contains('hidden') && !$('ly-content').classList.contains('ly-hidden') ? '' : 'none'; };
+            const mo = new MutationObserver(vis); mo.observe(v, { attributes: true, attributeFilter: ['class'] }); mo.observe($('ly-content'), { attributes: true, attributeFilter: ['class'] }); vis();
+        }
         if (dia) {
             // the problem box: statement with Given & Required under it on the left, the diagram on the right
             const title = $('prac-title'), st = title && title.parentElement;
