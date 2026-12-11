@@ -691,10 +691,10 @@ function renderCards() {
   <div class="row" style="margin-bottom:12px"><select id="fc-ch" onchange="FC.ch=this.value;FC.i=0;FC.flip=false;renderCards()"><option value="all">All chapters</option>${CH.map(c => `<option value="${c.n}" ${String(c.n) === String(FC.ch) ? 'selected' : ''}>${c.n ? c.n + '. ' : ''}${c.short}</option>`).join('')}</select>
   <span class="muted" style="font-size:13px">Card ${FC.i + 1} of ${FC.list.length} · ${known} known</span></div>
   ${x ? `<div class="fc" onclick="flip()"><div><div class="k" style="color:${CH[x.c[0]].color}">${CH[x.c[0]].short}</div><div style="margin-top:6px">${x.c[1]}</div>${FC.flip ? `<div class="back">${x.c[2]}</div>` : '<div class="muted" style="font-size:13px;margin-top:14px">Click or press Space to flip</div>'}</div></div>
-  <div class="row" style="margin-top:12px;justify-content:center"><button class="btn" onclick="rate(0)">Again</button><button class="btn hot" onclick="rate(1)">Got it</button></div>` : ''}`;
+  <div class="row" style="margin-top:12px;justify-content:center"><button class="btn" onclick="rate(0)" title="Bring it back right away">Again</button><button class="btn" onclick="rate(1)" title="Keep it close">Hard</button><button class="btn hot" onclick="rate(2)" title="Move it a box further out">Good</button><button class="btn" onclick="rate(3)" title="Move it two boxes further out">Easy</button></div>` : ''}`;
 }
 function flip() { FC.flip = !FC.flip; renderCards(); }
-function rate(g) { const x = FC.list[FC.i]; box[x.i] = g ? (box[x.i] || 0) + 1 : 0; store.set('boxes', box); FC.flip = false; FC.i = (FC.i + 1) % Math.max(1, FC.list.length); renderCards(); }
+function rate(g) { const x = FC.list[FC.i]; box[x.i] = [0, box[x.i] || 0, (box[x.i] || 0) + 1, (box[x.i] || 0) + 2][g] ?? 0; store.set('boxes', box); FC.flip = false; FC.i = (FC.i + 1) % Math.max(1, FC.list.length); renderCards(); }
 
 /* ---------- reference ---------- */
 function renderRef() {

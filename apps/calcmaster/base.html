@@ -918,7 +918,7 @@ html.hb2-large .hb2-eq { font-size: 13.5px; } html.hb2-xl .hb2-eq { font-size: 1
                     <button onclick="flipCard()" class="btn-ghost">Flip</button>
                     <button onclick="moveCard(1)" class="btn-ghost">Next →</button>
                     <button onclick="buildFc(true);renderFlashcard()" class="btn-ghost">Shuffle</button>
-                    <button onclick="toggleMastered()" id="fc-master" class="btn-ghost">Mark mastered</button>
+                    <button onclick="toggleMastered()" id="fc-master" class="btn-ghost" style="display:none">Mark mastered</button>
                 </div>
             </section>
         </main>
@@ -6909,7 +6909,7 @@ function HubCalcAdapter(cfg) {
         goCard(c) { switchMode('flashcards'); setFcFilter(c.g); const i = fcList.findIndex(x => x.id === c.id); if (i >= 0) { fcIdx = i; fcFlip = false; renderFlashcard(); } },
         setCardList(list) { fcList = list; fcIdx = 0; fcFlip = false; renderFlashcard(); },
         currentCard: () => fcList[fcIdx],
-        afterRate: () => moveCard(1),
+        afterRate: (g) => { const c = fcList[fcIdx]; if (c) { if (g >= 2) { if (!appState.masteredCards[c.id]) addXP(2); appState.masteredCards[c.id] = 1; } else delete appState.masteredCards[c.id]; saveState(); } moveCard(1); },
         flashToolbarHost: () => $('view-flashcards') && $('view-flashcards').firstElementChild,
         flashRateHost: () => $('view-flashcards') && $('view-flashcards').lastElementChild,
         setRail(show) { const r = $('tools-rail'); if (r) r.classList.toggle('hidden', !show); },
