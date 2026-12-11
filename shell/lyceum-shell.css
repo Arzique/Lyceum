@@ -227,3 +227,6 @@ html.ly-on .lyp-card>.lyp-prob{margin-top:0}
 .lyp-btns{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;margin-left:auto}
 /* side panel (Newton, Varignon): stays inside the window under the top bar and scrolls inside its border (1.0.3) */
 @media (min-width:1024px){body.ly-shell #reference-sidebar>div{top:calc(var(--ly-toph,0px) + 12px)!important;max-height:calc(100vh - var(--ly-toph,0px) - 100px)!important;overflow-y:auto;overscroll-behavior:contain}}
+/* side-panel calculator keys: keep labels like sin⁻¹ inside their key on narrow windows */
+body.ly-shell :is(#pc-keys,#tool-calc .grid-cols-6)>button{min-width:0;white-space:nowrap;overflow:hidden;padding-left:0;padding-right:0;text-overflow:clip}
+@media (max-width:1279px){body.ly-shell :is(#pc-keys,#tool-calc .grid-cols-6)>button{font-size:10.5px;letter-spacing:-.05em}}
