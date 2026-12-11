@@ -166,7 +166,10 @@ html.sq{--r:4px;--r2:3px}
 .chal::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--c)}
 .chal select{width:100%;padding:7px 9px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:13px}
 .chal .pick{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
-@media (max-width:1180px){.hgrid{grid-template-columns:1fr}.nrail{position:static;height:auto;border-left:0;border-top:1px solid var(--line)}}
+.nbanner{display:none;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 85%,var(--acc) 10%);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.nbanner .eb{color:var(--acc);white-space:nowrap}.nbanner .nbt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:13.5px}.nbanner .nbg{white-space:nowrap;font-size:12.5px;color:var(--mut)}
+.nbanner:hover{border-color:var(--acc)}
+@media (max-width:1180px){.nbanner{display:flex}.hgrid{grid-template-columns:1fr}.nrail{position:static;height:auto;border-left:0;border-top:1px solid var(--line)}}
 .hstats{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
 .hstat{display:flex;align-items:baseline;gap:6px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:12.5px;color:var(--mut)}
 .hstat b{font:700 15px var(--head);color:var(--ink)}
@@ -668,6 +671,7 @@ const LYH = window.LYH = (() => {
         items.sort((a, b) => a.date.localeCompare(b.date));
         const due = PROGRAMS.reduce((t, p) => t + ((SUM[p.id] || {}).due || 0), 0), week = items.filter(u => daysTo(u.date) <= 7).length, started = PROGRAMS.reduce((t, p) => t + (((SUM[p.id] || {}).topics || {}).started || 0), 0);
         let h = `<div class="hrow"><h2>${greeting()}</h2><span class="mut">${esc(date)}</span><div class="hstats"><span class="hstat"><b>${due}</b>card${due === 1 ? '' : 's'} due</span><span class="hstat"><b>${week}</b>due this week</span><span class="hstat"><b>${started}</b>topic${started === 1 ? '' : 's'} started</span></div></div>${updBanner()}`;
+        { const cur = newsCur(); if (cur.length) h += `<button class="nbanner" onclick="document.querySelector('.nrail').scrollIntoView({ behavior: 'smooth', block: 'start' })" title="Show what’s new"><span class="eb">What’s new · ${esc(cur[0].v)}</span><span class="nbt">${cur.map(n => esc(n.title)).join(' · ')}</span><span class="nbg">See all ↓</span></button>`; }
         h += `<div class="subs">${PROGRAMS.map(subCard).join('')}</div>`;
         let L = '';
         const recent = PROGRAMS.filter(p => SUM[p.id]).sort((a, b) => String(SUM[b.id].updatedAt).localeCompare(String(SUM[a.id].updatedAt)))[0];
