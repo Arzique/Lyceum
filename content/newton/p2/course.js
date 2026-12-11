@@ -10,7 +10,7 @@ const NEWTON_COURSE = (() => {
         p2: { topics: P2_TOPICS, gens: P2_GENS, fc: P2_FC_RAW.map((c, i) => ({ id: 2001 + i, topic: c[0], q: c[1], a: c[2], f: c[3] })), outs: [], first: P2_TOPICS[0].id, solver: P2_SOLVER }
     };
     // Physics 1 tools and games that have no Physics 2 version (yet): hidden while Physics 2 is open
-    const P1_ONLY_MODES = ['minigames', 'lab', 'labs', 'mech'];
+    const P1_ONLY_MODES = ['lab', 'labs', 'mech'];
     let cur = 'p1';
     const swap = (arr, src) => { arr.length = 0; arr.push(...src); };
     const isP2 = () => cur === 'p2';
@@ -24,6 +24,7 @@ const NEWTON_COURSE = (() => {
         ['bk-navbtn', 'px-navbtn'].forEach(id => { const b = $(id); if (b) b.hidden = p2; });
         P1_ONLY_MODES.forEach(m => { const b = $('mode-btn-' + m); if (b) { b.hidden = p2; b.style.display = p2 ? 'none' : ''; } });
         try { NP2_PANEL.show(cur); } catch (e) { }
+        try { NP2_ARCADE.set(cur); } catch (e) { }
         const h = [...document.querySelectorAll('#view-curriculum h2')].find(x => /^Course map/.test(x.textContent)); if (h) { h.textContent = TEXT[cur].map; const p = h.nextElementSibling; if (p) p.textContent = TEXT[cur].sub; }
         const viz = $('curriculum-viz-svg'); if (viz) { const card = viz.closest('.xl\\:col-span-5'); if (card) card.style.display = p2 ? 'none' : ''; }
         const os = $('prac-out-select'); if (os) { const lab = os.previousElementSibling; [os, lab && /outcome/i.test(lab.textContent) ? lab : null, os.closest('label')].forEach(e => { if (e) e.style.display = p2 ? 'none' : ''; }); }

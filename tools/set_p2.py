@@ -25,7 +25,7 @@ def body(m):
     bodies.append(tid)
     return 'body: `' + h + '`'
 topics = re.sub(r"body: BODY\('(\w+)'\)", body, topics)
-js = '\n'.join([topics, rd('gens.js'), rd('cards.js'), rd('solver.js'), rd('panel.js'), rd('course.js')])
+js = '\n'.join([topics, rd('gens.js'), rd('cards.js'), rd('solver.js'), rd('panel.js'), rd('arcade.js'), rd('course.js')])
 assert '</script' not in js.lower(), 'a </script> inside the Physics 2 code'
 block = '<script id="newton-p2">\n' + js + '\n</script>\n'
 
