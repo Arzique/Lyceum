@@ -1107,11 +1107,12 @@
     ],
     "page": "https://github.com/Arzique/lyceum/releases/tag/lyceum-v1.0.4",
     "files": {
-      "windows": "https://github.com/Arzique/lyceum/releases/download/lyceum-v1.0.4/Lyceum_1.0.4_x64-setup.exe",
-      "windowsMsi": "https://github.com/Arzique/lyceum/releases/download/lyceum-v1.0.4/Lyceum_1.0.4_x64_en-US.msi",
-      "macos": "https://github.com/Arzique/lyceum/releases/download/lyceum-v1.0.4/Lyceum_1.0.4_universal.dmg",
-      "linuxAppImage": "https://github.com/Arzique/lyceum/releases/download/lyceum-v1.0.4/Lyceum_1.0.4_amd64.AppImage",
-      "linuxDeb": "https://github.com/Arzique/lyceum/releases/download/lyceum-v1.0.4/Lyceum_1.0.4_amd64.deb"
+      "windows": "https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Windows-Setup.exe",
+      "windowsMsi": "https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Windows.msi",
+      "macos": "https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Mac.dmg",
+      "linuxAppImage": "https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Linux.AppImage",
+      "linuxDeb": "https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Linux.deb",
+      "linuxRpm": "https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Linux.rpm"
     }
   }
 }

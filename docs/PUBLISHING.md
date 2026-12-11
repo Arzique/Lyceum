@@ -27,16 +27,22 @@ Since v1.0.0 (December 2026), Lyceum is one app built with [Tauri 2](https://tau
 
 5. **Commit on a branch and open a pull request.** The **Build the Lyceum app** workflow (`.github/workflows/lyceum-app.yml`) builds the installers for Windows, macOS and Linux and attaches them to the workflow run, so they can be tried before merging.
 
-6. **Merge.** On `main`, the same workflow sees that there is no release tagged `lyceum-v<version>` yet, builds again and publishes the release with the installers:
+6. **Merge.** On `main`, the same workflow sees that there is no release tagged `lyceum-v<version>` yet, builds again, and its release job (`tools/make_release.py`) publishes the release. The files have the same names in every version, so the README's download buttons (`releases/latest/download/<name>`) always get the newest one:
 
    | File | For |
    |---|---|
-   | `Lyceum_<version>_x64-setup.exe` | Windows installer (per user, no administrator needed) |
-   | `Lyceum_<version>_x64_en-US.msi` | Windows, for managed installs |
-   | `Lyceum_<version>_universal.dmg` | macOS (Apple silicon and Intel) |
-   | `Lyceum_<version>_amd64.AppImage`, `_amd64.deb` | Linux |
+   | `Lyceum-Windows-Setup.exe` | Windows installer (per user, no administrator needed) |
+   | `Lyceum-Windows.msi` | Windows, for managed installs |
+   | `Lyceum-Mac.dmg` | macOS (Apple silicon and Intel) |
+   | `Lyceum-Linux.AppImage`, `Lyceum-Linux.deb`, `Lyceum-Linux.rpm` | Linux |
+   | `Lyceum-Mac.app.tar.gz` and the `.sig` files | Update bundles and their signatures, used by the in-app updater |
+   | `latest.json` | What installed copies read to update themselves (see `docs/UPDATES.md`) |
 
-   The README and `programs.json` link to these names. Lyceum's **Check for updates** compares its version with `suite.version` in `programs.json` on `main` and opens the release page when a newer one is out.
+   The release is created as a draft, filled, then published as GitHub's "Latest" release, so `latest.json` and the installers appear together.
+
+## Signing on macOS
+
+By default the Mac app is ad-hoc signed (`signingIdentity: "-"` in `src-tauri/tauri.macos.conf.json`), which needs no Apple account: people click **Open Anyway** in System Settings > Privacy & Security once. To sign with an Apple Developer ID and notarize instead, add these repository secrets and the workflow switches by itself: `APPLE_CERTIFICATE` (the Developer ID Application certificate exported as .p12, base64), `APPLE_CERTIFICATE_PASSWORD`, `APPLE_SIGNING_IDENTITY` (for example `Developer ID Application: Your Name (TEAMID)`), and for notarizing `APPLE_ID`, `APPLE_PASSWORD` (an app-specific password) and `APPLE_TEAM_ID`.
 
 ## Where things are kept on each computer
 

@@ -18,6 +18,26 @@
     const daysTo = (date) => Math.round((new Date(date + 'T00:00') - new Date(todayStr() + 'T00:00')) / 864e5);
     const when = (date) => { const n = daysTo(date); return n < 0 ? `${-n} day${n === -1 ? '' : 's'} ago` : n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `In ${n} days`; };
     const fmtDate = (date) => new Date(date + 'T00:00').toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
+    // macOS: the system names the modifier ⌘, and "Match the system" follows macOS, not Windows
+    const IS_MAC = /Mac/i.test(navigator.platform || '') || /Mac OS X/.test(navigator.userAgent || '');
+    const SYS_NAME = IS_MAC ? 'macOS' : /Win/i.test(navigator.platform || '') ? 'Windows' : 'the system';
+    function macKeys(root) {
+        if (!IS_MAC || !root) return;
+        const fix = (t) => t.replace(/\bCtrl\s*\+\s*Shift\s*\+\s*/g, '⇧⌘').replace(/\bCtrl\s*\+\s*(?!Tab)/g, '⌘').replace(/\bCtrl (?=[A-Z0-9/])(?!Tab)/g, '⌘').replace(/\bAlt (?=\d)/g, '⌥ ');
+        const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        for (let n = w.nextNode(); n; n = w.nextNode()) {
+            const v = n.nodeValue; if (!v || v.indexOf('Ctrl') < 0) continue;
+            if (v.trim() === 'Ctrl') { const nx = n.parentElement && n.parentElement.nextElementSibling; if (!(nx && /^Tab$/.test(nx.textContent.trim()))) n.nodeValue = v.replace('Ctrl', '⌘'); continue; }
+            n.nodeValue = fix(v);
+        }
+        if (root.querySelectorAll) root.querySelectorAll('[title*="Ctrl"],[placeholder*="Ctrl"]').forEach(el => { ['title', 'placeholder'].forEach(a => { const v = el.getAttribute(a); if (v && v.indexOf('Ctrl') >= 0) el.setAttribute(a, fix(v)); }); });
+    }
+    if (IS_MAC) {
+        let q = new Set(), pend = false;
+        const flush = () => { pend = false; const l = [...q]; q = new Set(); l.forEach(macKeys); };
+        const start = () => { macKeys(document.body); new MutationObserver((ms) => { for (const m of ms) { if (m.type === 'attributes') q.add(m.target); else m.addedNodes.forEach(n => q.add(n.nodeType === 3 ? n.parentElement : n)); } q.delete(null); if (!pend && q.size) { pend = true; requestAnimationFrame(flush); } }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['title', 'placeholder'] }); };
+        if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+    }
     const call = (fn, ...a) => { try { return typeof fn === 'function' ? fn(...a) : undefined; } catch (e) { console.warn('[lyceum]', e); } };
 
     /* ---------------- looks and themes ---------------- */
@@ -621,7 +641,7 @@
         const body = {
             appearance: `<h4>Layout</h4><div class="ly-seg" id="ly-layouts"><button data-classic="0" class="on">New layout</button><button data-classic="1">Classic layout</button></div><p class="ly-mut" style="margin:6px 0 0">Classic is the original ${esc(CFG.name)} screens and colors, without the sidebar. Switch back any time with the New layout button in the bottom corner.</p>
                 <h4>Look</h4><div class="ly-looks">${L.map(([k, l]) => { const p = isDark(ap) ? l.dark : l.light; return `<button class="ly-look ${ap.look === k ? 'on' : ''}" data-look="${k}" style="font-family:${l.head || 'inherit'}"><i style="background:${p[0]};--a:${p[2]}"></i>${esc(l.name)}</button>`; }).join('')}</div>
-                <h4>Mode</h4><div class="ly-seg" id="ly-modes">${[['dark', 'Dark'], ['light', 'Light'], ['system', 'Match Windows']].map(([k, l]) => `<button data-mode="${k}" class="${ap.mode === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+                <h4>Mode</h4><div class="ly-seg" id="ly-modes">${[['dark', 'Dark'], ['light', 'Light'], ['system', 'Match ' + SYS_NAME]].map(([k, l]) => `<button data-mode="${k}" class="${ap.mode === k ? 'on' : ''}">${l}</button>`).join('')}</div>
                 <h4>${esc(CFG.subject || CFG.name)} color</h4><div class="ly-swatches"><button class="ly-sw ${!cacc ? 'on' : ''}" data-acc="" title="Default" style="background:${CFG.accent}"></button>${SWATCHES.filter(c => c !== CFG.accent).map(c => `<button class="ly-sw ${cacc === c ? 'on' : ''}" data-acc="${c}" title="${c}" style="background:${c}"></button>`).join('')}</div>
                 <h4>Comfort</h4><label class="ly-tog">Larger text<input type="checkbox" id="ly-big" ${ap.big ? 'checked' : ''}></label><label class="ly-tog">Reduce motion (no animations)<input type="checkbox" id="ly-still" ${ap.still ? 'checked' : ''}></label>
                 <label class="ly-tog">Use these settings in every Lyceum program<input type="checkbox" id="ly-sync" ${!ST.own ? 'checked' : ''}></label>
@@ -708,7 +728,7 @@
         let step = 0;
         const steps = () => [
             `<h3>Welcome to ${esc(CFG.name)}</h3><p class="ly-mut">${esc(CFG.tagline || '')}</p><p style="font-size:14px;line-height:1.6">Everything is in five places on the left:</p><ul><li><b>Home</b>: your next step, flashcards due, upcoming tests and how each topic is going.</li><li><b>Learn</b>: notes, worked examples and formulas.</li><li><b>Practice</b>: problems, quizzes, flashcards and games.</li><li><b>Test</b>: your tests and assignments, readiness and practice tests.</li><li><b>Tools</b>: solvers, labs and references.</li></ul><p class="ly-mut">Press Ctrl K anywhere to search.</p>`,
-            `<h3>Pick a look</h3><p class="ly-mut">You can change this any time in Settings. It applies to every Lyceum program.</p><div class="ly-looks">${Object.entries(LOOKS).map(([k, l]) => { const p = isDark(appearance()) ? l.dark : l.light; return `<button class="ly-look ${appearance().look === k ? 'on' : ''}" data-look="${k}" style="font-family:${l.head || 'inherit'}"><i style="background:${p[0]};--a:${p[2]}"></i>${esc(l.name)}</button>`; }).join('')}</div><h4>Mode</h4><div class="ly-seg">${[['dark', 'Dark'], ['light', 'Light'], ['system', 'Match Windows']].map(([k, l]) => `<button data-mode="${k}" class="${appearance().mode === k ? 'on' : ''}">${l}</button>`).join('')}</div>`,
+            `<h3>Pick a look</h3><p class="ly-mut">You can change this any time in Settings. It applies to every Lyceum program.</p><div class="ly-looks">${Object.entries(LOOKS).map(([k, l]) => { const p = isDark(appearance()) ? l.dark : l.light; return `<button class="ly-look ${appearance().look === k ? 'on' : ''}" data-look="${k}" style="font-family:${l.head || 'inherit'}"><i style="background:${p[0]};--a:${p[2]}"></i>${esc(l.name)}</button>`; }).join('')}</div><h4>Mode</h4><div class="ly-seg">${[['dark', 'Dark'], ['light', 'Light'], ['system', 'Match ' + SYS_NAME]].map(([k, l]) => `<button data-mode="${k}" class="${appearance().mode === k ? 'on' : ''}">${l}</button>`).join('')}</div>`,
             `<h3>Your tests and assignments</h3><p class="ly-mut">Add the dates you know. ${esc(CFG.name)} shows a countdown and how ready you are, and Lyceum Home lists them across all of your subjects.</p><div class="ly-acts" style="justify-content:flex-start"><button class="ly-btn" onclick="LY.close();LY.addItem()">Add one now</button></div>${AD.pickCourse ? `<h4>Course</h4><p class="ly-mut">You are on ${esc(call(AD.course) || '')}. Switch any time from the box under the ${esc(CFG.name)} name.</p>` : ''}`
         ];
         const draw = () => {
