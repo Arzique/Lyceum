@@ -230,3 +230,9 @@ html.ly-on .lyp-card>.lyp-prob{margin-top:0}
 /* side-panel calculator keys: keep labels like sin⁻¹ inside their key on narrow windows */
 body.ly-shell :is(#pc-keys,#tool-calc .grid-cols-6)>button{min-width:0;white-space:nowrap;overflow:hidden;padding-left:0;padding-right:0;text-overflow:clip}
 @media (max-width:1279px){body.ly-shell :is(#pc-keys,#tool-calc .grid-cols-6)>button{font-size:10.5px;letter-spacing:-.05em}}
+/* practice filters on the tab row: wrap inside the row instead of running past the window edge */
+#ly-tabtools>*{min-width:0;max-width:100%}
+#ly-tabtools .flex-wrap{min-width:0;max-width:100%}
+#ly-tabtools .flex-wrap>*{min-width:0;max-width:100%}
+#ly-tabtools select{max-width:min(250px,100%)}
+@media (max-width:1279px){#ly-tabtools{flex-basis:100%}}
