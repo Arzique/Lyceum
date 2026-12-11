@@ -134,7 +134,8 @@ jobs:
             linux)
               sudo apt-get install -y xvfb imagemagick >/dev/null
               f=$(ls src-tauri/target/release/bundle/appimage/*.AppImage); chmod +x "$f"
-              APPIMAGE_EXTRACT_AND_RUN=1 xvfb-run -a -s "-screen 0 1440x900x24" bash -c "'$f' & sleep 30; import -window root shots/linux.png; kill %1" || true ;;
+              # setup-python's LD_LIBRARY_PATH must not leak into the app; the app's own messages go to linux-log.txt
+              env -u LD_LIBRARY_PATH APPIMAGE_EXTRACT_AND_RUN=1 xvfb-run -a -s "-screen 0 1440x900x24" bash -c "'$f' > shots/linux-log.txt 2>&1 & sleep 40; import -window root shots/linux.png; kill %1" || true ;;
             windows)
               pwsh -NoProfile -Command '
                 $p = Start-Process src-tauri/target/release/lyceum.exe -PassThru; Start-Sleep 30
