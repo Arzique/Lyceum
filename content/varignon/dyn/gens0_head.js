@@ -34,7 +34,9 @@ const DYN_GENS = (() => {
     const angLab = (cx, cy, r, a0, a1, lab, col = CL.mute) => arc(cx, cy, r, a0, a1, col) + tx(cx + (r + 14) * cos((a0 + a1) / 2 * D), cy - (r + 14) * sin((a0 + a1) / 2 * D) + 4, lab, col, 12);
     const rotArrow = (cx, cy, r, ccw = true, col = CL.vio, lab = '') => { const a0 = ccw ? -40 : 220, a1 = ccw ? 220 : -40; const pts = []; for (let i = 0; i <= 30; i++) { const a = (a0 + (a1 - a0) * i / 30) * D; pts.push([cx + r * cos(a), cy - r * sin(a)]); } const e = pts[pts.length - 1], p = pts[pts.length - 3]; return pl(pts.slice(0, -1), col, 2.2) + svgArrow(+p[0].toFixed(1), +p[1].toFixed(1), +e[0].toFixed(1), +e[1].toFixed(1), col, 2.2) + (lab ? tx(cx + r + 10, cy - r, lab, col, 12, 'start') : ''); };
     const wheel = (x, y, r, col = CL.sky) => ci(x, y, r, '#0f2236', col, 2.5) + dot(x, y, 3.5, col) + ln(x - r * 0.7, y, x + r * 0.7, y, CL.dim, 1) + ln(x, y - r * 0.7, x, y + r * 0.7, CL.dim, 1);
-    const card = (lines, x = 470, y = 40) => { const w = 250, h = 22 + lines.length * 22; return rc(x, y, w, h, '#0b1220', CL.dim, 10) + lines.map((l, i) => tx(x + 14, y + 26 + i * 22, l, i ? CL.mute : CL.ink, i ? 12.5 : 13.5, 'start', i ? 'normal' : 'bold')).join(''); };
+    // caption card: a shell note (pinned to the bottom-right corner of the cropped diagram, kept small, never stretching
+    // the crop); sized from its text with room for the shell's 11 px minimum so the words stay inside the box
+    const card = (lines, x = 470, y = 40) => { const w = Math.max(200, ...lines.map((l, i) => String(l).length * (i ? 12.5 : 13.5) * 0.66 + 30)), h = 24 + lines.length * 24; return '<g class="ly-note">' + rc(x, y, w, h, '#0b1220', CL.dim, 10) + lines.map((l, i) => tx(x + 14, y + 28 + i * 24, l, i ? CL.mute : CL.ink, i ? 12.5 : 13.5, 'start', i ? 'normal' : 'bold')).join('') + '</g>'; };
     // a graph box: plot(curves, {x0,x1,y0,y1,xl,yl, X0, Y0, W, H})
     function plot(curves, o) {
         const X0 = o.X0 || 80, Y0 = o.Y0 || 40, W = o.W || 560, H = o.H || 260;

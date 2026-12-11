@@ -1,6 +1,6 @@
     // ================= Ch 1 · Introduction =================
     P(['dyintro'], 'both', 'Weight and mass in both unit systems', () => {
-        const W = pr([150, 180, 220, 3220, 644]), m = W / 32.2, N = W * 4.4482, kg = N / 9.81;
+        const W = pr([120, 135, 150, 160, 175, 180, 200, 220, 250, 322, 400, 500, 644, 800, 1000, 1500, 2400, 3220, 4000, 6440]), m = W / 32.2, N = W * 4.4482, kg = N / 9.81;
         return { tag: 'Units', statement: `A test rig weighs ${sp('amb', W + ' lb')} at the earth’s surface. Find its mass in slugs, its weight in newtons and its mass in kilograms (1 lb = 4.4482 N).`,
             givens: [`W = ${W} lb`, 'g = 32.2 ft/sec² = 9.81 m/s²', '1 lb = 4.4482 N'], required: ['m (slug)', 'W (N)', 'm (kg)'], eqs: ['m = W/g', 'W (N) = 4.4482 W (lb)', 'm = W/g (SI)'],
             inputs: [inp('m', 'm', 'slug', m, 'W/32.2'), inp('N', 'W', 'N', N, '× 4.4482'), inp('kg', 'm', 'kg', kg, 'N/9.81')],
@@ -60,7 +60,7 @@
             draw: () => plot([{ pts: fpts(x => v0 / (1 + k * v0 * x), 0, t * 1.2), col: CL.sky, lab: [t * 0.05, v0 * 1.02, 'v(t)'] }, { dot: [t, v1, `${s3(v1)} m/s`] }], { x0: 0, x1: t * 1.25, y0: 0, y1: v0 * 1.15, xl: 't (s)', yl: 'v (m/s)', xt: [t], yt: [v0] }) };
     });
     P(['dyrect'], 'both', 'Position-dependent acceleration', () => {
-        const k = pr([4, 9, 16, 25]), x0 = pr([0.2, 0.3, 0.4]), x1 = 0;
+        const k = pr([1, 4, 9, 16, 25, 36, 49, 64, 100]), x0 = rnd(0.10, 0.60, 0.05), x1 = 0;
         // a = −k x (spring-like); released from rest at x0: v at x=0
         const v = Math.sqrt(k) * x0;
         return { tag: 'a = f(s)', statement: `A slider is released from rest at ${sp('amb', `x = ${x0} m`)} and moves with acceleration ${sp('amb', `a = −${k}x`)} (m/s², x in m). Find its speed as it passes x = 0 and the maximum acceleration.`,
@@ -189,10 +189,10 @@
     });
     P(['dyspace'], '3D', 'Velocity and acceleration in x-y-z', () => {
         const A = pr([2, 3]), B = pr([1, 2]), C = pr([4, 5]), t = pr([1, 2]);
-        // x = A cos(t), y = A sin(t), z = C t − B t²? keep simple: x = A t², y = B t³, z = C t
+        // x = A t², y = B t³, z = C t
         const vx = 2 * A * t, vy = 3 * B * t * t, vz = C, v = sq(vx * vx + vy * vy + vz * vz), ax = 2 * A, ay = 6 * B * t, a = sq(ax * ax + ay * ay);
-        return { tag: 'x-y-z', dimLabel: '3D', statement: `A drone’s position is ${sp('sky', `x = ${A}t²`)}, ${sp('sky', `y = ${B}t³`)}, ${sp('sky', `z = ${C}t`)} (m, t in s). Find its speed and the magnitude of its acceleration at ${sp('amb', 't = ' + t + ' s')}.`,
-            givens: [`x = ${A}t², y = ${B}t³, z = ${C}t`, `t = ${t} s`], required: ['v', 'a'], eqs: ['v = ẋi + ẏj + żk', 'a = ẍi + ÿj + z̈k'],
+        return { tag: 'x-y-z', dimLabel: '3D', statement: `A drone’s position is ${sp('sky', `x = ${A === 1 ? '' : A}t²`)}, ${sp('sky', `y = ${B === 1 ? '' : B}t³`)}, ${sp('sky', `z = ${C === 1 ? '' : C}t`)} (m, t in s). Find its speed and the magnitude of its acceleration at ${sp('amb', 't = ' + t + ' s')}.`,
+            givens: [`x = ${A === 1 ? '' : A}t², y = ${B === 1 ? '' : B}t³, z = ${C === 1 ? '' : C}t`, `t = ${t} s`], required: ['v', 'a'], eqs: ['v = ẋi + ẏj + żk', 'a = ẍi + ÿj + z̈k'],
             inputs: [inp('v', 'v', 'm/s', v, '√(ẋ² + ẏ² + ż²)'), inp('a', 'a', 'm/s²', a, '√(ẍ² + ÿ² + z̈²)')],
             setup: ['Differentiate each coordinate separately; the unit vectors are fixed.'],
             steps: [`ẋ = ${s3(vx)}, ẏ = ${s3(vy)}, ż = ${vz} → v = <b>${s3(v)} m/s</b>`, `ẍ = ${ax}, ÿ = ${s3(ay)}, z̈ = 0 → a = <b>${s3(a)} m/s²</b>`],
@@ -222,7 +222,7 @@
             draw: () => rc(60, 90, 620, 200, '#0c2a3a', CL.sky, 0) + ln(60, 90, 680, 90, CL.grn, 3) + ln(60, 290, 680, 290, CL.grn, 3) + ar(80, 190, 200, 190, CL.sky, 2) + tx(140, 180, `${vc} m/s`, CL.sky, 12) + pg([[370, 270], [362, 285], [378, 285]], '#0f2236', CL.amb) + ar(370, 270, 370 - 80 * sin(thHead * D), 270 - 80 * cos(thHead * D), CL.amb) + ln(370, 270, 370, 110, CL.dim, 1.5, '5,4') + tx(380, 120, 'straight across', CL.mute, 12, 'start') + tx(700, 194, `${w} m`, CL.mute, 12, 'end') };
     });
     P(['dyrel'], '2D', 'Rain seen from a moving car', () => {
-        const vr = pr([6, 8, 10]), vc = pr([15, 20, 25, 30]), ang = Math.atan2(vr, vc) / D, rel = sq(vr * vr + vc * vc);
+        const vr = rnd(4, 12, 1), vc = rnd(10, 35, 5), ang = Math.atan2(vr, vc) / D, rel = sq(vr * vr + vc * vc);
         return { tag: 'Relative', statement: `Rain falls vertically at ${sp('sky', vr + ' m/s')}. A car drives at ${sp('amb', vc + ' m/s')}. Find the speed of the rain relative to the driver and the angle its streaks make with the horizontal on the side window.`,
             givens: [`v_rain = ${vr} m/s down`, `v_car = ${vc} m/s`], required: ['|v_rain/car|', 'angle'], eqs: ['v_rain/car = v_rain − v_car'],
             inputs: [inp('v', '|v_rain/car|', 'm/s', rel, '√(v_r² + v_c²)'), inp('a', 'angle', '°', ang, 'atan(v_r/v_c)')],
@@ -233,7 +233,7 @@
 
     // ================= Ch 2 · constrained motion =================
     P(['dycon'], 'both', 'Block lifted by a pulley system', () => {
-        const n = pr([2, 3, 4]), vc = pr([0.6, 0.9, 1.2, 1.5]), ac = pr([0.2, 0.3, 0.4]), vb = vc / n, ab = ac / n;
+        const n = pr([2, 3, 4, 5, 6]), vc = rnd(0.4, 2.4, 0.2), ac = rnd(0.1, 0.8, 0.1), vb = vc / n, ab = ac / n;
         return { tag: 'Pulleys', statement: `A load hangs from a movable pulley block supported by ${sp('amb', n + ' strands')} of a single cable; the free end is pulled down by a winch at ${sp('sky', vc + ' m/s')} and is speeding up at ${sp('sky', ac + ' m/s²')}. Find the velocity and acceleration of the load.`,
             givens: [`n = ${n} supporting strands`, `v_end = ${vc} m/s`, `a_end = ${ac} m/s²`], required: ['v_load', 'a_load'], eqs: ['L = n·y_load + y_end + const', 'n v_load + v_end = 0'],
             inputs: [inp('v', 'v_load (up)', 'm/s', vb, 'v_end / n'), inp('a', 'a_load (up)', 'm/s²', ab, 'a_end / n')],
@@ -242,8 +242,8 @@
             draw: () => { let s = ceil(200, 520, 50); const xs = []; for (let i = 0; i < n; i++) xs.push(260 + i * 50); xs.forEach((x, i) => s += rope(x, 50, x, 230)); s += rc(240, 225, 60 + (n - 1) * 50, 30, '#1e293b', CL.mute, 6) + block(250 + (n - 1) * 25 - 10, 270, 80, 60, 'load') + rope(290 + (n - 1) * 25, 255, 290 + (n - 1) * 25, 270); s += rope(560, 50, 560, 260) + pulley(560, 50, 12) + ar(560, 270, 560, 330, CL.sky) + tx(572, 310, `${vc} m/s`, CL.sky, 12, 'start') + tx(370, 365, `${n} strands hold the pulley block`, CL.mute, 12); return s; } };
     });
     P(['dycon'], 'both', 'Two blocks on one cable over pulleys', () => {
-        const vA = pr([0.4, 0.6, 0.8, 1.0]);
-        // block A on a horizontal surface pulled by cable which goes around a pulley on block B hanging: 2y_B + x_A = L → v_B = −v_A/2 (B down when A moves toward pulley? A moving left increases… simply magnitude)
+        const vA = rnd(0.2, 2.4, 0.1);
+        // block A on a horizontal surface; its cable runs around a pulley on hanging block B: x_A + 2y_B = L, so |v_B| = |v_A|/2
         const vB = vA / 2;
         return { tag: 'Pulleys', statement: `Block A slides on a table. Its cable runs over a fixed pulley at the table edge, down around a movable pulley that carries block B, and up to a fixed hook. If A moves toward the edge at ${sp('sky', vA + ' m/s')}, find the speed of B.`,
             givens: [`v_A = ${vA} m/s toward the edge`, 'single inextensible cable'], required: ['v_B'], eqs: ['L = x_A + 2y_B + const', 'ẋ_A + 2ẏ_B = 0'],
@@ -253,7 +253,7 @@
             draw: () => ground(60, 420, 160) + rc(420, 160, 20, 200, '#1e293b', CL.mute, 0) + block(150, 110, 80, 50, 'A') + rope(230, 135, 440, 135) + pulley(450, 145, 12) + rope(462, 145, 462, 270) + pulley(482, 280, 20) + rope(502, 280, 502, 60) + ceil(470, 560, 60) + block(452, 310, 60, 45, 'B') + ar(140, 135, 210, 135, CL.sky) + tx(170, 100, `v_A = ${vA} m/s`, CL.sky, 12) };
     });
     P(['dycon'], 'both', 'Crate pulled up by a truck over a pulley', () => {
-        const h = pr([6, 8, 10]), x = pr([4, 6, 8, 10]), vT = pr([1, 1.5, 2]);
+        const h = rnd(4, 12, 1), x = rnd(3, 14, 1), vT = rnd(0.5, 3, 0.5);
         // cable from truck at ground level x from below pulley at height h to crate at ground below pulley: L = sqrt(x²+h²) + y
         const vC = vT * x / sq(x * x + h * h);
         return { tag: 'Pulleys', statement: `A truck drives away at ${sp('sky', vT + ' m/s')}, pulling a cable that runs over a pulley ${sp('amb', h + ' m')} above the truck’s hitch and down to a crate hanging below the pulley. When the truck is ${sp('amb', x + ' m')} (horizontally) from the point below the pulley, how fast is the crate rising?`,

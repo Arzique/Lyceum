@@ -27,7 +27,7 @@ def body(m):
     return 'body: `' + h + '`'
 topics = re.sub(r"body: BODY\('(\w+)'\)", body, topics)
 gens = '\n'.join(rd(n) for n in sorted(os.listdir(SRC)) if re.match(r'gens\d.*\.js$', n))
-js = '\n'.join([topics, rd('library.js'), gens, rd('cards.js'), rd('course.js')])
+js = '\n'.join([topics, rd('library.js'), gens, rd('cards.js'), rd('panel.js'), rd('course.js')])
 assert '</script' not in js.lower(), 'a </script> inside the Dynamics code'
 block = '<script id="varignon-dyn">\n' + js + '\n</script>\n'
 

@@ -9492,7 +9492,7 @@ const Hub2 = (() => {
     }
     function hookSvgText() {
         const svg = $('prac-svg'); if (!svg || svg.dataset.rt) return; svg.dataset.rt = '1';
-        let q = 0; const later = () => { if (q) return; q = requestAnimationFrame(() => { q = 0; try { subify(svg); readableSvgText(); } catch (e) { } }); };
+        let q = 0; const later = () => { if (q) return; q = requestAnimationFrame(() => { q = 0; try { subify(svg); supify(svg); readableSvgText(); } catch (e) { } }); };
         new MutationObserver(later).observe(svg, { childList: true, attributes: true, attributeFilter: ['viewBox'] });
         if (window.ResizeObserver) new ResizeObserver(later).observe(svg);
         later();
@@ -9513,7 +9513,26 @@ const Hub2 = (() => {
             f.appendChild(document.createTextNode(s.slice(at))); n.parentNode.replaceChild(f, n);
         });
     }
-    function subifyPractice() { ['prac-title', 'prac-statement', 'prac-svg', 'prac-inputs-grid', 'prac-setup-drawer', 'prac-solution-drawer', 'hb2-gr', 'hb2-useful'].forEach((id) => { try { subify($(id)); } catch (e) { } }); }
+    /* ---------- superscripts: pV^γ, e^(−t/RC), A^(1/3) -> real superscripts ---------- */
+    function supify(root) {
+        if (!root) return;
+        const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => n.parentElement && n.parentElement.closest('sub,sup,code,script,style,textarea,input') || (n.parentElement.closest('svg') && !n.parentElement.closest('text')) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+        const hits = []; while (w.nextNode()) if (w.currentNode.data.includes('^')) hits.push(w.currentNode);
+        hits.forEach((n) => {
+            const s = n.data, f = document.createDocumentFragment(), inSvg = !!n.parentElement.closest('svg'); let at = 0, i = 0;
+            const mk = (txt) => { const el = inSvg ? document.createElementNS('http://www.w3.org/2000/svg', 'tspan') : document.createElement('sup'); if (inSvg) { el.setAttribute('baseline-shift', 'super'); el.setAttribute('font-size', '75%'); } el.textContent = txt; return el; };
+            while ((i = s.indexOf('^', i)) >= 0) {
+                let j = i + 1, txt = '';
+                if (s[j] === '(') { let d = 0, k = j; for (; k < s.length; k++) { if (s[k] === '(') d++; else if (s[k] === ')' && --d === 0) break; } if (k >= s.length) { i++; continue; } txt = s.slice(j + 1, k); j = k + 1; }
+                else { const m = s.slice(j).match(/^[−\-]?[A-Za-z0-9α-ωΑ-Ω½⅓¼′.]+/); if (!m) { i++; continue; } txt = m[0]; j += txt.length; }
+                f.appendChild(document.createTextNode(s.slice(at, i))); f.appendChild(mk(txt)); at = i = j;
+            }
+            if (!at) return;
+            f.appendChild(document.createTextNode(s.slice(at))); n.parentNode.replaceChild(f, n);
+        });
+    }
+    window.LY_SUBSUP = (el) => { try { subify(el); supify(el); } catch (e) { } };
+    function subifyPractice() { ['prac-title', 'prac-statement', 'prac-svg', 'prac-inputs-grid', 'prac-setup-drawer', 'prac-solution-drawer', 'hb2-gr', 'hb2-useful'].forEach((id) => { try { subify($(id)); supify($(id)); } catch (e) { } }); }
     /* ---------- Given / Required quick view ---------- */
     let grOn = true; try { grOn = localStorage.getItem('hb2gr') !== '0'; } catch (e) { }
     function givensFromStatement(html) { // pull each highlighted value with the words just before it
@@ -12471,7 +12490,9 @@ const DYN_GENS = (() => {
     const angLab = (cx, cy, r, a0, a1, lab, col = CL.mute) => arc(cx, cy, r, a0, a1, col) + tx(cx + (r + 14) * cos((a0 + a1) / 2 * D), cy - (r + 14) * sin((a0 + a1) / 2 * D) + 4, lab, col, 12);
     const rotArrow = (cx, cy, r, ccw = true, col = CL.vio, lab = '') => { const a0 = ccw ? -40 : 220, a1 = ccw ? 220 : -40; const pts = []; for (let i = 0; i <= 30; i++) { const a = (a0 + (a1 - a0) * i / 30) * D; pts.push([cx + r * cos(a), cy - r * sin(a)]); } const e = pts[pts.length - 1], p = pts[pts.length - 3]; return pl(pts.slice(0, -1), col, 2.2) + svgArrow(+p[0].toFixed(1), +p[1].toFixed(1), +e[0].toFixed(1), +e[1].toFixed(1), col, 2.2) + (lab ? tx(cx + r + 10, cy - r, lab, col, 12, 'start') : ''); };
     const wheel = (x, y, r, col = CL.sky) => ci(x, y, r, '#0f2236', col, 2.5) + dot(x, y, 3.5, col) + ln(x - r * 0.7, y, x + r * 0.7, y, CL.dim, 1) + ln(x, y - r * 0.7, x, y + r * 0.7, CL.dim, 1);
-    const card = (lines, x = 470, y = 40) => { const w = 250, h = 22 + lines.length * 22; return rc(x, y, w, h, '#0b1220', CL.dim, 10) + lines.map((l, i) => tx(x + 14, y + 26 + i * 22, l, i ? CL.mute : CL.ink, i ? 12.5 : 13.5, 'start', i ? 'normal' : 'bold')).join(''); };
+    // caption card: a shell note (pinned to the bottom-right corner of the cropped diagram, kept small, never stretching
+    // the crop); sized from its text with room for the shell's 11 px minimum so the words stay inside the box
+    const card = (lines, x = 470, y = 40) => { const w = Math.max(200, ...lines.map((l, i) => String(l).length * (i ? 12.5 : 13.5) * 0.66 + 30)), h = 24 + lines.length * 24; return '<g class="ly-note">' + rc(x, y, w, h, '#0b1220', CL.dim, 10) + lines.map((l, i) => tx(x + 14, y + 28 + i * 24, l, i ? CL.mute : CL.ink, i ? 12.5 : 13.5, 'start', i ? 'normal' : 'bold')).join('') + '</g>'; };
     // a graph box: plot(curves, {x0,x1,y0,y1,xl,yl, X0, Y0, W, H})
     function plot(curves, o) {
         const X0 = o.X0 || 80, Y0 = o.Y0 || 40, W = o.W || 560, H = o.H || 260;
@@ -12487,7 +12508,7 @@ const DYN_GENS = (() => {
 
     // ================= Ch 1 · Introduction =================
     P(['dyintro'], 'both', 'Weight and mass in both unit systems', () => {
-        const W = pr([150, 180, 220, 3220, 644]), m = W / 32.2, N = W * 4.4482, kg = N / 9.81;
+        const W = pr([120, 135, 150, 160, 175, 180, 200, 220, 250, 322, 400, 500, 644, 800, 1000, 1500, 2400, 3220, 4000, 6440]), m = W / 32.2, N = W * 4.4482, kg = N / 9.81;
         return { tag: 'Units', statement: `A test rig weighs ${sp('amb', W + ' lb')} at the earth’s surface. Find its mass in slugs, its weight in newtons and its mass in kilograms (1 lb = 4.4482 N).`,
             givens: [`W = ${W} lb`, 'g = 32.2 ft/sec² = 9.81 m/s²', '1 lb = 4.4482 N'], required: ['m (slug)', 'W (N)', 'm (kg)'], eqs: ['m = W/g', 'W (N) = 4.4482 W (lb)', 'm = W/g (SI)'],
             inputs: [inp('m', 'm', 'slug', m, 'W/32.2'), inp('N', 'W', 'N', N, '× 4.4482'), inp('kg', 'm', 'kg', kg, 'N/9.81')],
@@ -12547,7 +12568,7 @@ const DYN_GENS = (() => {
             draw: () => plot([{ pts: fpts(x => v0 / (1 + k * v0 * x), 0, t * 1.2), col: CL.sky, lab: [t * 0.05, v0 * 1.02, 'v(t)'] }, { dot: [t, v1, `${s3(v1)} m/s`] }], { x0: 0, x1: t * 1.25, y0: 0, y1: v0 * 1.15, xl: 't (s)', yl: 'v (m/s)', xt: [t], yt: [v0] }) };
     });
     P(['dyrect'], 'both', 'Position-dependent acceleration', () => {
-        const k = pr([4, 9, 16, 25]), x0 = pr([0.2, 0.3, 0.4]), x1 = 0;
+        const k = pr([1, 4, 9, 16, 25, 36, 49, 64, 100]), x0 = rnd(0.10, 0.60, 0.05), x1 = 0;
         // a = −k x (spring-like); released from rest at x0: v at x=0
         const v = Math.sqrt(k) * x0;
         return { tag: 'a = f(s)', statement: `A slider is released from rest at ${sp('amb', `x = ${x0} m`)} and moves with acceleration ${sp('amb', `a = −${k}x`)} (m/s², x in m). Find its speed as it passes x = 0 and the maximum acceleration.`,
@@ -12676,10 +12697,10 @@ const DYN_GENS = (() => {
     });
     P(['dyspace'], '3D', 'Velocity and acceleration in x-y-z', () => {
         const A = pr([2, 3]), B = pr([1, 2]), C = pr([4, 5]), t = pr([1, 2]);
-        // x = A cos(t), y = A sin(t), z = C t − B t²? keep simple: x = A t², y = B t³, z = C t
+        // x = A t², y = B t³, z = C t
         const vx = 2 * A * t, vy = 3 * B * t * t, vz = C, v = sq(vx * vx + vy * vy + vz * vz), ax = 2 * A, ay = 6 * B * t, a = sq(ax * ax + ay * ay);
-        return { tag: 'x-y-z', dimLabel: '3D', statement: `A drone’s position is ${sp('sky', `x = ${A}t²`)}, ${sp('sky', `y = ${B}t³`)}, ${sp('sky', `z = ${C}t`)} (m, t in s). Find its speed and the magnitude of its acceleration at ${sp('amb', 't = ' + t + ' s')}.`,
-            givens: [`x = ${A}t², y = ${B}t³, z = ${C}t`, `t = ${t} s`], required: ['v', 'a'], eqs: ['v = ẋi + ẏj + żk', 'a = ẍi + ÿj + z̈k'],
+        return { tag: 'x-y-z', dimLabel: '3D', statement: `A drone’s position is ${sp('sky', `x = ${A === 1 ? '' : A}t²`)}, ${sp('sky', `y = ${B === 1 ? '' : B}t³`)}, ${sp('sky', `z = ${C === 1 ? '' : C}t`)} (m, t in s). Find its speed and the magnitude of its acceleration at ${sp('amb', 't = ' + t + ' s')}.`,
+            givens: [`x = ${A === 1 ? '' : A}t², y = ${B === 1 ? '' : B}t³, z = ${C === 1 ? '' : C}t`, `t = ${t} s`], required: ['v', 'a'], eqs: ['v = ẋi + ẏj + żk', 'a = ẍi + ÿj + z̈k'],
             inputs: [inp('v', 'v', 'm/s', v, '√(ẋ² + ẏ² + ż²)'), inp('a', 'a', 'm/s²', a, '√(ẍ² + ÿ² + z̈²)')],
             setup: ['Differentiate each coordinate separately; the unit vectors are fixed.'],
             steps: [`ẋ = ${s3(vx)}, ẏ = ${s3(vy)}, ż = ${vz} → v = <b>${s3(v)} m/s</b>`, `ẍ = ${ax}, ÿ = ${s3(ay)}, z̈ = 0 → a = <b>${s3(a)} m/s²</b>`],
@@ -12709,7 +12730,7 @@ const DYN_GENS = (() => {
             draw: () => rc(60, 90, 620, 200, '#0c2a3a', CL.sky, 0) + ln(60, 90, 680, 90, CL.grn, 3) + ln(60, 290, 680, 290, CL.grn, 3) + ar(80, 190, 200, 190, CL.sky, 2) + tx(140, 180, `${vc} m/s`, CL.sky, 12) + pg([[370, 270], [362, 285], [378, 285]], '#0f2236', CL.amb) + ar(370, 270, 370 - 80 * sin(thHead * D), 270 - 80 * cos(thHead * D), CL.amb) + ln(370, 270, 370, 110, CL.dim, 1.5, '5,4') + tx(380, 120, 'straight across', CL.mute, 12, 'start') + tx(700, 194, `${w} m`, CL.mute, 12, 'end') };
     });
     P(['dyrel'], '2D', 'Rain seen from a moving car', () => {
-        const vr = pr([6, 8, 10]), vc = pr([15, 20, 25, 30]), ang = Math.atan2(vr, vc) / D, rel = sq(vr * vr + vc * vc);
+        const vr = rnd(4, 12, 1), vc = rnd(10, 35, 5), ang = Math.atan2(vr, vc) / D, rel = sq(vr * vr + vc * vc);
         return { tag: 'Relative', statement: `Rain falls vertically at ${sp('sky', vr + ' m/s')}. A car drives at ${sp('amb', vc + ' m/s')}. Find the speed of the rain relative to the driver and the angle its streaks make with the horizontal on the side window.`,
             givens: [`v_rain = ${vr} m/s down`, `v_car = ${vc} m/s`], required: ['|v_rain/car|', 'angle'], eqs: ['v_rain/car = v_rain − v_car'],
             inputs: [inp('v', '|v_rain/car|', 'm/s', rel, '√(v_r² + v_c²)'), inp('a', 'angle', '°', ang, 'atan(v_r/v_c)')],
@@ -12720,7 +12741,7 @@ const DYN_GENS = (() => {
 
     // ================= Ch 2 · constrained motion =================
     P(['dycon'], 'both', 'Block lifted by a pulley system', () => {
-        const n = pr([2, 3, 4]), vc = pr([0.6, 0.9, 1.2, 1.5]), ac = pr([0.2, 0.3, 0.4]), vb = vc / n, ab = ac / n;
+        const n = pr([2, 3, 4, 5, 6]), vc = rnd(0.4, 2.4, 0.2), ac = rnd(0.1, 0.8, 0.1), vb = vc / n, ab = ac / n;
         return { tag: 'Pulleys', statement: `A load hangs from a movable pulley block supported by ${sp('amb', n + ' strands')} of a single cable; the free end is pulled down by a winch at ${sp('sky', vc + ' m/s')} and is speeding up at ${sp('sky', ac + ' m/s²')}. Find the velocity and acceleration of the load.`,
             givens: [`n = ${n} supporting strands`, `v_end = ${vc} m/s`, `a_end = ${ac} m/s²`], required: ['v_load', 'a_load'], eqs: ['L = n·y_load + y_end + const', 'n v_load + v_end = 0'],
             inputs: [inp('v', 'v_load (up)', 'm/s', vb, 'v_end / n'), inp('a', 'a_load (up)', 'm/s²', ab, 'a_end / n')],
@@ -12729,8 +12750,8 @@ const DYN_GENS = (() => {
             draw: () => { let s = ceil(200, 520, 50); const xs = []; for (let i = 0; i < n; i++) xs.push(260 + i * 50); xs.forEach((x, i) => s += rope(x, 50, x, 230)); s += rc(240, 225, 60 + (n - 1) * 50, 30, '#1e293b', CL.mute, 6) + block(250 + (n - 1) * 25 - 10, 270, 80, 60, 'load') + rope(290 + (n - 1) * 25, 255, 290 + (n - 1) * 25, 270); s += rope(560, 50, 560, 260) + pulley(560, 50, 12) + ar(560, 270, 560, 330, CL.sky) + tx(572, 310, `${vc} m/s`, CL.sky, 12, 'start') + tx(370, 365, `${n} strands hold the pulley block`, CL.mute, 12); return s; } };
     });
     P(['dycon'], 'both', 'Two blocks on one cable over pulleys', () => {
-        const vA = pr([0.4, 0.6, 0.8, 1.0]);
-        // block A on a horizontal surface pulled by cable which goes around a pulley on block B hanging: 2y_B + x_A = L → v_B = −v_A/2 (B down when A moves toward pulley? A moving left increases… simply magnitude)
+        const vA = rnd(0.2, 2.4, 0.1);
+        // block A on a horizontal surface; its cable runs around a pulley on hanging block B: x_A + 2y_B = L, so |v_B| = |v_A|/2
         const vB = vA / 2;
         return { tag: 'Pulleys', statement: `Block A slides on a table. Its cable runs over a fixed pulley at the table edge, down around a movable pulley that carries block B, and up to a fixed hook. If A moves toward the edge at ${sp('sky', vA + ' m/s')}, find the speed of B.`,
             givens: [`v_A = ${vA} m/s toward the edge`, 'single inextensible cable'], required: ['v_B'], eqs: ['L = x_A + 2y_B + const', 'ẋ_A + 2ẏ_B = 0'],
@@ -12740,7 +12761,7 @@ const DYN_GENS = (() => {
             draw: () => ground(60, 420, 160) + rc(420, 160, 20, 200, '#1e293b', CL.mute, 0) + block(150, 110, 80, 50, 'A') + rope(230, 135, 440, 135) + pulley(450, 145, 12) + rope(462, 145, 462, 270) + pulley(482, 280, 20) + rope(502, 280, 502, 60) + ceil(470, 560, 60) + block(452, 310, 60, 45, 'B') + ar(140, 135, 210, 135, CL.sky) + tx(170, 100, `v_A = ${vA} m/s`, CL.sky, 12) };
     });
     P(['dycon'], 'both', 'Crate pulled up by a truck over a pulley', () => {
-        const h = pr([6, 8, 10]), x = pr([4, 6, 8, 10]), vT = pr([1, 1.5, 2]);
+        const h = rnd(4, 12, 1), x = rnd(3, 14, 1), vT = rnd(0.5, 3, 0.5);
         // cable from truck at ground level x from below pulley at height h to crate at ground below pulley: L = sqrt(x²+h²) + y
         const vC = vT * x / sq(x * x + h * h);
         return { tag: 'Pulleys', statement: `A truck drives away at ${sp('sky', vT + ' m/s')}, pulling a cable that runs over a pulley ${sp('amb', h + ' m')} above the truck’s hitch and down to a crate hanging below the pulley. When the truck is ${sp('amb', x + ' m')} (horizontally) from the point below the pulley, how fast is the crate rising?`,
@@ -13539,6 +13560,90 @@ const DYN_FC_RAW = [
     ['dyvib', 'How do springs combine in series and parallel?', 'Parallel springs add stiffness; series springs add compliance (1/k).', 'k_par = k₁ + k₂, 1/k_ser = 1/k₁ + 1/k₂'],
 ];
 
+/* Varignon · Dynamics side panel: n-t and r-θ kinematics calculators and a unit converter, in place of the
+   Statics 3D vector helper (hidden in Dynamics by CSS on html[data-course]). */
+const DYN_PANEL = (() => {
+    const $ = (id) => document.getElementById(id);
+    const UNITS = {
+        Length: [['m', 1], ['mm', 1e-3], ['cm', 1e-2], ['km', 1e3], ['in', 0.0254], ['ft', 0.3048], ['mi', 1609.344]],
+        Speed: [['m/s', 1], ['km/h', 1 / 3.6], ['ft/s', 0.3048], ['mi/h', 0.44704], ['knot', 0.514444]],
+        Acceleration: [['m/s²', 1], ['ft/s²', 0.3048], ['g', 9.80665]],
+        Force: [['N', 1], ['kN', 1e3], ['lb', 4.448222], ['kip', 4448.222]],
+        Mass: [['kg', 1], ['g', 1e-3], ['slug', 14.5939], ['lbm', 0.45359237], ['t (metric)', 1000]],
+        Energy: [['J', 1], ['kJ', 1e3], ['ft·lb', 1.355818], ['kWh', 3.6e6]],
+        Power: [['W', 1], ['kW', 1e3], ['hp', 745.6999], ['ft·lb/s', 1.355818]],
+        'Angular speed': [['rad/s', 1], ['rev/min', 2 * Math.PI / 60], ['rev/s', 2 * Math.PI], ['deg/s', Math.PI / 180]],
+        'Moment / torque': [['N·m', 1], ['kN·m', 1e3], ['lb·ft', 1.355818], ['lb·in', 0.1129848]]
+    };
+    const fmt = (x) => { if (!Number.isFinite(x)) return '—'; const a = Math.abs(x); if (x !== 0 && (a >= 1e6 || a < 1e-3)) { const [m, e] = x.toExponential(4).split('e'); return `${parseFloat(m)} × 10<sup>${+e}</sup>`; } return String(+x.toPrecision(5)); };
+    const cls = 'bg-slate-900 border border-slate-700 rounded px-1 py-1 text-white text-center min-w-0';
+    const inp = (id, label, val) => `<label class="flex flex-col gap-0.5 text-slate-400 text-center"><span>${label}</span><input id="${id}" type="number" step="any" value="${val}" class="${cls}"></label>`;
+    function html() {
+        return `<details class="dyp bg-slate-950/95 border border-slate-800 rounded-xl p-3" open>
+            <summary class="cursor-pointer text-[11px] font-mono font-bold text-amber-400 select-none">Path coordinates (n-t)</summary>
+            <div class="mt-2 space-y-1.5 text-[11px] font-mono">
+                <div class="grid grid-cols-3 gap-1">${inp('dyp-v', 'v (m/s)', 20)}${inp('dyp-at', 'a<sub>t</sub> = v̇', 3)}${inp('dyp-rho', 'ρ (m)', 50)}</div>
+                <div id="dyp-nt" class="bg-slate-900 p-2 rounded border border-slate-800 text-slate-200 leading-relaxed num"></div>
+            </div></details>
+        <details class="dyp bg-slate-950/95 border border-slate-800 rounded-xl p-3">
+            <summary class="cursor-pointer text-[11px] font-mono font-bold text-amber-400 select-none">Polar coordinates (r-θ)</summary>
+            <div class="mt-2 space-y-1.5 text-[11px] font-mono">
+                <div class="grid grid-cols-5 gap-1">${inp('dyp-r', 'r', 2)}${inp('dyp-rd', 'ṙ', 0.5)}${inp('dyp-rdd', 'r̈', 0)}${inp('dyp-td', 'θ̇', 3)}${inp('dyp-tdd', 'θ̈', 0)}</div>
+                <div id="dyp-pol" class="bg-slate-900 p-2 rounded border border-slate-800 text-slate-200 leading-relaxed num"></div>
+            </div></details>
+        <details class="dyp bg-slate-950/95 border border-slate-800 rounded-xl p-3" open>
+            <summary class="cursor-pointer text-[11px] font-mono font-bold text-amber-400 select-none">Unit converter</summary>
+            <div class="mt-2 space-y-1.5 text-[11px] font-mono">
+                <select id="dyp-kind" class="${cls} w-full text-left" aria-label="Quantity">${Object.keys(UNITS).map(k => `<option>${k}</option>`).join('')}</select>
+                <div class="grid grid-cols-3 gap-1"><input id="dyp-val" type="text" value="1" class="${cls}" aria-label="Value"><select id="dyp-from" class="${cls}" aria-label="From"></select><select id="dyp-to" class="${cls}" aria-label="To"></select></div>
+                <div id="dyp-out" class="bg-slate-900 p-2 rounded border border-slate-800 text-slate-200 leading-relaxed num"></div>
+            </div></details>`;
+    }
+    const n = (id) => Number($(id).value);
+    function nt() {
+        const v = n('dyp-v'), at = n('dyp-at'), rho = n('dyp-rho'), an = v * v / rho, a = Math.hypot(at, an);
+        $('dyp-nt').innerHTML = `a<sub>n</sub> = v²/ρ = <b class="text-sky-300">${fmt(an)}</b><br>a = √(a<sub>t</sub>² + a<sub>n</sub>²) = <b class="text-sky-300">${fmt(a)}</b><br>angle of a from t: ${fmt(Math.atan2(an, at) * 180 / Math.PI)}°`;
+    }
+    function pol() {
+        const r = n('dyp-r'), rd = n('dyp-rd'), rdd = n('dyp-rdd'), td = n('dyp-td'), tdd = n('dyp-tdd');
+        const vr = rd, vt = r * td, ar = rdd - r * td * td, at = r * tdd + 2 * rd * td;
+        $('dyp-pol').innerHTML = `v<sub>r</sub> = ṙ = ${fmt(vr)}, v<sub>θ</sub> = rθ̇ = ${fmt(vt)}<br>v = <b class="text-sky-300">${fmt(Math.hypot(vr, vt))}</b><br>a<sub>r</sub> = r̈ − rθ̇² = ${fmt(ar)}<br>a<sub>θ</sub> = rθ̈ + 2ṙθ̇ = ${fmt(at)}<br>a = <b class="text-sky-300">${fmt(Math.hypot(ar, at))}</b>`;
+    }
+    function fill() {
+        const u = UNITS[$('dyp-kind').value];
+        $('dyp-from').innerHTML = $('dyp-to').innerHTML = u.map(x => `<option>${x[0]}</option>`).join('');
+        $('dyp-to').selectedIndex = Math.min(1, u.length - 1); conv();
+    }
+    function conv() {
+        const u = UNITS[$('dyp-kind').value], v = Number(String($('dyp-val').value).replace(/−/g, '-')), a = $('dyp-from').value, b = $('dyp-to').value;
+        const r = v * u.find(x => x[0] === a)[1] / u.find(x => x[0] === b)[1];
+        $('dyp-out').innerHTML = Number.isFinite(v) ? `${fmt(v)} ${a} = <b class="text-sky-300">${fmt(r)}</b> ${b}` : 'Type a number, for example 2.5 or 3e-3.';
+    }
+    function mount() {
+        if ($('dyp-kind')) return;
+        const calc = $('pcalc'); if (!calc) return;
+        calc.insertAdjacentHTML('afterend', html());
+        ['dyp-v', 'dyp-at', 'dyp-rho'].forEach(id => $(id).addEventListener('input', nt));
+        ['dyp-r', 'dyp-rd', 'dyp-rdd', 'dyp-td', 'dyp-tdd'].forEach(id => $(id).addEventListener('input', pol));
+        $('dyp-kind').addEventListener('change', fill); $('dyp-val').addEventListener('input', conv); $('dyp-from').addEventListener('change', conv); $('dyp-to').addEventListener('change', conv);
+        nt(); pol(); fill();
+        const st = document.createElement('style');
+        st.textContent = 'html[data-course=dy] #reference-sidebar details:not(.dyp){display:none}html:not([data-course=dy]) #reference-sidebar .dyp{display:none}';
+        document.head.appendChild(st);
+    }
+    const TXT = {
+        st: ['Calculator &amp; equation sheet', 'Degree-mode scratchpad, 3D vector helper, filterable formulas', 'Filter formulas: 3D, truss, belt, project…'],
+        dy: ['Calculator, kinematics &amp; units', 'Scratchpad, n-t and r-θ kinematics, unit converter, filterable formulas', 'Filter formulas: polar, impulse, work…']
+    };
+    function show(course) {
+        mount();
+        const t = TXT[course] || TXT.st, side = $('reference-sidebar'); if (!side) return;
+        const h = side.querySelector('h2'), p = h && h.nextElementSibling; if (h) h.innerHTML = t[0]; if (p) p.innerHTML = t[1];
+        const rs = $('ref-search'); if (rs) rs.placeholder = t[2];
+    }
+    return { show, mount, UNITS };
+})();
+
 /* Varignon · Statics / Dynamics switch.
    Both courses share one app. Picking a course swaps the contents of STATICS_TOPICS, GENS, FLASHCARDS_DATA,
    PRAC_OUTCOMES, BK_CH and the Library's book, glossary, tables and procedures in place (every screen reads
@@ -13564,6 +13669,7 @@ const VAR_COURSE = (() => {
         document.documentElement.dataset.course = cur;
         HIDE_BTN.forEach(id => { const b = $(id); if (b) { b.hidden = dy; b.style.display = dy ? 'none' : ''; } });
         HIDE_MODE.forEach(m => { const b = $('mode-btn-' + m); if (b) { b.hidden = dy; b.style.display = dy ? 'none' : ''; } });
+        try { DYN_PANEL.show(cur); } catch (e) { }
         if (dy && typeof appState !== 'undefined' && HIDE_MODE.includes(appState.mode)) { try { switchMode('curriculum'); } catch (e) { } }
         const h = [...document.querySelectorAll('#view-curriculum h2')].find(x => /^Course map/.test(x.textContent)); if (h) { h.textContent = TEXT[cur].map; const p = h.nextElementSibling; if (p) p.textContent = TEXT[cur].sub; }
         const viz = $('curriculum-viz-svg'); if (viz) { const card = viz.closest('[class*="col-span-5"]'); if (card) card.style.display = dy ? 'none' : ''; }
