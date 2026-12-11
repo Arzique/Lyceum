@@ -2,14 +2,17 @@ name: Build the Lyceum app
 
 # Builds the Lyceum installers for Windows, macOS and Linux.
 # - Pull requests: the installers are attached to the workflow run (Summary > Artifacts) for testing.
-# - main: when programs.src.json has a Lyceum version with no release yet, it publishes the
-#   release lyceum-v<version> with the installers.
+# - main: when programs.src.json has a Lyceum version with no release yet, the release job publishes
+#   lyceum-v<version>. The files keep the same names every version (Lyceum-Windows-Setup.exe,
+#   Lyceum-Mac.dmg, Lyceum-Linux.AppImage, ...; see tools/make_release.py), and latest.json on the
+#   release is what installed copies of Lyceum read to update themselves on all three systems.
+# - Every build opens the app once and attaches a screenshot (screenshot-<system>) to the run.
 on:
   pull_request:
-    paths: ['apps/**', 'shell/**', 'suite/**', 'src-tauri/**', 'tools/build_*.py', 'launcher/fonts.css', 'programs.src.json', 'package.json', 'package-lock.json', '.github/workflows/lyceum-app.yml']
+    paths: ['apps/**', 'shell/**', 'suite/**', 'src-tauri/**', 'tools/build_*.py', 'tools/make_release.py', 'launcher/fonts.css', 'programs.src.json', 'package.json', 'package-lock.json', '.github/workflows/lyceum-app.yml']
   push:
     branches: [main]
-    paths: ['apps/**', 'shell/**', 'suite/**', 'src-tauri/**', 'tools/build_*.py', 'launcher/fonts.css', 'programs.src.json', 'package.json', 'package-lock.json', '.github/workflows/lyceum-app.yml']
+    paths: ['apps/**', 'shell/**', 'suite/**', 'src-tauri/**', 'tools/build_*.py', 'tools/make_release.py', 'launcher/fonts.css', 'programs.src.json', 'package.json', 'package-lock.json', '.github/workflows/lyceum-app.yml']
   workflow_dispatch:
 
 permissions:
@@ -82,14 +85,32 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
       - run: npm ci
-      - uses: actions/download-artifact@v4
-        with:
-          name: release-notes
-      - id: notes
+      - name: Mac signing
+        # Free (ad-hoc) signing by default, from tauri.macos.conf.json. If the Apple Developer secrets are added to
+        # the repository (APPLE_CERTIFICATE, APPLE_CERTIFICATE_PASSWORD, APPLE_SIGNING_IDENTITY, and APPLE_ID +
+        # APPLE_PASSWORD + APPLE_TEAM_ID for notarizing), the app is signed with the Developer ID and notarized.
+        id: sign
+        if: matrix.name == 'macos'
         shell: bash
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
-          { echo 'body<<EOF'; cat notes.md; echo 'EOF'; } >> "$GITHUB_OUTPUT"
-      - name: Build (and publish on main)
+          if [ -n "$APPLE_CERTIFICATE" ] && [ -n "$APPLE_SIGNING_IDENTITY" ]; then
+            echo "Signing with the Apple Developer ID"
+            for k in APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD APPLE_SIGNING_IDENTITY APPLE_ID APPLE_PASSWORD APPLE_TEAM_ID; do
+              [ -n "${!k}" ] && echo "$k=${!k}" >> "$GITHUB_ENV"
+            done
+            jq -n --arg id "$APPLE_SIGNING_IDENTITY" '{bundle:{macOS:{signingIdentity:$id}}}' > src-tauri/tauri.apple.conf.json
+            echo "extra=--config src-tauri/tauri.apple.conf.json" >> "$GITHUB_OUTPUT"
+          else
+            echo "No Apple Developer secrets: free (ad-hoc) signing"
+          fi
+      - name: Build
         uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -97,24 +118,74 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
-          args: ${{ matrix.args }}
-          # latest.json on the release is what installed copies of Lyceum check
-          uploadUpdaterJson: true
-          tagName: ${{ needs.version.outputs.publish == 'true' && format('lyceum-v{0}', needs.version.outputs.version) || '' }}
-          releaseName: ${{ needs.version.outputs.publish == 'true' && format('Lyceum v{0}', needs.version.outputs.version) || '' }}
-          releaseBody: ${{ steps.notes.outputs.body }}
-          releaseDraft: false
-          prerelease: false
-          releaseCommitish: ${{ github.sha }}
+          # build only: the release job below names the files and publishes them
+          args: ${{ matrix.args }} ${{ steps.sign.outputs.extra }}
+      - name: Open the app and take a screenshot
+        # a quick check that the built app starts on each system; the screenshot is attached to the run
+        continue-on-error: true
+        shell: bash
+        run: |
+          mkdir -p shots
+          case "${{ matrix.name }}" in
+            macos)
+              app=src-tauri/target/universal-apple-darwin/release/bundle/macos/Lyceum.app
+              { codesign -dv --verbose=2 "$app" 2>&1; codesign --verify --deep --strict "$app" 2>&1 && echo "signature: valid"; spctl -a -t exec -vv "$app" 2>&1 || true; } | tee shots/macos-signing.txt
+              open "$app"; sleep 30; screencapture -x shots/macos.png; osascript -e 'quit app "Lyceum"' || true ;;
+            linux)
+              sudo apt-get install -y xvfb imagemagick >/dev/null
+              f=$(ls src-tauri/target/release/bundle/appimage/*.AppImage); chmod +x "$f"
+              APPIMAGE_EXTRACT_AND_RUN=1 xvfb-run -a -s "-screen 0 1440x900x24" bash -c "'$f' & sleep 30; import -window root shots/linux.png; kill %1" || true ;;
+            windows)
+              pwsh -NoProfile -Command '
+                $p = Start-Process src-tauri/target/release/lyceum.exe -PassThru; Start-Sleep 30
+                Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+                $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+                [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+                $bmp.Save("shots/windows.png"); Stop-Process -Id $p.Id' ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: screenshot-${{ matrix.name }}
+          path: shots/
+          retention-days: 14
       - name: Attach the installers to this run
         uses: actions/upload-artifact@v4
         with:
           name: Lyceum-${{ needs.version.outputs.version }}-${{ matrix.name }}
           path: |
-            src-tauri/target/release/bundle/nsis/*.exe
-            src-tauri/target/release/bundle/msi/*.msi
+            src-tauri/target/release/bundle/nsis/*.exe*
+            src-tauri/target/release/bundle/msi/*.msi*
             src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
-            src-tauri/target/release/bundle/appimage/*.AppImage
-            src-tauri/target/release/bundle/deb/*.deb
-          if-no-files-found: warn
+            src-tauri/target/universal-apple-darwin/release/bundle/macos/*.app.tar.gz*
+            src-tauri/target/release/bundle/appimage/*.AppImage*
+            src-tauri/target/release/bundle/deb/*.deb*
+            src-tauri/target/release/bundle/rpm/*.rpm*
+          if-no-files-found: error
           retention-days: 30
+
+  release:
+    # main only, for a version with no release yet: one release with the same file names every time,
+    # so the README's download buttons (releases/latest/download/...) always get the newest version
+    needs: [version, build]
+    if: needs.version.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: Lyceum-*
+          path: built
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-notes
+      - name: Name the files and write latest.json
+        run: python3 tools/make_release.py built out "${{ needs.version.outputs.version }}" "lyceum-v${{ needs.version.outputs.version }}" notes.md
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="${{ needs.version.outputs.version }}"
+          # a draft first, so latest.json and the installers appear together
+          gh release create "lyceum-v$v" out/* --draft --title "Lyceum v$v" --notes-file notes.md --target "${{ github.sha }}"
+          gh release edit "lyceum-v$v" --draft=false --latest
