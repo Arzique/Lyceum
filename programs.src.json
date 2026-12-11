@@ -3,9 +3,17 @@
   "repo": "Arzique/Sams-Math-and-Engineering-Programs",
   "suite": {
     "repo": "Arzique/lyceum",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "name": "Lyceum",
     "history": [
+      {
+        "v": "1.0.3",
+        "date": "12/11/2026",
+        "items": [
+          "Home: the What's new column no longer scrolls sideways",
+          "Newton and Varignon: the calculator and equation side panel stays inside its border and the window, and scrolls inside itself"
+        ]
+      },
       {
         "v": "1.0.2",
         "date": "12/9/2026",
@@ -274,7 +282,7 @@
       "id": "physicsmaster",
       "name": "Newton",
       "subject": "Physics",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "color": "#2dd4bf",
       "icon": "assets/icons/physicsmaster.png",
       "tagline": "Physics 1 with lessons, exam prep by standard and a companion to Shankar. Physics 2 coming soon.",
@@ -282,6 +290,13 @@
       "file": "Newton.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.0.3",
+          "date": "12/11/2026",
+          "items": [
+            "Side panel (calculator and equation sheet) stays inside its border and the window, and scrolls inside itself"
+          ]
+        },
         {
           "v": "1.0.2",
           "date": "12/9/2026",
@@ -538,7 +553,7 @@
       "id": "staticsmaster",
       "name": "Varignon",
       "subject": "Engineering Mechanics",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "color": "#38bdf8",
       "icon": "assets/icons/staticsmaster.png",
       "tagline": "Engineering Mechanics: Statics now, Dynamics coming soon.",
@@ -546,6 +561,13 @@
       "file": "Varignon.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.0.3",
+          "date": "12/11/2026",
+          "items": [
+            "Side panel (calculator and equation sheet) stays inside its border and the window, and scrolls inside itself"
+          ]
+        },
         {
           "v": "1.0.2",
           "date": "12/9/2026",

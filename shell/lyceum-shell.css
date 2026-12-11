@@ -225,3 +225,5 @@ html.ly-on .lyp-card>.lyp-prob{margin-top:0}
 .lyp-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 10px!important}
 .lyp-head>:first-child{flex:1;min-width:0;margin:0!important}
 .lyp-btns{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;margin-left:auto}
+/* side panel (Newton, Varignon): stays inside the window under the top bar and scrolls inside its border (1.0.3) */
+@media (min-width:1024px){body.ly-shell #reference-sidebar>div{top:calc(var(--ly-toph,0px) + 12px)!important;max-height:calc(100vh - var(--ly-toph,0px) - 100px)!important;overflow-y:auto;overscroll-behavior:contain}}

@@ -474,6 +474,8 @@ select.tl-in { font-family: inherit; font-size: 13px; }
 .hb-nav .hb-navsel { display: none; background: #0b1222; color: #fff; border: 1px solid #334155; border-radius: 8px; padding: 6px 8px; font-size: 13px; font-weight: 600; }
 @media (max-width: 1100px) { .hb-nav .hb-navg, .hb-nav #mode-btn-hub { display: none !important; } .hb-nav .hb-navsel { display: inline-block; } }
 body.hb-focus #reference-sidebar, body.hb-focus #tools-rail { display: none !important; }
+/* side panel: the whole card scrolls inside its border (1.0.3) */
+@media (min-width:1024px){ #reference-sidebar>div{overflow-y:auto;overscroll-behavior:contain} #formula-sheet-list{flex:none;overflow:visible;max-height:none} }
 body.hb-focus #primary-viewport { grid-column: span 12 / span 12 !important; }
 /* layout */
 .hb { display: flex; flex-direction: column; gap: 14px; color: #e2e8f0; }

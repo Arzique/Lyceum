@@ -132,10 +132,10 @@ html.sq{--r:4px;--r2:3px}
 .page.home{max-width:none;padding:0;min-height:100%;display:block}
 .hgrid{display:grid;grid-template-columns:minmax(0,1fr) 372px;min-height:100%}
 .hmain{padding:26px 30px 40px;display:flex;flex-direction:column;gap:18px;min-width:0;max-width:1180px}
-.nrail{position:sticky;top:0;align-self:start;height:calc(100vh - 40px);overflow:auto;border-left:1px solid var(--line);background:color-mix(in srgb,var(--side) 70%,var(--acc) 6%);display:flex;flex-direction:column}
+.nrail{position:sticky;top:0;align-self:start;height:calc(100vh - 40px);overflow-x:hidden;overflow-y:auto;min-width:0;border-left:1px solid var(--line);background:color-mix(in srgb,var(--side) 70%,var(--acc) 6%);display:flex;flex-direction:column}
 .nrail .nh{display:flex;align-items:center;gap:10px;padding:22px 20px 12px}
 .nrail .nh h3{font-size:17px}
-.ncar{position:relative;margin:0 16px;height:356px}
+.ncar{position:relative;margin:0 16px;height:356px;overflow:hidden;border-radius:12px}
 .ncar .nf{position:absolute;inset:0;margin:0;opacity:0;transform:translateX(18px);pointer-events:none;transition:opacity .45s,transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
 .ncar .nf.on{opacity:1;transform:none;pointer-events:auto}
 .ncar .nf .art{height:136px;flex:none}.ncar .nf .art svg{height:104px}

@@ -1,6 +1,6 @@
 [package]
 name = "lyceum"
-version = "1.0.2"
+version = "1.0.3"
 description = "Lyceum: STEM Study Suite"
 authors = ["Sam"]
 license = ""
