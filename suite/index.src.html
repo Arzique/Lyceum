@@ -130,12 +130,15 @@ html.still *,html.still *::before,html.still *::after{animation:none!important;t
 html.sq{--r:4px;--r2:3px}
 /* home (1.0.1): subject strip, two columns, news board */
 .page.home{max-width:none;padding:0;min-height:100%;display:block}
+#spage{max-width:1320px}
+.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}.keys .row{display:flex;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}.keys .row:last-child{border-bottom:0}.keys .row span{flex:1}
+kbd{display:inline-block;min-width:22px;padding:2px 7px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;background:var(--bg);font:600 12px var(--mono,ui-monospace,monospace);text-align:center;margin-left:3px}
 .hgrid{display:grid;grid-template-columns:minmax(0,1fr) 372px;min-height:100%}
 .hmain{padding:26px 30px 40px;display:flex;flex-direction:column;gap:18px;min-width:0;max-width:1180px}
-.nrail{position:sticky;top:0;align-self:start;height:calc(100vh - 40px);overflow:auto;border-left:1px solid var(--line);background:color-mix(in srgb,var(--side) 70%,var(--acc) 6%);display:flex;flex-direction:column}
+.nrail{position:sticky;top:0;align-self:start;height:calc(100vh - 40px);overflow-x:hidden;overflow-y:auto;min-width:0;border-left:1px solid var(--line);background:color-mix(in srgb,var(--side) 70%,var(--acc) 6%);display:flex;flex-direction:column}
 .nrail .nh{display:flex;align-items:center;gap:10px;padding:22px 20px 12px}
 .nrail .nh h3{font-size:17px}
-.ncar{position:relative;margin:0 16px;height:356px}
+.ncar{position:relative;margin:0 16px;height:356px;overflow:hidden;border-radius:12px}
 .ncar .nf{position:absolute;inset:0;margin:0;opacity:0;transform:translateX(18px);pointer-events:none;transition:opacity .45s,transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
 .ncar .nf.on{opacity:1;transform:none;pointer-events:auto}
 .ncar .nf .art{height:136px;flex:none}.ncar .nf .art svg{height:104px}
@@ -161,10 +164,15 @@ html.sq{--r:4px;--r2:3px}
 .cal .grid i.tdy{box-shadow:inset 0 0 0 2px var(--acc);color:var(--ink);font-weight:700}.cal .grid i.on.tdy{box-shadow:inset 0 0 0 2px var(--ink);color:var(--onacc)}
 .cal .grid i.fut{opacity:.35}
 .chal{position:relative;overflow:hidden}
+.chal>*{transition:opacity .22s ease,transform .22s ease}.chal.chal-swap>*{opacity:0;transform:translateY(4px)}
+@media (prefers-reduced-motion:reduce){.chal>*{transition:none}}
 .chal::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--c)}
 .chal select{width:100%;padding:7px 9px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:13px}
 .chal .pick{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
-@media (max-width:1180px){.hgrid{grid-template-columns:1fr}.nrail{position:static;height:auto;border-left:0;border-top:1px solid var(--line)}}
+.nbanner{display:none;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 85%,var(--acc) 10%);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.nbanner .eb{color:var(--acc);white-space:nowrap}.nbanner .nbt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:13.5px}.nbanner .nbg{white-space:nowrap;font-size:12.5px;color:var(--mut)}
+.nbanner:hover{border-color:var(--acc)}
+@media (max-width:1180px){.nbanner{display:flex}.hgrid{grid-template-columns:1fr}.nrail{position:static;height:auto;border-left:0;border-top:1px solid var(--line)}}
 .hstats{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
 .hstat{display:flex;align-items:baseline;gap:6px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:12.5px;color:var(--mut)}
 .hstat b{font:700 15px var(--head);color:var(--ink)}
@@ -515,11 +523,22 @@ const LYH = window.LYH = (() => {
     /* ---------- pages ---------- */
     function render(anim) {
         if (anim === undefined) anim = true;
-        $('page').innerHTML = homeHTML();
-        $('spage').innerHTML = settingsHTML();
+        // quiet re-renders (settings changes, the 30 s refresh, focus) only touch what changed and keep
+        // scroll positions, so the page never looks like it reloaded
+        const put = (el, html) => {
+            if (!anim && el.__html === html) return false;
+            const keep = !anim ? [...el.querySelectorAll('[class*="rail"],.ncar')].map(x => [x.className, x.scrollTop, x.scrollLeft]) : [];
+            el.innerHTML = html; el.__html = html;
+            keep.forEach(([c, t, l]) => { try { const x = el.querySelector('.' + String(c).trim().split(/\s+/).map(CSS.escape).join('.')); if (x) { x.scrollTop = t; x.scrollLeft = l; } } catch (e) { } });
+            return true;
+        };
+        const ch1 = put($('page'), homeHTML()), ch2 = put($('spage'), settingsHTML());
         const pg = view === 'settings' ? $('spage') : $('page');
         if (anim) { pg.classList.remove('enter'); void pg.offsetWidth; pg.classList.add('enter'); }
-        requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll('.bar>i[data-w]').forEach(i => i.style.width = i.dataset.w + '%')));
+        if (!ch1 && !ch2) { renderTabs(); return; }
+        const bars = document.querySelectorAll('.bar>i[data-w]');
+        if (anim) requestAnimationFrame(() => requestAnimationFrame(() => bars.forEach(i => i.style.width = i.dataset.w + '%')));
+        else bars.forEach(i => { i.style.transition = 'none'; i.style.width = i.dataset.w + '%'; void i.offsetWidth; i.style.transition = ''; });
         renderTabs();
     }
     const bar = (pct) => `<div class="bar"><i data-w="${Math.max(0, Math.min(100, Math.round(pct || 0)))}"></i></div>`;
@@ -549,6 +568,8 @@ const LYH = window.LYH = (() => {
         fixes: '<svg viewBox="0 0 120 72" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="36" r="26" fill="currentColor" fill-opacity=".14"/><path d="M47 37l9 9 18-20" stroke-width="4"/></svg>'
     };
     const NEWS = [
+        { v: '1.0.3', id: 'smooth', p: null, art: 'fixes', title: 'Steadier pages', text: 'Home stays put when you pick a new daily challenge, the side panel shows up where it helps (Practice, Test, Solver), and Settings has a list of every shortcut.', run: 'settings:keys' },
+        { v: '1.0.3', id: 'cards', p: null, art: 'cal', title: 'One way to rate flashcards', text: 'Again, Hard, Good or Easy in every subject. Newton and Varignon now bring cards back on a spaced schedule too.', run: 'news' },
         { v: '1.0.2', id: 'update', p: null, art: 'update', title: 'Lyceum updates itself', text: 'Update now downloads the new version, installs it and restarts Lyceum. No more downloading a new installer, and your progress stays.', run: 'settings:about' },
         { v: '1.0.2', id: 'streak', p: null, art: 'cal', title: 'Keep a study streak', text: 'Home now has a calendar of the days you studied, your streak, and a daily challenge you can point at any topic.', run: 'news' },
         { v: '1.0.2', id: 'panels', p: null, art: 'fixes', title: 'Panels that stay out of the way', text: 'Library, Beam diagrams, Exam prep and the Grapher open beside the sidebar with Exit always in reach. In focus mode you can hide the top bar.', run: 'news' },
@@ -636,7 +657,12 @@ const LYH = window.LYH = (() => {
     function chPick(p, t) {
         if (p === null) { const all = []; PROGRAMS.forEach(q => ((SUM[q.id] || {}).list || []).forEach(x => all.push({ p: q.id, t: x.id }))); const r = all.length ? all[Math.floor(Math.random() * all.length)] : { p: PROGRAMS[Math.floor(Math.random() * PROGRAMS.length)].id, t: '' }; CH = Object.assign(r, { day: ymd(new Date()) }); }
         else CH = { p, t: t || '', day: ymd(new Date()) };
-        render(false);
+        // swap only the challenge card, so the rest of Home (images, bars, the news rail, scroll) stays put
+        const old = document.querySelector('#page .chal');
+        if (!old) { render(false); return; }
+        const tmp = document.createElement('div'); tmp.innerHTML = chalHTML(); const card = tmp.firstElementChild;
+        card.classList.add('chal-swap'); old.replaceWith(card);
+        requestAnimationFrame(() => requestAnimationFrame(() => card.classList.remove('chal-swap')));
     }
     function subCard(p) {
         const sm = SUM[p.id], tp = (sm && sm.topics) || {};
@@ -650,6 +676,7 @@ const LYH = window.LYH = (() => {
         items.sort((a, b) => a.date.localeCompare(b.date));
         const due = PROGRAMS.reduce((t, p) => t + ((SUM[p.id] || {}).due || 0), 0), week = items.filter(u => daysTo(u.date) <= 7).length, started = PROGRAMS.reduce((t, p) => t + (((SUM[p.id] || {}).topics || {}).started || 0), 0);
         let h = `<div class="hrow"><h2>${greeting()}</h2><span class="mut">${esc(date)}</span><div class="hstats"><span class="hstat"><b>${due}</b>card${due === 1 ? '' : 's'} due</span><span class="hstat"><b>${week}</b>due this week</span><span class="hstat"><b>${started}</b>topic${started === 1 ? '' : 's'} started</span></div></div>${updBanner()}`;
+        { const cur = newsCur(); if (cur.length) h += `<button class="nbanner" onclick="document.querySelector('.nrail').scrollIntoView({ behavior: 'smooth', block: 'start' })" title="Show what’s new"><span class="eb">What’s new · ${esc(cur[0].v)}</span><span class="nbt">${cur.map(n => esc(n.title)).join(' · ')}</span><span class="nbg">See all ↓</span></button>`; }
         h += `<div class="subs">${PROGRAMS.map(subCard).join('')}</div>`;
         let L = '';
         const recent = PROGRAMS.filter(p => SUM[p.id]).sort((a, b) => String(SUM[b.id].updatedAt).localeCompare(String(SUM[a.id].updatedAt)))[0];
@@ -676,7 +703,7 @@ const LYH = window.LYH = (() => {
         return `<div class="hgrid"><div class="hmain">${h}</div>${newsHTML()}</div>`;
     }
     function settingsHTML() {
-        const tabs = [['appearance', 'Appearance'], ['data', 'Your data'], ['about', 'About']];
+        const tabs = [['appearance', 'Appearance'], ['data', 'Your data'], ['keys', 'Shortcuts'], ['about', 'About']];
         let h = `<div class="hrow"><h2>Settings</h2></div><div class="tabs">${tabs.map(([k, l]) => `<button class="${setTab === k ? 'on' : ''}" onclick="LYH.setTab('${k}')">${l}</button>`).join('')}</div>`;
         if (setTab === 'appearance') {
             const d = isDark();
@@ -692,6 +719,21 @@ const LYH = window.LYH = (() => {
               <div class="grid2"><div class="card"><b>Back up everything</b><span class="mut">One file with the progress, notes, tests and settings of all four subjects. Keep it somewhere safe, or use it to move to another computer.</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm pri" onclick="LYH.backupAll()">Save a backup…</button><button class="btn sm" onclick="LYH.restoreAll()">Restore from a backup…</button></div><span class="mut">${PREF.lastBackup ? 'Last backup: ' + esc(new Date(PREF.lastBackup).toLocaleString()) : 'No backup saved yet.'} Backups made inside one subject restore here too.</span></div>
               <div class="card"><b>Progress from the separate programs</b><span class="mut">Before the Lyceum app (v1.0.0), each subject was its own program. When Lyceum first started, it copied the progress they left on this computer.</span>${imp.length ? `<div>${imp.map(x => { const p = P(x.subject); return p ? `<div class="found"><img src="${icon(p)}" alt=""><div class="t"><b>${esc(p.name)}</b><code>${esc(x.from)}</code></div><span class="chip ok">${x.keys} item${x.keys === 1 ? '' : 's'}</span></div>` : ''; }).join('')}</div>` : `<span class="mut"><i>Nothing was found to copy on first start.</i></span>`}
                 <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" onclick="LYH.scan()">Look again</button><button class="btn sm" onclick="LYH.pick()">Choose a folder…</button></div>${found ? foundHTML() : ''}</div></div>`;
+        } else if (setTab === 'keys') {
+            const mac = /Mac/i.test(navigator.platform || ''), C = mac ? '⌘' : 'Ctrl';
+            const K = (...ks) => ks.map(k => `<kbd>${esc(k)}</kbd>`).join('');
+            const row = (what, keys) => `<div class="row"><span>${what}</span>${keys}</div>`;
+            h += `<div class="keys">
+              <div class="card"><b>Lyceum window</b>
+                ${row('Home', K(C, '1'))}${PROGRAMS.map((p, i) => row(esc(p.name), K(C, String(i + 2)))).join('')}
+                ${row('Next subject', K('Ctrl', 'Tab'))}${row('Previous subject', K('Ctrl', 'Shift', 'Tab'))}</div>
+              <div class="card"><b>Inside a subject</b>
+                ${row('Search everything', K(C, 'K') + ' or ' + K('/'))}${row('Home, Learn, Practice, Test, Tools', K('1') + '…' + K('5') + ' or ' + K('Alt', '1') + '…' + K('5'))}
+                ${row('Focus mode on or off', K('F') + ' or ' + K(C, 'Shift', 'F'))}${row('Settings', K(C, ','))}${row('This list', K('?'))}
+                ${row('Close a panel, menu or focus mode', K('Esc'))}</div>
+              <div class="card"><b>Practice</b>
+                ${row('Similar problem (Newton, Varignon)', K('S'))}${row('Calculator: save to history', K('Enter'))}${row('Calculator: send to the answer box', K(C, 'Enter'))}</div>
+            </div><span class="mut">Single-letter keys work when you are not typing in a box.</span>`;
         } else {
             const hv = SUITE.history || [];
             h += `<div class="card"><div style="display:flex;gap:14px;align-items:center"><img src="${ICONS.launcher}" alt="" style="width:52px;height:52px;border-radius:12px"><div style="flex:1"><b style="font-size:16px">Lyceum v${esc(INFO.version || VERSION)}</b><div class="mut">The STEM Study Suite: Euler (mathematics), Newton (physics), Varignon (engineering mechanics) and Kekulé (chemistry), in one app.</div></div></div>

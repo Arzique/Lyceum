@@ -4,13 +4,13 @@
 
 One app for college math, science and engineering, with a subject for each field, named for one of its founders: **Euler** for mathematics, **Newton** for physics, **Varignon** for engineering mechanics and **Kekulé** for organic chemistry. It works offline, keeps your progress on your computer, and the notes follow the standard textbooks (Stewart for calculus, Shankar for physics, Meriam & Kraige for mechanics) or, for organic chemistry, the topic outline of a standard first-semester course.
 
-## Download Lyceum v1.0.2
+## Download Lyceum v1.0.3
 
 <img src="assets/icons/launcher.png" width="64" align="left">
 
-**[Windows installer](https://github.com/Arzique/lyceum/releases/download/lyceum-v1.0.2/Lyceum_1.0.2_x64-setup.exe)** (Windows 10 or 11) · [.msi](https://github.com/Arzique/lyceum/releases/download/lyceum-v1.0.2/Lyceum_1.0.2_x64_en-US.msi) · [macOS (.dmg)](https://github.com/Arzique/lyceum/releases/download/lyceum-v1.0.2/Lyceum_1.0.2_universal.dmg) · [Linux (.AppImage)](https://github.com/Arzique/lyceum/releases/download/lyceum-v1.0.2/Lyceum_1.0.2_amd64.AppImage) · [Linux (.deb)](https://github.com/Arzique/lyceum/releases/download/lyceum-v1.0.2/Lyceum_1.0.2_amd64.deb)
+**[Windows installer](https://github.com/Arzique/lyceum/releases/download/lyceum-v1.0.3/Lyceum_1.0.3_x64-setup.exe)** (Windows 10 or 11) · [.msi](https://github.com/Arzique/lyceum/releases/download/lyceum-v1.0.3/Lyceum_1.0.3_x64_en-US.msi) · [macOS (.dmg)](https://github.com/Arzique/lyceum/releases/download/lyceum-v1.0.3/Lyceum_1.0.3_universal.dmg) · [Linux (.AppImage)](https://github.com/Arzique/lyceum/releases/download/lyceum-v1.0.3/Lyceum_1.0.3_amd64.AppImage) · [Linux (.deb)](https://github.com/Arzique/lyceum/releases/download/lyceum-v1.0.3/Lyceum_1.0.3_amd64.deb)
 
-All files for this version are on its [release page](https://github.com/Arzique/lyceum/releases/tag/lyceum-v1.0.2).
+All files for this version are on its [release page](https://github.com/Arzique/lyceum/releases/tag/lyceum-v1.0.3).
 
 <br clear="left">
 
@@ -53,33 +53,42 @@ Before the Lyceum app (v1.0.0), each subject was its own program (Euler.exe, New
 
 ## Latest changes
 
-### Lyceum v1.0.2 (12/9/2026)
-- New Home: What's new runs down the right edge and cycles through each new feature; a study streak calendar and a daily challenge for any topic
-- Lyceum updates itself: Settings › About › Check for updates offers Update now, which downloads the new version, installs it and restarts Lyceum. Your progress stays.
-- With "Check for updates when Lyceum starts" on, Home shows an Update now banner when a new version is out
-- Updates are signed, and Lyceum only installs ones signed by the project
-- Library, Book, Exam prep, Beam diagrams and the Grapher open beside the sidebar and under the top bar, with Exit always available
-- Focus mode: Hide top bar / Show top bar collapses the tabs and filters row
+### Lyceum v1.0.3 (12/11/2026)
+- Home: the What's new column no longer scrolls sideways
+- Newton and Varignon: the calculator and equation side panel stays inside its border and the window, and scrolls inside itself
+- Home: Surprise me changes only the daily challenge, and Home no longer rebuilds itself every 30 seconds
+- Home: a one-line What's new banner on smaller windows
+- Settings: wider page and a Shortcuts tab
+- Flashcards rate Again / Hard / Good / Easy in every subject
+- The side panel opens by default only on Practice, Test and Solver
+- Light mode: dropdown text is readable again
+- Practice filters wrap onto their own row on narrow windows; calculator keys fit
 
-### Euler v1.0.2 (12/9/2026)
-- Full-screen panels open beside the sidebar and under the top bar, with Exit always available
-- Focus mode: Hide top bar / Show top bar
-- Days you study count toward the streak on Lyceum's Home
+### Euler v1.0.3 (12/11/2026)
+- Course Map intro names the chosen course's own tests
+- Top-bar button now reads Side panel
+- Solver boxes show x₁, y₁ instead of x_1
+- Flashcards: Again / Hard / Good / Easy
+- Limits text typo fixed
 
-### Newton v1.0.2 (12/9/2026)
-- Full-screen panels open beside the sidebar and under the top bar, with Exit always available
-- Focus mode: Hide top bar / Show top bar
-- Days you study count toward the streak on Lyceum's Home
+### Newton v1.0.3 (12/11/2026)
+- Side panel (calculator and equation sheet) stays inside its border and the window, and scrolls inside itself
+- Flashcards: Again / Hard / Good / Easy with spaced review
+- Free Fall Lab left out of module lists
+- Lab charts and scenes: larger, readable text
+- Solver boxes show v₀ instead of v_0
+- Side panel opens by default on Practice, Test and Solver
 
-### Varignon v1.0.2 (12/9/2026)
-- Full-screen panels open beside the sidebar and under the top bar, with Exit always available
-- Focus mode: Hide top bar / Show top bar
-- Days you study count toward the streak on Lyceum's Home
+### Varignon v1.0.3 (12/11/2026)
+- Side panel (calculator and equation sheet) stays inside its border and the window, and scrolls inside itself
+- Flashcards: Again / Hard / Good / Easy with spaced review
+- Library and Book index pages use the full width
+- Solver boxes show Fₓ instead of F_x
+- Side panel opens by default on Practice, Test and Solver
 
-### Kekulé v1.0.2 (12/9/2026)
-- Full-screen panels open beside the sidebar and under the top bar, with Exit always available
-- Focus mode: Hide top bar / Show top bar
-- Days you study count toward the streak on Lyceum's Home
+### Kekulé v1.0.3 (12/11/2026)
+- Tools: Molar mass has its own tab
+- Flashcards: Again / Hard / Good / Easy
 
 Each subject's full history is in **Settings > About** in Lyceum, and inside the subject (click the version number).
 

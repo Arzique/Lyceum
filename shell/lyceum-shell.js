@@ -461,6 +461,20 @@
         const id = MODES.some(m => m.id === last && m.group === g) ? last : first && first.id;
         if (id) openMode(id); else if (g === 'test') openTestPage();
     }
+    /* side panel (calculator, solvers, equation sheet): open by default only where it helps (Practice, Test, Solver).
+       Once the person shows or hides it themselves, their choice stands for the rest of the session. */
+    let panelTouched = false, panelAuto = false;
+    function hookPanel() {
+        const f = window.toggleReferenceDrawer; if (typeof f !== 'function' || f.__ly) return;
+        window.toggleReferenceDrawer = function () { if (!panelAuto) panelTouched = true; return f.apply(this, arguments); };
+        window.toggleReferenceDrawer.__ly = true;
+    }
+    function autoPanel(g, id) {
+        hookPanel(); if (panelTouched) return;
+        const side = $('reference-sidebar'); if (!side || typeof window.toggleReferenceDrawer !== 'function') return;
+        const want = g === 'practice' || g === 'test' || id === 'solver';
+        if (side.classList.contains('hidden') === want) { panelAuto = true; try { window.toggleReferenceDrawer(); } catch (e) { } panelAuto = false; }
+    }
     let navigating = false;
     function openMode(id) {
         const g = groupOf(id) || 'tools', m = MODES.find(x => x.id === id);
@@ -468,7 +482,7 @@
         cur = { group: g, mode: id, page: 'mode' }; ST.last[g] = id; ST.lastMode = id; save();
         markNav(g); tabs(groupTabs(g), id); crumb([GROUPS.find(x => x[0] === g)[1], m ? m.label : id]);
         navigating = true; try { call(AD.go, id); } finally { navigating = false; }
-        show('ly-content');
+        show('ly-content'); autoPanel(g, id);
     }
     /* called when the program changes its own view (a button inside it) */
     function sync(id) {
@@ -478,6 +492,7 @@
         cur = { group: g, mode: id, page: 'mode' }; ST.last[g] = id; save();
         markNav(g); tabs(groupTabs(g), id); const m = MODES.find(x => x.id === id); crumb([GROUPS.find(x => x[0] === g)[1], m ? m.label : id]);
         if ($('ly-content').classList.contains('ly-hidden')) show('ly-content'); else animate($('ly-content'));
+        autoPanel(g, id);
     }
 
     /* ---------------- Today ---------------- */

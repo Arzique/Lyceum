@@ -3,9 +3,24 @@
   "repo": "Arzique/Sams-Math-and-Engineering-Programs",
   "suite": {
     "repo": "Arzique/lyceum",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "name": "Lyceum",
     "history": [
+      {
+        "v": "1.0.3",
+        "date": "12/11/2026",
+        "items": [
+          "Home: the What's new column no longer scrolls sideways",
+          "Newton and Varignon: the calculator and equation side panel stays inside its border and the window, and scrolls inside itself",
+          "Home: Surprise me changes only the daily challenge, and Home no longer rebuilds itself every 30 seconds",
+          "Home: a one-line What's new banner on smaller windows",
+          "Settings: wider page and a Shortcuts tab",
+          "Flashcards rate Again / Hard / Good / Easy in every subject",
+          "The side panel opens by default only on Practice, Test and Solver",
+          "Light mode: dropdown text is readable again",
+          "Practice filters wrap onto their own row on narrow windows; calculator keys fit"
+        ]
+      },
       {
         "v": "1.0.2",
         "date": "12/9/2026",
@@ -53,7 +68,7 @@
       "id": "calcmaster",
       "name": "Euler",
       "subject": "Mathematics",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "color": "#a78bfa",
       "icon": "assets/icons/calcmaster.png",
       "tagline": "Mathematics from Pre-Calculus through Calculus III, following Stewart. Differential Equations, College Algebra, Introductory Statistics and Fundamental Concepts of Math coming soon.",
@@ -61,6 +76,17 @@
       "file": "Euler.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.0.3",
+          "date": "12/11/2026",
+          "items": [
+            "Course Map intro names the chosen course's own tests",
+            "Top-bar button now reads Side panel",
+            "Solver boxes show x₁, y₁ instead of x_1",
+            "Flashcards: Again / Hard / Good / Easy",
+            "Limits text typo fixed"
+          ]
+        },
         {
           "v": "1.0.2",
           "date": "12/9/2026",
@@ -274,7 +300,7 @@
       "id": "physicsmaster",
       "name": "Newton",
       "subject": "Physics",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "color": "#2dd4bf",
       "icon": "assets/icons/physicsmaster.png",
       "tagline": "Physics 1 with lessons, exam prep by standard and a companion to Shankar. Physics 2 coming soon.",
@@ -282,6 +308,18 @@
       "file": "Newton.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.0.3",
+          "date": "12/11/2026",
+          "items": [
+            "Side panel (calculator and equation sheet) stays inside its border and the window, and scrolls inside itself",
+            "Flashcards: Again / Hard / Good / Easy with spaced review",
+            "Free Fall Lab left out of module lists",
+            "Lab charts and scenes: larger, readable text",
+            "Solver boxes show v₀ instead of v_0",
+            "Side panel opens by default on Practice, Test and Solver"
+          ]
+        },
         {
           "v": "1.0.2",
           "date": "12/9/2026",
@@ -538,7 +576,7 @@
       "id": "staticsmaster",
       "name": "Varignon",
       "subject": "Engineering Mechanics",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "color": "#38bdf8",
       "icon": "assets/icons/staticsmaster.png",
       "tagline": "Engineering Mechanics: Statics now, Dynamics coming soon.",
@@ -546,6 +584,17 @@
       "file": "Varignon.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.0.3",
+          "date": "12/11/2026",
+          "items": [
+            "Side panel (calculator and equation sheet) stays inside its border and the window, and scrolls inside itself",
+            "Flashcards: Again / Hard / Good / Easy with spaced review",
+            "Library and Book index pages use the full width",
+            "Solver boxes show Fₓ instead of F_x",
+            "Side panel opens by default on Practice, Test and Solver"
+          ]
+        },
         {
           "v": "1.0.2",
           "date": "12/9/2026",
@@ -794,7 +843,7 @@
       "id": "chemmaster",
       "name": "Kekulé",
       "subject": "Chemistry",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "color": "#fb7185",
       "icon": "assets/icons/chemmaster.png",
       "tagline": "Organic Chemistry I: drawn-structure practice, a timed practice exam, games and drills, notes and flashcards. General Chemistry and Organic Chemistry II coming soon.",
@@ -802,6 +851,14 @@
       "file": "Kekule.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.0.3",
+          "date": "12/11/2026",
+          "items": [
+            "Tools: Molar mass has its own tab",
+            "Flashcards: Again / Hard / Good / Easy"
+          ]
+        },
         {
           "v": "1.0.2",
           "date": "12/9/2026",

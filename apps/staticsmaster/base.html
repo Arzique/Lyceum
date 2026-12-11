@@ -474,6 +474,8 @@ select.tl-in { font-family: inherit; font-size: 13px; }
 .hb-nav .hb-navsel { display: none; background: #0b1222; color: #fff; border: 1px solid #334155; border-radius: 8px; padding: 6px 8px; font-size: 13px; font-weight: 600; }
 @media (max-width: 1100px) { .hb-nav .hb-navg, .hb-nav #mode-btn-hub { display: none !important; } .hb-nav .hb-navsel { display: inline-block; } }
 body.hb-focus #reference-sidebar, body.hb-focus #tools-rail { display: none !important; }
+/* side panel: the whole card scrolls inside its border (1.0.3) */
+@media (min-width:1024px){ #reference-sidebar>div{overflow-y:auto;overscroll-behavior:contain} #formula-sheet-list{flex:none;overflow:visible;max-height:none} }
 body.hb-focus #primary-viewport { grid-column: span 12 / span 12 !important; }
 /* layout */
 .hb { display: flex; flex-direction: column; gap: 14px; color: #e2e8f0; }
@@ -1189,11 +1191,7 @@ html.hb2-large .hb2-sl { font-size: 13.5px; } html.hb2-xl .hb2-sl { font-size: 1
                     </div>
                     <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/90 border border-slate-800 rounded-xl p-3">
                         <button onclick="prevFlashcard()" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200">← Prev</button>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <button onclick="rateFlashcard('learning')" class="px-3.5 py-2 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs font-bold">Study again</button>
-                            <button onclick="rateFlashcard('review')" class="px-3.5 py-2 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-xs font-bold">Getting there</button>
-                            <button onclick="rateFlashcard('mastered')" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Mastered</button>
-                        </div>
+                        <div class="flex flex-wrap items-center gap-2" id="fc-rate-host" title="How well did you know it? Again and Hard bring the card back soon; Good and Easy push it further out."></div>
                         <button onclick="nextFlashcard()" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200">Next →</button>
                     </div>
                 </div>
@@ -7315,6 +7313,9 @@ const SolverUI = (() => {
         if (!keepFocus) q('#sv-out').innerHTML = placeholder();
         q('#sv-copy').classList.add('sv-hide');
     }
+    const SUBMAP = { '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄', '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉', a: 'ₐ', e: 'ₑ', h: 'ₕ', i: 'ᵢ', j: 'ⱼ', k: 'ₖ', l: 'ₗ', m: 'ₘ', n: 'ₙ', o: 'ₒ', p: 'ₚ', r: 'ᵣ', s: 'ₛ', t: 'ₜ', u: 'ᵤ', v: 'ᵥ', x: 'ₓ', '+': '₊', '-': '₋' };
+    // plain-text form of a variable name (for placeholders, which cannot hold <sub>)
+    function plainName(v) { const d = document.createElement('div'); d.innerHTML = nameHTML(v); d.querySelectorAll('sub').forEach(s => { const t = s.textContent, m = [...t].every(c => SUBMAP[c.toLowerCase()] && (c === c.toLowerCase() || /\d/.test(c))); s.replaceWith(m ? [...t].map(c => SUBMAP[c]).join('') : '_' + t); }); d.querySelectorAll('sup').forEach(s => s.replaceWith('^' + s.textContent)); return d.textContent; }
     function renderVars() {
         const e = cur(), P = parsed(e), vals = S.vals[e.id] || {};
         // keep existing typed values for custom types
@@ -7322,7 +7323,7 @@ const SolverUI = (() => {
             const meta = (e.vars || {})[v] || [], unit = unitOf(e, v), val = vals[v] ?? '';
             return `<div class="sv-row"><label class="sv-chk" title="Solve for this"><input type="checkbox" data-solve="${v}" ${vals['?' + v] ? 'checked' : ''}><span>solve</span></label>
                 <span class="sv-var sv-m">${nameHTML(v)}</span><span class="sv-desc">${escH(meta[0] || '')}</span>
-                <input class="sv-in" data-v="${v}" value="${escH(val)}" placeholder="blank = ${escH(v)}" autocomplete="off" spellcheck="false" autocapitalize="off">
+                <input class="sv-in" data-v="${v}" value="${escH(val)}" placeholder="blank = ${escH(plainName(v))}" autocomplete="off" spellcheck="false" autocapitalize="off">
                 <span class="sv-unit">${unit}</span></div>`;
         }).join('');
         S.root.querySelectorAll('#sv-vars .sv-in').forEach(i => i.addEventListener('input', () => { (S.vals[e.id] = S.vals[e.id] || {})[i.dataset.v] = i.value; renderExtra(); }));
@@ -9161,6 +9162,8 @@ function HubNumericAdapter(cfg) {
         goCard(c) { A.goFlashcards(c.topic); const i = filteredCards.findIndex(x => x.id === c.id); if (i >= 0) { fcIndex = i; fcFlipped = false; renderFlashcard(); } },
         setCardList(list) { filteredCards = list; fcIndex = 0; fcFlipped = false; renderFlashcard(); const f = $('fc-topic-filter'); if (f) f.value = 'ALL'; },
         currentCard: () => filteredCards[fcIndex],
+        flashRateHost: () => $('fc-rate-host'),
+        afterRate: (g) => rateFlashcard(['learning', 'review', 'mastered', 'mastered'][g] || 'review'),
         flashToolbarHost: () => $('view-flashcards') && $('view-flashcards').firstElementChild,
         setRail(show) { const side = $('reference-sidebar'), main = $('primary-viewport'); if (!side || !main) return; side.classList.toggle('hidden', !show); main.className = (show ? 'lg:col-span-8' : 'lg:col-span-12') + ' flex flex-col gap-4 min-w-0'; },
         formulaSheet: () => TOP().filter(t => t.formulas && t.formulas.length).map(t => ({ title: `${t.short} · ${t.title}`, sub: t.arts || '', items: t.formulas.map(esc) })),
