@@ -541,8 +541,8 @@
       "version": "1.0.2",
       "color": "#38bdf8",
       "icon": "assets/icons/staticsmaster.png",
-      "tagline": "Engineering Mechanics: Statics now, Dynamics coming soon.",
-      "description": "Choose your course on the start screen: Statics now, Dynamics coming soon. A 272-page searchable library, a book companion for every Meriam & Kraige article, exam prep by standard built from five real exams with mock exams, 169 practice types with hints and a challenge level, plus a truss solver, drag-and-drop FBDs, games and Study together.",
+      "tagline": "Engineering Mechanics: Statics and Dynamics (Meriam & Kraige): lessons, chapter notes, practice with diagrams and flashcards, plus exam prep and a book companion for Statics.",
+      "description": "Choose your course on the start screen: Statics or Dynamics. Dynamics covers particle kinematics and kinetics, work-energy, impulse-momentum and impact, systems of particles, rigid-body kinematics and kinetics, mass moments of inertia and vibration, with 29 modules, 88 randomized problem types with diagrams, a Dynamics library and flashcards. Statics: A 272-page searchable library, a book companion for every Meriam & Kraige article, exam prep by standard built from five real exams with mock exams, 169 practice types with hints and a challenge level, plus a truss solver, drag-and-drop FBDs, games and Study together.",
       "file": "Varignon.exe",
       "other": [],
       "history": [
@@ -786,7 +786,7 @@
         },
         {
           "name": "Dynamics",
-          "ready": false
+          "ready": true
         }
       ]
     },
