@@ -10826,7 +10826,7 @@ const P2_GENS = (() => {
             inputs: [{ id: 'I1', label: 'I₁', unit: 'W/m²', ans: I1 }, { id: 'I2', label: 'I₂', unit: 'W/m²', ans: I2 }, { id: 'I3', label: 'I₃', unit: 'W/m²', ans: I3 }],
             draw: () => { const P = (x, ang) => `<ellipse cx="${x}" cy="190" rx="28" ry="90" fill="rgba(129,140,248,.12)" stroke="${CL.ind}" stroke-width="2"/>` + ln(x - 70 * Math.sin(ang * DEG) * 0.3, 190 - 70 * Math.cos(ang * DEG), x + 70 * Math.sin(ang * DEG) * 0.3, 190 + 70 * Math.cos(ang * DEG), CL.amb, 3); return ar(90, 190, 640, 190, CL.dim, 2) + P(230, 0) + P(370, a) + P(510, a + b) + tx(230, 310, '0°', CL.mute, 12) + tx(370, 310, `${a}°`, CL.mute, 12) + tx(510, 310, `${a + b}°`, CL.mute, 12); } };
     });
-    add(['light'], () => { const n1 = pr([1.00, 1.33]), n2 = pr([1.50, 1.52, 1.65, 1.80]), tp = Math.atan(n2 / n1) / DEG, tb = 90 - tp;
+    add(['light'], () => { const n1 = pr([1.00, 1.00, 1.33, 1.36]), n2 = rnd(1.40, 1.95, 0.01), tp = Math.atan(n2 / n1) / DEG, tb = 90 - tp;
         return { badge: 'Ch 33 · Brewster angle', title: 'Glare-free angle', statement: `Light in a medium with ${sp('teal', `n = ${n1}`)} reflects off glass with ${sp('sky', `n = ${n2}`)}. Find the polarizing (Brewster) angle and the angle of the refracted ray at that incidence.`,
             givens: [`n_a = ${n1}, n_b = ${n2}`], required: ['θ_p', 'θ_b'], eqs: ['tan θ_p = n_b/n_a', 'θ_p + θ_b = 90°'],
             work: [`θ_p = tan⁻¹(${n2}/${n1}) = ${fx(tp, 2)}°`, `θ_b = 90° − ${fx(tp, 2)}° = ${fx(tb, 2)}°`],
@@ -10956,7 +10956,7 @@ const P2_GENS = (() => {
             inputs: [{ id: 'v', label: 'v/c', unit: '', ans: v, d: 4 }, { id: 'g', label: 'Galilean', unit: '', ans: v1 + u }],
             draw: () => rc(100, 280, 120, 30, '#334155', CL.mute, 4) + tx(160, 330, 'station', CL.mute, 12) + `<path d="M260,170 L400,170 L440,190 L400,210 L260,210 Z" fill="#1e293b" stroke="${CL.amb}" stroke-width="2"/>` + ar(450, 190, 540, 190, CL.amb, 3) + tx(500, 180, `${u}c`, CL.amb, 12) + dot2(560, 140, 6, CL.teal) + ar(570, 140, 660, 140, CL.teal, 3) + tx(620, 130, `${v1}c rel. ship`, CL.teal, 12) };
     });
-    add(['rel'], () => { const e_ = Math.random() < 0.5, m0 = e_ ? 0.511 : 938.3, b = pr([0.6, 0.8, 0.9, 0.95, 0.99]), g = 1 / sq(1 - b * b), E = g * m0, K = (g - 1) * m0, pc = g * m0 * b;
+    add(['rel'], () => { const e_ = Math.random() < 0.5, m0 = e_ ? 0.511 : 938.3, b = rnd(0.50, 0.99, 0.01), g = 1 / sq(1 - b * b), E = g * m0, K = (g - 1) * m0, pc = g * m0 * b;
         return { badge: 'Ch 37 · energy and momentum', title: `A fast ${e_ ? 'electron' : 'proton'}`, statement: `${e_ ? 'An electron' : 'A proton'} (rest energy ${sp('teal', `${m0} MeV`)}) moves at ${sp('amb', `${b}c`)}. Find its total energy, kinetic energy and momentum (as pc, in MeV).`,
             givens: [`mc² = ${m0} MeV`, `v = ${b}c`], required: ['E', 'K', 'pc'], eqs: ['E = γmc²', 'K = (γ − 1)mc²', 'pc = γmc²(v/c)', 'E² = (pc)² + (mc²)²'],
             work: [`γ = ${fx(g, 4)}`, `E = ${fx(g, 4)}(${m0}) = ${fx(E, 3)} MeV`, `K = ${fx(K, 3)} MeV`, `pc = ${fx(g, 4)}(${m0})(${b}) = ${fx(pc, 3)} MeV`],
@@ -10993,7 +10993,7 @@ const P2_GENS = (() => {
     });
 
     /* ================= Ch 39 · matter waves, Bohr ================= */
-    add(['matwave'], () => { const V = pr([10, 50, 54, 100, 150, 1000, 5000]), lam = h / sq(2 * me * qe * V), v = sq(2 * qe * V / me);
+    add(['matwave'], () => { const V = pr([10, 15, 20, 25, 30, 40, 50, 54, 60, 75, 80, 100, 120, 150, 200, 250, 300, 400, 500, 600, 750, 800, 1000, 1500, 2000, 2500, 3000, 5000, 10000]), lam = h / sq(2 * me * qe * V), v = sq(2 * qe * V / me);
         return { badge: 'Ch 39 · de Broglie', title: 'Wavelength of an electron', statement: `An electron is accelerated from rest through ${sp('amb', `${V} V`)}. Find its speed, its momentum and its de Broglie wavelength.`,
             givens: [`V = ${V} V`, 'm = 9.11 × 10⁻³¹ kg', 'h = 6.626 × 10⁻³⁴ J·s'], required: ['v', 'p', 'λ (nm)'], eqs: ['eV = ½mv²', 'p = mv', 'λ = h/p'],
             work: [`v = √(2eV/m) = ${s3(v)} m/s`, `p = ${s3(me * v)} kg·m/s`, `λ = h/p = ${s3(lam)} m = ${fx(lam * 1e9, 4)} nm`],
@@ -11001,7 +11001,7 @@ const P2_GENS = (() => {
             inputs: [{ id: 'v', label: 'v', unit: 'm/s', ans: v }, { id: 'p', label: 'p', unit: 'kg·m/s', ans: me * v }, { id: 'l', label: 'λ', unit: 'nm', ans: lam * 1e9, d: 4 }],
             draw: () => pl(fpts(x => 190 - 40 * Math.sin(x / 18), 120, 620, 200), CL.sky) + dot2(370, 190, 8, CL.sky) + ar(400, 260, 520, 260, CL.amb, 3) + tx(460, 285, 'p = mv', CL.amb, 12) + tx(370, 110, 'λ = h/p', CL.sky, 14) };
     });
-    add(['matwave'], () => { const nu = pr([2, 3, 4, 5, 6]), nl = pr([1, 2].filter(x => x < nu)), Eu = -13.6 / (nu * nu), El = -13.6 / (nl * nl), dE = Eu - El, lam = HC / dE;
+    add(['matwave'], () => { const nu = pr([2, 3, 4, 5, 6, 7, 8]), nl = pr([1, 2, 3, 4].filter(x => x < nu)), Eu = -13.6 / (nu * nu), El = -13.6 / (nl * nl), dE = Eu - El, lam = HC / dE;
         return { badge: 'Ch 39 · hydrogen spectrum', title: `Hydrogen n = ${nu} → ${nl}`, statement: `An electron in a hydrogen atom drops from ${sp('teal', `n = ${nu}`)} to ${sp('teal', `n = ${nl}`)}. Find the energies of the two levels, the energy of the emitted photon and its wavelength.`,
             givens: [`n_U = ${nu}, n_L = ${nl}`, 'E_n = −13.6 eV/n²', 'hc = 1240 eV·nm'], required: ['E_U', 'E_L', 'E_photon', 'λ'], eqs: ['E_n = −13.6/n²', 'E_photon = E_U − E_L', 'λ = hc/E'],
             work: [`E_${nu} = −13.6/${nu * nu} = ${fx(Eu, 3)} eV`, `E_${nl} = −13.6/${nl * nl} = ${fx(El, 3)} eV`, `E_photon = ${fx(dE, 3)} eV`, `λ = 1240/${fx(dE, 3)} = ${fx(lam, 1)} nm (${lam < 400 ? 'ultraviolet' : lam <= 700 ? 'visible' : 'infrared'})`],
@@ -11009,7 +11009,7 @@ const P2_GENS = (() => {
             inputs: [{ id: 'Eu', label: 'E_U', unit: 'eV', ans: Eu }, { id: 'El', label: 'E_L', unit: 'eV', ans: El }, { id: 'E', label: 'E_photon', unit: 'eV', ans: dE }, { id: 'l', label: 'λ', unit: 'nm', ans: lam }],
             draw: () => levels(Array.from({ length: Math.max(nu, 3) }, (_, i) => ({ E: -13.6 / ((i + 1) * (i + 1)), lab: `n = ${i + 1}` })), [[nu - 1, nl - 1, `${fx(dE, 2)} eV`]]) };
     });
-    add(['matwave'], () => { const T = pr([3000, 3500, 5800, 10000, 300, 2.7]), lm = 2.898e-3 / T, I = sig * T ** 4;
+    add(['matwave'], () => { const T = pr([2.7, 77, 300, 310, 373, 500, 800, 1000, 1200, 1500, 1800, 2000, 2500, 2800, 3000, 3500, 4000, 4500, 5000, 5800, 6500, 7500, 9000, 10000, 12000, 20000, 30000]), lm = 2.898e-3 / T, I = sig * T ** 4;
         return { badge: 'Ch 39 · blackbody', title: 'Peak wavelength of a hot object', statement: `An object behaves like a blackbody at ${sp('rose', `${T} K`)}. Find the wavelength at which its spectrum peaks and the total power it radiates per square meter of surface.`,
             givens: [`T = ${T} K`, 'Wien constant 2.90 × 10⁻³ m·K', 'σ = 5.67 × 10⁻⁸ W/m²·K⁴'], required: ['λ_m', 'I'], eqs: ['λ_m T = 2.90 × 10⁻³ m·K', 'I = σT⁴'],
             work: [`λ_m = 2.898e-3/${T} = ${s3(lm)} m`, `I = 5.67e-8(${T})⁴ = ${s3(I)} W/m²`],
@@ -11045,7 +11045,7 @@ const P2_GENS = (() => {
     });
 
     /* ================= Ch 41 · atomic structure ================= */
-    add(['atom'], () => { const n = pr([2, 3, 4, 5]), l = Math.floor(Math.random() * n), Lm = sq(l * (l + 1)) * hb, nml = 2 * l + 1, tot = 2 * n * n;
+    add(['atom'], () => { const n = pr([2, 3, 4, 5, 6, 7]), l = Math.floor(Math.random() * n), Lm = sq(l * (l + 1)) * hb, nml = 2 * l + 1, tot = 2 * n * n;
         return { badge: 'Ch 41 · quantum numbers', title: `States of the n = ${n} shell`, statement: `For a hydrogen electron with ${sp('teal', `n = ${n}`)} and ${sp('amb', `l = ${l}`)}, find the size of the orbital angular momentum, the number of possible m_l values, and the total number of electron states (including spin) in the whole n = ${n} shell.`,
             givens: [`n = ${n}, l = ${l}`, 'ħ = 1.055 × 10⁻³⁴ J·s'], required: ['L', 'number of m_l', 'states in shell'], eqs: ['L = √(l(l + 1)) ħ', 'm_l = −l … +l', 'states = 2n²'],
             work: [`L = √(${l}·${l + 1}) ħ = ${s3(Lm)} J·s`, `m_l = ${-l} … ${l}: ${nml} values`, `shell: 2(${n})² = ${tot} states`],
@@ -11053,7 +11053,7 @@ const P2_GENS = (() => {
             inputs: [{ id: 'L', label: 'L', unit: 'J·s', ans: Lm, abs: 1e-37 }, { id: 'm', label: 'm_l count', unit: '', ans: nml, abs: 0.1 }, { id: 't', label: 'states', unit: '', ans: tot, abs: 0.1 }],
             draw: () => { let s = ''; for (let j = 0; j < n; j++) { const y = 300 - j * 60; s += tx(180, y + 4, ['s', 'p', 'd', 'f', 'g'][j] + ` (l = ${j})`, j === l ? CL.amb : CL.mute, 12, 'end'); for (let q = 0; q < 2 * j + 1; q++) s += rc(200 + q * 46, y - 16, 38, 30, j === l ? 'rgba(245,158,11,.18)' : '#0b1220', j === l ? CL.amb : CL.dim, 4) + tx(219 + q * 46, y + 4, '↑↓', CL.mute, 12); } return s + tx(370, 40, `n = ${n} shell`, CL.ink, 14, 'middle', 'bold'); } };
     });
-    add(['atom'], () => { const B = pr([0.5, 1.0, 2.0, 3.0, 5.0]), l = pr([1, 2, 3]), mB = 5.788e-5, dU = mB * B, span = 2 * l * dU, lam0 = pr([656.3, 486.1, 500]), dl = lam0 * lam0 * dU / HC;
+    add(['atom'], () => { const B = rnd(0.2, 6.0, 0.1), l = pr([1, 2, 3, 4]), mB = 5.788e-5, dU = mB * B, span = 2 * l * dU, lam0 = pr([656.3, 486.1, 434.0, 410.2, 500.0, 589.0, 546.1, 632.8]), dl = lam0 * lam0 * dU / HC;
         return { badge: 'Ch 41 · Zeeman effect', title: 'Splitting levels in a magnetic field', statement: `An atomic level with ${sp('teal', `l = ${l}`)} is placed in a ${sp('vio', `${B} T`)} field. Find the energy difference between adjacent m_l sublevels, the number of sublevels and the total spread from lowest to highest.`,
             givens: [`l = ${l}`, `B = ${B} T`, 'μ_B = 5.788 × 10⁻⁵ eV/T'], required: ['ΔU (eV)', 'sublevels', 'spread (eV)'], eqs: ['U = m_lμ_BB', 'm_l = −l … +l'],
             work: [`ΔU = μ_BB = 5.788e-5(${B}) = ${s3(dU)} eV`, `sublevels: 2l + 1 = ${2 * l + 1}`, `spread = 2l(μ_BB) = ${s3(span)} eV`],
@@ -11061,7 +11061,7 @@ const P2_GENS = (() => {
             inputs: [{ id: 'd', label: 'ΔU', unit: 'eV', ans: dU }, { id: 'n', label: 'sublevels', unit: '', ans: 2 * l + 1, abs: 0.1 }, { id: 's', label: 'spread', unit: 'eV', ans: span }],
             draw: () => { let s = ln(150, 190, 280, 190, CL.ink, 3) + tx(215, 175, 'B = 0', CL.mute, 12); for (let m = -l; m <= l; m++) { const y = 190 - m * 30; s += ln(280, 190, 330, y, CL.dim, 1.2) + ln(330, y, 480, y, CL.vio, 2.5) + tx(490, y + 4, `m_l = ${m}`, CL.mute, 12, 'start'); } return s + tx(405, 320, `B = ${B} T`, CL.vio, 12); } };
     });
-    add(['atom'], () => { const els = [['iron', 26], ['copper', 29], ['zinc', 30], ['molybdenum', 42], ['silver', 47], ['nickel', 28]], [nm, Z] = pr(els), f_ = 2.48e15 * (Z - 1) ** 2, E = h * f_ / qe, lam = c / f_;
+    add(['atom'], () => { const els = [['calcium', 20], ['titanium', 22], ['chromium', 24], ['manganese', 25], ['iron', 26], ['cobalt', 27], ['nickel', 28], ['copper', 29], ['zinc', 30], ['gallium', 31], ['germanium', 32], ['selenium', 34], ['zirconium', 40], ['molybdenum', 42], ['rhodium', 45], ['palladium', 46], ['silver', 47], ['tin', 50], ['tungsten', 74], ['gold', 79]], [nm, Z] = pr(els), f_ = 2.48e15 * (Z - 1) ** 2, E = h * f_ / qe, lam = c / f_;
         return { badge: 'Ch 41 · X-ray spectra', title: `Kα X-rays from ${nm}`, statement: `Use Moseley’s law to estimate the Kα X-ray frequency for ${sp('teal', `${nm} (Z = ${Z})`)}, then its photon energy in keV and its wavelength.`,
             givens: [`Z = ${Z}`, 'f = (2.48 × 10¹⁵ Hz)(Z − 1)²'], required: ['f', 'E (keV)', 'λ (nm)'], eqs: ['f = (2.48e15 Hz)(Z − 1)²', 'E = hf', 'λ = c/f'],
             work: [`f = 2.48e15(${Z - 1})² = ${s3(f_)} Hz`, `E = hf = ${fx(E / 1000, 3)} keV`, `λ = c/f = ${fx(lam * 1e9, 4)} nm`],
@@ -11071,7 +11071,7 @@ const P2_GENS = (() => {
     });
 
     /* ================= Ch 43 · nuclear physics ================= */
-    const NUC = [['helium-4', 2, 4, 4.002603], ['carbon-12', 6, 12, 12.000000], ['oxygen-16', 8, 16, 15.994915], ['iron-56', 26, 56, 55.934937], ['lithium-7', 3, 7, 7.016003], ['nitrogen-14', 7, 14, 14.003074]];
+    const NUC = [['helium-4', 2, 4, 4.002603], ['carbon-12', 6, 12, 12.000000], ['oxygen-16', 8, 16, 15.994915], ['iron-56', 26, 56, 55.934937], ['lithium-7', 3, 7, 7.016003], ['nitrogen-14', 7, 14, 14.003074], ['deuterium (hydrogen-2)', 1, 2, 2.014102], ['helium-3', 2, 3, 3.016029], ['beryllium-9', 4, 9, 9.012183], ['boron-11', 5, 11, 11.009305], ['carbon-13', 6, 13, 13.003355], ['carbon-14', 6, 14, 14.003242], ['nitrogen-15', 7, 15, 15.000109], ['fluorine-19', 9, 19, 18.998403], ['neon-20', 10, 20, 19.992440], ['sodium-23', 11, 23, 22.989770], ['magnesium-24', 12, 24, 23.985042], ['aluminum-27', 13, 27, 26.981538], ['silicon-28', 14, 28, 27.976927], ['sulfur-32', 16, 32, 31.972071], ['calcium-40', 20, 40, 39.962591], ['nickel-62', 28, 62, 61.928345], ['copper-63', 29, 63, 62.929598], ['silver-107', 47, 107, 106.905092], ['gold-197', 79, 197, 196.966569], ['lead-208', 82, 208, 207.976652], ['uranium-235', 92, 235, 235.043930], ['uranium-238', 92, 238, 238.050788]];
     add(['nuc'], () => { const [nm, Z, A, M] = pr(NUC), N = A - Z, dm = Z * 1.007825 + N * 1.008665 - M, EB = dm * 931.5, Rn = 1.2 * Math.cbrt(A);
         return { badge: 'Ch 43 · binding energy', title: `Binding energy of ${nm}`, statement: `The neutral atomic mass of ${sp('teal', nm)} (Z = ${Z}, A = ${A}) is ${sp('amb', `${M} u`)}. Using m_H = 1.007825 u and m_n = 1.008665 u, find its mass defect, total binding energy, binding energy per nucleon and nuclear radius.`,
             givens: [`Z = ${Z}, N = ${N}, A = ${A}`, `M = ${M} u`, '1 u = 931.5 MeV/c²', 'R₀ = 1.2 fm'], required: ['Δm (u)', 'E_B (MeV)', 'E_B/A (MeV)', 'R (fm)'], eqs: ['Δm = Zm_H + Nm_n − M', 'E_B = Δm(931.5 MeV/u)', 'R = R₀A^(1/3)'],
@@ -11088,7 +11088,7 @@ const P2_GENS = (() => {
             inputs: [{ id: 'l', label: 'λ', unit: `1/${un.slice(0, -1)}`, ans: lam }, { id: 'f', label: 'N/N₀', unit: '', ans: fr, d: 4 }, { id: 'A', label: 'A', unit: 'mCi', ans: A0 * fr }],
             draw: () => plot([{ pts: fpts(x => 100 * Math.exp(-lam * x), 0, 4.5 * Th), col: CL.teal }, { dot: [t, 100 * fr, 'now + t'] }, { vl: [Th, 50, 'T½'] }, { hl: [50, '50%'] }], { x0: 0, x1: 4.6 * Th, y0: 0, y1: 110, xl: `t (${un})`, yl: 'N/N₀ (%)' }) };
     });
-    add(['nuc'], () => { const R_ = pr([['uranium-238', 'thorium-234', 238.050788, 234.043601, 92], ['radium-226', 'radon-222', 226.025410, 222.017578, 88], ['polonium-210', 'lead-206', 209.982874, 205.974465, 84]]), [p, d, Mp, Md, Z] = R_, MHe = 4.002603, Q = (Mp - Md - MHe) * 931.5, A = Math.round(Mp), Ka = Q * (A - 4) / A;
+    add(['nuc'], () => { const R_ = pr([['uranium-238', 'thorium-234', 238.050788, 234.043601, 92], ['radium-226', 'radon-222', 226.025410, 222.017578, 88], ['polonium-210', 'lead-206', 209.982874, 205.974465, 84], ['uranium-234', 'thorium-230', 234.040952, 230.033134, 92], ['thorium-232', 'radium-228', 232.038055, 228.031070, 90], ['plutonium-239', 'uranium-235', 239.052163, 235.043930, 94], ['americium-241', 'neptunium-237', 241.056829, 237.048173, 95], ['radon-222', 'polonium-218', 222.017578, 218.008973, 86], ['polonium-214', 'lead-210', 213.995201, 209.984188, 84]]), [p, d, Mp, Md, Z] = R_, MHe = 4.002603, Q = (Mp - Md - MHe) * 931.5, A = Math.round(Mp), Ka = Q * (A - 4) / A;
         return { badge: 'Ch 43 · alpha decay', title: `Energy released when ${p} decays`, statement: `${sp('teal', p[0].toUpperCase() + p.slice(1))} (Z = ${Z}) alpha-decays to ${sp('amb', d)}. Atomic masses: ${p} ${Mp} u, ${d} ${Md} u, helium-4 4.002603 u. Find the atomic and mass numbers of the daughter, the Q value, and the kinetic energy carried by the alpha particle (the daughter takes the rest by momentum conservation).`,
             givens: [`M(${p}) = ${Mp} u`, `M(${d}) = ${Md} u`, 'M(⁴He) = 4.002603 u', '1 u = 931.5 MeV'], required: ['Z_daughter', 'A_daughter', 'Q (MeV)', 'K_α (MeV)'], eqs: ['α: Z − 2, A − 4', 'Q = (M_parent − M_daughter − M_He)c²', 'K_α ≈ Q(A − 4)/A'],
             work: [`daughter: Z = ${Z - 2}, A = ${A - 4}`, `Q = (${Mp} − ${Md} − 4.002603)(931.5) = ${fx(Q, 3)} MeV`, `K_α = ${fx(Q, 3)}(${A - 4}/${A}) = ${fx(Ka, 3)} MeV`],
