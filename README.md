@@ -56,22 +56,39 @@ Before the Lyceum app (v1.0.0), each subject was its own program (Euler.exe, New
 ### Lyceum v1.0.3 (12/11/2026)
 - Home: the What's new column no longer scrolls sideways
 - Newton and Varignon: the calculator and equation side panel stays inside its border and the window, and scrolls inside itself
+- Home: Surprise me changes only the daily challenge, and Home no longer rebuilds itself every 30 seconds
+- Home: a one-line What's new banner on smaller windows
+- Settings: wider page and a Shortcuts tab
+- Flashcards rate Again / Hard / Good / Easy in every subject
+- The side panel opens by default only on Practice, Test and Solver
+- Light mode: dropdown text is readable again
+- Practice filters wrap onto their own row on narrow windows; calculator keys fit
 
-### Euler v1.0.2 (12/9/2026)
-- Full-screen panels open beside the sidebar and under the top bar, with Exit always available
-- Focus mode: Hide top bar / Show top bar
-- Days you study count toward the streak on Lyceum's Home
+### Euler v1.0.3 (12/11/2026)
+- Course Map intro names the chosen course's own tests
+- Top-bar button now reads Side panel
+- Solver boxes show x₁, y₁ instead of x_1
+- Flashcards: Again / Hard / Good / Easy
+- Limits text typo fixed
 
 ### Newton v1.0.3 (12/11/2026)
 - Side panel (calculator and equation sheet) stays inside its border and the window, and scrolls inside itself
+- Flashcards: Again / Hard / Good / Easy with spaced review
+- Free Fall Lab left out of module lists
+- Lab charts and scenes: larger, readable text
+- Solver boxes show v₀ instead of v_0
+- Side panel opens by default on Practice, Test and Solver
 
 ### Varignon v1.0.3 (12/11/2026)
 - Side panel (calculator and equation sheet) stays inside its border and the window, and scrolls inside itself
+- Flashcards: Again / Hard / Good / Easy with spaced review
+- Library and Book index pages use the full width
+- Solver boxes show Fₓ instead of F_x
+- Side panel opens by default on Practice, Test and Solver
 
-### Kekulé v1.0.2 (12/9/2026)
-- Full-screen panels open beside the sidebar and under the top bar, with Exit always available
-- Focus mode: Hide top bar / Show top bar
-- Days you study count toward the streak on Lyceum's Home
+### Kekulé v1.0.3 (12/11/2026)
+- Tools: Molar mass has its own tab
+- Flashcards: Again / Hard / Good / Easy
 
 Each subject's full history is in **Settings > About** in Lyceum, and inside the subject (click the version number).
 

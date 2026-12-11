@@ -9,12 +9,23 @@
       "id": "calcmaster",
       "name": "Euler",
       "subject": "Mathematics",
-      "version": "6.2",
+      "version": "6.3",
       "color": "#a78bfa",
       "icon": "assets/icons/calcmaster.png",
       "tagline": "Mathematics from Pre-Calculus through Calculus III, following Stewart. Differential Equations, College Algebra, Introductory Statistics and Fundamental Concepts of Math coming soon.",
       "description": "Pick a subject on the start screen: Pre-Calculus, Calculus I, Calculus II or Calculus III, with Differential Equations, College Algebra, Introductory Statistics and Fundamental Concepts of Math coming soon. Every subject has full course notes that follow Stewart section by section, worked example banks, a Home page with progress by unit, a Course Map with key ideas, formulas, a worked example and common mistakes for every unit, sample and randomized tests plus a final, guided step-by-step practice, timed quizzes, arcade games, spaced-repetition flashcards, formula sheets by test, an equation solver, a 3D lab and Study together.",
       "history": [
+        {
+          "v": "1.0.3",
+          "date": "12/11/2026",
+          "items": [
+            "Course Map intro names the chosen course's own tests",
+            "Top-bar button now reads Side panel",
+            "Solver boxes show x₁, y₁ instead of x_1",
+            "Flashcards: Again / Hard / Good / Easy",
+            "Limits text typo fixed"
+          ]
+        },
         {
           "v": "1.0.2",
           "date": "12/9/2026",
@@ -223,11 +234,11 @@
           "ready": false
         }
       ],
-      "label": "1.6.2",
-      "release": "1.0.2",
+      "label": "1.6.3",
+      "release": "1.0.3",
       "windows": {
         "file": "Euler.exe",
-        "tag": "calcmaster-v1.0.2",
+        "tag": "calcmaster-v1.0.3",
         "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/af9505b/downloads/calcmaster/Euler.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/calcmaster/Euler.exe",
         "sha256": "eb1c99351f6253268dc4c482939fc09e2a3d1d53056d32850ea45377962d09a2",
@@ -249,7 +260,12 @@
           "v": "1.0.3",
           "date": "12/11/2026",
           "items": [
-            "Side panel (calculator and equation sheet) stays inside its border and the window, and scrolls inside itself"
+            "Side panel (calculator and equation sheet) stays inside its border and the window, and scrolls inside itself",
+            "Flashcards: Again / Hard / Good / Easy with spaced review",
+            "Free Fall Lab left out of module lists",
+            "Lab charts and scenes: larger, readable text",
+            "Solver boxes show v₀ instead of v_0",
+            "Side panel opens by default on Practice, Test and Solver"
           ]
         },
         {
@@ -529,7 +545,11 @@
           "v": "1.0.3",
           "date": "12/11/2026",
           "items": [
-            "Side panel (calculator and equation sheet) stays inside its border and the window, and scrolls inside itself"
+            "Side panel (calculator and equation sheet) stays inside its border and the window, and scrolls inside itself",
+            "Flashcards: Again / Hard / Good / Easy with spaced review",
+            "Library and Book index pages use the full width",
+            "Solver boxes show Fₓ instead of F_x",
+            "Side panel opens by default on Practice, Test and Solver"
           ]
         },
         {
@@ -791,12 +811,20 @@
       "id": "chemmaster",
       "name": "Kekulé",
       "subject": "Chemistry",
-      "version": "6.2",
+      "version": "6.3",
       "color": "#fb7185",
       "icon": "assets/icons/chemmaster.png",
       "tagline": "Organic Chemistry I: drawn-structure practice, a timed practice exam, games and drills, notes and flashcards. General Chemistry and Organic Chemistry II coming soon.",
       "description": "Choose your course on the start screen: Organic Chemistry I now, General Chemistry and Organic Chemistry II coming soon. A general chemistry toolbox plus ten chapters (structure and bonding, naming, isomers and stereochemistry, acids and bases, SN1/SN2, E1/E2, alkene and alkyne additions, alcohols and ethers, spectroscopy, radicals) with about 3,800 questions with drawn structures, hints and explanations, in many formats (multiple choice, tap the atom, select all, put in order, matching, fill in a reaction scheme, typed answers, spectrum reading), including a Challenge level, a timed practice exam scored by chapter, eight activities (daily challenge, Reaction Rush, synthesis puzzles, tap the atoms, name it, a spectra lab, rank it, match-up), a review queue for missed questions, chapter notes, flashcards, reference tables and Study together.",
       "history": [
+        {
+          "v": "1.0.3",
+          "date": "12/11/2026",
+          "items": [
+            "Tools: Molar mass has its own tab",
+            "Flashcards: Again / Hard / Good / Easy"
+          ]
+        },
         {
           "v": "1.0.2",
           "date": "12/9/2026",
@@ -935,11 +963,11 @@
           "ready": false
         }
       ],
-      "label": "1.6.2",
-      "release": "1.0.2",
+      "label": "1.6.3",
+      "release": "1.0.3",
       "windows": {
         "file": "Kekule.exe",
-        "tag": "chemmaster-v1.0.2",
+        "tag": "chemmaster-v1.0.3",
         "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/af9505b/downloads/chemmaster/Kekule.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/chemmaster/Kekule.exe",
         "sha256": "88f72ae4d3edbed0e44aef04bb0d1153a10fdb3d9ddcb5b7678f7eb084edb8aa",
@@ -1012,7 +1040,14 @@
         "date": "12/11/2026",
         "items": [
           "Home: the What's new column no longer scrolls sideways",
-          "Newton and Varignon: the calculator and equation side panel stays inside its border and the window, and scrolls inside itself"
+          "Newton and Varignon: the calculator and equation side panel stays inside its border and the window, and scrolls inside itself",
+          "Home: Surprise me changes only the daily challenge, and Home no longer rebuilds itself every 30 seconds",
+          "Home: a one-line What's new banner on smaller windows",
+          "Settings: wider page and a Shortcuts tab",
+          "Flashcards rate Again / Hard / Good / Easy in every subject",
+          "The side panel opens by default only on Practice, Test and Solver",
+          "Light mode: dropdown text is readable again",
+          "Practice filters wrap onto their own row on narrow windows; calculator keys fit"
         ]
       },
       {
