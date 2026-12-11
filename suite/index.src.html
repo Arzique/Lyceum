@@ -161,6 +161,8 @@ html.sq{--r:4px;--r2:3px}
 .cal .grid i.tdy{box-shadow:inset 0 0 0 2px var(--acc);color:var(--ink);font-weight:700}.cal .grid i.on.tdy{box-shadow:inset 0 0 0 2px var(--ink);color:var(--onacc)}
 .cal .grid i.fut{opacity:.35}
 .chal{position:relative;overflow:hidden}
+.chal>*{transition:opacity .22s ease,transform .22s ease}.chal.chal-swap>*{opacity:0;transform:translateY(4px)}
+@media (prefers-reduced-motion:reduce){.chal>*{transition:none}}
 .chal::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--c)}
 .chal select{width:100%;padding:7px 9px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:13px}
 .chal .pick{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
@@ -515,11 +517,22 @@ const LYH = window.LYH = (() => {
     /* ---------- pages ---------- */
     function render(anim) {
         if (anim === undefined) anim = true;
-        $('page').innerHTML = homeHTML();
-        $('spage').innerHTML = settingsHTML();
+        // quiet re-renders (settings changes, the 30 s refresh, focus) only touch what changed and keep
+        // scroll positions, so the page never looks like it reloaded
+        const put = (el, html) => {
+            if (!anim && el.__html === html) return false;
+            const keep = !anim ? [...el.querySelectorAll('[class*="rail"],.ncar')].map(x => [x.className, x.scrollTop, x.scrollLeft]) : [];
+            el.innerHTML = html; el.__html = html;
+            keep.forEach(([c, t, l]) => { try { const x = el.querySelector('.' + String(c).trim().split(/\s+/).map(CSS.escape).join('.')); if (x) { x.scrollTop = t; x.scrollLeft = l; } } catch (e) { } });
+            return true;
+        };
+        const ch1 = put($('page'), homeHTML()), ch2 = put($('spage'), settingsHTML());
         const pg = view === 'settings' ? $('spage') : $('page');
         if (anim) { pg.classList.remove('enter'); void pg.offsetWidth; pg.classList.add('enter'); }
-        requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll('.bar>i[data-w]').forEach(i => i.style.width = i.dataset.w + '%')));
+        if (!ch1 && !ch2) { renderTabs(); return; }
+        const bars = document.querySelectorAll('.bar>i[data-w]');
+        if (anim) requestAnimationFrame(() => requestAnimationFrame(() => bars.forEach(i => i.style.width = i.dataset.w + '%')));
+        else bars.forEach(i => { i.style.transition = 'none'; i.style.width = i.dataset.w + '%'; void i.offsetWidth; i.style.transition = ''; });
         renderTabs();
     }
     const bar = (pct) => `<div class="bar"><i data-w="${Math.max(0, Math.min(100, Math.round(pct || 0)))}"></i></div>`;
@@ -636,7 +649,12 @@ const LYH = window.LYH = (() => {
     function chPick(p, t) {
         if (p === null) { const all = []; PROGRAMS.forEach(q => ((SUM[q.id] || {}).list || []).forEach(x => all.push({ p: q.id, t: x.id }))); const r = all.length ? all[Math.floor(Math.random() * all.length)] : { p: PROGRAMS[Math.floor(Math.random() * PROGRAMS.length)].id, t: '' }; CH = Object.assign(r, { day: ymd(new Date()) }); }
         else CH = { p, t: t || '', day: ymd(new Date()) };
-        render(false);
+        // swap only the challenge card, so the rest of Home (images, bars, the news rail, scroll) stays put
+        const old = document.querySelector('#page .chal');
+        if (!old) { render(false); return; }
+        const tmp = document.createElement('div'); tmp.innerHTML = chalHTML(); const card = tmp.firstElementChild;
+        card.classList.add('chal-swap'); old.replaceWith(card);
+        requestAnimationFrame(() => requestAnimationFrame(() => card.classList.remove('chal-swap')));
     }
     function subCard(p) {
         const sm = SUM[p.id], tp = (sm && sm.topics) || {};
