@@ -409,6 +409,7 @@
         if ($('ly-together')) $('ly-together').classList.toggle('on', co);
         markNav(co ? null : o ? o[2] : cur.group);
         const x = $('ly-exit'); if (x && o) x.classList.remove('ly-hidden');
+        spAuto();
     }
     function watchOverlays() {
         const mo = new MutationObserver(() => overlaySync());
@@ -442,7 +443,7 @@
     function animate(el) { if (!el) return; el.classList.remove('ly-enter'); void el.offsetWidth; el.classList.add('ly-enter'); }
     function show(which) {
         ['ly-today', 'ly-testpage', 'ly-content'].forEach(id => $(id).classList.toggle('ly-hidden', id !== which));
-        animate($(which)); window.scrollTo({ top: 0 });
+        animate($(which)); window.scrollTo({ top: 0 }); spAuto();
     }
     function markNav(g) { document.querySelectorAll('#ly-side .ly-nav[data-g]').forEach(b => b.classList.toggle('on', b.dataset.g === g)); const x = $('ly-exit'); if (x) x.classList.toggle('ly-hidden', cur.page === 'today'); }
     function groupTabs(g) {
@@ -470,6 +471,7 @@
         window.toggleReferenceDrawer.__ly = true;
     }
     function autoPanel(g, id) {
+        if (SPX) return spAuto();
         hookPanel(); if (panelTouched) return;
         const side = $('reference-sidebar'); if (!side || typeof window.toggleReferenceDrawer !== 'function') return;
         const want = g === 'practice' || g === 'test' || id === 'solver';
@@ -625,6 +627,7 @@
                 <h4>${esc(CFG.subject || CFG.name)} color</h4><div class="ly-swatches"><button class="ly-sw ${!cacc ? 'on' : ''}" data-acc="" title="Default" style="background:${CFG.accent}"></button>${SWATCHES.filter(c => c !== CFG.accent).map(c => `<button class="ly-sw ${cacc === c ? 'on' : ''}" data-acc="${c}" title="${c}" style="background:${c}"></button>`).join('')}</div>
                 <h4>Comfort</h4><label class="ly-tog">Larger text<input type="checkbox" id="ly-big" ${ap.big ? 'checked' : ''}></label><label class="ly-tog">Reduce motion (no animations)<input type="checkbox" id="ly-still" ${ap.still ? 'checked' : ''}></label>
                 <label class="ly-tog">Use these settings in every Lyceum program<input type="checkbox" id="ly-sync" ${!ST.own ? 'checked' : ''}></label>
+                ${SPX ? `<h4>Side panel</h4><p class="ly-mut" style="margin:0 0 8px">Pick its tools, their order, the calculator size and where it shows. It always follows this look.</p><div class="ly-acts" style="justify-content:flex-start;margin-top:0"><button class="ly-btn sm" onclick="LY.panel()">Customize the side panel…</button></div>` : ''}
                 ${AD.oldSettings ? `<div class="ly-acts" style="justify-content:flex-start"><button class="ly-btn sm" onclick="LY.close();LY.oldSettings()">More ${esc(CFG.name)} settings</button></div>` : ''}`,
             data: `<h4>Back up and restore</h4><p class="ly-mut">A backup is one file with all of your ${esc(CFG.name)} progress: answers, flashcards, tests and settings. Restore it on another computer, or after reinstalling.</p>
                 <div class="ly-acts" style="justify-content:flex-start"><button class="ly-btn pri" onclick="LY.backup()">Back up progress…</button><button class="ly-btn" onclick="LY.restore()">Restore from a backup…</button></div>
@@ -780,6 +783,211 @@
         }
     }
 
+    /* ---------------- side panel: a rail of tools on the right with one drawer (Sam's option C) ----------------
+     * The program's own tools (calculator, solvers, equation sheet, data tables) move out of its old side column
+     * into one drawer beside a rail of tool buttons. Which tools show, their order, the calculator size, the tool
+     * it opens on and where the panel shows are the person's choice (Customize), saved per subject in ST.panel.
+     * Everything is drawn with the shell's variables, so the chosen look's fonts, colors, corners, light or dark
+     * mode, larger text and reduce motion all apply. The tools keep their own elements and ids, so nothing in the
+     * program that drives them changes. */
+    const SPD = { order: null, off: [], calc: 'full', open: 'last', show: 'work', problem: true, last: '' };
+    let SPX = null, spOpen = false, spTouched = false, spForce = false, spTool = '';
+    const spP = () => Object.assign({}, SPD, ST.panel || {}, { off: ((ST.panel || {}).off || []).slice() });
+    function spSet(p) { ST.panel = Object.assign(spP(), p); save(); }
+    const spCalc = () => SPX.tools.find(t => t.calc);
+    const spSheet = () => SPX.tools.find(t => t.sheet);
+    function spList() {
+        const P = spP(), ids = SPX.tools.map(t => t.id), o = (P.order || []).filter(id => ids.includes(id));
+        return o.concat(ids.filter(id => !o.includes(id))).map(id => SPX.tools.find(t => t.id === id));
+    }
+    const spOn = (t, P) => !!t && !P.off.includes(t.id) && !(t.calc && P.calc === 'hidden');
+    const spIcons = { left: '<path d="M15 18l-6-6 6-6"/>', right: '<path d="M9 18l6-6-6-6"/>' };
+    const spSvg = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${spIcons[k] || ICONS[k]}</svg>`;
+    function panelInit() {
+        const d = call(AD.panel); if (!d || !d.tools || !d.tools.length) return;
+        SPX = d; SPX.tools = d.tools.filter(t => t.els && t.els.some(Boolean));
+        const sp = document.createElement('aside'); sp.id = 'ly-sp'; sp.setAttribute('aria-label', 'Side panel');
+        const cg = (spCalc() || {}).glyph || '=';
+        sp.innerHTML = `<section class="lysp-drawer" id="lysp-drawer">
+                <header class="lysp-head"><div><b id="lysp-title"></b><small id="lysp-sub"></small></div><button class="lysp-ib" id="lysp-cust" title="Customize the side panel" aria-label="Customize the side panel">${svg('set')}</button></header>
+                <div class="lysp-body" id="lysp-body"><div class="lysp-card lysp-none" id="lysp-none" hidden><span class="ly-mut">Every tool is switched off.</span><button class="ly-btn sm" data-cust>Choose tools</button></div></div>
+                ${d.dock ? `<label class="lysp-dock" id="lysp-dock" title="Quick calculator. Enter saves to the history, Ctrl+Enter sends the result to the answer box."><span class="lysp-dg">${esc(cg)}</span><input type="search" id="lysp-din" autocomplete="off" spellcheck="false" placeholder="${esc(d.dock.placeholder || 'Quick calculation')}" aria-label="Quick calculator"><output id="lysp-dout" class="mut"></output></label>` : ''}
+            </section>
+            <nav class="lysp-rail" id="lysp-rail" aria-label="Tools"></nav>`;
+        document.body.appendChild(sp);
+        const body = $('lysp-body');
+        SPX.tools.forEach(t => {
+            const p = document.createElement('div'); p.className = 'lysp-pane'; p.dataset.t = t.id; p.hidden = true;
+            t.els.filter(Boolean).forEach(e => {
+                if (t.flat !== false) e.classList.add('lysp-flat');
+                if (e.tagName === 'DETAILS') { e.open = true; e.addEventListener('toggle', () => { if (!e.open) e.open = true; }); }
+                e.classList.remove('hidden'); p.appendChild(e);
+            });
+            t.pane = p; body.appendChild(p);
+        });
+        (d.keypad || []).forEach(k => k && k.classList.add('lysp-keypad'));
+        const prob = document.createElement('section'); prob.className = 'lysp-card lysp-prob'; prob.id = 'lysp-prob'; prob.hidden = true; body.appendChild(prob);
+        sp.addEventListener('click', (e) => {
+            const b = e.target.closest('[data-t],[data-cust],[data-sheet],#lysp-col,#lysp-cust'); if (!b) return;
+            if (b.id === 'lysp-col') spShow(!spOpen, null, true);
+            else if (b.id === 'lysp-cust' || b.hasAttribute('data-cust')) spCustomize();
+            else if (b.hasAttribute('data-sheet')) { const s = spSheet(); if (s) spSelect(s.id); }
+            else if (b.classList.contains('lysp-rb')) { if (spOpen && spTool === b.dataset.t) spShow(false, null, true); else spShow(true, b.dataset.t, true); }
+        });
+        if (d.dock) spDock();
+        // a floating drawer (small windows) folds away when the page behind it is clicked
+        document.addEventListener('pointerdown', (e) => { if (spOpen && spFloat() && !e.target.closest('#ly-sp,.ly-ov,#ly-toast')) spShow(false); }, true);
+        // the program's own show/hide buttons (and its settings row) now open and close the drawer
+        (d.toggles || []).forEach(n => { if (typeof window[n] === 'function') window[n] = function () { const vis = document.body.classList.contains('ly-spv'); spForce = true; spShow(!(spOpen && vis), null, true); }; });
+        document.querySelectorAll('#ly-moreacts button').forEach(b => { if ((d.toggles || []).some(n => (b.getAttribute('onclick') || '').includes(n))) b.classList.add('lysp-dup'); });
+        if (d.watch && window.MutationObserver) {
+            let q = 0; const mo = new MutationObserver(() => { if (q) return; q = requestAnimationFrame(() => { q = 0; spProblem(); }); });
+            d.watch().filter(Boolean).forEach(el => mo.observe(el, { childList: true, characterData: true, subtree: el.dataset.lyspDeep === '1' }));
+        }
+        document.documentElement.classList.add('ly-spm');
+        spRail();
+        const P = spP(), list = spList().filter(t => spOn(t, P));
+        const first = P.open === 'calc' ? spCalc() : P.open === 'sheet' ? spSheet() : SPX.tools.find(t => t.id === P.last);
+        spSelect((spOn(first, P) ? first : list[0] || {}).id, true);
+        spAuto();
+    }
+    function spRail() {
+        const P = spP(), rail = $('lysp-rail'); if (!rail) return;
+        rail.innerHTML = spList().filter(t => spOn(t, P)).map(t => `<button class="lysp-rb" data-t="${esc(t.id)}" title="${esc(t.title || t.label)}" aria-label="${esc(t.title || t.label)}"><span class="lysp-g">${esc(t.glyph)}</span><span class="lysp-l">${esc(t.label)}</span></button>`).join('')
+            + `<span class="ly-sp"></span><button class="lysp-ib" id="lysp-col"></button>`;
+        spMark();
+    }
+    function spMark() {
+        document.querySelectorAll('#lysp-rail .lysp-rb').forEach(b => { const on = spOpen && b.dataset.t === spTool; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+        const c = $('lysp-col'); if (c) { c.innerHTML = spSvg(spOpen ? 'right' : 'left'); c.title = spOpen ? 'Fold the panel into the rail' : 'Open the panel'; c.setAttribute('aria-label', c.title); }
+    }
+    function spSelect(id, quiet) {
+        if (!SPX) return; const P = spP(), list = spList().filter(t => spOn(t, P));
+        const t = list.find(x => x.id === id) || list.find(x => x.id === spTool) || list[0];
+        $('lysp-none').hidden = !!t;
+        SPX.tools.forEach(x => { x.pane.hidden = x !== t; });
+        if (!t) { spTool = ''; $('lysp-title').textContent = 'Side panel'; $('lysp-sub').textContent = ''; spDockShow(); spProblem(); spMark(); return; }
+        const changed = spTool !== t.id; spTool = t.id;
+        $('lysp-title').textContent = t.title || t.label; $('lysp-sub').textContent = t.sub || '';
+        call(t.onShow);
+        if (changed && !quiet) animate(t.pane);
+        if (P.last !== t.id) spSet({ last: t.id });
+        spDockShow(); spProblem(); spMark();
+    }
+    function spShow(open, tool, user) {
+        if (!SPX) return;
+        if (user) spTouched = true;
+        if (open && !document.body.classList.contains('ly-spv')) { spForce = true; spVis(); }
+        if (tool) spSelect(tool);
+        const was = spOpen; spOpen = !!open;
+        document.body.classList.toggle('lysp-open', spOpen);
+        call(SPX.legacy, spOpen);
+        spMark(); spProblem();
+        if (was !== spOpen) setTimeout(() => window.dispatchEvent(new Event('resize')), 260);
+    }
+    const spFloat = () => innerWidth <= 1180;
+    function spVis() {
+        const P = spP(), vis = P.show !== 'off' || spForce;
+        document.body.classList.toggle('ly-spv', vis);
+        document.querySelectorAll('.lysp-dup').forEach(b => b.classList.toggle('ly-hidden', P.show !== 'off'));
+        return vis;
+    }
+    /* open where it helps (Practice, Test, Solver) unless the person opened or closed it themselves this session */
+    function spAuto() {
+        if (!SPX) return; const P = spP();
+        if (!spVis()) { if (spOpen) spShow(false); return; }
+        if (spTouched) { spProblem(); return; }
+        // a full-window panel (Exam prep, the book, the arcade) counts as its section
+        const o = openOverlays().find(x => x[0] !== 'co'), g = o ? o[2] : cur.group, page = o ? 'mode' : cur.page;
+        const want = page === 'mode' && (P.show === 'all' || g === 'practice' || g === 'test' || (!o && cur.mode === 'solver'));
+        // on a small window the drawer floats over the page, so it opens only when asked
+        if (want && !spOpen && spFloat()) { spProblem(); return; }
+        if (want !== spOpen) spShow(want); else spProblem();
+    }
+    /* the quick calculator line at the bottom works the program's own calculator */
+    function spDock() {
+        const D = SPX.dock, din = $('lysp-din'), dout = $('lysp-dout');
+        const read = () => { const r = call(D.read) || ''; dout.textContent = din.value.trim() ? r : ''; dout.classList.toggle('mut', !/\d/.test(r)); };
+        const push = () => { const r = call(D.input); if (!r) return; r.value = din.value; r.dispatchEvent(new Event('input', { bubbles: true })); read(); };
+        din.addEventListener('input', push);
+        din.addEventListener('keydown', (e) => {
+            if (e.key !== 'Enter') return; e.preventDefault(); push();
+            if (e.ctrlKey || e.metaKey || e.shiftKey) { if (D.send) { call(D.send); toast('Sent to the answer box'); } } else if (D.save) { call(D.save); dout.classList.add('ok'); setTimeout(() => dout.classList.remove('ok'), 600); }
+        });
+        const r = call(D.input); if (r) r.addEventListener('input', () => { if (document.activeElement !== din) { din.value = r.value; read(); } });
+        SPX.dockSync = () => { const r2 = call(D.input); if (r2 && document.activeElement !== din) { din.value = r2.value; read(); } };
+    }
+    function spDockShow() {
+        const k = $('lysp-dock'); if (!k) return; const P = spP(), t = SPX.tools.find(x => x.id === spTool);
+        k.hidden = P.calc === 'hidden' || !!(t && t.calc);
+        document.documentElement.classList.toggle('lysp-line', P.calc === 'line');
+        if (!k.hidden) call(SPX.dockSync);
+    }
+    /* "For this problem": the formulas for what is on screen, under the open tool (not under the sheet itself) */
+    function spProblem() {
+        const el = $('lysp-prob'); if (!el || !SPX) return;
+        const P = spP(), t = SPX.tools.find(x => x.id === spTool);
+        const d = P.problem && spOpen && SPX.problem && !(t && t.sheet) && cur.page === 'mode' ? call(SPX.problem, cur) : null;
+        if (!d || !d.items || !d.items.length) { el.hidden = true; return; }
+        const s = spSheet();
+        const html = `<div class="lysp-ch"><span class="ly-eb acc">${esc(d.title)}</span>${s && spOn(s, P) ? `<button class="lysp-link" data-sheet>Full sheet</button>` : ''}</div>${d.sub ? `<span class="ly-mut lysp-ps">${esc(d.sub)}</span>` : ''}<div class="lysp-eqs">${d.items.slice(0, 8).map(x => `<div class="lysp-eq">${x}</div>`).join('')}</div>`;
+        if (el._k !== html) { el.innerHTML = html; el._k = html; }
+        el.hidden = false;
+    }
+    /* Customize: tools on or off and their order, calculator size, the tool it opens on, where it shows */
+    function spCustomize() {
+        if (!SPX) return;
+        const P = spP(), c = spCalc(), s = spSheet(), nm = (t) => (t.title || t.label).length > 22 ? t.label : (t.title || t.label), cn = c ? nm(c) : 'Calculator';
+        const seg = (k, opts) => `<div class="ly-seg" data-k="${k}">${opts.map(([v, l]) => `<button data-v="${v}" class="${P[k] === v ? 'on' : ''}">${esc(l)}</button>`).join('')}</div>`;
+        const row = (t) => `<div class="lysp-crow${P.off.includes(t.id) ? ' off' : ''}" data-id="${esc(t.id)}"><button class="lysp-drag" title="Drag to reorder (or Alt + arrow keys)" aria-label="Move ${esc(t.label)}">⋮⋮</button><span class="lysp-g">${esc(t.glyph)}</span><span class="lysp-cn"><b>${esc(t.title || t.label)}</b>${t.sub ? `<small>${esc(t.sub)}</small>` : ''}</span><label class="lysp-sw" title="Show in the rail"><input type="checkbox" ${P.off.includes(t.id) ? '' : 'checked'} aria-label="Show ${esc(t.label)}"><i></i></label></div>`;
+        const box = modal(`<div style="display:flex;align-items:center;gap:10px"><h3 style="flex:1">Customize the side panel</h3><button class="ly-btn sm ghost" onclick="LY.close()" aria-label="Close">✕</button></div>
+            <p class="ly-mut" style="margin:2px 0 0">Saved for ${esc(CFG.name)} only. Its colors and fonts follow your look in Settings › Appearance.</p>
+            <h4>Tools in the rail</h4><div class="lysp-clist" id="lysp-clist">${spList().map(row).join('')}</div>
+            <p class="ly-mut" style="margin:6px 0 0;font-size:12px">Drag ⋮⋮ to change the order. Switch a tool off to take it out of the rail.</p>
+            ${SPX.problem ? `<div class="lysp-crow" style="margin-top:12px"><span class="lysp-g">ƒ</span><span class="lysp-cn"><b>For this problem</b><small>The formulas for what is on screen, under each tool</small></span><label class="lysp-sw"><input type="checkbox" id="lysp-cprob" ${P.problem ? 'checked' : ''} aria-label="Show formulas for this problem"><i></i></label></div>` : ''}
+            ${c ? `<h4>${esc(cn)}</h4>${seg('calc', SPX.keypad && SPX.keypad.some(Boolean) ? [['full', 'Full keypad'], ['line', 'One line'], ['hidden', 'Hidden']] : [['full', 'Shown'], ['hidden', 'Hidden']])}<p class="ly-mut" style="margin:6px 0 0;font-size:12px">${SPX.dock ? 'The quick line at the bottom of the panel uses the same calculator.' : ''}</p>` : ''}
+            <h4>Open on</h4>${seg('open', [['last', 'Last tool used']].concat(c ? [['calc', cn]] : [], s ? [['sheet', nm(s)]] : []))}
+            <h4>Show the panel</h4>${seg('show', [['work', 'Practice and Test'], ['all', 'Everywhere'], ['off', 'Off']])}
+            <p class="ly-mut" style="margin:6px 0 0;font-size:12px" id="lysp-showtxt"></p>
+            <div class="ly-acts"><button class="ly-btn ghost" id="lysp-reset">Reset to default</button><button class="ly-btn pri" onclick="LY.close()">Done</button></div>`);
+        const showTxt = () => { const v = spP().show; $('lysp-showtxt').textContent = v === 'work' ? 'The rail is always there; the panel opens by itself in Practice and Test.' : v === 'all' ? 'The panel opens on every screen.' : `Hidden. ${SPX.toggleName ? `The ${SPX.toggleName} button at the top` : 'The Side panel setting'} brings it back for a while.`; };
+        showTxt();
+        const apply = () => { spRail(); spSelect(spTool, true); spVis(); spProblem(); };
+        box.querySelectorAll('.ly-seg[data-k]').forEach(g => g.addEventListener('click', (e) => {
+            const b = e.target.closest('button[data-v]'); if (!b) return;
+            g.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+            spSet({ [g.dataset.k]: b.dataset.v });
+            if (g.dataset.k === 'show') { spForce = false; spTouched = false; showTxt(); spAuto(); }
+            apply();
+        }));
+        const pr = $('lysp-cprob'); if (pr) pr.onchange = () => { spSet({ problem: pr.checked }); spProblem(); };
+        const list = $('lysp-clist');
+        const order = () => { spSet({ order: [...list.children].map(r => r.dataset.id) }); spRail(); };
+        list.addEventListener('change', (e) => {
+            const r = e.target.closest('.lysp-crow'); if (!r) return; const off = spP().off.filter(x => x !== r.dataset.id);
+            if (!e.target.checked) off.push(r.dataset.id); r.classList.toggle('off', !e.target.checked); spSet({ off }); apply();
+        });
+        list.addEventListener('keydown', (e) => {
+            const h = e.target.closest('.lysp-drag'); if (!h || !e.altKey || !/^Arrow(Up|Down)$/.test(e.key)) return; e.preventDefault();
+            const r = h.parentElement, o = e.key === 'ArrowUp' ? r.previousElementSibling : r.nextElementSibling; if (!o) return;
+            if (e.key === 'ArrowUp') list.insertBefore(r, o); else list.insertBefore(o, r); h.focus(); order();
+        });
+        // dragging with the pointer (HTML drag and drop is not reliable inside the app's window)
+        list.addEventListener('pointerdown', (e) => {
+            const h = e.target.closest('.lysp-drag'); if (!h || e.button) return; e.preventDefault();
+            const r = h.parentElement; r.classList.add('drag');
+            const mv = (ev) => {
+                const rows = [...list.children].filter(x => x !== r), y = ev.clientY;
+                const after = rows.find(x => { const b = x.getBoundingClientRect(); return y < b.top + b.height / 2; });
+                if (after) { if (r.nextElementSibling !== after) list.insertBefore(r, after); } else if (list.lastElementChild !== r) list.appendChild(r);
+            };
+            // moving the row in the page drops pointer capture, so the window follows the pointer instead
+            const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); r.classList.remove('drag'); order(); };
+            addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+        });
+        $('lysp-reset').onclick = () => { ST.panel = { last: spTool }; save(); spForce = false; spTouched = false; spAuto(); apply(); spCustomize(); };
+    }
+
     /* ---------------- boot ---------------- */
     async function boot() {
         if (window.NL_PORT && window.Neutralino) { try { Neutralino.init(); } catch (e) { } }
@@ -790,7 +998,7 @@
         for (let i = 0; i < 100 && AD.ready && !call(AD.ready); i++) await sleep(50);
         call(AD.init); [700, 1500, 3000].forEach(t => setTimeout(() => call(AD.init), t));
         if (call(AD.startScreen)) call(AD.autoPick);
-        build();
+        build(); try { panelInit(); } catch (e) { console.warn('[lyceum] side panel', e); }
         call(AD.watch, sync);
         window.addEventListener('keydown', keys, true);
         const start = ST.lastMode && MODES.some(m => m.id === ST.lastMode) && CFG.reopenLast ? ST.lastMode : null;
@@ -811,7 +1019,8 @@
     window.LY = {
         palette, settings, close, addItem, delItem, prepare, welcome, backup, restore, toast, refresh,
         practice: (id) => call(AD.practice, id), review: () => call(AD.reviewDue), quiz: () => call(AD.quiz), mode: openMode, testPage: openTestPage, today: openToday, exit: exitSection, overlays: () => openOverlays().map(o => o[0]),
-        toggleAll: () => { showAll = !showAll; openToday(true); }, syncShared, oldSettings: () => call(AD.oldSettings), focus: focusMode, summary, applyTheme, _st: () => ST
+        toggleAll: () => { showAll = !showAll; openToday(true); }, syncShared, oldSettings: () => call(AD.oldSettings), focus: focusMode, summary, applyTheme, _st: () => ST,
+        panel: () => spCustomize(), tools: (t) => spShow(t ? true : !spOpen, t || null, true)
     };
     // reveal the new layout (the build hides the page behind a loading screen until now)
     function ready() { const r = document.documentElement; if (r.classList.contains('ly-ready')) return; r.classList.add('ly-ready'); setTimeout(() => { const s = $('ly-splash'); if (s) s.remove(); }, 400); }

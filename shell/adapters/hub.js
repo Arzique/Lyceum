@@ -13,7 +13,76 @@
         return (window.LY_CFG || {}).course || '';
     };
     const startEl = () => { const e = $('cm-start') || $('sp-start'); return e && !e.classList.contains('hidden') ? e : null; };
+
+    /* side panel tools (the shell's rail + drawer): the program's own elements, moved as they are */
+    // equations as the practice page shows them: v_0 and μs become v₀-style subscripts
+    const SUBRE = /([A-Za-zÀ-ɏα-ωΑ-Ω][\u0300-\u036f]*)_(?:\{([^}]*)\}|([A-Za-z0-9α-ωΑ-Ω]+))|([μφ])([sk])(?![A-Za-zα-ω])/g;
+    const chip = (f) => typeof f === 'string' && /<[a-z]/i.test(f) ? f : String(f ?? '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])).replace(SUBRE, (m, a, b, c, d, e) => `${a || d}<sub>${b != null ? b : (c || e)}</sub>`);
+    const visView = (id) => { const v = $(id); return !!v && !v.classList.contains('hidden') && v.offsetParent !== null; };
+    let eulerSec = null;
+    function panel() {
+        const rail = $('tools-rail'), ref = $('reference-sidebar');
+        if (rail) { // Euler: Calc, Vectors, f(x,y,z), integrals, sheets
+            const note = [...rail.children].find(c => !c.contains($('tool-tabs')));
+            const tool = (k, glyph, label, title, sub, extra) => ({ id: k, glyph, label, title, sub, els: [$('tool-' + k)].concat(extra || []), onShow: () => { if (typeof window.setTool === 'function') window.setTool(k); }, calc: k === 'calc', sheet: k === 'sheet' });
+            if (typeof window.openSection === 'function') { const o = window.openSection; window.openSection = function (id) { eulerSec = id; return o.apply(this, arguments); }; }
+            const tex = G('T');
+            return {
+                tools: [tool('calc', 'Σ', 'Calc', 'Calculator', 'Exact or decimal; Enter saves, then send it to the answer box', note ? [note] : []),
+                    tool('vec', '→', 'Vectors', 'Vector tool', 'Dot, cross, angle, projection and a·(b×c)'),
+                    tool('fn', '∇', 'f(x,y,z)', 'Function lab', 'Gradient, directional derivative, second derivatives test'),
+                    tool('int', '∫', 'Integrals', 'Iterated integral checker', 'Rectangular, polar, cylindrical and spherical'),
+                    tool('sheet', '≡', 'Sheets', 'Formula sheets', 'Every formula by test')],
+                keypad: [document.querySelector('#tool-calc .grid-cols-6')],
+                dock: { input: () => $('calc-in'), read: () => ($('calc-out') || {}).textContent || '', save: () => window.calcEval(true), send: () => window.calcSend(), placeholder: 'Quick calculation: 2sqrt(14)/7' },
+                toggles: ['toggleTools'], toggleName: 'Tools',
+                legacy: (open) => rail.classList.toggle('hidden', !open),
+                watch: () => [$('prac-body')],
+                problem: (c) => {
+                    const secs = G('SECTIONS') || [], gens = G('GENS') || {}, last = G('pracLast');
+                    const inPrac = c.group === 'practice' && visView('view-practice') && last && gens[last];
+                    const sec = secs.find(s => s.id === (inPrac ? gens[last].sec : eulerSec));
+                    if (!sec || !(sec.formulas || []).length) return null;
+                    return { title: inPrac ? 'For this problem' : 'For this section', sub: `${sec.id} ${sec.title}`, items: sec.formulas.map(f => tex ? tex(f) : chip(f)) };
+                }
+            };
+        }
+        if (!ref) return null;
+        // Newton and Varignon: calculator, the solver boxes, equation sheet
+        const pc = $('pcalc');
+        const dets = [...ref.querySelectorAll('details')];
+        const KNOWN = [[/constant-acceleration/i, 'kin', 'a', 'Kinematics', 'Constant-acceleration solver', 'Enter any three of v₀, v, a, t, Δx'],
+            [/vector adder/i, 'vec2', '→', 'Vectors', '2D vector adder', 'Add forces or velocities by magnitude and angle'],
+            [/torque/i, 'torque', 'τ', 'Torque', 'Torque τ = r × F', 'Cross product of r and F in 3D'],
+            [/3D vector/i, 'vec3', 'r×F', '3D vectors', '3D vector helper', 'r × F, unit vectors and the moment about an axis λ']];
+        const tools = [{ id: 'calc', glyph: 'Σ', label: 'Calc', title: 'Calculator', sub: 'Degree-mode scratchpad; Enter saves, Ctrl+Enter sends', els: [pc], calc: true }];
+        dets.forEach((d, i) => {
+            const t = (d.querySelector('summary') || {}).textContent || '', k = KNOWN.find(x => x[0].test(t));
+            tools.push(k ? { id: k[1], glyph: k[2], label: k[3], title: k[4], sub: k[5], els: [d] } : { id: 'tool' + i, glyph: '•', label: t.trim().split(/\s+/)[0] || 'Tool', title: t.trim(), els: [d] });
+        });
+        const stat = !!G('STATICS_TOPICS');
+        tools.push({ id: 'sheet', glyph: '≡', label: 'Sheet', title: 'Equation sheet', sub: stat ? 'Filter by chapter or keyword: 3D, truss, belt…' : 'Filter by topic or keyword: projectile, torque, energy…', els: [$('ref-search'), $('formula-sheet-list')], sheet: true, flat: false });
+        return {
+            tools,
+            keypad: [$('pc-keys')],
+            dock: { input: () => $('sci-calc-input'), read: () => ($('sci-calc-out') || {}).textContent || '', save: () => window.PCalc && PCalc.run(true), send: () => window.PCalc && PCalc.send(), placeholder: stat ? 'Quick calculation: 400cos(35)' : 'Quick calculation: 20sin(35)/g' },
+            toggles: ['toggleReferenceDrawer'], toggleName: 'Solvers & Equations',
+            legacy: (open) => { ref.classList.toggle('hidden', !open); },
+            watch: () => [$('prac-title'), $('prac-statement')],
+            problem: (c) => {
+                const list = G('STATICS_TOPICS') || G('TOPICS') || [], p = G('currentPracProblem'), st = G('appState');
+                if (c.group === 'practice' && visView('view-practice') && p) {
+                    const tids = (p._gen && p._gen.topics) || [], tops = list.filter(t => tids.includes(t.id)), pe = (G('PRAC_EQS') || {})[String(p.title || '').replace(/<[^>]*>/g, '')], own = (p.eqs || (pe && pe.e) || []).filter(Boolean);
+                    const items = own.length ? own : [].concat(...tops.map(t => t.formulas || []));
+                    return { title: 'For this problem', sub: tops.map(t => t.short || t.title).join(' · '), items: items.map(chip) };
+                }
+                const t = st && list.find(x => x.id === st.activeTopicId);
+                return t && (t.formulas || []).length ? { title: 'For this topic', sub: t.short || t.title, items: t.formulas.map(chip) } : null;
+            }
+        };
+    }
     window.LY_AD = {
+        panel,
         ready: () => !!(A() && S() && typeof window.switchMode === 'function' && document.querySelector('nav[aria-label="Modes"]') && (!G('CM') || $('cm-start')) && (!SPK() || $('sp-start'))),
         modes: () => {
             const seen = new Set(), out = [{ id: 'hub', label: 'Overview', group: 'home', desc: 'The full dashboard: streak, history, study plans and every topic.' }];
