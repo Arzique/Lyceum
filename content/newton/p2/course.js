@@ -6,9 +6,11 @@ const NEWTON_COURSE = (() => {
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const C = {
-        p1: { topics: TOPICS.slice(), gens: GENS.slice(), fc: FLASHCARDS_DATA.slice(), outs: PRAC_OUTCOMES.slice(), first: 'oned' },
-        p2: { topics: P2_TOPICS, gens: P2_GENS, fc: P2_FC_RAW.map((c, i) => ({ id: 2001 + i, topic: c[0], q: c[1], a: c[2], f: c[3] })), outs: [], first: P2_TOPICS[0].id }
+        p1: { topics: TOPICS.slice(), gens: GENS.slice(), fc: FLASHCARDS_DATA.slice(), outs: PRAC_OUTCOMES.slice(), first: 'oned', solver: typeof SOLVER_LIB !== 'undefined' ? SOLVER_LIB.slice() : [] },
+        p2: { topics: P2_TOPICS, gens: P2_GENS, fc: P2_FC_RAW.map((c, i) => ({ id: 2001 + i, topic: c[0], q: c[1], a: c[2], f: c[3] })), outs: [], first: P2_TOPICS[0].id, solver: P2_SOLVER }
     };
+    // Physics 1 tools and games that have no Physics 2 version (yet): hidden while Physics 2 is open
+    const P1_ONLY_MODES = ['minigames', 'lab', 'labs', 'mech'];
     let cur = 'p1';
     const swap = (arr, src) => { arr.length = 0; arr.push(...src); };
     const isP2 = () => cur === 'p2';
@@ -20,6 +22,8 @@ const NEWTON_COURSE = (() => {
         const p2 = isP2();
         document.documentElement.dataset.course = cur;
         ['bk-navbtn', 'px-navbtn'].forEach(id => { const b = $(id); if (b) b.hidden = p2; });
+        P1_ONLY_MODES.forEach(m => { const b = $('mode-btn-' + m); if (b) { b.hidden = p2; b.style.display = p2 ? 'none' : ''; } });
+        try { NP2_PANEL.show(cur); } catch (e) { }
         const h = [...document.querySelectorAll('#view-curriculum h2')].find(x => /^Course map/.test(x.textContent)); if (h) { h.textContent = TEXT[cur].map; const p = h.nextElementSibling; if (p) p.textContent = TEXT[cur].sub; }
         const viz = $('curriculum-viz-svg'); if (viz) { const card = viz.closest('.xl\\:col-span-5'); if (card) card.style.display = p2 ? 'none' : ''; }
         const os = $('prac-out-select'); if (os) { const lab = os.previousElementSibling; [os, lab && /outcome/i.test(lab.textContent) ? lab : null, os.closest('label')].forEach(e => { if (e) e.style.display = p2 ? 'none' : ''; }); }
@@ -37,7 +41,7 @@ const NEWTON_COURSE = (() => {
         const orig = selectCurriculumTopic;
         window.selectCurriculumTopic = function (id) {
             const r = orig.apply(this, arguments);
-            if (isP2()) { const t = TOPICS.find(x => x.id === id); const b = $('curr-badge'); if (b && t) b.textContent = `University Physics ${t.ch}`; readBox(id); }
+            if (isP2()) { const t = TOPICS.find(x => x.id === id); const b = $('curr-badge'); if (b && t) b.textContent = `University Physics ${t.ch}`; readBox(id); if (window.LY_SUBSUP) LY_SUBSUP($('view-curriculum')); }
             return r;
         };
         window.selectCurriculumTopic.__np2 = true;
@@ -46,6 +50,10 @@ const NEWTON_COURSE = (() => {
         if (!C[id]) id = 'p1';
         const changed = id !== cur; cur = id; const c = C[id];
         swap(TOPICS, c.topics); swap(GENS, c.gens); swap(FLASHCARDS_DATA, c.fc); swap(PRAC_OUTCOMES, c.outs);
+        if (typeof SOLVER_LIB !== 'undefined' && c.solver.length) { swap(SOLVER_LIB, c.solver); const root = $('solver-root'); if (changed && root && root.childElementCount && typeof SolverUI !== 'undefined') { try { SolverUI.mount(root, SOLVER_LIB, { accent: '#2dd4bf', app: 'physics', deg: true }); } catch (e) { } } }
+        try { if (typeof renderFormulaSheet === 'function') renderFormulaSheet(); } catch (e) { }
+        // leaving a page that Physics 2 doesn't have
+        try { if (id === 'p2' && typeof appState !== 'undefined' && P1_ONLY_MODES.includes(appState.mode)) switchMode('curriculum'); } catch (e) { }
         try { if (typeof filteredCards !== 'undefined') { filteredCards = [...FLASHCARDS_DATA]; fcIndex = 0; } } catch (e) { }
         wrapSelect();
         try { initCurriculum(); } catch (e) { console.warn('[newton course] initCurriculum', e); }

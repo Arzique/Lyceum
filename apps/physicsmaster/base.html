@@ -6818,7 +6818,7 @@ const Hub2 = (() => {
     }
     function hookSvgText() {
         const svg = $('prac-svg'); if (!svg || svg.dataset.rt) return; svg.dataset.rt = '1';
-        let q = 0; const later = () => { if (q) return; q = requestAnimationFrame(() => { q = 0; try { subify(svg); readableSvgText(); } catch (e) { } }); };
+        let q = 0; const later = () => { if (q) return; q = requestAnimationFrame(() => { q = 0; try { subify(svg); supify(svg); readableSvgText(); } catch (e) { } }); };
         new MutationObserver(later).observe(svg, { childList: true, attributes: true, attributeFilter: ['viewBox'] });
         if (window.ResizeObserver) new ResizeObserver(later).observe(svg);
         later();
@@ -6839,7 +6839,26 @@ const Hub2 = (() => {
             f.appendChild(document.createTextNode(s.slice(at))); n.parentNode.replaceChild(f, n);
         });
     }
-    function subifyPractice() { ['prac-title', 'prac-statement', 'prac-svg', 'prac-inputs-grid', 'prac-setup-drawer', 'prac-solution-drawer', 'hb2-gr', 'hb2-useful'].forEach((id) => { try { subify($(id)); } catch (e) { } }); }
+    /* ---------- superscripts: pV^γ, e^(−t/RC), A^(1/3) -> real superscripts ---------- */
+    function supify(root) {
+        if (!root) return;
+        const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => n.parentElement && n.parentElement.closest('sub,sup,code,script,style,textarea,input') || (n.parentElement.closest('svg') && !n.parentElement.closest('text')) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+        const hits = []; while (w.nextNode()) if (w.currentNode.data.includes('^')) hits.push(w.currentNode);
+        hits.forEach((n) => {
+            const s = n.data, f = document.createDocumentFragment(), inSvg = !!n.parentElement.closest('svg'); let at = 0, i = 0;
+            const mk = (txt) => { const el = inSvg ? document.createElementNS('http://www.w3.org/2000/svg', 'tspan') : document.createElement('sup'); if (inSvg) { el.setAttribute('baseline-shift', 'super'); el.setAttribute('font-size', '75%'); } el.textContent = txt; return el; };
+            while ((i = s.indexOf('^', i)) >= 0) {
+                let j = i + 1, txt = '';
+                if (s[j] === '(') { let d = 0, k = j; for (; k < s.length; k++) { if (s[k] === '(') d++; else if (s[k] === ')' && --d === 0) break; } if (k >= s.length) { i++; continue; } txt = s.slice(j + 1, k); j = k + 1; }
+                else { const m = s.slice(j).match(/^[−\-]?[A-Za-z0-9α-ωΑ-Ω½⅓¼′.]+/); if (!m) { i++; continue; } txt = m[0]; j += txt.length; }
+                f.appendChild(document.createTextNode(s.slice(at, i))); f.appendChild(mk(txt)); at = i = j;
+            }
+            if (!at) return;
+            f.appendChild(document.createTextNode(s.slice(at))); n.parentNode.replaceChild(f, n);
+        });
+    }
+    window.LY_SUBSUP = (el) => { try { subify(el); supify(el); } catch (e) { } };
+    function subifyPractice() { ['prac-title', 'prac-statement', 'prac-svg', 'prac-inputs-grid', 'prac-setup-drawer', 'prac-solution-drawer', 'hb2-gr', 'hb2-useful'].forEach((id) => { try { subify($(id)); supify($(id)); } catch (e) { } }); }
     /* ---------- Given / Required quick view ---------- */
     let grOn = true; try { grOn = localStorage.getItem('hb2gr') !== '0'; } catch (e) { }
     function givensFromStatement(html) { // pull each highlighted value with the words just before it
@@ -11182,6 +11201,170 @@ const P2_FC_RAW = [
     ['nuc', 'What does alpha decay do to Z and A?', 'Emits a helium-4 nucleus.', 'Z − 2, A − 4']
 ];
 
+/* Newton · Physics 2 equation solver library (Tools > Solver and the side panel's quick solvers).
+   Same format as SOLVER_LIB: eqs use plain math (^, sqrt, exp, ln, sin...), vars give [meaning, unit],
+   def fills constants, ex is a worked example. NEWTON_COURSE swaps it in for Physics 2. */
+const P2_SOLVER = (() => {
+    const K = { k: ['Coulomb constant', 'N·m²/C²'] }, k = { k: '8.988*10^9' };
+    const E0 = { epsilon_0: ['permittivity of free space', 'C²/(N·m²)'] }, e0 = { epsilon_0: '8.854*10^(-12)' };
+    const M0 = { mu_0: ['permeability of free space', 'T·m/A'] }, m0 = { mu_0: '4*pi*10^(-7)' };
+    const H = { h: ['Planck constant', 'J·s'] }, hh = { h: '6.626*10^(-34)' };
+    const Cc = { c: ['speed of light', 'm/s'] }, cc = { c: '2.998*10^8' };
+    const R = { R: ['gas constant', 'J/(mol·K)'] }, rr = { R: '8.314' };
+    return [
+        // thermodynamics
+        { id: 'p2_lin', cat: 'Temperature and heat', name: 'Linear thermal expansion ΔL = αL₀ΔT', eqs: ['Delta_L = alpha L_0 Delta_T'], vars: { Delta_L: ['change in length', 'm'], alpha: ['coefficient of linear expansion', '1/K'], L_0: ['original length', 'm'], Delta_T: ['temperature change', 'K'] }, ex: { alpha: '1.2*10^(-5)', L_0: '50', Delta_T: '35' } },
+        { id: 'p2_q', cat: 'Temperature and heat', name: 'Heat to change temperature Q = mcΔT', eqs: ['Q = m c Delta_T'], vars: { Q: ['heat', 'J'], m: ['mass', 'kg'], c: ['specific heat', 'J/(kg·K)'], Delta_T: ['temperature change', 'K'] }, ex: { m: '0.25', c: '4186', Delta_T: '60' } },
+        { id: 'p2_latent', cat: 'Temperature and heat', name: 'Phase change Q = mL', eqs: ['Q = m L'], vars: { Q: ['heat', 'J'], m: ['mass', 'kg'], L: ['latent heat', 'J/kg'] }, ex: { m: '0.4', L: '3.34*10^5' } },
+        { id: 'p2_cond', cat: 'Temperature and heat', name: 'Conduction H = kA(T_H − T_C)/L', eqs: ['H = k_t A (T_H - T_C)/L'], vars: { H: ['heat current', 'W'], k_t: ['thermal conductivity', 'W/(m·K)'], A: ['area', 'm²'], T_H: ['hot side', 'K'], T_C: ['cold side', 'K'], L: ['thickness', 'm'] }, ex: { k_t: '0.8', A: '2', T_H: '293', T_C: '268', L: '0.006' } },
+        { id: 'p2_ideal', cat: 'Ideal gases', name: 'Ideal gas law pV = nRT', eqs: ['p V = n R T'], vars: { p: ['pressure', 'Pa'], V: ['volume', 'm³'], n: ['moles', 'mol'], T: ['temperature', 'K'], ...R }, def: { ...rr }, ex: { ...rr, V: '0.0224', n: '1', T: '273.15' } },
+        { id: 'p2_vrms', cat: 'Ideal gases', name: 'rms speed v_rms = √(3RT/M)', eqs: ['v_rms = sqrt(3 R T/M)'], vars: { v_rms: ['rms speed', 'm/s'], T: ['temperature', 'K'], M: ['molar mass', 'kg/mol'], ...R }, def: { ...rr }, ex: { ...rr, T: '300', M: '0.032' } },
+        { id: 'p2_ke', cat: 'Ideal gases', name: 'Average kinetic energy per molecule', eqs: ['K_avg = 3/2 k_B T'], vars: { K_avg: ['average translational KE', 'J'], k_B: ['Boltzmann constant', 'J/K'], T: ['temperature', 'K'] }, def: { k_B: '1.381*10^(-23)' }, ex: { k_B: '1.381*10^(-23)', T: '300' } },
+        { id: 'p2_first', cat: 'First and second laws', name: 'First law ΔU = Q − W', eqs: ['Delta_U = Q - W'], vars: { Delta_U: ['change in internal energy', 'J'], Q: ['heat added to the system', 'J'], W: ['work done by the system', 'J'] }, ex: { Q: '500', W: '200' } },
+        { id: 'p2_iso', cat: 'First and second laws', name: 'Isothermal work W = nRT ln(V₂/V₁)', eqs: ['W = n R T ln(V_2/V_1)'], vars: { W: ['work by the gas', 'J'], n: ['moles', 'mol'], T: ['temperature', 'K'], V_1: ['initial volume', 'm³'], V_2: ['final volume', 'm³'], ...R }, def: { ...rr }, ex: { ...rr, n: '2', T: '300', V_1: '0.01', V_2: '0.03' } },
+        { id: 'p2_adia', cat: 'First and second laws', name: 'Adiabatic process p₁V₁^γ = p₂V₂^γ', eqs: ['p_1 V_1^gamma = p_2 V_2^gamma', 'T_1 V_1^(gamma - 1) = T_2 V_2^(gamma - 1)'], vars: { p_1: ['initial pressure', 'Pa'], V_1: ['initial volume', 'm³'], p_2: ['final pressure', 'Pa'], V_2: ['final volume', 'm³'], T_1: ['initial temperature', 'K'], T_2: ['final temperature', 'K'], gamma: ['Cp/Cv', ''] }, def: { gamma: '1.4' }, ex: { gamma: '1.4', p_1: '1.0*10^5', V_1: '0.002', V_2: '0.0005', T_1: '300' } },
+        { id: 'p2_eff', cat: 'First and second laws', name: 'Heat engine efficiency e = W/Q_H, Carnot limit', eqs: ['e = W/Q_H', 'W = Q_H - Q_C', 'e_C = 1 - T_C/T_H'], vars: { e: ['efficiency', ''], W: ['work per cycle', 'J'], Q_H: ['heat from hot reservoir', 'J'], Q_C: ['heat to cold reservoir', 'J'], e_C: ['Carnot efficiency', ''], T_H: ['hot reservoir', 'K'], T_C: ['cold reservoir', 'K'] }, ex: { Q_H: '2000', Q_C: '1200', T_H: '600', T_C: '300' } },
+        { id: 'p2_entropy', cat: 'First and second laws', name: 'Entropy change at constant T: ΔS = Q/T', eqs: ['Delta_S = Q/T'], vars: { Delta_S: ['entropy change', 'J/K'], Q: ['heat added', 'J'], T: ['temperature', 'K'] }, ex: { Q: '3.34*10^5', T: '273.15' } },
+        // electricity
+        { id: 'p2_coul', cat: 'Electric force, field and potential', name: 'Coulomb force F = k|q₁q₂|/r²', eqs: ['F = k q_1 q_2/r^2'], vars: { F: ['force (sign: + repels)', 'N'], q_1: ['charge 1', 'C'], q_2: ['charge 2', 'C'], r: ['separation', 'm'], ...K }, def: { ...k }, ex: { ...k, q_1: '3*10^(-6)', q_2: '-5*10^(-6)', r: '0.2' } },
+        { id: 'p2_efield', cat: 'Electric force, field and potential', name: 'Point charge field and potential', eqs: ['E = k q/r^2', 'V = k q/r'], vars: { E: ['field magnitude', 'N/C'], V: ['potential', 'V'], q: ['charge', 'C'], r: ['distance', 'm'], ...K }, def: { ...k }, ex: { ...k, q: '2*10^(-9)', r: '0.05' } },
+        { id: 'p2_work', cat: 'Electric force, field and potential', name: 'Work and energy: ΔU = qΔV, uniform field ΔV = −Ed', eqs: ['Delta_U = q Delta_V', 'Delta_V = -E d'], vars: { Delta_U: ['change in potential energy', 'J'], q: ['charge', 'C'], Delta_V: ['potential difference', 'V'], E: ['field strength', 'V/m'], d: ['distance along the field', 'm'] }, ex: { q: '1.602*10^(-19)', E: '2000', d: '0.01' } },
+        { id: 'p2_cap', cat: 'Capacitance', name: 'Parallel plates C = κε₀A/d, Q = CV, U = ½CV²', eqs: ['C = kappa epsilon_0 A/d', 'Q = C V', 'U = 1/2 C V^2'], vars: { C: ['capacitance', 'F'], kappa: ['dielectric constant', ''], A: ['plate area', 'm²'], d: ['plate gap', 'm'], Q: ['charge', 'C'], V: ['voltage', 'V'], U: ['stored energy', 'J'], ...E0 }, def: { ...e0, kappa: '1' }, ex: { ...e0, kappa: '1', A: '0.01', d: '0.001', V: '12' } },
+        { id: 'p2_ohm', cat: 'Current and DC circuits', name: 'Ohm’s law and power V = IR, P = IV', eqs: ['V = I R', 'P = I V'], vars: { V: ['voltage', 'V'], I: ['current', 'A'], R: ['resistance', 'Ω'], P: ['power', 'W'] }, ex: { V: '12', R: '4' } },
+        { id: 'p2_res', cat: 'Current and DC circuits', name: 'Resistance of a wire R = ρL/A', eqs: ['R = rho L/A'], vars: { R: ['resistance', 'Ω'], rho: ['resistivity', 'Ω·m'], L: ['length', 'm'], A: ['cross-section area', 'm²'] }, ex: { rho: '1.72*10^(-8)', L: '10', A: '1*10^(-6)' } },
+        { id: 'p2_emf', cat: 'Current and DC circuits', name: 'Battery with internal resistance V_ab = ℰ − Ir', eqs: ['V_ab = E_m - I r', 'I = E_m/(R + r)'], vars: { V_ab: ['terminal voltage', 'V'], E_m: ['emf ℰ', 'V'], I: ['current', 'A'], r: ['internal resistance', 'Ω'], R: ['load resistance', 'Ω'] }, ex: { E_m: '12', r: '0.5', R: '5.5' } },
+        { id: 'p2_rc', cat: 'Current and DC circuits', name: 'RC charging q = Cℰ(1 − e^(−t/RC))', eqs: ['q = C E_m (1 - exp(-t/(R C)))', 'tau = R C'], vars: { q: ['charge at time t', 'C'], C: ['capacitance', 'F'], E_m: ['emf ℰ', 'V'], t: ['time', 's'], R: ['resistance', 'Ω'], tau: ['time constant', 's'] }, ex: { C: '10*10^(-6)', E_m: '9', R: '1000', t: '0.005' } },
+        // magnetism
+        { id: 'p2_lorentz', cat: 'Magnetic force and fields', name: 'Force on a moving charge F = |q|vB sin φ, radius r = mv/(|q|B)', eqs: ['F = q v B sin(phi)', 'r = m v/(q B)'], vars: { F: ['force', 'N'], q: ['charge magnitude', 'C'], v: ['speed', 'm/s'], B: ['field', 'T'], phi: ['angle between v and B', '°'], r: ['orbit radius (v ⊥ B)', 'm'], m: ['mass', 'kg'] }, def: { phi: '90' }, ex: { phi: '90', q: '1.602*10^(-19)', v: '2*10^6', B: '0.5', m: '1.673*10^(-27)' } },
+        { id: 'p2_wire', cat: 'Magnetic force and fields', name: 'Force on a wire F = ILB sin φ', eqs: ['F = I L B sin(phi)'], vars: { F: ['force', 'N'], I: ['current', 'A'], L: ['length in the field', 'm'], B: ['field', 'T'], phi: ['angle between wire and B', '°'] }, def: { phi: '90' }, ex: { phi: '90', I: '5', L: '0.3', B: '0.2' } },
+        { id: 'p2_bwire', cat: 'Magnetic force and fields', name: 'Field of a long straight wire B = μ₀I/(2πr)', eqs: ['B = mu_0 I/(2 pi r)'], vars: { B: ['field', 'T'], I: ['current', 'A'], r: ['distance', 'm'], ...M0 }, def: { ...m0 }, ex: { ...m0, I: '10', r: '0.05' } },
+        { id: 'p2_sol', cat: 'Magnetic force and fields', name: 'Solenoid B = μ₀nI', eqs: ['B = mu_0 n I'], vars: { B: ['field inside', 'T'], n: ['turns per metre', '1/m'], I: ['current', 'A'], ...M0 }, def: { ...m0 }, ex: { ...m0, n: '2000', I: '1.5' } },
+        { id: 'p2_faraday', cat: 'Induction and inductance', name: 'Faraday’s law ℰ = N ΔΦ/Δt, motional ℰ = vBL', eqs: ['E_m = N Delta_Phi/Delta_t'], vars: { E_m: ['induced emf', 'V'], N: ['turns', ''], Delta_Phi: ['change in flux per turn', 'Wb'], Delta_t: ['time', 's'] }, def: { N: '1' }, ex: { N: '200', Delta_Phi: '0.003', Delta_t: '0.05' } },
+        { id: 'p2_motional', cat: 'Induction and inductance', name: 'Motional emf ℰ = vBL', eqs: ['E_m = v B L'], vars: { E_m: ['emf', 'V'], v: ['speed', 'm/s'], B: ['field', 'T'], L: ['rod length', 'm'] }, ex: { v: '4', B: '0.6', L: '0.5' } },
+        { id: 'p2_rl', cat: 'Induction and inductance', name: 'R-L circuit i = (ℰ/R)(1 − e^(−Rt/L)), U = ½LI²', eqs: ['i = E_m/R (1 - exp(-R t/L))', 'U = 1/2 L i^2'], vars: { i: ['current at time t', 'A'], E_m: ['emf', 'V'], R: ['resistance', 'Ω'], t: ['time', 's'], L: ['inductance', 'H'], U: ['stored energy', 'J'] }, ex: { E_m: '12', R: '6', L: '0.3', t: '0.05' } },
+        { id: 'p2_lc', cat: 'Induction and inductance', name: 'L-C oscillation ω = 1/√(LC)', eqs: ['omega = 1/sqrt(L C)', 'f = omega/(2 pi)'], vars: { omega: ['angular frequency', 'rad/s'], f: ['frequency', 'Hz'], L: ['inductance', 'H'], C: ['capacitance', 'F'] }, ex: { L: '0.01', C: '4*10^(-6)' } },
+        { id: 'p2_ac', cat: 'AC circuits', name: 'Series L-R-C: reactances, impedance, rms current', eqs: ['X_L = omega L', 'X_C = 1/(omega C)', 'Z = sqrt(R^2 + (X_L - X_C)^2)', 'I = V/Z'], vars: { X_L: ['inductive reactance', 'Ω'], X_C: ['capacitive reactance', 'Ω'], Z: ['impedance', 'Ω'], I: ['current amplitude (or rms)', 'A'], V: ['source voltage amplitude (or rms)', 'V'], R: ['resistance', 'Ω'], L: ['inductance', 'H'], C: ['capacitance', 'F'], omega: ['angular frequency', 'rad/s'] }, ex: { R: '300', L: '0.6', C: '5*10^(-6)', omega: '250', V: '50' } },
+        { id: 'p2_tran', cat: 'AC circuits', name: 'Transformer V₂/V₁ = N₂/N₁ = I₁/I₂', eqs: ['V_2/V_1 = N_2/N_1', 'I_1 V_1 = I_2 V_2'], vars: { V_1: ['primary voltage', 'V'], V_2: ['secondary voltage', 'V'], N_1: ['primary turns', ''], N_2: ['secondary turns', ''], I_1: ['primary current', 'A'], I_2: ['secondary current', 'A'] }, ex: { V_1: '120', N_1: '500', N_2: '50', I_2: '2' } },
+        // waves, optics
+        { id: 'p2_emw', cat: 'Light and optics', name: 'EM wave c = fλ, E = cB, intensity I = P/(4πr²)', eqs: ['c = f lambda', 'E = c B'], vars: { f: ['frequency', 'Hz'], lambda: ['wavelength', 'm'], E: ['electric field amplitude', 'V/m'], B: ['magnetic field amplitude', 'T'], ...Cc }, def: { ...cc }, ex: { ...cc, lambda: '500*10^(-9)', E: '100' } },
+        { id: 'p2_snell', cat: 'Light and optics', name: 'Snell’s law n₁ sin θ₁ = n₂ sin θ₂', eqs: ['n_1 sin(theta_1) = n_2 sin(theta_2)'], vars: { n_1: ['index of incident medium', ''], theta_1: ['incident angle', '°'], n_2: ['index of second medium', ''], theta_2: ['refracted angle', '°'] }, ex: { n_1: '1.00', theta_1: '40', n_2: '1.50' } },
+        { id: 'p2_crit', cat: 'Light and optics', name: 'Critical angle sin θ_c = n_b/n_a', eqs: ['sin(theta_c) = n_b/n_a'], vars: { theta_c: ['critical angle', '°'], n_a: ['index inside (larger)', ''], n_b: ['index outside', ''] }, ex: { n_a: '1.50', n_b: '1.00' } },
+        { id: 'p2_lens', cat: 'Light and optics', name: 'Thin lens / mirror 1/s + 1/s′ = 1/f, m = −s′/s', eqs: ['1/s + 1/s_i = 1/f', 'm = -s_i/s'], vars: { s: ['object distance', 'm'], s_i: ['image distance s′', 'm'], f: ['focal length', 'm'], m: ['magnification', ''] }, ex: { s: '0.30', f: '0.10' } },
+        { id: 'p2_ds', cat: 'Interference and diffraction', name: 'Double slit bright fringes d sin θ = mλ, y = mλR/d', eqs: ['d sin(theta) = m lambda', 'y = R tan(theta)'], vars: { d: ['slit spacing', 'm'], theta: ['angle to fringe', '°'], m: ['order', ''], lambda: ['wavelength', 'm'], y: ['distance from center on screen', 'm'], R: ['slit-to-screen distance', 'm'] }, ex: { d: '0.2*10^(-3)', m: '2', lambda: '600*10^(-9)', R: '1.5' } },
+        { id: 'p2_ss', cat: 'Interference and diffraction', name: 'Single slit dark fringes a sin θ = mλ', eqs: ['a sin(theta) = m lambda'], vars: { a: ['slit width', 'm'], theta: ['angle to dark fringe', '°'], m: ['order', ''], lambda: ['wavelength', 'm'] }, ex: { a: '0.05*10^(-3)', m: '1', lambda: '633*10^(-9)' } },
+        { id: 'p2_film', cat: 'Interference and diffraction', name: 'Thin film, one half-wave shift: bright 2t = (m + ½)λ/n', eqs: ['2 t = (m + 1/2) lambda/n'], vars: { t: ['film thickness', 'm'], m: ['order (0, 1, 2…)', ''], lambda: ['wavelength in air', 'm'], n: ['film index', ''] }, ex: { m: '0', lambda: '550*10^(-9)', n: '1.33' } },
+        // modern
+        { id: 'p2_gamma', cat: 'Relativity', name: 'Time dilation and length contraction', eqs: ['gamma = 1/sqrt(1 - v^2/c^2)', 'Delta_t = gamma Delta_t_0', 'L = L_0/gamma'], vars: { gamma: ['Lorentz factor', ''], v: ['speed', 'm/s'], Delta_t: ['dilated time', 's'], Delta_t_0: ['proper time', 's'], L: ['contracted length', 'm'], L_0: ['proper length', 'm'], ...Cc }, def: { ...cc }, ex: { ...cc, v: '0.8*2.998*10^8', Delta_t_0: '2.2*10^(-6)', L_0: '100' } },
+        { id: 'p2_photon', cat: 'Photons and matter waves', name: 'Photon energy E = hf = hc/λ, photoelectric K_max = hf − φ', eqs: ['E = h f', 'c = f lambda', 'K_max = E - phi'], vars: { E: ['photon energy', 'J'], f: ['frequency', 'Hz'], lambda: ['wavelength', 'm'], K_max: ['maximum kinetic energy', 'J'], phi: ['work function', 'J'], ...H, ...Cc }, def: { ...hh, ...cc }, ex: { ...hh, ...cc, lambda: '250*10^(-9)', phi: '4.5*1.602*10^(-19)' } },
+        { id: 'p2_debroglie', cat: 'Photons and matter waves', name: 'de Broglie wavelength λ = h/p', eqs: ['lambda = h/p', 'p = m v'], vars: { lambda: ['wavelength', 'm'], p: ['momentum', 'kg·m/s'], m: ['mass', 'kg'], v: ['speed', 'm/s'], ...H }, def: { ...hh }, ex: { ...hh, m: '9.109*10^(-31)', v: '2*10^6' } },
+        { id: 'p2_box', cat: 'Photons and matter waves', name: 'Particle in a box E_n = n²h²/(8mL²)', eqs: ['E_n = n^2 h^2/(8 m L^2)'], vars: { E_n: ['energy of level n', 'J'], n: ['quantum number', ''], m: ['mass', 'kg'], L: ['box width', 'm'], ...H }, def: { ...hh }, ex: { ...hh, n: '1', m: '9.109*10^(-31)', L: '0.5*10^(-9)' } },
+        { id: 'p2_bohr', cat: 'Atoms', name: 'Hydrogen levels E_n = −13.6 eV/n², photon from n_i to n_f', eqs: ['E_n = -13.6/n^2', 'E_ph = 13.6 (1/n_f^2 - 1/n_i^2)'], vars: { E_n: ['level energy', 'eV'], n: ['level', ''], E_ph: ['photon energy', 'eV'], n_i: ['upper level', ''], n_f: ['lower level', ''] }, ex: { n: '2', n_i: '3', n_f: '2' } },
+        { id: 'p2_decay', cat: 'Nuclear physics', name: 'Radioactive decay N = N₀e^(−λt), T½ = ln 2/λ', eqs: ['N = N_0 exp(-lambda t)', 'T_half = ln(2)/lambda'], vars: { N: ['nuclei left', ''], N_0: ['starting nuclei', ''], lambda: ['decay constant', '1/s'], t: ['time', 's'], T_half: ['half-life', 's'] }, ex: { N_0: '1000', T_half: '5730', t: '10000' } },
+        { id: 'p2_binding', cat: 'Nuclear physics', name: 'Mass defect and binding energy E_B = Δm c²', eqs: ['E_B = Delta_m 931.5'], vars: { E_B: ['binding energy', 'MeV'], Delta_m: ['mass defect', 'u'] }, ex: { Delta_m: '0.0304' } }
+    ];
+})();
+
+/* Newton · Physics 2 side panel: a constants table and a unit converter, in place of Physics 1's
+   constant-acceleration solver, vector adder and torque helper (hidden in Physics 2 by CSS on html[data-course]). */
+const NP2_PANEL = (() => {
+    const $ = (id) => document.getElementById(id);
+    const CONST = [
+        ['k', 'Coulomb constant', '8.988*10^9', '8.988 × 10⁹ N·m²/C²'],
+        ['ε₀', 'permittivity of free space', '8.854*10^(-12)', '8.854 × 10⁻¹² C²/(N·m²)'],
+        ['μ₀', 'permeability of free space', '4π*10^(-7)', '4π × 10⁻⁷ T·m/A'],
+        ['e', 'elementary charge', '1.602*10^(-19)', '1.602 × 10⁻¹⁹ C'],
+        ['c', 'speed of light', '2.998*10^8', '2.998 × 10⁸ m/s'],
+        ['h', 'Planck constant', '6.626*10^(-34)', '6.626 × 10⁻³⁴ J·s'],
+        ['ħ', 'h/2π', '1.055*10^(-34)', '1.055 × 10⁻³⁴ J·s'],
+        ['k_B', 'Boltzmann constant', '1.381*10^(-23)', '1.381 × 10⁻²³ J/K'],
+        ['R', 'gas constant', '8.314', '8.314 J/(mol·K)'],
+        ['N_A', 'Avogadro number', '6.022*10^23', '6.022 × 10²³ /mol'],
+        ['σ', 'Stefan-Boltzmann constant', '5.670*10^(-8)', '5.670 × 10⁻⁸ W/(m²·K⁴)'],
+        ['m_e', 'electron mass', '9.109*10^(-31)', '9.109 × 10⁻³¹ kg'],
+        ['m_p', 'proton mass', '1.673*10^(-27)', '1.673 × 10⁻²⁷ kg'],
+        ['u', 'atomic mass unit', '1.661*10^(-27)', '1.661 × 10⁻²⁷ kg = 931.5 MeV/c²'],
+        ['hc', 'for photon energies', '1240', '1240 eV·nm']
+    ];
+    // each unit: [label, factor to the base unit] (temperature handled apart)
+    const UNITS = {
+        Energy: [['J', 1], ['eV', 1.602176634e-19], ['keV', 1.602176634e-16], ['MeV', 1.602176634e-13], ['cal', 4.186], ['kcal', 4186], ['kWh', 3.6e6]],
+        Length: [['m', 1], ['cm', 1e-2], ['mm', 1e-3], ['μm', 1e-6], ['nm', 1e-9], ['Å', 1e-10], ['fm', 1e-15]],
+        Pressure: [['Pa', 1], ['kPa', 1e3], ['atm', 101325], ['bar', 1e5], ['mm Hg', 133.322], ['psi', 6894.76]],
+        Volume: [['m³', 1], ['L', 1e-3], ['cm³', 1e-6]],
+        'Magnetic field': [['T', 1], ['mT', 1e-3], ['μT', 1e-6], ['G', 1e-4]],
+        Charge: [['C', 1], ['mC', 1e-3], ['μC', 1e-6], ['nC', 1e-9], ['pC', 1e-12], ['e', 1.602176634e-19]],
+        Capacitance: [['F', 1], ['mF', 1e-3], ['μF', 1e-6], ['nF', 1e-9], ['pF', 1e-12]],
+        Mass: [['kg', 1], ['g', 1e-3], ['u', 1.66053907e-27], ['MeV/c²', 1.78266192e-30]],
+        Time: [['s', 1], ['ms', 1e-3], ['μs', 1e-6], ['ns', 1e-9], ['min', 60], ['h', 3600], ['day', 86400], ['year', 3.156e7]],
+        Temperature: [['K'], ['°C'], ['°F']]
+    };
+    const toK = (v, u) => u === 'K' ? v : u === '°C' ? v + 273.15 : (v - 32) * 5 / 9 + 273.15;
+    const fromK = (k, u) => u === 'K' ? k : u === '°C' ? k - 273.15 : (k - 273.15) * 9 / 5 + 32;
+    const fmt = (x) => { if (!Number.isFinite(x)) return '—'; const a = Math.abs(x); if (x !== 0 && (a >= 1e5 || a < 1e-3)) { const [m, e] = x.toExponential(4).split('e'); return `${parseFloat(m)} × 10<sup>${+e}</sup>`; } return String(+x.toPrecision(6)); };
+    const sel = 'bg-slate-900 border border-slate-700 rounded px-1.5 py-1 text-white min-w-0';
+    function html() {
+        return `<details class="np2 bg-slate-950/95 border border-slate-800 rounded-xl p-3" open>
+            <summary class="cursor-pointer text-[11px] font-mono font-bold text-amber-400 select-none">Constants (click one to put it in the calculator)</summary>
+            <div class="mt-2 grid gap-1 text-[11px] font-mono" id="np2-consts">${CONST.map((c, i) => `<button type="button" class="np2-c" data-i="${i}" title="${c[1]}"><b>${c[0].replace(/_(\w+)/, '<sub>$1</sub>')}</b><span>${c[3]}</span></button>`).join('')}</div>
+        </details>
+        <details class="np2 bg-slate-950/95 border border-slate-800 rounded-xl p-3" open>
+            <summary class="cursor-pointer text-[11px] font-mono font-bold text-amber-400 select-none">Unit converter</summary>
+            <div class="mt-2 space-y-1.5 text-[11px] font-mono">
+                <select id="np2-kind" class="${sel} w-full" aria-label="Quantity">${Object.keys(UNITS).map(k => `<option>${k}</option>`).join('')}</select>
+                <div class="grid grid-cols-3 gap-1"><input id="np2-val" type="text" value="1" class="${sel} text-center" aria-label="Value"><select id="np2-from" class="${sel}" aria-label="From"></select><select id="np2-to" class="${sel}" aria-label="To"></select></div>
+                <div id="np2-out" class="bg-slate-900 p-2 rounded border border-slate-800 text-slate-200 leading-relaxed num"></div>
+            </div>
+        </details>`;
+    }
+    function fill() {
+        const k = $('np2-kind').value, u = UNITS[k];
+        $('np2-from').innerHTML = u.map(x => `<option>${x[0]}</option>`).join('');
+        $('np2-to').innerHTML = u.map(x => `<option>${x[0]}</option>`).join('');
+        $('np2-to').selectedIndex = Math.min(1, u.length - 1);
+        conv();
+    }
+    function num(s) { s = String(s).trim().replace(/×\s*10\^?/g, 'e').replace(/\*10\^\(?(-?\d+)\)?/g, 'e$1').replace(/−/g, '-'); return Number(s); }
+    function conv() {
+        const k = $('np2-kind').value, u = UNITS[k], v = num($('np2-val').value), a = $('np2-from').value, b = $('np2-to').value;
+        let r;
+        if (k === 'Temperature') r = fromK(toK(v, a), b);
+        else { const fa = u.find(x => x[0] === a)[1], fb = u.find(x => x[0] === b)[1]; r = v * fa / fb; }
+        $('np2-out').innerHTML = Number.isFinite(v) ? `${fmt(v)} ${a} = <b class="text-teal-300">${fmt(r)}</b> ${b}` : 'Type a number, for example 2.5 or 3e-9.';
+    }
+    function put(i) {
+        const c = CONST[i], inp = $('sci-calc-input'); if (!inp) return;
+        const s = inp.value, a = inp.selectionStart ?? s.length, b = inp.selectionEnd ?? s.length, ins = '(' + c[2] + ')';
+        inp.value = s.slice(0, a) + ins + s.slice(b); inp.focus(); inp.setSelectionRange(a + ins.length, a + ins.length);
+        inp.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    function mount() {
+        if ($('np2-kind')) return;
+        const calc = $('pcalc'); if (!calc) return;
+        calc.insertAdjacentHTML('afterend', html());
+        $('np2-consts').addEventListener('click', (e) => { const b = e.target.closest('.np2-c'); if (b) put(+b.dataset.i); });
+        $('np2-kind').addEventListener('change', fill);
+        ['np2-val', 'np2-from', 'np2-to'].forEach(id => $(id).addEventListener(id === 'np2-val' ? 'input' : 'change', conv));
+        fill();
+        const st = document.createElement('style');
+        st.textContent = `html[data-course=p2] #reference-sidebar details:not(.np2){display:none}
+html:not([data-course=p2]) #reference-sidebar .np2{display:none}
+.np2-c{display:flex;justify-content:space-between;gap:8px;text-align:left;padding:4px 8px;border-radius:6px;background:rgb(15 23 42);border:1px solid rgb(30 41 59);color:#e2e8f0;cursor:pointer}
+.np2-c:hover{border-color:#2dd4bf}.np2-c span{color:#94a3b8}`;
+        document.head.appendChild(st);
+    }
+    const TXT = {
+        p1: ['Solvers &amp; equation sheet', 'Scratchpad, constant-acceleration solver, vector tools', 'Filter equations: projectile, torque, energy…'],
+        p2: ['Calculator, constants &amp; equations', 'Scratchpad, physical constants, unit converter', 'Filter equations: capacitor, lens, decay…']
+    };
+    function show(course) {
+        mount();
+        const t = TXT[course] || TXT.p1, side = $('reference-sidebar'); if (!side) return;
+        const h = side.querySelector('h2'), p = h && h.nextElementSibling; if (h) h.innerHTML = t[0]; if (p) p.innerHTML = t[1];
+        const rs = $('ref-search'); if (rs) rs.placeholder = t[2];
+    }
+    return { show, mount, CONST, UNITS };
+})();
+
 /* Newton · Physics 1 / Physics 2 switch.
    Both courses share one app. Picking a course swaps the contents of TOPICS, GENS, FLASHCARDS_DATA and
    PRAC_OUTCOMES in place (every screen reads those arrays live), then re-renders the Learn page and hides
@@ -11190,9 +11373,11 @@ const NEWTON_COURSE = (() => {
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const C = {
-        p1: { topics: TOPICS.slice(), gens: GENS.slice(), fc: FLASHCARDS_DATA.slice(), outs: PRAC_OUTCOMES.slice(), first: 'oned' },
-        p2: { topics: P2_TOPICS, gens: P2_GENS, fc: P2_FC_RAW.map((c, i) => ({ id: 2001 + i, topic: c[0], q: c[1], a: c[2], f: c[3] })), outs: [], first: P2_TOPICS[0].id }
+        p1: { topics: TOPICS.slice(), gens: GENS.slice(), fc: FLASHCARDS_DATA.slice(), outs: PRAC_OUTCOMES.slice(), first: 'oned', solver: typeof SOLVER_LIB !== 'undefined' ? SOLVER_LIB.slice() : [] },
+        p2: { topics: P2_TOPICS, gens: P2_GENS, fc: P2_FC_RAW.map((c, i) => ({ id: 2001 + i, topic: c[0], q: c[1], a: c[2], f: c[3] })), outs: [], first: P2_TOPICS[0].id, solver: P2_SOLVER }
     };
+    // Physics 1 tools and games that have no Physics 2 version (yet): hidden while Physics 2 is open
+    const P1_ONLY_MODES = ['minigames', 'lab', 'labs', 'mech'];
     let cur = 'p1';
     const swap = (arr, src) => { arr.length = 0; arr.push(...src); };
     const isP2 = () => cur === 'p2';
@@ -11204,6 +11389,8 @@ const NEWTON_COURSE = (() => {
         const p2 = isP2();
         document.documentElement.dataset.course = cur;
         ['bk-navbtn', 'px-navbtn'].forEach(id => { const b = $(id); if (b) b.hidden = p2; });
+        P1_ONLY_MODES.forEach(m => { const b = $('mode-btn-' + m); if (b) { b.hidden = p2; b.style.display = p2 ? 'none' : ''; } });
+        try { NP2_PANEL.show(cur); } catch (e) { }
         const h = [...document.querySelectorAll('#view-curriculum h2')].find(x => /^Course map/.test(x.textContent)); if (h) { h.textContent = TEXT[cur].map; const p = h.nextElementSibling; if (p) p.textContent = TEXT[cur].sub; }
         const viz = $('curriculum-viz-svg'); if (viz) { const card = viz.closest('.xl\\:col-span-5'); if (card) card.style.display = p2 ? 'none' : ''; }
         const os = $('prac-out-select'); if (os) { const lab = os.previousElementSibling; [os, lab && /outcome/i.test(lab.textContent) ? lab : null, os.closest('label')].forEach(e => { if (e) e.style.display = p2 ? 'none' : ''; }); }
@@ -11221,7 +11408,7 @@ const NEWTON_COURSE = (() => {
         const orig = selectCurriculumTopic;
         window.selectCurriculumTopic = function (id) {
             const r = orig.apply(this, arguments);
-            if (isP2()) { const t = TOPICS.find(x => x.id === id); const b = $('curr-badge'); if (b && t) b.textContent = `University Physics ${t.ch}`; readBox(id); }
+            if (isP2()) { const t = TOPICS.find(x => x.id === id); const b = $('curr-badge'); if (b && t) b.textContent = `University Physics ${t.ch}`; readBox(id); if (window.LY_SUBSUP) LY_SUBSUP($('view-curriculum')); }
             return r;
         };
         window.selectCurriculumTopic.__np2 = true;
@@ -11230,6 +11417,10 @@ const NEWTON_COURSE = (() => {
         if (!C[id]) id = 'p1';
         const changed = id !== cur; cur = id; const c = C[id];
         swap(TOPICS, c.topics); swap(GENS, c.gens); swap(FLASHCARDS_DATA, c.fc); swap(PRAC_OUTCOMES, c.outs);
+        if (typeof SOLVER_LIB !== 'undefined' && c.solver.length) { swap(SOLVER_LIB, c.solver); const root = $('solver-root'); if (changed && root && root.childElementCount && typeof SolverUI !== 'undefined') { try { SolverUI.mount(root, SOLVER_LIB, { accent: '#2dd4bf', app: 'physics', deg: true }); } catch (e) { } } }
+        try { if (typeof renderFormulaSheet === 'function') renderFormulaSheet(); } catch (e) { }
+        // leaving a page that Physics 2 doesn't have
+        try { if (id === 'p2' && typeof appState !== 'undefined' && P1_ONLY_MODES.includes(appState.mode)) switchMode('curriculum'); } catch (e) { }
         try { if (typeof filteredCards !== 'undefined') { filteredCards = [...FLASHCARDS_DATA]; fcIndex = 0; } } catch (e) { }
         wrapSelect();
         try { initCurriculum(); } catch (e) { console.warn('[newton course] initCurriculum', e); }
