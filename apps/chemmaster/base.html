@@ -180,7 +180,7 @@ table.mini td,table.mini th{padding:5px 6px;border-bottom:1px solid var(--ln);te
     <button class="hb-btn" data-v="home">Home</button>
     <div class="grp"><span>Learn</span><button class="hb-btn" data-v="learn">Course Map</button><button class="hb-btn" data-v="cards">Flashcards</button></div>
     <div class="grp"><span>Practice</span><button class="hb-btn" data-v="practice">Practice</button><button class="hb-btn" data-v="exam">Practice exam</button><button class="hb-btn" data-v="act">Activities</button></div>
-    <div class="grp"><span>Tools</span><button class="hb-btn" data-v="ref">Reference</button><button class="hb-btn" onclick="openCalc()">Molar mass</button></div>
+    <div class="grp"><span>Tools</span><button class="hb-btn" data-v="ref">Reference</button><button class="hb-btn" data-v="mm">Molar mass</button></div>
     <button class="hb-ico" title="Search" onclick="openSearch()">⌕</button><button class="hb-ico" title="What is where" onclick="openHelp()">?</button><button class="hb-ico" title="Settings" onclick="openSettings()">⚙</button>
   </nav>
   <div class="hd-row2"><button class="hb-btn hb-sm" id="side-btn" onclick="toggleSide()">▥ Side panel</button></div>
@@ -205,6 +205,7 @@ table.mini td,table.mini th{padding:5px 6px;border-bottom:1px solid var(--ln);te
 <section class="view" id="v-exam"></section>
 <section class="view" id="v-cards"></section>
 <section class="view" id="v-ref"></section>
+<section class="view" id="v-mm"></section>
 <section class="view" id="v-act"></section>
 </main>
 <aside id="side"></aside></div>
@@ -518,7 +519,7 @@ function qCard(host, item, n, opts) {
 }
 
 /* ---------- navigation ---------- */
-const VIEWS = { home: renderHome, learn: renderLearn, practice: () => { if (!cur) newQ(); }, exam: renderExam, cards: renderCards, ref: renderRef, act: (k) => renderActs(k) };
+const VIEWS = { home: renderHome, learn: renderLearn, practice: () => { if (!cur) newQ(); }, exam: renderExam, cards: renderCards, ref: renderRef, mm: renderMM, act: (k) => renderActs(k) };
 function go(v, arg) {
   document.querySelectorAll('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + v));
   document.querySelectorAll('.hb-nav .hb-btn[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === v));
@@ -954,6 +955,17 @@ function calcRun(id) {
     const X = (c.F || 0) + (c.Cl || 0) + (c.Br || 0) + (c.I || 0), dou = c.C ? (2 * c.C + 2 + (c.N || 0) - (c.H || 0) - X) / 2 : null;
     o.innerHTML = `<b style="color:#fff;font-size:15px">${hill}</b> · <b style="color:var(--acc)">${m.toFixed(2)} g/mol</b>${dou != null && dou >= 0 && Number.isInteger(dou) ? ` · DoU ${dou}` : ''}<div style="font-size:12px;margin-top:3px">${Object.entries(c).map(([e, n]) => `${e} ${n} × ${AWT[e]}`).join(' + ')}</div>`;
   } catch (e) { o.textContent = e.message; }
+}
+function renderMM() {
+  const ex = ['C6H12O6', 'CH3CH2OH', '(CH3)3COH', 'C6H5NO2', 'CH3CH2Br', 'C8H10N4O2', 'CH3COOCH2CH3', 'C9H8O4'];
+  const els = ['H', 'C', 'N', 'O', 'F', 'P', 'S', 'Cl', 'Br', 'I', 'Na', 'K', 'Li', 'Mg', 'B', 'Si'].filter(e => e in AWT);
+  $('v-mm').innerHTML = `<h2>Molar mass</h2><p class="sub">Type a molecular or condensed formula for its Hill formula, molar mass, element breakdown and degrees of unsaturation.</p>
+  <div class="grid" style="grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:14px;align-items:start">
+    <div class="card">${calcHTML('mmx')}<div class="row" style="margin-top:12px;flex-wrap:wrap;gap:6px"><span class="muted" style="font-size:12px">Try:</span>${ex.map(f => `<button class="btn" style="font-size:12px;padding:4px 9px" onclick="$('mmx').value='${f}';calcRun('mmx')">${f}</button>`).join('')}</div>
+      <div class="muted" style="font-size:12.5px;margin-top:12px;line-height:1.55">Degrees of unsaturation = (2C + 2 + N − H − X)/2. Each ring or π bond counts one; a benzene ring counts four.</div></div>
+    <div class="card"><div class="k">Atomic masses (g/mol)</div><table style="width:100%">${els.map(e => `<tr><td><b>${e}</b></td><td style="text-align:right">${AWT[e]}</td></tr>`).join('')}</table></div>
+  </div>`;
+  setTimeout(() => { const i = $('mmx'); if (i) i.focus(); }, 30);
 }
 function openCalc() { openOv(`<div class="row"><h2 style="margin:0">Molar mass</h2><span style="margin-left:auto"></span><button class="btn" onclick="closeOv()">✕</button></div>${calcHTML('cx')}`); $('cx').focus(); }
 function renderSide() {
