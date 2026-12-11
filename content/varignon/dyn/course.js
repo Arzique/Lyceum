@@ -13,7 +13,7 @@ const VAR_COURSE = (() => {
     let cur = 'st';
     const isDy = () => cur === 'dy';
     const HIDE_BTN = ['mb-navbtn', 'px-navbtn', 'vm-navbtn'];
-    const HIDE_MODE = ['minigames', 'dragdrop', 'truss', 'solver'];
+    const HIDE_MODE = ['dragdrop', 'truss', 'solver'];
     const TEXT = {
         st: { map: 'Course map, in Meriam chapter order', sub: 'Pick a module for its key ideas, governing equations, a worked example and the exam pitfalls.' },
         dy: { map: 'Course map, in Meriam Dynamics chapter order', sub: 'Particles first (kinematics, F = ma, work-energy, impulse-momentum), then rigid bodies. Each module: key ideas, equations, an example and common mistakes; full chapter notes below when ready.' }
@@ -24,6 +24,7 @@ const VAR_COURSE = (() => {
         HIDE_BTN.forEach(id => { const b = $(id); if (b) { b.hidden = dy; b.style.display = dy ? 'none' : ''; } });
         HIDE_MODE.forEach(m => { const b = $('mode-btn-' + m); if (b) { b.hidden = dy; b.style.display = dy ? 'none' : ''; } });
         try { DYN_PANEL.show(cur); } catch (e) { }
+        try { DYN_ARCADE.set(cur); } catch (e) { }
         if (dy && typeof appState !== 'undefined' && HIDE_MODE.includes(appState.mode)) { try { switchMode('curriculum'); } catch (e) { } }
         const h = [...document.querySelectorAll('#view-curriculum h2')].find(x => /^Course map/.test(x.textContent)); if (h) { h.textContent = TEXT[cur].map; const p = h.nextElementSibling; if (p) p.textContent = TEXT[cur].sub; }
         const viz = $('curriculum-viz-svg'); if (viz) { const card = viz.closest('[class*="col-span-5"]'); if (card) card.style.display = dy ? 'none' : ''; }
