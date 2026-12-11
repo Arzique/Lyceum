@@ -13448,6 +13448,42 @@ const DYN_GENS = (() => {
             draw: () => ceil(260, 480, 50) + (par ? spring(320, 50, 320, 220, 9, 10) + spring(420, 50, 420, 220, 9, 10) + block(290, 220, 160, 50, `${m} kg`) + tx(305, 140, 'k₁', CL.vio, 12, 'end') + tx(435, 140, 'k₂', CL.vio, 12, 'start') : spring(370, 50, 370, 135, 6, 10) + rc(355, 135, 30, 8, '#334155', CL.mute, 2) + spring(370, 143, 370, 230, 6, 10) + block(320, 230, 100, 50, `${m} kg`) + tx(385, 95, 'k₁', CL.vio, 12, 'start') + tx(385, 190, 'k₂', CL.vio, 12, 'start')) };
     });
 
+    // ================= Added Dec 11 · more problem types =================
+    P(['dyrect'], '1D', 'From an a–t graph to velocity and displacement', () => {
+        const v0 = pr([0, 2, 4, 5]), a1 = pr([1.5, 2, 3, 4]), t1 = pr([3, 4, 5, 6]), a2 = pr([-2, -1.5, -1, 0.5, 1]), dt = pr([3, 4, 5]);
+        const t2 = t1 + dt, v1 = v0 + a1 * t1, v2 = v1 + a2 * dt, s1 = v0 * t1 + 0.5 * a1 * t1 * t1, s = s1 + v1 * dt + 0.5 * a2 * dt * dt;
+        const amax = Math.max(a1, Math.abs(a2)) * 1.3;
+        return { tag: 'Graphs', statement: `A cart starts at ${sp('sky', 'v₀ = ' + v0 + ' m/s')}. Its acceleration is ${sp('amb', a1 + ' m/s²')} for the first ${sp('amb', t1 + ' s')}, then ${sp('amb', a2 + ' m/s²')} until ${sp('amb', 't = ' + t2 + ' s')} (see the a–t graph). Find its velocity at t = ${t1} s and at t = ${t2} s, and the displacement over the whole ${t2} s.`,
+            givens: [`v₀ = ${v0} m/s`, `a = ${a1} m/s² for 0 < t < ${t1} s`, `a = ${a2} m/s² for ${t1} < t < ${t2} s`], required: ['v₁', 'v₂', 's'], eqs: ['Δv = area under a–t', 'Δs = area under v–t', 'v = v₀ + at, s = v₀t + ½at²'],
+            inputs: [inp('v1', `v at ${t1} s`, 'm/s', v1, 'v₀ + a₁t₁'), inp('v2', `v at ${t2} s`, 'm/s', v2, 'v₁ + a₂Δt'), inp('s', 's', 'm', s, 'area under v–t')],
+            setup: ['Each change in velocity is the area under the a–t graph for that interval; each displacement is the area under the v–t graph (trapezoids here).'],
+            steps: [`v₁ = ${v0} + ${a1}(${t1}) = <b>${s3(v1)} m/s</b>`, `v₂ = ${s3(v1)} + (${a2})(${dt}) = <b>${s3(v2)} m/s</b>`, `s = ½(${v0} + ${s3(v1)})(${t1}) + ½(${s3(v1)} + ${s3(v2)})(${dt}) = <b>${s3(s)} m</b>`],
+            draw: () => plot([{ pts: [[0, a1], [t1, a1]], col: CL.amb }, { pts: [[t1, a2], [t2, a2]], col: CL.amb }, { pts: [[t1, a1], [t1, a2]], col: CL.dim, w: 1 }], { x0: 0, x1: t2 * 1.08, y0: -amax, y1: amax, xl: 't (s)', yl: 'a (m/s²)', xt: [t1, t2], yt: [a1, a2] }) };
+    });
+    P(['dyrot'], '2D', 'Belt drive: pulley speeds and accelerations', () => {
+        const d1 = pr([80, 100, 120, 150]), d2 = pr([200, 250, 300, 400]), n1 = pr([600, 900, 1200, 1800, 2400]), al1 = pr([20, 40, 60, 90]);
+        const w1 = n1 * 2 * PI / 60, v = w1 * d1 / 2000, w2 = 2 * v / (d2 / 1000), n2 = w2 * 60 / (2 * PI), al2 = al1 * d1 / d2;
+        return { tag: 'Fixed axis', statement: `A motor pulley of diameter ${sp('sky', d1 + ' mm')} turns at ${sp('amb', n1 + ' rev/min')} and is speeding up at ${sp('amb', al1 + ' rad/s²')}. A belt that does not slip drives a ${sp('sky', d2 + ' mm')} pulley. Find the belt speed, the driven pulley's speed in rev/min and its angular acceleration.`,
+            givens: [`d₁ = ${d1} mm, n₁ = ${n1} rev/min`, `α₁ = ${al1} rad/s²`, `d₂ = ${d2} mm`], required: ['v', 'n₂', 'α₂'], eqs: ['v = r₁ω₁ = r₂ω₂', 'a_t = r₁α₁ = r₂α₂', 'ω = 2πn/60'],
+            inputs: [inp('v', 'v (belt)', 'm/s', v, 'r₁ω₁'), inp('n2', 'n₂', 'rev/min', n2, 'n₁ d₁/d₂'), inp('a2', 'α₂', 'rad/s²', al2, 'α₁ r₁/r₂')],
+            setup: ['A belt that does not slip moves every point of its length at the same speed and tangential acceleration, so both rims share v and a_t.'],
+            steps: [`ω₁ = 2π(${n1})/60 = ${s3(w1)} rad/s`, `v = (${d1 / 2000})(${s3(w1)}) = <b>${s3(v)} m/s</b>`, `n₂ = ${n1}(${d1}/${d2}) = <b>${s3(n2)} rev/min</b>`, `α₂ = ${al1}(${d1}/${d2}) = <b>${s3(al2)} rad/s²</b>`],
+            draw: () => { const r1 = 22 + d1 / 8, r2 = 22 + d2 / 8, x1 = 200, x2 = 470, y = 190; return ln(x1, y - r1, x2, y - r2, CL.teal, 3) + ln(x1, y + r1, x2, y + r2, CL.teal, 3) + wheel(x1, y, r1, CL.sky) + wheel(x2, y, r2, CL.amb) + rotArrow(x1, y, r1 + 16, false, CL.sky, '') + tx(x1, y + r1 + 40, `d₁ = ${d1} mm`, CL.sky, 12) + tx(x2, y + r2 + 40, `d₂ = ${d2} mm`, CL.amb, 12) + ar(330, y - (r1 + r2) / 2 - 18, 380, y - (r1 + r2) / 2 - 18 - (r2 - r1) * 0.18, CL.teal, 2.5) + tx(335, y - (r1 + r2) / 2 - 30, 'v', CL.teal, 13); } };
+    });
+    P(['dyrelv', 'dyic'], '2D', 'Four-bar linkage: coupler and rocker speeds', () => {
+        const r1 = pr([100, 120, 150]), L = pr([250, 300, 350]), r3 = pr([150, 180, 200, 240]), ph = pr([50, 55, 60, 65, 70, 75]), w1 = pr([4, 5, 6, 8, 10]);
+        const vA = r1 / 1000 * w1, vB = vA / sin(ph * D), wAB = vA * cos(ph * D) / sin(ph * D) / (L / 1000), wBC = vB / (r3 / 1000);
+        return { tag: 'Linkage', statement: `In the four-bar linkage, crank ${sp('sky', 'OA = ' + r1 + ' mm')} turns clockwise at ${sp('amb', 'ω = ' + w1 + ' rad/s')}. At this instant OA is vertical, the coupler ${sp('sky', 'AB = ' + L + ' mm')} is horizontal, and the rocker ${sp('sky', 'CB = ' + r3 + ' mm')} makes ${sp('amb', ph + '°')} with the horizontal. Find the speed of B and the angular speeds of AB and CB.`,
+            givens: [`OA = ${r1} mm, ω_OA = ${w1} rad/s (cw)`, `AB = ${L} mm (horizontal)`, `CB = ${r3} mm at ${ph}°`], required: ['v_B', 'ω_AB', 'ω_CB'], eqs: ['v_B = v_A + ω_AB × r_B/A', 'v = rω (perpendicular to the link)'],
+            inputs: [inp('vB', 'v_B', 'm/s', vB, 'v_A / sin φ'), inp('wAB', 'ω_AB', 'rad/s', wAB, 'v_A cot φ / AB'), inp('wBC', 'ω_CB', 'rad/s', wBC, 'v_B / CB')],
+            setup: ['v_A = OA·ω is horizontal. v_B is perpendicular to CB. Because AB is horizontal, ω_AB × r_B/A is vertical, so the horizontal parts of v_A and v_B are equal.'],
+            steps: [`v_A = ${r1 / 1000}(${w1}) = ${s3(vA)} m/s`, `v_B sin ${ph}° = v_A → v_B = <b>${s3(vB)} m/s</b>`, `vertical part: v_B cos ${ph}° = ω_AB(AB) → ω_AB = <b>${s3(wAB)} rad/s</b>`, `ω_CB = ${s3(vB)}/${r3 / 1000} = <b>${s3(wBC)} rad/s</b>`],
+            draw: () => { const k = 0.55, Ox = 190, Oy = 320, Ax = Ox, Ay = Oy - r1 * k, Bx = Ax + L * k, By = Ay, Cx = Bx + r3 * k * cos(ph * D), Cy = By + r3 * k * sin(ph * D);
+                return ground(Ox - 30, Ox + 30, Oy + 8) + ground(Cx - 30, Cx + 30, Cy + 8) + ln(Ox, Oy, Ax, Ay, CL.sky, 5) + ln(Ax, Ay, Bx, By, CL.teal, 5) + ln(Bx, By, Cx, Cy, CL.amb, 5) + dot(Ox, Oy, 6, CL.mute) + dot(Ax, Ay, 5, CL.ink) + dot(Bx, By, 5, CL.ink) + dot(Cx, Cy, 6, CL.mute)
+                    + tx(Ox + 16, Oy + 4, 'O', CL.ink, 13, 'start') + tx(Ax - 10, Ay - 8, 'A', CL.ink, 13, 'end') + tx(Bx, By - 14, 'B', CL.ink, 13) + tx(Cx + 14, Cy, 'C', CL.ink, 13, 'start')
+                    + ar(Ax, Ay, Ax + 70, Ay, CL.vio, 2.5) + tx(Ax + 40, Ay - 10, 'v_A', CL.vio, 12) + rotArrow(Ox, Oy, 26, false, CL.sky, '') + tx(Ox - 34, Oy - 30, `ω = ${w1} rad/s`, CL.sky, 12, 'end') + tx(Bx + 30, By + 40, `${ph}°`, CL.amb, 12, 'start'); } };
+    });
+
     return L;
 })();
 
