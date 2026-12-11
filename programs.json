@@ -811,12 +811,19 @@
       "id": "chemmaster",
       "name": "Kekulé",
       "subject": "Chemistry",
-      "version": "6.3",
+      "version": "6.4",
       "color": "#fb7185",
       "icon": "assets/icons/chemmaster.png",
       "tagline": "Organic Chemistry I: drawn-structure practice, a timed practice exam, games and drills, notes and flashcards. General Chemistry and Organic Chemistry II coming soon.",
       "description": "Choose your course on the start screen: Organic Chemistry I now, General Chemistry and Organic Chemistry II coming soon. A general chemistry toolbox plus ten chapters (structure and bonding, naming, isomers and stereochemistry, acids and bases, SN1/SN2, E1/E2, alkene and alkyne additions, alcohols and ethers, spectroscopy, radicals) with about 3,800 questions with drawn structures, hints and explanations, in many formats (multiple choice, tap the atom, select all, put in order, matching, fill in a reaction scheme, typed answers, spectrum reading), including a Challenge level, a timed practice exam scored by chapter, eight activities (daily challenge, Reaction Rush, synthesis puzzles, tap the atoms, name it, a spectra lab, rank it, match-up), a review queue for missed questions, chapter notes, flashcards, reference tables and Study together.",
       "history": [
+        {
+          "v": "1.0.4",
+          "date": "12/11/2026",
+          "items": [
+            "Opens faster: the question bank loads one chapter at a time"
+          ]
+        },
         {
           "v": "1.0.3",
           "date": "12/11/2026",
@@ -963,11 +970,11 @@
           "ready": false
         }
       ],
-      "label": "1.6.3",
-      "release": "1.0.3",
+      "label": "1.6.4",
+      "release": "1.0.4",
       "windows": {
         "file": "Kekule.exe",
-        "tag": "chemmaster-v1.0.3",
+        "tag": "chemmaster-v1.0.4",
         "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/af9505b/downloads/chemmaster/Kekule.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/chemmaster/Kekule.exe",
         "sha256": "88f72ae4d3edbed0e44aef04bb0d1153a10fdb3d9ddcb5b7678f7eb084edb8aa",
@@ -1029,12 +1036,19 @@
   },
   "suite": {
     "name": "Lyceum",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "date": "12/11/2026",
     "notes": [
-      "Home: the What's new column no longer scrolls sideways"
+      "Kekulé opens faster: each chapter's questions and drawings load the first time you use that chapter"
     ],
     "history": [
+      {
+        "v": "1.0.4",
+        "date": "12/11/2026",
+        "items": [
+          "Kekulé opens faster: each chapter's questions and drawings load the first time you use that chapter"
+        ]
+      },
       {
         "v": "1.0.3",
         "date": "12/11/2026",
@@ -1091,13 +1105,13 @@
         ]
       }
     ],
-    "page": "https://github.com/Arzique/lyceum/releases/tag/lyceum-v1.0.3",
+    "page": "https://github.com/Arzique/lyceum/releases/tag/lyceum-v1.0.4",
     "files": {
-      "windows": "https://github.com/Arzique/lyceum/releases/download/lyceum-v1.0.3/Lyceum_1.0.3_x64-setup.exe",
-      "windowsMsi": "https://github.com/Arzique/lyceum/releases/download/lyceum-v1.0.3/Lyceum_1.0.3_x64_en-US.msi",
-      "macos": "https://github.com/Arzique/lyceum/releases/download/lyceum-v1.0.3/Lyceum_1.0.3_universal.dmg",
-      "linuxAppImage": "https://github.com/Arzique/lyceum/releases/download/lyceum-v1.0.3/Lyceum_1.0.3_amd64.AppImage",
-      "linuxDeb": "https://github.com/Arzique/lyceum/releases/download/lyceum-v1.0.3/Lyceum_1.0.3_amd64.deb"
+      "windows": "https://github.com/Arzique/lyceum/releases/download/lyceum-v1.0.4/Lyceum_1.0.4_x64-setup.exe",
+      "windowsMsi": "https://github.com/Arzique/lyceum/releases/download/lyceum-v1.0.4/Lyceum_1.0.4_x64_en-US.msi",
+      "macos": "https://github.com/Arzique/lyceum/releases/download/lyceum-v1.0.4/Lyceum_1.0.4_universal.dmg",
+      "linuxAppImage": "https://github.com/Arzique/lyceum/releases/download/lyceum-v1.0.4/Lyceum_1.0.4_amd64.AppImage",
+      "linuxDeb": "https://github.com/Arzique/lyceum/releases/download/lyceum-v1.0.4/Lyceum_1.0.4_amd64.deb"
     }
   }
 }

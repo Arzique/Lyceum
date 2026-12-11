@@ -3,9 +3,16 @@
   "repo": "Arzique/Sams-Math-and-Engineering-Programs",
   "suite": {
     "repo": "Arzique/lyceum",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "name": "Lyceum",
     "history": [
+      {
+        "v": "1.0.4",
+        "date": "12/11/2026",
+        "items": [
+          "Kekulé opens faster: each chapter's questions and drawings load the first time you use that chapter"
+        ]
+      },
       {
         "v": "1.0.3",
         "date": "12/11/2026",
@@ -843,7 +850,7 @@
       "id": "chemmaster",
       "name": "Kekulé",
       "subject": "Chemistry",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "color": "#fb7185",
       "icon": "assets/icons/chemmaster.png",
       "tagline": "Organic Chemistry I: drawn-structure practice, a timed practice exam, games and drills, notes and flashcards. General Chemistry and Organic Chemistry II coming soon.",
@@ -851,6 +858,13 @@
       "file": "Kekule.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.0.4",
+          "date": "12/11/2026",
+          "items": [
+            "Opens faster: the question bank loads one chapter at a time"
+          ]
+        },
         {
           "v": "1.0.3",
           "date": "12/11/2026",
