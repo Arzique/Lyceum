@@ -7317,6 +7317,9 @@ const SolverUI = (() => {
         if (!keepFocus) q('#sv-out').innerHTML = placeholder();
         q('#sv-copy').classList.add('sv-hide');
     }
+    const SUBMAP = { '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄', '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉', a: 'ₐ', e: 'ₑ', h: 'ₕ', i: 'ᵢ', j: 'ⱼ', k: 'ₖ', l: 'ₗ', m: 'ₘ', n: 'ₙ', o: 'ₒ', p: 'ₚ', r: 'ᵣ', s: 'ₛ', t: 'ₜ', u: 'ᵤ', v: 'ᵥ', x: 'ₓ', '+': '₊', '-': '₋' };
+    // plain-text form of a variable name (for placeholders, which cannot hold <sub>)
+    function plainName(v) { const d = document.createElement('div'); d.innerHTML = nameHTML(v); d.querySelectorAll('sub').forEach(s => { const t = s.textContent, m = [...t].every(c => SUBMAP[c.toLowerCase()] && (c === c.toLowerCase() || /\d/.test(c))); s.replaceWith(m ? [...t].map(c => SUBMAP[c]).join('') : '_' + t); }); d.querySelectorAll('sup').forEach(s => s.replaceWith('^' + s.textContent)); return d.textContent; }
     function renderVars() {
         const e = cur(), P = parsed(e), vals = S.vals[e.id] || {};
         // keep existing typed values for custom types
@@ -7324,7 +7327,7 @@ const SolverUI = (() => {
             const meta = (e.vars || {})[v] || [], unit = unitOf(e, v), val = vals[v] ?? '';
             return `<div class="sv-row"><label class="sv-chk" title="Solve for this"><input type="checkbox" data-solve="${v}" ${vals['?' + v] ? 'checked' : ''}><span>solve</span></label>
                 <span class="sv-var sv-m">${nameHTML(v)}</span><span class="sv-desc">${escH(meta[0] || '')}</span>
-                <input class="sv-in" data-v="${v}" value="${escH(val)}" placeholder="blank = ${escH(v)}" autocomplete="off" spellcheck="false" autocapitalize="off">
+                <input class="sv-in" data-v="${v}" value="${escH(val)}" placeholder="blank = ${escH(plainName(v))}" autocomplete="off" spellcheck="false" autocapitalize="off">
                 <span class="sv-unit">${unit}</span></div>`;
         }).join('');
         S.root.querySelectorAll('#sv-vars .sv-in').forEach(i => i.addEventListener('input', () => { (S.vals[e.id] = S.vals[e.id] || {})[i.dataset.v] = i.value; renderExtra(); }));
