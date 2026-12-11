@@ -811,7 +811,7 @@ html.hb2-large .hb2-eq { font-size: 13.5px; } html.hb2-xl .hb2-eq { font-size: 1
                 <div id="map-home" class="space-y-4">
                     <div class="rounded-xl border border-slate-800 paper p-4 sm:p-5">
                         <h2 class="font-display font-bold text-2xl text-white">Course map</h2>
-                        <p class="text-sm text-slate-300 mt-1 max-w-3xl">Sections are grouped the way a typical course splits its four tests: Test 1 covers 12.1 to 13.4, Test 2 covers 14.1 to 14.8, Test 3 covers 15.1 to 15.9 (no 15.5), and Test 4 covers Chapter 16 (Sample Test 4 goes through 16.7; Stokes and the Divergence Theorem are in 16.8 and 16.9). The Final exam tab mixes all four. Open a section for notes, formulas, a worked example and a live graph.</p>
+                        <p id="map-intro" class="text-sm text-slate-300 mt-1 max-w-3xl">Sections are grouped the way a typical course splits its four tests: Test 1 covers 12.1 to 13.4, Test 2 covers 14.1 to 14.8, Test 3 covers 15.1 to 15.9 (no 15.5), and Test 4 covers Chapter 16 (Sample Test 4 goes through 16.7; Stokes and the Divergence Theorem are in 16.8 and 16.9). The Final exam tab mixes all four. Open a section for notes, formulas, a worked example and a live graph.</p>
                     </div>
                     <div id="map-groups" class="grid md:grid-cols-2 gap-4"></div>
                 </div>
@@ -4814,6 +4814,14 @@ function switchMode(m) {
  * ===================================================================== */
 const fmtPct = (v) => v === undefined ? '·' : v + '%';
 function renderMap() {
+    // the intro names the chosen course's own tests (the written text is Calculus III's)
+    const ip = $('map-intro');
+    if (ip) {
+        if (!ip.dataset.c3) ip.dataset.c3 = ip.textContent;
+        const isC3 = SECTIONS.some(x => /^1[2-6]\.\d/.test(x.id)), tests = GROUPS.filter(g => !isFin(g.id));
+        const span = (g) => { const ss = SECTIONS.filter(x => x.g === g.id); if (!ss.length) return g.sub; const n = ss.map(x => (String(x.id).match(/^\S+ (\d+)$/) || [])[1]); if (n.every(Boolean)) return ss.length === 1 ? `unit ${n[0]}` : `units ${n[0]} to ${n[n.length - 1]}`; return ss.length === 1 ? ss[0].id : `${ss[0].id} to ${ss[ss.length - 1].id}`; };
+        ip.textContent = isC3 ? ip.dataset.c3 : `Sections are grouped into ${tests.length} test${tests.length === 1 ? '' : 's'}: ${tests.map(g => `${g.label} covers ${span(g)}`).join(', ')}.${GROUPS.some(g => isFin(g.id)) ? ' The Final exam tab mixes them all.' : ''} Open a section for notes, formulas, a worked example and a live graph.`;
+    }
     $('map-groups').innerHTML = GROUPS.map(g => {
         const c = GC[g.color], secs = SECTIONS.filter(s => s.g === g.id), b = appState.best[g.id] || {};
         return `<div class="rounded-xl border ${c.border} bg-slate-900/60 p-4 flex flex-col">
