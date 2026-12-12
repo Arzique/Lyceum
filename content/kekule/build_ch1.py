@@ -77,18 +77,19 @@ f2 += txt(yx, 210, 'sp · linear', 'ti') + txt(yx, 228, 'C₂H₂, H–C≡C–H
 f2 += '</svg>'
 
 # ---- Figure 3: sigma and pi overlap in ethene
-f3 = '<svg viewBox="0 0 640 250" role="img" aria-label="Sigma bond by head-on overlap and pi bond by side-on overlap of p orbitals">'
-c1, c2, y0 = 220, 340, 120
+f3 = '<svg viewBox="0 0 640 300" role="img" aria-label="Sigma bond by head-on overlap and pi bond by side-on overlap of p orbitals">'
+c1, c2, y0 = 140, 260, 160
 f3 += '<ellipse class="lob" cx="%d" cy="%d" rx="20" ry="46"/><ellipse class="lob" cx="%d" cy="%d" rx="20" ry="46"/>' % (c1, y0 - 50, c1, y0 + 50)
 f3 += '<ellipse class="lob" cx="%d" cy="%d" rx="20" ry="46"/><ellipse class="lob" cx="%d" cy="%d" rx="20" ry="46"/>' % (c2, y0 - 50, c2, y0 + 50)
 f3 += '<ellipse class="lob2" cx="%d" cy="%d" rx="70" ry="30"/><ellipse class="lob2" cx="%d" cy="%d" rx="70" ry="30"/>' % ((c1 + c2) // 2, y0 - 66, (c1 + c2) // 2, y0 + 66)
 f3 += '<circle class="cc" cx="%d" cy="%d" r="5"/><circle class="cc" cx="%d" cy="%d" r="5"/>' % (c1, y0, c2, y0)
 f3 += ln(c1, y0, c2, y0, 'b3')
 f3 += txt(c1 - 12, y0 + 22, 'C', 'sm', 'end') + txt(c2 + 12, y0 + 22, 'C', 'sm', 'start')
-f3 += txt(280, y0 + 20, 'σ', 'ti') + txt(280, y0 - 112, 'π (above the plane)', 'ti') + txt(280, y0 + 134, 'π (below the plane)', 'ti')
-f3 += txt(440, 70, 'σ bond', 'ti', 'start') + txt(440, 90, 'head-on overlap along the bond axis;', '', 'start') + txt(440, 108, 'electron density sits between the nuclei.', '', 'start') + txt(440, 128, 'Free rotation about the bond.', 'sm', 'start')
-f3 += txt(440, 168, 'π bond', 'ti', 'start') + txt(440, 188, 'side-on overlap of parallel p orbitals;', '', 'start') + txt(440, 206, 'density above and below the plane.', '', 'start') + txt(440, 226, 'Rotation would break it.', 'sm', 'start')
-f3 += '<text x="20" y="30" class="ti">Ethene: one σ and one π between the two carbons</text></svg>'
+m = (c1 + c2) // 2
+f3 += txt(m, y0 + 20, 'σ', 'ti') + txt(m, y0 - 106, 'π (above the plane)', 'ti') + txt(m, y0 + 118, 'π (below the plane)', 'ti')
+f3 += txt(380, 96, 'σ bond', 'ti', 'start') + txt(380, 116, 'head-on overlap along the bond axis;', '', 'start') + txt(380, 134, 'density sits between the nuclei.', '', 'start') + txt(380, 154, 'Free rotation about the bond.', 'sm', 'start')
+f3 += txt(380, 194, 'π bond', 'ti', 'start') + txt(380, 214, 'side-on overlap of parallel p orbitals;', '', 'start') + txt(380, 232, 'density above and below the plane.', '', 'start') + txt(380, 252, 'Rotation would break it.', 'sm', 'start')
+f3 += '<text x="20" y="26" class="ti">Ethene: one σ and one π between the two carbons</text></svg>'
 
 # ---- Figure 4: resonance of acetate
 def curved(x1, y1, c1x, c1y, c2x, c2y, x2, y2):
