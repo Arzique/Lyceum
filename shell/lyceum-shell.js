@@ -790,7 +790,7 @@
      * Everything is drawn with the shell's variables, so the chosen look's fonts, colors, corners, light or dark
      * mode, larger text and reduce motion all apply. The tools keep their own elements and ids, so nothing in the
      * program that drives them changes. */
-    const SPD = { order: null, off: [], calc: 'full', open: 'last', show: 'work', problem: true, last: '' };
+    const SPD = { order: null, off: [], calc: 'full', open: 'last', show: 'ask', problem: true, last: '' };
     let SPX = null, spOpen = false, spTouched = false, spForce = false, spTool = '';
     const spP = () => Object.assign({}, SPD, ST.panel || {}, { off: ((ST.panel || {}).off || []).slice() });
     function spSet(p) { ST.panel = Object.assign(spP(), p); save(); }
@@ -892,14 +892,15 @@
         document.querySelectorAll('.lysp-dup').forEach(b => b.classList.toggle('ly-hidden', P.show !== 'off'));
         return vis;
     }
-    /* open where it helps (Practice, Test, Solver) unless the person opened or closed it themselves this session */
+    /* by default the panel stays folded into the rail until a tool is clicked; the person can have it open by itself in
+       Practice and Test (or everywhere). Either way, opening or closing it themselves stands for the rest of the session. */
     function spAuto() {
         if (!SPX) return; const P = spP();
         if (!spVis()) { if (spOpen) spShow(false); return; }
         if (spTouched) { spProblem(); return; }
         // a full-window panel (Exam prep, the book, the arcade) counts as its section
         const o = openOverlays().find(x => x[0] !== 'co'), g = o ? o[2] : cur.group, page = o ? 'mode' : cur.page;
-        const want = page === 'mode' && (P.show === 'all' || g === 'practice' || g === 'test' || (!o && cur.mode === 'solver'));
+        const want = P.show !== 'ask' && page === 'mode' && (P.show === 'all' || g === 'practice' || g === 'test' || (!o && cur.mode === 'solver'));
         // on a small window the drawer floats over the page, so it opens only when asked
         if (want && !spOpen && spFloat()) { spProblem(); return; }
         if (want !== spOpen) spShow(want); else spProblem();
@@ -947,10 +948,10 @@
             ${SPX.problem ? `<div class="lysp-crow" style="margin-top:12px"><span class="lysp-g">ƒ</span><span class="lysp-cn"><b>For this problem</b><small>The formulas for what is on screen, under each tool</small></span><label class="lysp-sw"><input type="checkbox" id="lysp-cprob" ${P.problem ? 'checked' : ''} aria-label="Show formulas for this problem"><i></i></label></div>` : ''}
             ${c ? `<h4>${esc(cn)}</h4>${seg('calc', SPX.keypad && SPX.keypad.some(Boolean) ? [['full', 'Full keypad'], ['line', 'One line'], ['hidden', 'Hidden']] : [['full', 'Shown'], ['hidden', 'Hidden']])}<p class="ly-mut" style="margin:6px 0 0;font-size:12px">${SPX.dock ? 'The quick line at the bottom of the panel uses the same calculator.' : ''}</p>` : ''}
             <h4>Open on</h4>${seg('open', [['last', 'Last tool used']].concat(c ? [['calc', cn]] : [], s ? [['sheet', nm(s)]] : []))}
-            <h4>Show the panel</h4>${seg('show', [['work', 'Practice and Test'], ['all', 'Everywhere'], ['off', 'Off']])}
+            <h4>Show the panel</h4>${seg('show', [['ask', 'When I open it'], ['work', 'Practice and Test'], ['all', 'Everywhere'], ['off', 'Off']])}
             <p class="ly-mut" style="margin:6px 0 0;font-size:12px" id="lysp-showtxt"></p>
             <div class="ly-acts"><button class="ly-btn ghost" id="lysp-reset">Reset to default</button><button class="ly-btn pri" onclick="LY.close()">Done</button></div>`);
-        const showTxt = () => { const v = spP().show; $('lysp-showtxt').textContent = v === 'work' ? 'The rail is always there; the panel opens by itself in Practice and Test.' : v === 'all' ? 'The panel opens on every screen.' : `Hidden. ${SPX.toggleName ? `The ${SPX.toggleName} button at the top` : 'The Side panel setting'} brings it back for a while.`; };
+        const showTxt = () => { const v = spP().show; $('lysp-showtxt').textContent = v === 'ask' ? 'The rail is always there; the panel stays closed until you click a tool.' : v === 'work' ? 'The rail is always there; the panel opens by itself in Practice and Test.' : v === 'all' ? 'The panel opens on every screen.' : `Hidden. ${SPX.toggleName ? `The ${SPX.toggleName} button at the top` : 'The Side panel setting'} brings it back for a while.`; };
         showTxt();
         const apply = () => { spRail(); spSelect(spTool, true); spVis(); spProblem(); };
         box.querySelectorAll('.ly-seg[data-k]').forEach(g => g.addEventListener('click', (e) => {
