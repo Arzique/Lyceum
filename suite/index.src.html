@@ -265,6 +265,38 @@ html.still .view{transition:none}
 @keyframes grow{from{transform:scaleX(.3);opacity:0}to{transform:none;opacity:1}}
 @media (max-width:1100px){.tab small{display:none}}
 @media (max-width:860px){.tab span.nm{display:none}.tab{padding:0 10px}}
+/* Home search: the box sits under the greeting and keeps its text when Home refreshes */
+#hs{position:relative;z-index:20}
+#hs .hsbox{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:0 14px;height:48px;transition:border-color .15s,box-shadow .15s}
+#hs .hsbox:focus-within{border-color:color-mix(in srgb,var(--acc) 70%,var(--line));box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}
+#hs .hsbox svg{width:18px;height:18px;color:var(--mut);flex:none}
+#hs input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--ink);font:inherit;font-size:15px;height:100%}
+#hs input::placeholder{color:var(--mut)}
+#hs .hsk{font:600 11px var(--mono,ui-monospace,monospace);color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:2px 6px;white-space:nowrap}
+#hs .hsx{background:none;border:0;color:var(--mut);cursor:pointer;font-size:15px;padding:4px;display:none}
+#hs.has .hsx{display:block}#hs.has .hsk{display:none}
+#hs .hsp{position:absolute;left:0;right:0;top:54px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 18px 40px rgba(0,0,0,.35);max-height:min(66vh,620px);overflow:auto;padding:6px;display:none}
+#hs.open .hsp{display:block;animation:hsin .16s ease-out}
+@keyframes hsin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+#hs .hsg{display:flex;align-items:center;gap:8px;padding:10px 10px 4px}
+#hs .hsg img{width:16px;height:16px;border-radius:4px}
+#hs .hsg .eb{color:var(--c,var(--mut))}
+#hs .hsr{display:flex;align-items:flex-start;gap:12px;padding:9px 10px;border-radius:var(--r2);cursor:pointer;border-left:3px solid transparent}
+#hs .hsr:hover,#hs .hsr.on{background:var(--ctint,var(--soft));border-left-color:var(--c,var(--acc))}
+#hs .hsr .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#hs .hsr .t b{font-size:14px;font-weight:600}
+#hs .hsr .t .m{font-size:11.5px;color:var(--mut)}
+#hs .hsr .t .s{font-size:12.5px;color:var(--mut);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#hs .hsr mark{background:color-mix(in srgb,var(--c,var(--acc)) 28%,transparent);color:var(--ink);border-radius:3px;padding:0 1px}
+#hs .hsr .a{display:flex;gap:6px;flex:none;align-self:center}
+#hs .hsr .btn.pri{background:var(--c,var(--acc));color:var(--onc,var(--onacc));border-color:transparent}
+#hs .hsr.pr{align-items:center;padding:7px 10px}
+#hs .hsh{padding:8px 10px;font-size:12.5px;color:var(--mut);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#hs .chip{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:4px 11px;font-size:12.5px;cursor:pointer;color:var(--ink)}
+#hs .chip:hover{border-color:var(--mut)}
+#hs .hsf{border-top:1px solid var(--line);margin-top:4px;padding:8px 10px 4px;font-size:11.5px;color:var(--mut)}
+#hs .hsf kbd{font-size:10.5px;padding:1px 5px}
+@media (max-width:760px){#hs .hsr .a .btn:not(.pri){display:none}#hs .hsk{display:none}}
 </style>
 </head>
 <body>
@@ -484,6 +516,7 @@ const LYH = window.LYH = (() => {
     // keyboard: Ctrl+1 Home, Ctrl+2..5 the subjects, Ctrl+Tab next section. Also called from inside the subjects.
     function key(e) {
         const mod = e.ctrlKey || e.metaKey, k = e.key;
+        if (view === 'home' && ((mod && !e.shiftKey && !e.altKey && k.toLowerCase() === 'f') || (k === '/' && !mod && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || '')))) { focusSearch(); return true; }
         if (mod && !e.shiftKey && !e.altKey && /^[1-5]$/.test(k)) { const n = +k; n === 1 ? go('home') : open(PROGRAMS[n - 2].id); return true; }
         if (e.ctrlKey && k === 'Tab') { const order = ['home', ...PROGRAMS.map(p => p.id)], i = Math.max(0, order.indexOf(view)), j = (i + (e.shiftKey ? order.length - 1 : 1)) % order.length; order[j] === 'home' ? go('home') : open(order[j]); return true; }
         return false;
@@ -533,6 +566,7 @@ const LYH = window.LYH = (() => {
             return true;
         };
         const ch1 = put($('page'), homeHTML()), ch2 = put($('spage'), settingsHTML());
+        mountSearch();
         const pg = view === 'settings' ? $('spage') : $('page');
         if (anim) { pg.classList.remove('enter'); void pg.offsetWidth; pg.classList.add('enter'); }
         if (!ch1 && !ch2) { renderTabs(); return; }
@@ -676,6 +710,7 @@ const LYH = window.LYH = (() => {
         items.sort((a, b) => a.date.localeCompare(b.date));
         const due = PROGRAMS.reduce((t, p) => t + ((SUM[p.id] || {}).due || 0), 0), week = items.filter(u => daysTo(u.date) <= 7).length, started = PROGRAMS.reduce((t, p) => t + (((SUM[p.id] || {}).topics || {}).started || 0), 0);
         let h = `<div class="hrow"><h2>${greeting()}</h2><span class="mut">${esc(date)}</span><div class="hstats"><span class="hstat"><b>${due}</b>card${due === 1 ? '' : 's'} due</span><span class="hstat"><b>${week}</b>due this week</span><span class="hstat"><b>${started}</b>topic${started === 1 ? '' : 's'} started</span></div></div>${updBanner()}`;
+        h += '<div id="hs-slot"></div>';
         { const cur = newsCur(); if (cur.length) h += `<button class="nbanner" onclick="document.querySelector('.nrail').scrollIntoView({ behavior: 'smooth', block: 'start' })" title="Show what’s new"><span class="eb">What’s new · ${esc(cur[0].v)}</span><span class="nbt">${cur.map(n => esc(n.title)).join(' · ')}</span><span class="nbg">See all ↓</span></button>`; }
         h += `<div class="subs">${PROGRAMS.map(subCard).join('')}</div>`;
         let L = '';
@@ -726,7 +761,7 @@ const LYH = window.LYH = (() => {
             h += `<div class="keys">
               <div class="card"><b>Lyceum window</b>
                 ${row('Home', K(C, '1'))}${PROGRAMS.map((p, i) => row(esc(p.name), K(C, String(i + 2)))).join('')}
-                ${row('Next subject', K('Ctrl', 'Tab'))}${row('Previous subject', K('Ctrl', 'Shift', 'Tab'))}</div>
+                ${row('Next subject', K('Ctrl', 'Tab'))}${row('Previous subject', K('Ctrl', 'Shift', 'Tab'))}${row('Search every chapter (on Home)', K(C, 'F') + ' or ' + K('/'))}</div>
               <div class="card"><b>Inside a subject</b>
                 ${row('Search everything', K(C, 'K') + ' or ' + K('/'))}${row('Home, Learn, Practice, Test, Tools', K('1') + '…' + K('5') + ' or ' + K('Alt', '1') + '…' + K('5'))}
                 ${row('Focus mode on or off', K('F') + ' or ' + K(C, 'Shift', 'F'))}${row('Settings', K(C, ','))}${row('This list', K('?'))}
@@ -912,6 +947,192 @@ const LYH = window.LYH = (() => {
 
     /* ---------- small things ---------- */
     function historyModal(title, sub, hist) { modal(`<h3>${esc(title)}</h3><p class="mut">${esc(sub || '')}</p>${(hist || []).map(h => `<h4>v${esc(h.v)}<small>${esc(h.date)}</small></h4><ul class="notes">${(h.items || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}<div class="acts"><button class="btn" onclick="LYH.close()">Close</button></div>`); }
+    /* ---------- Home search: chapters and Library pages from every subject ---------- */
+    // suite/search-index.json is made at build time (tools/build_search_index.mjs); a subject that is open
+    // replaces its own part with what it holds right now, so new chapter text is found as soon as it is there
+    const HS = { ix: null, loading: null, live: {}, q: '', hits: [], sel: 0, el: null, vocab: null };
+    const KINDW = { 'Chapter': 1, 'Library page': 1, 'Unit overview': .95, 'Book section': .85, 'Reference': .7, 'Symbol': .6 };
+    const SYN = { fbd: 'free body diagram', ke: 'kinetic energy', pe: 'potential energy', com: 'center of mass', shm: 'simple harmonic motion', cg: 'center of gravity', emf: 'electromotive', ivt: 'intermediate value', mvt: 'mean value', ftc: 'fundamental theorem', lhopital: 'hopital', ode: 'differential equation', iupac: 'nomenclature', imf: 'intermolecular', nmr: 'nmr spectroscopy', ir: 'infrared', mo: 'molecular orbital', vsepr: 'vsepr shape', sn1: 'sn1', sn2: 'sn2', e1: 'e1 elimination', e2: 'e2 elimination', trig: 'trigonometric', deriv: 'derivative', integ: 'integral', eq: 'equilibrium' };
+    const SUBD = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9', '²': '2', '³': '3', 'ₓ': 'x', 'ᵧ': 'y' };
+    const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[₀-₉²³ₓᵧ]/g, c => SUBD[c]).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9α-ωΑ-Ω]+/g, ' ').trim();
+    const SEARCH_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
+    function hsPrep(e, sid) { e.sid = sid; e.nt = ' ' + norm(e.t) + ' '; e.na = ' ' + norm(e.a) + ' '; e.nh = ' ' + norm((e.h || []).join(' ')) + ' '; e.nl = ' ' + norm(e.l) + ' '; e.nx = ' ' + norm(e.x) + ' '; return e; }
+    async function hsLoad() {
+        if (HS.ix) return HS.ix;
+        if (!HS.loading) HS.loading = fetch('search-index.json').then(r => r.json()).catch(() => ({ s: {} })).then(j => {
+            const ix = {}; PROGRAMS.forEach(p => { ix[p.id] = (j.s && j.s[p.id] || []).map(e => hsPrep(e, p.id)); }); HS.ix = ix; HS.vocab = null; return ix;
+        });
+        return HS.loading;
+    }
+    // what an open subject holds now replaces its part of the index (its current course; other courses stay)
+    function hsLive() {
+        if (!HS.ix) return;
+        for (const p of PROGRAMS) {
+            const f = frames[p.id]; let w = null; try { w = f && f.contentWindow; } catch (e) { }
+            if (!w || !w.LY || !w.LY.index || !w.document.documentElement.classList.contains('ly-ready')) continue;
+            const L = HS.live[p.id]; if (L && Date.now() - L.t < 60000) continue;
+            let list = []; try { list = w.LY.index() || []; } catch (e) { continue; }
+            HS.live[p.id] = { t: Date.now() }; if (!list.length) continue;
+            const cids = new Set(list.map(e => e.cid)), keep = HS.ix[p.id].filter(e => !cids.has(e.cid));
+            HS.ix[p.id] = keep.concat(list.map(e => hsPrep(JSON.parse(JSON.stringify(e)), p.id))); HS.vocab = null;
+        }
+    }
+    // a query word matches a field at the start of a word; plurals and -ing forms match their stem
+    function stems(w) { const out = [w]; if (w.length > 4 && w.endsWith('ies')) out.push(w.slice(0, -3) + 'y'); else if (w.length > 4 && w.endsWith('es')) out.push(w.slice(0, -2)); if (w.length > 3 && w.endsWith('s')) out.push(w.slice(0, -1)); if (w.length > 5 && w.endsWith('ing')) out.push(w.slice(0, -3)); return out; }
+    function hitIn(f, w) { for (const s of stems(w)) { const i = f.indexOf(' ' + s); if (i >= 0) return f.startsWith(' ' + s + ' ', i) ? 2 : 1; } return 0; }
+    function countIn(f, w) { const s = stems(w).pop(); let n = 0, i = -1; while ((i = f.indexOf(' ' + s, i + 1)) >= 0 && n < 8) n++; return n; }
+    function hsWords(q) { const base = norm(q).split(' ').filter(Boolean), out = []; base.forEach(w => { (SYN[w] && SYN[w] !== w ? [w, ...norm(SYN[w]).split(' ')] : [w]).forEach(x => { if (!out.includes(x)) out.push(x); }); }); return { base, words: out }; }
+    function hsScore(e, base, phrase) {
+        let sc = 0;
+        for (const w of base) {
+            const alts = SYN[w] ? [w].concat(norm(SYN[w]).split(' ').slice(0, 1)) : [w]; let best = 0;
+            for (const a of alts) {
+                const t = hitIn(e.nt, a), al = hitIn(e.na, a), hd = hitIn(e.nh, a), lb = hitIn(e.nl, a), n = countIn(e.nx, a);
+                const s = (t ? 26 + 12 * (t - 1) : 0) + (al ? 16 : 0) + (hd ? 10 + 3 * (hd - 1) : 0) + (lb ? 5 : 0) + Math.min(n, 8) * 1.6;
+                if (s > best) best = s;
+            }
+            if (!best) return 0;
+            sc += best;
+        }
+        const tt = e.nt.trim(); if (tt === phrase || tt.startsWith(phrase + ' ') || tt.replace(/^\d+(\s\d+)*\s/, '') .startsWith(phrase)) sc += 22;
+        if (phrase && base.length > 1) { if (e.nt.includes(' ' + phrase)) sc += 30; else if (e.nh.includes(' ' + phrase)) sc += 14; else if (e.nx.includes(' ' + phrase)) sc += 8; }
+        const sm = SUM[e.sid]; if (sm && sm.course && e.c === sm.course) sc *= 1.08;
+        return sc * (KINDW[e.k] || 1);
+    }
+    function hsSearch(q) {
+        const { base, words } = hsWords(q); if (!base.length || !HS.ix) return { hits: [], prac: [], words, base };
+        const phrase = base.join(' '), all = [];
+        PROGRAMS.forEach(p => (HS.ix[p.id] || []).forEach(e => { const s = hsScore(e, base, phrase); if (s > 0) all.push([s, e]); }));
+        all.sort((a, b) => b[0] - a[0]);
+        const seen = new Set(), hits = [];
+        // at most 4 from one subject while other subjects also match, so every subject that matches shows up
+        const uniq = []; for (const [s, e] of all) { const k = e.sid + '|' + e.t.toLowerCase(); if (seen.has(k)) continue; seen.add(k); uniq.push(e); }
+        const per = {}, rest = [];
+        for (const e of uniq) { if (hits.length >= 8) break; if ((per[e.sid] || 0) < 4) { per[e.sid] = (per[e.sid] || 0) + 1; hits.push(e); } else rest.push(e); }
+        for (const e of rest) { if (hits.length >= 8) break; hits.push(e); }
+        // practice topics that match on their own, from each subject's summary (its current course)
+        const have = new Set(hits.map(e => e.sid + '|' + (e.p || ''))), prac = [];
+        PROGRAMS.forEach(p => ((SUM[p.id] || {}).list || []).forEach(t => { const f = ' ' + norm(t.label) + ' '; if (base.every(w => hitIn(f, w)) && !have.has(p.id + '|' + t.id)) prac.push({ sid: p.id, id: t.id, label: t.label, pct: t.pct }); }));
+        return { hits, prac: prac.slice(0, 4), words, base };
+    }
+    function hsVocab() {
+        if (HS.vocab) return HS.vocab; const v = new Set();
+        PROGRAMS.forEach(p => (HS.ix[p.id] || []).forEach(e => (e.nt + e.na + e.nh).split(' ').forEach(w => { if (w.length > 3) v.add(w); })));
+        return (HS.vocab = [...v]);
+    }
+    // edit distance that counts a swapped pair of letters as one edit (torqe, chian)
+    function lev(a, b) { if (Math.abs(a.length - b.length) > 2) return 9; const m = a.length, n = b.length, d = Array.from({ length: m + 1 }, (_, i) => [i].concat(Array(n).fill(0))); for (let j = 0; j <= n; j++) d[0][j] = j; for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) { const c = a[i - 1] === b[j - 1] ? 0 : 1; d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1); } return d[m][n]; }
+    function hsSuggest(base) {
+        const v = hsVocab(); let changed = false;
+        const fixed = base.map(w => { if (w.length < 4 || v.some(x => x.startsWith(w))) return w; let best = null, bd = 3; for (const x of v) { const d = Math.min(lev(w, x), x.length > w.length ? lev(w, x.slice(0, w.length)) + .5 : 9); if (d < bd) { bd = d; best = x; } } if (best) { changed = true; return best; } return w; });
+        return changed ? fixed.join(' ') : '';
+    }
+    function hsMarkup(text, words) {
+        let h = esc(text); const ws = words.filter(w => w.length > 1).sort((a, b) => b.length - a.length);
+        if (!ws.length) return h;
+        const re = new RegExp('(^|[^\\p{L}\\p{N}])(' + ws.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'giu');
+        return h.replace(re, '$1<mark>$2</mark>');
+    }
+    function hsSnippet(e, words) {
+        const x = e.x || ''; if (!x) return '';
+        const low = x.toLowerCase(); let at = -1;
+        for (const w of words) { for (const s of stems(w)) { const m = new RegExp('(^|[^\\p{L}\\p{N}])' + s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'iu').exec(x); if (m) { at = m.index + m[1].length; break; } } if (at >= 0) break; }
+        if (at < 0) return hsMarkup(x.slice(0, 170) + (x.length > 170 ? '…' : ''), words);
+        let a = Math.max(0, at - 60); const sp = x.lastIndexOf(' ', a); if (a > 0 && sp > at - 90) a = sp + 1;
+        const s = (a > 0 ? '…' : '') + x.slice(a, a + 190).trim() + (a + 190 < x.length ? '…' : '');
+        return hsMarkup(s, words.concat(...words.map(stems)));
+    }
+    function hsRows() {
+        const q = HS.q.trim(), out = [];
+        if (!q) {
+            const rec = (PREF.recentSearch || []).slice(0, 5), weak = []; PROGRAMS.forEach(p => ((SUM[p.id] || {}).weak || []).slice(0, 2).forEach(w => weak.push({ p, w })));
+            let h = '';
+            if (rec.length) h += `<div class="hsh"><span>Recent</span>${rec.map(r => `<button class="chip" data-q="${esc(r)}">${esc(r)}</button>`).join('')}</div>`;
+            if (weak.length) h += `<div class="hsh"><span>Topics to work on</span>${weak.slice(0, 6).map(({ p, w }) => `<button class="chip" style="${cvars(p)}" data-q="${esc(w.label.replace(/^(\w+ )?\d+[.\s]+/, ''))}" title="${esc(p.name)} · ${w.pct}% right">${esc(w.label)}</button>`).join('')}</div>`;
+            if (!h) h = `<div class="hsh">Try “torque”, “chain rule”, “free body diagram” or “SN2”. Searches every chapter and Library page in all four subjects.</div>`;
+            return { html: h, rows: [] };
+        }
+        const r = hsSearch(q); HS.hits = [];
+        let h = '', lastSid = '';
+        // chapter results, grouped by subject in the order their best result ranks
+        const order = []; r.hits.forEach(e => { if (!order.includes(e.sid)) order.push(e.sid); });
+        order.forEach(sid => {
+            const p = P(sid); h += `<div class="hsg" style="${cvars(p)}"><img src="${icon(p)}" alt=""><span class="eb">${esc(p.name)} · ${esc(p.subject)}</span></div>`;
+            r.hits.filter(e => e.sid === sid).forEach(e => {
+                const i = HS.hits.push({ kind: 'hit', e }) - 1, canP = !!(e.p || e.pu);
+                const meta = [e.c, e.l, e.k].filter(Boolean).map(esc).join(' · ');
+                h += `<div class="hsr" data-i="${i}" style="${cvars(p)}" role="option"><div class="t"><b>${hsMarkup(e.t, r.words)}</b><span class="m">${meta}</span><span class="s">${hsSnippet(e, r.words)}</span></div><div class="a"><button class="btn sm pri" data-act="read" data-i="${i}">Read</button>${canP ? `<button class="btn sm" data-act="practice" data-i="${i}">Practice</button>` : ''}</div></div>`;
+            });
+        });
+        if (r.prac.length) {
+            h += `<div class="hsg"><span class="eb">Practice</span></div>`;
+            r.prac.forEach(t => { const p = P(t.sid), i = HS.hits.push({ kind: 'prac', t }) - 1; h += `<div class="hsr pr" data-i="${i}" style="${cvars(p)}" role="option"><img src="${icon(p)}" alt="" style="width:18px;height:18px;border-radius:5px"><div class="t"><b>${hsMarkup(t.label, r.words)}</b><span class="m">${esc(p.name)} · practice problems${t.pct != null ? ` · ${t.pct}% right so far` : ''}</span></div><div class="a"><button class="btn sm pri" data-act="practice" data-i="${i}">Practice</button></div></div>`; });
+        }
+        if (!HS.hits.length) {
+            const sug = hsSuggest(r.base);
+            h += `<div class="hsh">No chapters match “${esc(q)}”.${sug ? ` <button class="chip" data-q="${esc(sug)}">Try “${esc(sug)}”</button>` : ''}</div><div class="hsh"><span>Search inside the notes of</span>${PROGRAMS.map(p => `<button class="chip" style="${cvars(p)}" data-notes="${p.id}">${esc(p.name)}</button>`).join('')}</div>`;
+        } else h += `<div class="hsf"><kbd>↑</kbd><kbd>↓</kbd> choose · <kbd>Enter</kbd> read · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> practice · <kbd>Esc</kbd> close</div>`;
+        return { html: h };
+    }
+    function hsPaint() {
+        const el = HS.el; if (!el) return; const pane = el.querySelector('.hsp');
+        HS.sel = Math.min(HS.sel, Math.max(0, HS.hits.length - 1));
+        pane.innerHTML = hsRows().html; hsSel(false);
+        el.classList.toggle('has', !!HS.q);
+    }
+    function hsSel(scroll = true) {
+        const rows = HS.el.querySelectorAll('.hsr'); rows.forEach(r => r.classList.toggle('on', +r.dataset.i === HS.sel));
+        const on = HS.el.querySelector('.hsr.on'); if (on && scroll) on.scrollIntoView({ block: 'nearest' });
+    }
+    function hsOpenPanel(on) { if (!HS.el) return; HS.el.classList.toggle('open', on); }
+    async function hsGo(i, what) {
+        const x = HS.hits[i]; if (!x) return;
+        const q = HS.q.trim(); if (q) setPref({ recentSearch: [q].concat((PREF.recentSearch || []).filter(s => s.toLowerCase() !== q.toLowerCase())).slice(0, 8) });
+        hsOpenPanel(false); HS.el.querySelector('input').blur();
+        if (x.kind === 'prac') { open(x.t.sid, 'practice:' + x.t.id); return; }
+        const e = x.e, f = frame(e.sid); show(e.sid); setPref({ last: e.sid });
+        const w = await whenReady(f); if (!w) return;
+        try { const clean = Object.assign({}, e); ['nt', 'na', 'nh', 'nl', 'nx', 'sid'].forEach(k => delete clean[k]); await w.LY.openHit(clean, what === 'practice' ? 'practice' : 'read', q); w.focus(); } catch (err) { console.warn(err); }
+        if (e.cid && SUM[e.sid] && e.c && SUM[e.sid].course && e.c !== SUM[e.sid].course) toast(`${P(e.sid).name} switched to ${e.c}`);
+    }
+    async function hsNotes(id) { const q = HS.q.trim(); hsOpenPanel(false); const f = frame(id); show(id); const w = await whenReady(f); if (w && w.LY_AD && w.LY_AD.search) try { w.LY_AD.search(q); } catch (e) { } }
+    let hsT = null;
+    function hsBuild() {
+        const el = document.createElement('div'); el.id = 'hs';
+        el.innerHTML = `<div class="hsbox">${SEARCH_SVG}<input type="text" enterkeyhint="search" placeholder="Search every chapter: torque, chain rule, SN2…" autocomplete="off" spellcheck="false" aria-label="Search chapters in every subject" role="combobox" aria-expanded="false"><button class="hsx" title="Clear" aria-label="Clear">✕</button><span class="hsk">${INFO.platform === 'macos' ? '⌘ F' : 'Ctrl F'}</span></div><div class="hsp" role="listbox"></div>`;
+        const inp = el.querySelector('input'), pane = el.querySelector('.hsp');
+        const run = () => { HS.q = inp.value; HS.sel = 0; hsLive(); hsPaint(); };
+        inp.addEventListener('focus', async () => { hsOpenPanel(true); inp.setAttribute('aria-expanded', 'true'); if (!HS.ix) { pane.innerHTML = '<div class="hsh">Loading the chapter index…</div>'; await hsLoad(); } run(); });
+        inp.addEventListener('input', () => { clearTimeout(hsT); hsOpenPanel(true); hsT = setTimeout(async () => { await hsLoad(); run(); }, 90); });
+        inp.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown') { HS.sel = Math.min(HS.hits.length - 1, HS.sel + 1); hsSel(); e.preventDefault(); }
+            else if (e.key === 'ArrowUp') { HS.sel = Math.max(0, HS.sel - 1); hsSel(); e.preventDefault(); }
+            else if (e.key === 'Enter') { e.preventDefault(); clearTimeout(hsT); hsLoad().then(() => { if (HS.q !== inp.value) run(); const x = HS.hits[HS.sel]; if (!x) return; hsGo(HS.sel, (e.ctrlKey || e.metaKey) && (x.kind === 'prac' || x.e.p || x.e.pu) ? 'practice' : 'read'); }); }
+            else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (inp.value) { inp.value = ''; run(); } else { hsOpenPanel(false); inp.blur(); } }
+        });
+        el.querySelector('.hsx').addEventListener('click', () => { inp.value = ''; run(); inp.focus(); });
+        pane.addEventListener('mousedown', (e) => e.preventDefault());   // keep focus in the box while clicking results
+        pane.addEventListener('click', (e) => {
+            const c = e.target.closest('[data-q]'); if (c) { inp.value = c.dataset.q; run(); inp.focus(); return; }
+            const n = e.target.closest('[data-notes]'); if (n) { hsNotes(n.dataset.notes); return; }
+            const b = e.target.closest('[data-act]'); if (b) { hsGo(+b.dataset.i, b.dataset.act); return; }
+            const r = e.target.closest('.hsr'); if (r) hsGo(+r.dataset.i, HS.hits[+r.dataset.i].kind === 'prac' ? 'practice' : 'read');
+        });
+        pane.addEventListener('mousemove', (e) => { const r = e.target.closest('.hsr'); if (r && +r.dataset.i !== HS.sel) { HS.sel = +r.dataset.i; hsSel(false); } });
+        inp.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== inp) { hsOpenPanel(false); inp.setAttribute('aria-expanded', 'false'); } }, 120));
+        return el;
+    }
+    // Home is redrawn from html strings; the search box lives outside them and is moved into each new slot
+    function mountSearch() {
+        const slot = document.getElementById('hs-slot'); if (!slot) return;
+        if (!HS.el) HS.el = hsBuild();
+        if (HS.el.parentNode === slot) return;
+        const inp = HS.el.querySelector('input'), had = document.activeElement === inp, a = inp.selectionStart, b = inp.selectionEnd;
+        slot.appendChild(HS.el);
+        if (had) { inp.focus(); try { inp.setSelectionRange(a, b); } catch (e) { } }
+    }
+    function focusSearch() { if (view !== 'home') go('home'); setTimeout(() => { const i = HS.el && HS.el.querySelector('input'); if (i) { i.focus(); i.select(); } }, view === 'home' ? 0 : 80); }
+
     function modal(html) { $('mbox').innerHTML = html; $('modal').classList.add('on'); }
     function close() { $('modal').classList.remove('on'); }
     let toastT = null;
@@ -924,6 +1145,7 @@ const LYH = window.LYH = (() => {
         autoUpdate: (on) => { setPref({ autoUpdate: on }); if (on) checkUpdates(false); },
         openFolder: () => inv('open_data_folder').catch(e => toast(String(e))), url: (u) => inv('open_url', { url: u }),
         newsGo, newsShow, chPick, news: () => historyModal('Lyceum', 'The STEM Study Suite', SUITE.history), subjectNews: (id) => { const p = P(id); historyModal(p.name, p.tagline, p.history); },
+        search: focusSearch, _hs: () => HS,
         _frames: () => frames, _sum: () => SUM
     };
 })();

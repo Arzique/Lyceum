@@ -67,4 +67,40 @@
         },
         onRecord: (cb) => { const a = A(); const o = a.onRecord; a.onRecord = function () { if (o) o.apply(this, arguments); cb(); }; }
     };
+    /* ---- Lyceum Home search: every chapter and Library page of this subject, and how to open one ---- */
+    const T = () => window.LY_TXT;
+    const curCourse = () => { const c = (window.LY_AD.courses() || []).find(x => x.cur); return c ? c.id : ''; };
+    const wait = (ms) => new Promise(r => setTimeout(r, ms));
+    async function toCourse(cid) { if (!cid || cid === curCourse()) return false; window.LY_AD.setCourse(cid); await wait(500); return true; }
+    function index() {
+        const t = T(), out = [], lib = G('LIB'), book = G('BOOK'), pids = new Set(((A() && A().topics()) || []).map(x => x.id)), course = course0();
+        if (lib && lib.pages) {
+            // Euler: the Library, every course at once
+            const unitOf = {}; Object.values(lib.courses).forEach(c => (c.units || []).forEach(u => { unitOf[u.id] = u; (u.topics || []).forEach(id => { unitOf[id] = u; }); }));
+            Object.values(lib.pages).forEach(p => {
+                if (!/^(topic|unit|note|ref|hub|sym)$/.test(p.k) || !(p.h || p.name)) return;
+                const c = lib.courses[p.c] || {}, u = unitOf[p.id];
+                out.push({ i: p.id, t: t.title(p.name || p.t), c: c.title || '', cid: p.c, l: u && u.id !== p.id ? (lib.pages[u.id] || {}).name || '' : '', k: p.k === 'unit' ? 'Unit overview' : p.k === 'sym' ? 'Symbol' : p.k === 'ref' ? 'Reference' : 'Library page', o: 'lib', a: (p.al || []).join(' · '), h: t.heads(p.h), x: t.plain(p.h), pu: u ? u.n : null });
+            });
+            return out;
+        }
+        const tops = (book && book.T) || G('TOPICS') || G('STATICS_TOPICS') || [];
+        tops.forEach(x => out.push({ i: x.id, t: t.title(x.title || x.short), c: course, cid: curCourse(), l: x.ch || '', k: 'Chapter', o: 'notes', a: [x.short, x.tag].filter(Boolean).join(' · '), h: t.heads(x.body || '').concat(x.boxA && x.boxA.t ? [x.boxA.t] : [], x.boxB && x.boxB.t ? [x.boxB.t] : []), x: t.plain([x.overview, x.boxA, x.boxB, x.formulas, x.example, x.pitfalls, x.deep, x.body]), p: pids.has(x.id) ? x.id : null }));
+        if (book && book.ch) book.ch.forEach(ch => (ch.secs || []).forEach(s => out.push({ i: s.id, t: t.title(`${s.id} ${s.t}`), c: course, cid: curCourse(), l: `Book ch ${ch.n} · ${ch.t}`, k: 'Book section', o: 'book', a: '', h: [], x: t.plain([s.s, s.k, s.n, s.w]), p: pids.has(ch.go) ? ch.go : null })));
+        return out;
+    }
+    const course0 = () => { try { return course(); } catch (e) { return ''; } };
+    async function openHit(e, what) {
+        const lib = G('LIB'), cm = G('CM');
+        if (lib && cm) {
+            if (e.cid && e.cid !== 'sy' && e.cid !== cm.sub) { cm.pick(e.cid); await wait(300); }
+            if (what === 'practice') { const n = String(e.pu || ''), tp = ((A() && A().topics()) || []).find(x => n && String(x.id).split(' ').pop() === n); if (tp) H().go('practice', tp.id); else window.switchMode('practice'); return 'practice'; }
+            cm.open(e.i); return 'lib';
+        }
+        await toCourse(e.cid);
+        if (what === 'practice') { if (e.p) H().go('practice', e.p); else window.switchMode('practice'); return 'practice'; }
+        if (e.o === 'book') { const bk = G('BK'); if (bk) { bk.open(e.i); return 'book'; } }
+        H().go('curriculum', e.i); return 'notes';
+    }
+    Object.assign(window.LY_AD, { index, openHit, courseId: curCourse });
 })();

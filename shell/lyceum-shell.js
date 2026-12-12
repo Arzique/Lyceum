@@ -732,6 +732,47 @@
     function inSuite() { try { return window.parent !== window && !!window.parent.LYH; } catch (e) { return false; } }
     function focusMode(on) { document.body.classList.toggle('ly-focus', on); if (on) toast('Focus mode: press Esc to leave'); }
 
+    /* ---------------- Lyceum Home search ---------------- */
+    // plain text and headings out of chapter html, for the search index the adapters build
+    const ENT = { nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", minus: '−', times: '×', middot: '·', deg: '°', rarr: '→', larr: '←', le: '≤', ge: '≥', ne: '≠', asymp: '≈', pi: 'π', theta: 'θ', mu: 'μ', Delta: 'Δ', Sigma: 'Σ', omega: 'ω', alpha: 'α', beta: 'β', gamma: 'γ', lambda: 'λ', sigma: 'σ', tau: 'τ', rho: 'ρ' };
+    const flat = (v) => v == null ? '' : typeof v === 'string' ? v : Array.isArray(v) ? v.map(flat).join(' ') : typeof v === 'object' ? Object.values(v).map(flat).join(' ') : String(v);
+    const untag = (h) => String(h).replace(/<(svg|script|style|math)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<p class="cm-nav"[\s\S]*?<\/p>/gi, ' ')
+        .replace(/<(br|\/p|\/li|\/h\d|\/div|\/tr)\b[^>]*>/gi, ' . ').replace(/<\/?(sub|sup|b|i|em|strong|span|a|code|small|u|var|mark)\b[^>]*>/gi, '').replace(/<[^>]+>/g, ' ')
+        .replace(/&#(\d+);/g, (m, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (m, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&(\w+);/g, (m, n) => ENT[n] || ' ')
+        .replace(/\\\(|\\\)|\\\[|\\\]/g, ' ').replace(/(\s*\.\s*){2,}/g, '. ').replace(/\s+/g, ' ').trim();
+    window.LY_TXT = {
+        plain: (v, max = 6000) => { const t = untag(flat(v)).replace(/^[.\s]+/, ''); return t.length > max ? t.slice(0, max) : t; },
+        title: (h) => untag(h || ''),
+        heads: (h) => [...String(h || '').matchAll(/<h[1-6][^>]*>([\s\S]*?)<\/h[1-6]>/gi)].map(m => untag(m[1]).replace(/[.\s]+$/, '')).filter(Boolean).slice(0, 30)
+    };
+    // after a search result opens, find the searched word on screen, scroll to it and light it up for a moment
+    function markHit(q, tries = 12) {
+        const words = String(q || '').toLowerCase().split(/\s+/).filter(w => w.length > 1); if (!words.length) return;
+        // an open full-window panel (Book, Library, Exam prep) covers the page, so look only inside it
+        const ov = openOverlays().map(([id]) => $(id)).filter(Boolean);
+        const roots = ov.length ? ov : [...document.querySelectorAll('#ly-main, main, body')].filter(r => r.offsetParent !== null || r === document.body);
+        const vis = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden'; };
+        for (const root of roots) {
+            const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => n.parentElement && !/^(SCRIPT|STYLE|TEXTAREA|INPUT|OPTION|TITLE|text|tspan)$/i.test(n.parentElement.tagName) && !n.parentElement.closest('nav,.ly-side,#ly-side,svg,.ly-hit') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+            let n; while ((n = tw.nextNode())) {
+                const low = n.nodeValue.toLowerCase(); let at = -1, w = '';
+                for (const x of words) { const k = low.indexOf(x); if (k >= 0) { at = k; w = x; break; } }
+                if (at < 0 || !vis(n.parentElement)) continue;
+                const r = document.createRange(); r.setStart(n, at); r.setEnd(n, at + w.length);
+                const m = document.createElement('mark'); m.className = 'ly-hit'; try { r.surroundContents(m); } catch (e) { continue; }
+                m.scrollIntoView({ block: 'center', behavior: (appearance().still ? 'auto' : 'smooth') });
+                setTimeout(() => m.classList.add('fade'), 2200); setTimeout(() => { const p = m.parentNode; if (p) { p.replaceChild(document.createTextNode(m.textContent), m); p.normalize(); } }, 3200);
+                return;
+            }
+        }
+        if (tries > 0) setTimeout(() => markHit(q, tries - 1), 250);
+    }
+    async function openHit(e, what, q) {
+        if (!AD.openHit) return;
+        const r = await AD.openHit(e, what);
+        if (what !== 'practice' && q) setTimeout(() => markHit(q), 350);
+        return r;
+    }
     /* ---------------- summary for Lyceum Home ---------------- */
     let sumT = null, lastSum = '';
     function summarySoon() { clearTimeout(sumT); sumT = setTimeout(writeSummary, 1500); }
@@ -811,7 +852,8 @@
     window.LY = {
         palette, settings, close, addItem, delItem, prepare, welcome, backup, restore, toast, refresh,
         practice: (id) => call(AD.practice, id), review: () => call(AD.reviewDue), quiz: () => call(AD.quiz), mode: openMode, testPage: openTestPage, today: openToday, exit: exitSection, overlays: () => openOverlays().map(o => o[0]),
-        toggleAll: () => { showAll = !showAll; openToday(true); }, syncShared, oldSettings: () => call(AD.oldSettings), focus: focusMode, summary, applyTheme, _st: () => ST
+        toggleAll: () => { showAll = !showAll; openToday(true); }, syncShared, oldSettings: () => call(AD.oldSettings), focus: focusMode, summary, applyTheme, _st: () => ST,
+        index: () => call(AD.index) || [], openHit, markHit
     };
     // reveal the new layout (the build hides the page behind a loading screen until now)
     function ready() { const r = document.documentElement; if (r.classList.contains('ly-ready')) return; r.classList.add('ly-ready'); setTimeout(() => { const s = $('ly-splash'); if (s) s.remove(); }, 400); }
