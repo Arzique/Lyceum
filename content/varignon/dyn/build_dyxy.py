@@ -157,5 +157,10 @@ html = f'''<h4>What this module is for</h4>
 <p>In plane curvilinear motion the velocity v = ṙ is tangent to the path, while the acceleration a = v̇ generally points toward the inside of the curve. With fixed rectangular axes, v = ẋi + ẏj and a = ẍi + ÿj, so the x and y motions are separate straight-line problems linked by time. A projectile without drag has aₓ = 0 and a_y = −g: constant horizontal velocity and constant vertical acceleration. Solve the vertical motion for time and the horizontal motion for distance. The level-ground results, t = 2v₀ sin θ/g, h = (v₀ sin θ)²/(2g) and R = v₀² sin 2θ/g, apply only when the landing height equals the launch height.</p>
 '''
 
+import re as _re
+_parts = _re.split(r'(<svg.*?</svg>)', html, flags=_re.S)
+def _fs(x): return _re.sub(r'([va]\u0307?)_(y0|y)', r'\1\2', x)
+def _ft(x): return _re.sub(r'([va]\u0307?)_(y0|y)', r'\1<sub>\2</sub>', x)
+html = ''.join(_fs(q) if q.startswith('<svg') else _ft(q) for q in _parts)
 open('dyxy.html', 'w', encoding='utf-8').write(html)
 print('dyxy.html', len(html.split()), 'words (rough)')
