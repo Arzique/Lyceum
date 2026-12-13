@@ -127,15 +127,15 @@ f4 += txt(320, 246, 'Two identical C–O bonds (about 126 pm, between a single ~
 f4 += '</svg>'
 
 # ---- Figure 5: carbocation stability
-f5 = '<svg viewBox="0 0 640 250" role="img" aria-label="Relative stability of carbocations">'
+f5 = '<svg viewBox="0 0 640 285" role="img" aria-label="Relative stability of carbocations">'
 bars = [('methyl', 'CH₃⁺', 1), ('1°', 'RCH₂⁺', 2), ('2°', 'R₂CH⁺', 3), ('3°', 'R₃C⁺', 4), ('allyl', 'CH₂=CH–CH₂⁺', 3), ('benzyl', 'PhCH₂⁺', 3.5)]
-f5 += '<line class="ax" x1="40" y1="190" x2="620" y2="190"/>'
+f5 += '<line class="ax" x1="40" y1="230" x2="620" y2="230"/>'
 for i, (n, f, h) in enumerate(bars):
     x = 60 + i * 95
-    f5 += '<rect class="%s" x="%d" y="%.1f" width="58" height="%.1f" rx="4"/>' % ('bar2' if i >= 4 else 'bar', x, 190 - h * 36, h * 36)
-    f5 += txt(x + 29, 208, n, '') + txt(x + 29, 226, f, 'sm')
+    f5 += '<rect style="fill:%s" x="%d" y="%.1f" width="58" height="%.1f" rx="4"/>' % ('#34d399' if i >= 4 else '#38bdf8', x, 230 - h * 36, h * 36)
+    f5 += txt(x + 29, 248, n, '') + txt(x + 29, 266, f, 'sm')
 f5 += txt(20, 24, 'More stable cation = taller bar (qualitative)', 'ti', 'start')
-f5 += txt(560, 56, 'Alkyl groups donate electron density', 'sm', 'end') + txt(560, 72, '(hyperconjugation, inductive effect).', 'sm', 'end') + txt(560, 88, 'Resonance helps the allyl and benzyl cations.', 'sm', 'end')
+f5 += txt(20, 48, 'Alkyl groups donate electron density', 'sm', 'start') + txt(20, 64, '(hyperconjugation, inductive effect).', 'sm', 'start') + txt(20, 80, 'Resonance helps the allyl and benzyl cations.', 'sm', 'start')
 f5 += '</svg>'
 
 html = f'''<p>Everything that follows in organic chemistry, from naming to reaction mechanisms, rests on being able to look at a drawing and see the <b>shape</b> of the molecule, where its electrons are, and which structures are more stable than others. This chapter teaches that skill: how to read and write the different ways of drawing molecules, how an atom's hybridization sets the geometry around it, how σ and π bonds differ, why some molecules are polar, how resonance spreads charge around, and why carbocations and radicals are stabilized by substitution. Learn it well. Most mistakes in later chapters (a wrong product, an impossible intermediate) trace back to something in these pages.</p>

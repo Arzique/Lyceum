@@ -56,7 +56,7 @@ s += '<line class="ax" x1="%d" y1="40" x2="%d" y2="212"/>' % (x0, x0)
 for i, (n, m, bp) in enumerate(data):
     y = 52 + 32 * i
     w = max(bp, 0) * sc
-    s += txt(x0 - 10, y + 15, n, '', 'end') + '<rect class="bar" x="%d" y="%d" width="%.1f" height="20" rx="3"/>' % (x0, y, max(w, 2))
+    s += txt(x0 - 10, y + 15, n, '', 'end') + '<rect style="fill:#38bdf8" x="%d" y="%d" width="%.1f" height="20" rx="3"/>' % (x0, y, max(w, 2))
     s += txt(x0 + max(w, 2) + 8, y + 15, ('%g' % bp) + ' °C', 'sm', 'start')
 f4 = svg(640, 220, 'Bar chart of boiling points of butane, methoxyethane, propanal, propan-1-ol and ethanoic acid', s)
 
