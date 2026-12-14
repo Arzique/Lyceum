@@ -91,6 +91,7 @@ def _sci(seg):
 def finish(tid, html):
     """x_y -> subscripts (tspan inside SVG text, <sub> in prose), e-notation -> x 10^n, write <tid>.html"""
     out = []
+    html = _re.sub(r'<(?=[\s\d=√])', '&lt;', html)   # a bare '<' in text would hide everything up to the next '>' from the subscript pass
     for part in _re.split(r'(<svg.*?</svg>)', html, flags=_re.S):
         svgmode = part.startswith('<svg')
         # only touch text between tags, never attributes
