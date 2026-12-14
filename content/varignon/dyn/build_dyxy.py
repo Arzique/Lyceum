@@ -115,7 +115,7 @@ html = f'''<h4>What this module is for</h4>
 {fig2}
 <h5>Level ground</h5>
 <p>When the projectile lands at the height it started from, the motion is symmetric. Setting y = y₀ gives the flight time, the top is reached at half that time, and:</p>
-<div class="lb-eq">t_flight = 2v₀ sin θ / g &nbsp;&nbsp; h = (v₀ sin θ)² / (2g) &nbsp;&nbsp; R = v₀² sin 2θ / g</div>
+<div class="lb-eq">t<sub>flight</sub> = 2v₀ sin θ / g &nbsp;&nbsp; h = (v₀ sin θ)² / (2g) &nbsp;&nbsp; R = v₀² sin 2θ / g</div>
 <div class="lb-ex"><b>Example 2 · Range and height over level ground</b>A ball is kicked at {v0:.0f} m/s, {th:.0f}° above level ground. Find the time of flight, the greatest height and the range.
 <p>Components: vₓ = {v0:.0f} cos {th:.0f}° = {vx:.2f} m/s, v_y0 = {v0:.0f} sin {th:.0f}° = {vy0:.2f} m/s.</p>
 <p>Flight time: t = 2({vy0:.2f})/9.81 = <b>{T:.2f} s</b>. Height: h = {vy0:.2f}²/(2 × 9.81) = <b>{H:.2f} m</b>.</p>

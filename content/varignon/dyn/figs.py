@@ -80,7 +80,7 @@ SKY, AMB, PINK, VIO, TEAL = '#38bdf8', '#f59e0b', '#f472b6', '#a78bfa', '#2dd4bf
 
 # ---- shared finishing step (added for the remaining chapters) ----
 import re as _re
-_SUBRX = _re.compile(r'(?<![A-Za-z_&#;])([A-Za-zαβγδεθλμρτωΣ]+)_([A-Za-z0-9]+(?:/[A-Z](?![a-z_]))?)')
+_SUBRX = _re.compile(r'(?<![A-Za-z_&#;])([A-Za-zαβγδεθλμρτωΣ\u0100-\u017F\u1E00-\u1EFF′]+)_([A-Za-z0-9θφω]+(?:/[A-Z](?![a-z_]))?)')
 def _subs(seg, svgmode):
     if svgmode:
         return _SUBRX.sub(lambda m: m.group(1) + '<tspan baseline-shift="sub" font-size="8.5">' + m.group(2) + '</tspan>', seg)
@@ -91,6 +91,7 @@ def _sci(seg):
 def finish(tid, html):
     """x_y -> subscripts (tspan inside SVG text, <sub> in prose), e-notation -> x 10^n, write <tid>.html"""
     out = []
+    html = _re.sub(r'<(?=[\s\d=√])', '&lt;', html)   # a bare '<' in text would hide everything up to the next '>' from the subscript pass
     for part in _re.split(r'(<svg.*?</svg>)', html, flags=_re.S):
         svgmode = part.startswith('<svg')
         # only touch text between tags, never attributes
