@@ -77,3 +77,53 @@ def ct(x, y, s, color, anchor='start', size=12, bold=False):
     return '<text x="%.1f" y="%.1f" style="fill:%s;font-size:%spx"%s%s>%s</text>' % (x, y, color, size, a, w, s)
 
 SKY, AMB, PINK, VIO, TEAL = '#38bdf8', '#f59e0b', '#f472b6', '#a78bfa', '#2dd4bf'
+
+# ---- shared finishing step (added for the remaining chapters) ----
+import re as _re
+_SUBRX = _re.compile(r'(?<![A-Za-z_&#;])([A-Za-zαβγδεθλμρτωΣ]+)_([A-Za-z0-9]+(?:/[A-Z](?![a-z_]))?)')
+def _subs(seg, svgmode):
+    if svgmode:
+        return _SUBRX.sub(lambda m: m.group(1) + '<tspan baseline-shift="sub" font-size="8.5">' + m.group(2) + '</tspan>', seg)
+    return _SUBRX.sub(lambda m: m.group(1) + '<sub>' + m.group(2) + '</sub>', seg)
+def _sci(seg):
+    return _re.sub(r'(?<![\w.])(-?)(\d+\.\d+)e([+-])(\d+)\b',
+                   lambda m: ('−' if m.group(1) else '') + m.group(2) + ' × 10<sup>' + ('−' if m.group(3) == '-' else '') + str(int(m.group(4))) + '</sup>', seg)
+def finish(tid, html):
+    """x_y -> subscripts (tspan inside SVG text, <sub> in prose), e-notation -> x 10^n, write <tid>.html"""
+    out = []
+    for part in _re.split(r'(<svg.*?</svg>)', html, flags=_re.S):
+        svgmode = part.startswith('<svg')
+        # only touch text between tags, never attributes
+        pieces = _re.split(r'(<[^>]+>)', part)
+        pieces = [p if p.startswith('<') else _subs(_sci(p), svgmode) for p in pieces]
+        s = ''.join(pieces)
+        if svgmode:  # attributes: plain letters for screen readers
+            s = _re.sub(r'aria-label="([^"]*)"', lambda m: 'aria-label="%s"' % m.group(1).replace('_', ''), s)
+        out.append(s)
+    html = ''.join(out)
+    assert '`' not in html and '${' not in html
+    open(tid + '.html', 'w', encoding='utf-8').write(html)
+    print(tid + '.html', len(_re.sub(r'<svg.*?</svg>|<[^>]+>', ' ', html, flags=_re.S).split()), 'words (rough)')
+
+# ---- mechanism pieces ----
+ROPE = '#cbd5e1'
+def ceiling(x1, x2, y, step=12):
+    s = line(x1, y, x2, y, 'ax')
+    x = x1 + 6
+    while x < x2:
+        s += line(x, y - 1, x - 7, y - 8, 'ax')
+        x += step
+    return s
+def pulley(cx, cy, r=16):
+    return circle(cx, cy, r, 'body') + '<circle class="body" cx="%.1f" cy="%.1f" r="%.1f" style="stroke-width:1.5"/>' % (cx, cy, r) + circle(cx, cy, 3, 'dt')
+def rope(*pts, color=ROPE, w=1.8):
+    return '<polyline fill="none" stroke="%s" stroke-width="%.1f" points="%s"/>' % (color, w, ' '.join('%.1f,%.1f' % p for p in pts))
+def block(x, y, w, h, label='', cls='body'):
+    s = rect(x, y, w, h, cls, 3)
+    if label:
+        s += t(x + w / 2, y + h / 2 + 5, label, 'ti', 'middle')
+    return s
+def dim(x1, y1, x2, y2, label, color='#94a3b8', off=0, anchor='start', lx=0, ly=0):
+    """dimension arrow with heads at both ends"""
+    s = carrow(x1, y1, x2, y2, color, 1.2, 6) + carrow(x2, y2, x1, y1, color, 1.2, 6)
+    return s + ct((x1 + x2) / 2 + lx, (y1 + y2) / 2 + ly, label, color, anchor, 11)
