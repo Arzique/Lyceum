@@ -7,7 +7,32 @@
     const has = (n) => { try { return typeof eval(n) !== 'undefined'; } catch (e) { return false; } };
     const ST = () => (typeof store !== 'undefined' ? store : null);
     const chs = () => (typeof CH !== 'undefined' ? CH : []);
+
+    /* side panel tools (the shell's rail + drawer): the data boxes of the old side column, moved as they are */
+    function panel() {
+        const side = $('side'); if (!side) return null;
+        if (!side.children.length && typeof window.renderSide === 'function') window.renderSide();
+        const boxes = [...side.querySelectorAll(':scope > .sbox')];
+        const KNOWN = [[/pK/i, 'pka', 'pKₐ', 'pKa', 'Approximate pKa values', 'Acid strength by functional group'],
+            [/IR/, 'ir', 'IR', 'IR', 'IR absorptions', 'Wavenumbers in cm⁻¹'],
+            [/NMR/i, 'nmr', 'δ', 'NMR', '¹H NMR shifts', 'Chemical shifts in ppm'],
+            [/lectroneg/i, 'en', 'χ', 'Elements', 'Electronegativity and atomic mass', 'Pauling values and g/mol']];
+        const tools = [];
+        boxes.forEach((b, i) => {
+            if ($('cs') && b.contains($('cs'))) { const h = b.querySelector(':scope > div'); if (h && !h.querySelector('input')) h.remove(); const m = b.querySelector(':scope > .muted'); if (m && !m.id) m.remove(); const kk = b.querySelector(':scope > .k'); if (kk) kk.remove(); tools.push({ id: 'mm', glyph: 'M', label: 'Molar mass', title: 'Molar mass and formula', sub: 'Formula weight, Hill formula and degrees of unsaturation', els: [b], calc: true }); return; }
+            const t = (b.querySelector('summary') || {}).textContent || '', k = KNOWN.find(x => x[0].test(t));
+            if (k) { const d = b.querySelector('details'); if (d) d.open = true; tools.push({ id: k[1], glyph: k[2], label: k[3], title: k[4], sub: k[5], els: [b] }); }
+            else tools.push({ id: 'box' + i, glyph: '•', label: t.trim().split(/\s+/)[0] || 'Data', title: t.trim(), els: [b] });
+        });
+        return {
+            tools,
+            dock: { input: () => $('cs'), read: () => { const o = $('cs-o'); if (!o) return ''; const m = [...o.querySelectorAll('b')].find(x => /g\/mol/.test(x.textContent)); return m ? m.textContent : o.textContent; }, placeholder: 'Molar mass: C6H12O6' },
+            toggles: ['toggleSide'], toggleName: 'Side panel',
+            legacy: (open) => { const s2 = ST(); if (s2) s2.set('side', open); }
+        };
+    }
     window.LY_AD = {
+        panel,
         ready: () => typeof window.go === 'function' && has('CH') && has('chStats') && (!SPK() || !!$('sp-start')),
         modes: () => {
             const out = [{ id: 'home', label: 'Overview', group: 'home', desc: 'Progress by chapter, test dates and exam history.' }];
@@ -54,4 +79,16 @@
         },
         onRecord: (cb) => { if (typeof window.record === 'function') { const o = window.record; window.record = function () { const r = o.apply(this, arguments); try { cb(); } catch (e) { } return r; }; } }
     };
+    /* ---- Lyceum Home search: one entry per chapter lesson ---- */
+    const curCourse = () => { const c = (window.LY_AD.courses() || []).find(x => x.cur); return c ? c.id : ''; };
+    function index() {
+        const t = window.LY_TXT, L = typeof LESSONS !== 'undefined' ? LESSONS : {}, course = window.LY_AD.course();
+        return chs().map(c => ({ i: 'ch' + c.n, t: t.title((c.n ? c.n + '. ' : '') + (c.title || c.short)), c: course, cid: curCourse(), l: c.n ? 'Ch ' + c.n : 'Toolbox', k: 'Chapter', o: 'learn', a: c.short || '', h: t.heads(L[c.n] || ''), x: t.plain(L[c.n] || ''), p: 'ch' + c.n }));
+    }
+    async function openHit(e, what) {
+        if (e.cid && e.cid !== curCourse()) { window.LY_AD.setCourse(e.cid); await new Promise(r => setTimeout(r, 500)); }
+        if (what === 'practice') { window.LY_AD.practice(e.p || e.i); return 'practice'; }
+        window.LY_AD.notes(e.i); return 'learn';
+    }
+    Object.assign(window.LY_AD, { index, openHit, courseId: curCourse });
 })();
