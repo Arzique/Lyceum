@@ -42,9 +42,10 @@ out['launcher'] = dict(version=legacy(l['version']), label='1.' + legacy(l['vers
 # The Lyceum app. Its installers are built by .github/workflows/lyceum-app.yml and attached to the
 # release tagged lyceum-v<version>; the app's Check for updates reads this entry.
 s = src['suite']; v = s['version']; base = f"https://github.com/{s.get('repo', 'Arzique/lyceum')}/releases"
-dl = lambda f: f"{base}/download/lyceum-v{v}/{f.format(v=v)}"
+# The installers keep the same names every version, so these links always fetch the newest one.
+latest = lambda f: f"{base}/latest/download/{f}"
 out['suite'] = dict(name=s['name'], version=v, date=s['history'][0]['date'], notes=s['history'][0]['items'][:1], history=s['history'], page=f"{base}/tag/lyceum-v{v}",
-                    files={'windows': dl('Lyceum_{v}_x64-setup.exe'), 'windowsMsi': dl('Lyceum_{v}_x64_en-US.msi'), 'macos': dl('Lyceum_{v}_universal.dmg'),
-                           'linuxAppImage': dl('Lyceum_{v}_amd64.AppImage'), 'linuxDeb': dl('Lyceum_{v}_amd64.deb')})
+                    files={'windows': latest('Lyceum-Windows-Setup.exe'), 'windowsMsi': latest('Lyceum-Windows.msi'), 'macos': latest('Lyceum-Mac.dmg'),
+                           'linuxAppImage': latest('Lyceum-Linux.AppImage'), 'linuxDeb': latest('Lyceum-Linux.deb'), 'linuxRpm': latest('Lyceum-Linux.rpm')})
 json.dump(out, open(os.path.join(ROOT, 'programs.json'), 'w', encoding='utf-8'), indent=2, ensure_ascii=False)
 print(f"wrote programs.json: Lyceum v{v} |", ', '.join(f"{p['name']} v{p['release']}" for p in out['programs']), f"| old launcher v{l['version']}")
