@@ -13,7 +13,7 @@ html = open(src, encoding='utf-8').read().strip()
 assert '`' not in html and '${' not in html, 'html has a backtick or ${'
 s = open(path, encoding='utf-8').read()
 pat = re.compile(r"(\{\s*id: '%s',)(\s*body: `.*?`,)?" % re.escape(tid), re.S)
-ms = list(pat.finditer(s))
+ms = [m for m in pat.finditer(s) if re.match(r'\s*ch:', s[m.end():])]  # topics only (solver entries share some ids)
 assert ms, 'topic not found'
 # a topic can be defined twice (the later definition is the one the app uses): the body goes on the last one only
 for k in range(len(ms) - 1, -1, -1):
