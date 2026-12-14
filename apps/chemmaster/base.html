@@ -453,21 +453,25 @@ function isOk(item, a) {
   return false;
 }
 const mf = (id, lab) => `<figure class="mf">${MOLS[id] || ''}${lab ? `<figcaption>${esc(lab)}</figcaption>` : ''}</figure>`;
+// a choice is text (a string, or {t} with no structure) or a drawn structure {m} with an optional caption {t}
+const isMol = (c) => !!c && typeof c === 'object' && !!c.m;
+const capHTML = (t) => esc(t).replace(/&lt;(\/?)(sub|sup)&gt;/g, '<$1$2>');
 function choiceInner(c) {
   if (typeof c === 'string') return `<span>${c}</span>`;
-  return `${MOLS[c.m] || ''}${c.t ? `<span class="cap">${esc(c.t)}</span>` : ''}`;
+  if (!isMol(c)) return `<span>${capHTML(c && c.t)}</span>`;
+  return `${MOLS[c.m] || ''}${c.t ? `<span class="cap">${capHTML(c.t)}</span>` : ''}`;
 }
 const FLAB = { tap: 'Tap the structure', multi: 'Select all that apply', order: 'Put in order', match: 'Matching', fill: 'Type the answer', blank: 'Fill in the blanks' };
 function bodyHTML(item, opts) {
-  const q = item.q, f = FMT(q), molCh = (q.c || []).some(c => typeof c !== 'string');
-  if (f === 'mc') return `<div class="chs${molCh ? ' mols' : ''}">${item.order.map((o, j) => `<button class="ch${typeof q.c[o] !== 'string' ? ' mol' : ''}" data-o="${o}"><span class="lt">${L[j]}</span>${choiceInner(q.c[o])}</button>`).join('')}</div>`;
-  if (f === 'multi') return `<div class="chs${molCh ? ' mols' : ''} multi">${item.order.map((o, j) => `<button class="ch${typeof q.c[o] !== 'string' ? ' mol' : ''}" data-o="${o}"><span class="lt box">✓</span>${choiceInner(q.c[o])}</button>`).join('')}</div>`;
+  const q = item.q, f = FMT(q), molCh = (q.c || []).some(isMol);
+  if (f === 'mc') return `<div class="chs${molCh ? ' mols' : ''}">${item.order.map((o, j) => `<button class="ch${isMol(q.c[o]) ? ' mol' : ''}" data-o="${o}"><span class="lt">${L[j]}</span>${choiceInner(q.c[o])}</button>`).join('')}</div>`;
+  if (f === 'multi') return `<div class="chs${molCh ? ' mols' : ''} multi">${item.order.map((o, j) => `<button class="ch${isMol(q.c[o]) ? ' mol' : ''}" data-o="${o}"><span class="lt box">✓</span>${choiceInner(q.c[o])}</button>`).join('')}</div>`;
   if (f === 'tap') return `<div class="tapbox">${(MOLS[q.tm] || '').replace('</svg>', q.cand.map(i => `<circle class="tp" data-i="${i}" cx="${q.pts[i][0]}" cy="${q.pts[i][1]}" r="12"/>`).join('') + '</svg>')}</div><div class="muted" style="font-size:12.5px">${q.multi ? 'Tap every atom that fits, then check.' : 'Tap one atom, then check.'}</div>`;
-  if (f === 'order') return `<div class="muted" style="font-size:12.5px;margin-bottom:6px">Tap the items in order: first = <b>${q.ends[0]}</b>, last = <b>${q.ends[1]}</b>. Tap again to undo.</div><div class="chs${molCh ? ' mols' : ''} ord">${item.order.map(o => `<button class="ch${typeof q.c[o] !== 'string' ? ' mol' : ''}" data-o="${o}"><span class="lt num">·</span>${choiceInner(q.c[o])}</button>`).join('')}</div>`;
+  if (f === 'order') return `<div class="muted" style="font-size:12.5px;margin-bottom:6px">Tap the items in order: first = <b>${q.ends[0]}</b>, last = <b>${q.ends[1]}</b>. Tap again to undo.</div><div class="chs${molCh ? ' mols' : ''} ord">${item.order.map(o => `<button class="ch${isMol(q.c[o]) ? ' mol' : ''}" data-o="${o}"><span class="lt num">·</span>${choiceInner(q.c[o])}</button>`).join('')}</div>`;
   if (f === 'match') {
     const leftMol = q.L.some(x => typeof x !== 'string');
     return `<div class="mt">${q.L.map((x, i) => `<div class="mrow"><div class="mleft">${typeof x === 'string' ? `<span>${x}</span>` : (MOLS[x.m] || '')}</div><select class="msel" data-i="${i}"><option value="">Choose…</option>${item.order.map((o, j) => `<option value="${o}">${L[j]}</option>`).join('')}</select></div>`).join('')}</div>
-      <div class="chs${molCh ? ' mols' : ''} mright">${item.order.map((o, j) => `<div class="ch${typeof q.c[o] !== 'string' ? ' mol' : ''}" data-o="${o}"><span class="lt">${L[j]}</span>${choiceInner(q.c[o])}</div>`).join('')}</div>`;
+      <div class="chs${molCh ? ' mols' : ''} mright">${item.order.map((o, j) => `<div class="ch${isMol(q.c[o]) ? ' mol' : ''}" data-o="${o}"><span class="lt">${L[j]}</span>${choiceInner(q.c[o])}</div>`).join('')}</div>`;
   }
   if (f === 'fill') return `<div class="row"><input class="fin" type="text" autocomplete="off" spellcheck="false" placeholder="${q.u === 'number' ? 'Type a number' : q.u === 'formula' ? 'e.g. C6H12O' : 'Type the name'}" style="min-width:${q.u === 'name' ? 320 : 160}px"></div>`;
   if (f === 'blank') return `<div class="scheme">${q.sc.map(t => t.m ? `<div class="sm">${MOLS[t.m] || ''}</div>` : t.q ? `<div class="sm unk">?</div>` : `<div class="sarr"><select class="bsel" data-b="${t.b}"><option value="">Step ${t.b + 1}…</option>${item.bo[t.b].map(o => `<option value="${o}">${q.bl[t.b][o].replace(/<[^>]+>/g, '')}</option>`).join('')}</select><div class="arr">⟶</div></div>`).join('')}</div>`;
