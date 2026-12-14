@@ -140,7 +140,7 @@ html = f'''<h4>What this chapter is for</h4>
 <div class="lb-eq">E<sub>Kα</sub> ≈ (Z − 1)²(10.2 eV) &nbsp;&nbsp;&nbsp;&nbsp; (Moseley’s law: √f ∝ Z − 1)</div>
 <p>In 1913 Moseley measured these lines for many elements and found the straight line in Figure 4. It showed that the true order of the elements is by nuclear charge Z, not by mass, and pointed to gaps at Z = 43, 61, 72 and 75, elements found later.</p>
 ''' + fig4 + f'''
-<div class="lb-ex"><b>Example 5 · Copper’s Kα line</b>Estimate the energy and wavelength of the Kα X-ray of copper (Z = 29).
+<div class="lb-ex"><b>Example 5 · Copper’s K-alpha line</b>Estimate the energy and wavelength of the Kα X-ray of copper (Z = 29).
 <p>E ≈ (28)²(10.2 eV) = <b>{EKa / 1000:.2f} keV</b>, λ = 1240/{EKa:.0f} nm = <b>{lamKa:.4f} nm</b>. The measured value is 0.154 nm: this is the X-ray most used for crystal diffraction (see the Bragg example in Chapter 36).</p></div>
 
 <h4>8. Quantum entanglement</h4>

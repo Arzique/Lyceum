@@ -22,6 +22,9 @@ def body(m):
         return 'body: null'
     h = open(p, encoding='utf-8').read().strip()
     assert '`' not in h and '${' not in h, tid + '.html has a backtick or ${'
+    # Python e-notation (2.3e+17) in the notes -> 2.3 × 10<sup>17</sup>
+    h = re.sub(r'(?<![\w.])(-?)(\d+\.\d+)e([+-])(\d+)\b',
+               lambda m: ('−' if m.group(1) else '') + m.group(2) + ' × 10<sup>' + ('−' if m.group(3) == '-' else '') + str(int(m.group(4))) + '</sup>', h)
     bodies.append(tid)
     return 'body: `' + h + '`'
 topics = re.sub(r"body: BODY\('(\w+)'\)", body, topics)
