@@ -38,6 +38,8 @@
         const start = () => { macKeys(document.body); new MutationObserver((ms) => { for (const m of ms) { if (m.type === 'attributes') q.add(m.target); else m.addedNodes.forEach(n => q.add(n.nodeType === 3 ? n.parentElement : n)); } q.delete(null); if (!pend && q.size) { pend = true; requestAnimationFrame(flush); } }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['title', 'placeholder'] }); };
         if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
     }
+    // inside the Lyceum app the footer names both versions (the subject's and Lyceum's); on its own, just the subject's
+    const footText = () => { let lv = ''; try { lv = window.parent !== window && window.parent.VERSION_LY || ''; } catch (e) { } return lv ? `${CFG.name || ''} ${CFG.version} · Lyceum ${lv}`.trim() : `v${CFG.version} · part of Lyceum`; };
     const call = (fn, ...a) => { try { return typeof fn === 'function' ? fn(...a) : undefined; } catch (e) { console.warn('[lyceum]', e); } };
 
     /* ---------------- looks and themes ---------------- */
@@ -255,6 +257,8 @@
     function refreshModes() {
         MODES = (call(AD.modes) || []).map(m => Object.assign({}, m, { group: (CFG.testModes || []).includes(m.id) ? 'test' : (m.group || 'tools') })).filter(m => !(CFG.hideModes || []).includes(m.id));
         const cl = $('ly-coursel'); if (cl) cl.textContent = call(AD.course) || CFG.course || '';
+        // a group with nothing in it for this course (Dynamics has no Tools pages) leaves the sidebar
+        document.querySelectorAll('#ly-side .ly-nav[data-g]').forEach(b => { const g = b.dataset.g; b.classList.toggle('ly-hidden', g !== 'home' && g !== 'test' && !MODES.some(m => m.group === g)); });
         return MODES;
     }
     function build() {
@@ -273,7 +277,7 @@
             <span class="ly-sp"></span>
             ${AD.together ? `<button class="ly-nav" id="ly-together" title="Study together">${svg('team')}<span>Study together</span></button>` : ''}
             <button class="ly-nav" id="ly-setbtn" title="Settings">${svg('set')}<span>Settings</span></button>
-            <div class="ly-foot">v${esc(CFG.version)} · part of Lyceum</div>`;
+            <div class="ly-foot">${esc(footText())}</div>`;
         const main = document.createElement('div'); main.id = 'ly-main';
         main.innerHTML = `<div id="ly-top"><button class="ly-btn sm ghost" id="ly-menu" aria-label="Menu">${svg('menu')}</button><button class="ly-btn sm ly-hidden" id="ly-exit" title="Leave this section and go back to Home (Alt+1)"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>Exit</button><div id="ly-crumb"></div>
             <button class="ly-search" id="ly-searchbtn">${svg('search').replace('<svg', '<svg width="15" height="15" style="stroke:currentColor;fill:none;stroke-width:2"')}<span>Search ${esc(CFG.name)}</span><kbd>Ctrl K</kbd></button>
@@ -830,10 +834,10 @@
             const stop = () => { e.preventDefault(); e.stopImmediatePropagation(); };
             if (e.key === '/') { stop(); palette(); return; }
             if (e.key === '?') { stop(); settings('keys'); return; }
-            if (/^[1-9]$/.test(e.key)) { stop(); const g = GROUPS[+e.key - 1]; if (g && document.querySelector(`.ly-nav[data-g="${g[0]}"]`)) openGroup(g[0]); return; }
+            if (/^[1-9]$/.test(e.key)) { stop(); const g = GROUPS[+e.key - 1]; if (g && document.querySelector(`.ly-nav[data-g="${g[0]}"]:not(.ly-hidden)`)) openGroup(g[0]); return; }
             if (k === 'f' && !e.shiftKey) { stop(); focusMode(!document.body.classList.contains('ly-focus')); return; }
         }
-        if (e.altKey && /^[1-5]$/.test(e.key)) { const g = GROUPS[+e.key - 1]; if (g && document.querySelector(`.ly-nav[data-g="${g[0]}"]`)) { e.preventDefault(); openGroup(g[0]); } return; }
+        if (e.altKey && /^[1-5]$/.test(e.key)) { const g = GROUPS[+e.key - 1]; if (g && document.querySelector(`.ly-nav[data-g="${g[0]}"]:not(.ly-hidden)`)) { e.preventDefault(); openGroup(g[0]); } return; }
         if (k === 'escape' && $('ly-cmenu')) { $('ly-cmenu').remove(); return; }
         if (k === 'escape') {
             if (ovEl) { close(); e.stopImmediatePropagation(); return; }
@@ -859,7 +863,8 @@
     const spSheet = () => SPX.tools.find(t => t.sheet);
     function spList() {
         const P = spP(), ids = SPX.tools.map(t => t.id), o = (P.order || []).filter(id => ids.includes(id));
-        return o.concat(ids.filter(id => !o.includes(id))).map(id => SPX.tools.find(t => t.id === id));
+        // a tool can belong to one course only (Physics 2's constants, Dynamics' n-t helper): `when` says if it applies now
+        return o.concat(ids.filter(id => !o.includes(id))).map(id => SPX.tools.find(t => t.id === id)).filter(t => !t.when || call(t.when) !== false);
     }
     const spOn = (t, P) => !!t && !P.off.includes(t.id) && !(t.calc && P.calc === 'hidden');
     const spIcons = { left: '<path d="M15 18l-6-6 6-6"/>', right: '<path d="M9 18l6-6-6-6"/>' };
@@ -1083,7 +1088,7 @@
         practice: (id) => call(AD.practice, id), review: () => call(AD.reviewDue), quiz: () => call(AD.quiz), mode: openMode, testPage: openTestPage, today: openToday, exit: exitSection, overlays: () => openOverlays().map(o => o[0]),
         toggleAll: () => { showAll = !showAll; openToday(true); }, syncShared, oldSettings: () => call(AD.oldSettings), focus: focusMode, summary, applyTheme, _st: () => ST,
         index: () => call(AD.index) || [], openHit, markHit,
-        panel: () => spCustomize(), tools: (t) => spShow(t ? true : !spOpen, t || null, true)
+        panel: () => spCustomize(), panelRefresh: () => { refreshModes(); if (SPX) { spRail(); spSelect(spTool, true); } }, tools: (t) => spShow(t ? true : !spOpen, t || null, true)
     };
     // reveal the new layout (the build hides the page behind a loading screen until now)
     function ready() { const r = document.documentElement; if (r.classList.contains('ly-ready')) return; r.classList.add('ly-ready'); setTimeout(() => { const s = $('ly-splash'); if (s) s.remove(); }, 400); }

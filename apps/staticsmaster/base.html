@@ -6727,7 +6727,7 @@ function nextMinigameRound() {
         ]);
         stage.innerHTML = `<div class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-200">${currentMGRound.desc}</div>` + renderOptions(currentMGRound.opts, currentMGRound.ans);
     } else if (currentMinigame === 'sliptip') {
-        $('mg-title').textContent = 'Slip, tip or stay'; $('mg-instructions').textContent = 'Compare P with P_slip = μs W and P_tip = W(b/2)/h (Art. 6/4).';
+        $('mg-title').textContent = 'Slip, tip or stay'; $('mg-instructions').innerHTML = 'Compare P with P<sub>slip</sub> = μ<sub>s</sub> W and P<sub>tip</sub> = W(b/2)/h (Art. 6/4).';
         const W = 400, b = pickRand([0.8, 1.0, 1.2]), h = pickRand([0.8, 1.0, 1.5]), mu = pickRand([0.3, 0.5, 0.7]), P = pickRand([90, 150, 220, 260]);
         const Ps = mu * W, Pt = W * (b / 2) / h; let ans = 0;
         if (P >= Math.min(Ps, Pt)) ans = Ps < Pt ? 1 : 2;
@@ -14290,6 +14290,7 @@ const VAR_COURSE = (() => {
         HIDE_BTN.forEach(id => { const b = $(id); if (b) { b.hidden = dy; b.style.display = dy ? 'none' : ''; } });
         HIDE_MODE.forEach(m => { const b = $('mode-btn-' + m); if (b) { b.hidden = dy; b.style.display = dy ? 'none' : ''; } });
         try { DYN_PANEL.show(cur); } catch (e) { }
+        try { if (window.LY && LY.panelRefresh) LY.panelRefresh(); } catch (e) { }
         try { DYN_ARCADE.set(cur); } catch (e) { }
         if (dy && typeof appState !== 'undefined' && HIDE_MODE.includes(appState.mode)) { try { switchMode('curriculum'); } catch (e) { } }
         const h = [...document.querySelectorAll('#view-curriculum h2')].find(x => /^Course map/.test(x.textContent)); if (h) { h.textContent = TEXT[cur].map; const p = h.nextElementSibling; if (p) p.textContent = TEXT[cur].sub; }

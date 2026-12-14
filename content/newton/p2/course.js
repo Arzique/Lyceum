@@ -24,6 +24,7 @@ const NEWTON_COURSE = (() => {
         ['bk-navbtn', 'px-navbtn'].forEach(id => { const b = $(id); if (b) b.hidden = p2; });
         P1_ONLY_MODES.forEach(m => { const b = $('mode-btn-' + m); if (b) { b.hidden = p2; b.style.display = p2 ? 'none' : ''; } });
         try { NP2_PANEL.show(cur); } catch (e) { }
+        try { if (window.LY && LY.panelRefresh) LY.panelRefresh(); } catch (e) { }
         try { NP2_ARCADE.set(cur); } catch (e) { }
         const h = [...document.querySelectorAll('#view-curriculum h2')].find(x => /^Course map/.test(x.textContent)); if (h) { h.textContent = TEXT[cur].map; const p = h.nextElementSibling; if (p) p.textContent = TEXT[cur].sub; }
         const viz = $('curriculum-viz-svg'); if (viz) { const card = viz.closest('.xl\\:col-span-5'); if (card) card.style.display = p2 ? 'none' : ''; }

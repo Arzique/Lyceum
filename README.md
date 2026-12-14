@@ -10,7 +10,7 @@ One app for college math, science and engineering, with a subject for each field
 <a href="https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Mac.dmg"><img src="assets/buttons/download-mac.svg" alt="Download Lyceum for macOS" height="56"></a>
 <a href="https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Linux.AppImage"><img src="assets/buttons/download-linux.svg" alt="Download Lyceum for Linux" height="56"></a>
 
-The buttons always get the newest version (now **v1.0.4**, 12/11/2026). Also available: [Windows .msi](https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Windows.msi) · [Linux .deb](https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Linux.deb) · [Linux .rpm](https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Linux.rpm) · [all releases](https://github.com/Arzique/lyceum/releases)
+The buttons always get the newest version (now **v1.1.0**, 12/14/2026). Also available: [Windows .msi](https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Windows.msi) · [Linux .deb](https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Linux.deb) · [Linux .rpm](https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Linux.rpm) · [all releases](https://github.com/Arzique/lyceum/releases)
 
 ### Installing
 
@@ -29,12 +29,14 @@ Everything is in one window. The tabs at the top switch between **Home** and the
 | | Subject | Field | Courses | Coming soon |
 |---|---|---|---|---|
 | <img src="assets/icons/calcmaster.png" width="40"> | **Euler** | Mathematics | Pre-Calculus, Calculus I, Calculus II, Calculus III | Differential Equations, College Algebra, Introductory Statistics, Fundamental Concepts of Math |
-| <img src="assets/icons/physicsmaster.png" width="40"> | **Newton** | Physics | Physics 1 | Physics 2 |
-| <img src="assets/icons/staticsmaster.png" width="40"> | **Varignon** | Engineering Mechanics | Statics | Dynamics |
+| <img src="assets/icons/physicsmaster.png" width="40"> | **Newton** | Physics | Physics 1, Physics 2 | – |
+| <img src="assets/icons/staticsmaster.png" width="40"> | **Varignon** | Engineering Mechanics | Statics, Dynamics | – |
 | <img src="assets/icons/chemmaster.png" width="40"> | **Kekulé** | Chemistry | Organic Chemistry I | General Chemistry, Organic Chemistry II |
 
-- **Home** shows what to study next across every subject: where you left off, tests and assignments that are coming up with how ready you are, flashcards that are due and your weakest topics. Its buttons go straight to the review, practice or test prep.
+- **Home** has a search box that finds any chapter in any subject (Ctrl+F or /), and shows what to study next across every subject: where you left off, tests and assignments that are coming up with how ready you are, flashcards that are due and your weakest topics. Its buttons go straight to the review, practice or test prep.
 - **Each subject** has the same sidebar: Home, Learn, Practice, Test and Tools, with lessons, worked examples, practice problems with diagrams and the equations they use, quizzes, flashcards, exam prep and games.
+- **The side panel** on the right of each subject is a slim rail of tools (calculator, equations and more) that open one at a time; **Customize** picks which tools show, their order and when the panel opens.
+- **Chapter notes** read like a short textbook, with labelled figures and worked examples, and end with a button to practice that chapter.
 - **Settings** (the gear at the top right) has Appearance (six looks, dark or light or matching the system, a color for each subject, larger text, reduced motion, the classic layout), Your data (back up and restore everything in one file) and About (versions and what is new).
 
 ## It works like an app, not a web page
@@ -55,33 +57,35 @@ Before the Lyceum app (v1.0.0), each subject was its own program (Euler.exe, New
 
 ## Latest changes
 
-### Lyceum v1.0.4 (12/11/2026)
-- Kekulé opens faster: each chapter's questions and drawings load the first time you use that chapter
+### Lyceum v1.1.0 (12/14/2026)
+- Physics 2 in Newton: thermodynamics, electricity and magnetism, optics and modern physics, with full chapter notes, practice, flashcards and an Arcade
+- Dynamics in Varignon: particles, systems and rigid bodies, with chapter notes, practice, flashcards and Arcade drills
+- Search every chapter of every subject from Home (Ctrl+F or /)
+- Fuller chapter notes with figures and worked examples in Pre-Calculus, Physics 1, Statics and Organic Chemistry
+- New side panel: a rail of tools on the right that opens one at a time, with Customize
+- Lyceum for Mac and Linux: a download button for each system, and every version updates itself
+- Fixes: Physics 2 Arcade opens on its own games, Varignon Arcade subscripts, Focus button icon, Arcade cards on mid-size windows, sidebar footer shows the Lyceum version
 
-### Euler v1.0.3 (12/11/2026)
-- Course Map intro names the chosen course's own tests
-- Top-bar button now reads Side panel
-- Solver boxes show x₁, y₁ instead of x_1
-- Flashcards: Again / Hard / Good / Easy
-- Limits text typo fixed
+### Euler v1.1.0 (12/14/2026)
+- Pre-Calculus units 1 to 4 have full chapter notes with labelled figures and worked examples
+- Every Library page can be found from the Lyceum Home search
+- New side panel rail with Customize
 
-### Newton v1.0.3 (12/11/2026)
-- Side panel (calculator and equation sheet) stays inside its border and the window, and scrolls inside itself
-- Flashcards: Again / Hard / Good / Easy with spaced review
-- Free Fall Lab left out of module lists
-- Lab charts and scenes: larger, readable text
-- Solver boxes show v₀ instead of v_0
-- Side panel opens by default on Practice, Test and Solver
+### Newton v1.1.0 (12/14/2026)
+- Physics 2: 24 chapters after University Physics (thermodynamics, E&M, optics, modern physics) with notes, figures and worked examples
+- Physics 2 practice (more than 80 problem types), flashcards and its own Arcade games
+- Physics 1 chapters 1 to 4 have full chapter notes
+- New side panel rail with Customize; Arcade cards fit mid-size windows
 
-### Varignon v1.0.3 (12/11/2026)
-- Side panel (calculator and equation sheet) stays inside its border and the window, and scrolls inside itself
-- Flashcards: Again / Hard / Good / Easy with spaced review
-- Library and Book index pages use the full width
-- Solver boxes show Fₓ instead of F_x
-- Side panel opens by default on Practice, Test and Solver
+### Varignon v1.1.0 (12/14/2026)
+- Dynamics: particle kinematics and kinetics, systems, and rigid bodies after Meriam & Kraige, with chapter notes, more than 90 problem types, flashcards and Arcade drills
+- Statics chapters 1 and 2 have full chapter notes
+- New side panel rail with Customize; Arcade instructions show P_slip and P_tip as subscripts
 
-### Kekulé v1.0.4 (12/11/2026)
-- Opens faster: the question bank loads one chapter at a time
+### Kekulé v1.1.0 (12/14/2026)
+- Chapters 1 to 4 (structure, nomenclature, stereochemistry, acids and bases) have expanded lessons with figures and examples
+- Practice this chapter button at the end of each lesson
+- New side panel rail with Customize
 
 Each subject's full history is in **Settings > About** in Lyceum, and inside the subject (click the version number).
 

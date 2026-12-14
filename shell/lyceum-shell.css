@@ -326,3 +326,8 @@ html.ly-sq #ly-sp :is(input,select,button,textarea){border-radius:2px!important}
 .lysp-sw input:checked+i:after{transform:translateX(18px);background:var(--ly-onacc)}
 .lysp-sw input:focus-visible+i{outline:2px solid var(--ly-acc);outline-offset:2px}
 html.ly-sq .lysp-sw :is(i,i:after){border-radius:2px}
+
+/* the Focus button's icon sits beside its label even where a subject's Tailwind makes every svg a block */
+#ly-focusbtn svg{display:inline-block}
+/* Arcade drill cards: three to a row on mid-size windows so their descriptions do not wrap into tall columns */
+@media (max-width:1279px){#view-minigames>.grid.lg\:grid-cols-5{grid-template-columns:repeat(3,minmax(0,1fr))!important}}

@@ -329,6 +329,7 @@ html.still .view{transition:none}
  * In a plain browser it runs with a simulated system so it can be tested.
  * ===================================================================== */
 const VERSION = '/*VERSION*/';
+window.VERSION_LY = VERSION; // the subjects show it in their sidebar footer
 const REPO = 'Arzique/lyceum';
 const PROGRAMS = /*PROGRAMS*/;
 const SUITE = /*SUITE*/;
@@ -537,6 +538,7 @@ const LYH = window.LYH = (() => {
     }
     // features a news item can open inside a subject
     const FEAT = {   // the subjects' feature modules are script-level consts, so reach them through the frame's eval
+        p2: (w) => w.LY_AD.setCourse('p2'), dyn: (w) => w.LY_AD.setCourse('dy'),
         grapher: (w) => w.eval('GR.show()'), beams: (w) => w.eval('VM.show()'), mech: (w) => { try { w.LY.mode('act'); } catch (e) { } w.eval("openAct('mech')"); }, route: (w) => { try { w.LY.mode('act'); } catch (e) { } w.eval("openAct('route')"); },
         energy: (w) => { try { w.LY.mode('curriculum'); } catch (e) { w.eval("switchMode('curriculum')"); } setTimeout(() => { try { w.eval("setVizMode('energy')"); w.document.getElementById('viz-controls').scrollIntoView({ block: 'center' }); } catch (e) { } }, 250); }
     };
@@ -600,9 +602,20 @@ const LYH = window.LYH = (() => {
         sync: '<svg viewBox="0 0 120 72" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="22" width="34" height="24" rx="4"/><path d="M2 52H44"/><rect x="80" y="22" width="34" height="24" rx="4"/><path d="M76 52H118"/><path d="M46 26Q60 10 74 26"/><path d="M70 18l4 8-9 1"/><path d="M74 44Q60 60 46 44"/><path d="M50 52l-4-8 9-1"/></svg>',
         cal: '<svg viewBox="0 0 120 72" fill="currentColor"><rect x="30" y="8" width="60" height="58" rx="8" fill="none" stroke="currentColor" stroke-width="2.4" opacity=".5"/><path d="M30 22H90" stroke="currentColor" stroke-width="2.4" opacity=".5"/><rect x="36" y="28" width="7" height="7" rx="2" opacity=".25"/><rect x="46" y="28" width="7" height="7" rx="2" opacity=".25"/><rect x="56" y="28" width="7" height="7" rx="2"/><rect x="66" y="28" width="7" height="7" rx="2"/><rect x="76" y="28" width="7" height="7" rx="2"/><rect x="36" y="38" width="7" height="7" rx="2" opacity=".25"/><rect x="46" y="38" width="7" height="7" rx="2"/><rect x="56" y="38" width="7" height="7" rx="2"/><rect x="66" y="38" width="7" height="7" rx="2"/><rect x="76" y="38" width="7" height="7" rx="2" opacity=".25"/><rect x="36" y="48" width="7" height="7" rx="2" opacity=".25"/><rect x="46" y="48" width="7" height="7" rx="2" opacity=".25"/><rect x="56" y="48" width="7" height="7" rx="2" opacity=".25"/><rect x="66" y="48" width="7" height="7" rx="2" opacity=".25"/><rect x="76" y="48" width="7" height="7" rx="2" opacity=".25"/></svg>',
         update: '<svg viewBox="0 0 120 72" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="36" r="26" fill="currentColor" fill-opacity=".14"/><path d="M60 22V48M48 37l12 12 12-12"/></svg>',
+        p2: '<svg viewBox="0 0 120 72" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 36H34M86 36H106"/><path d="M34 36l5-9 8 18 8-18 8 18 8-18 5 9"/><path d="M60 8v10M55 13h10" opacity=".6"/><path d="M18 58q12-14 24 0t24 0 24 0" opacity=".45"/><circle cx="14" cy="36" r="3" fill="currentColor"/><circle cx="106" cy="36" r="3" fill="currentColor"/></svg>',
+        dyn: '<svg viewBox="0 0 120 72" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 62H112" opacity=".5"/><circle cx="46" cy="40" r="20"/><circle cx="46" cy="40" r="3" fill="currentColor"/><path d="M46 40L60 26" opacity=".7"/><path d="M76 22a34 34 0 0 1 0 36" /><path d="M76 58l-6 1 4-6" /><path d="M72 40H104M98 34l6 6-6 6" opacity=".7"/></svg>',
+        search: '<svg viewBox="0 0 120 72" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="12" width="64" height="12" rx="6" opacity=".45"/><path d="M18 34H64M18 44H56M18 54H62" opacity=".45"/><circle cx="84" cy="36" r="16"/><path d="M96 48l12 12"/><path d="M78 36h12" opacity=".7"/></svg>',
+        panel: '<svg viewBox="0 0 120 72" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="104" height="56" rx="6" opacity=".5"/><path d="M96 8V64" /><rect x="100" y="16" width="8" height="8" rx="2" fill="currentColor" stroke="none"/><rect x="100" y="30" width="8" height="8" rx="2" fill="currentColor" stroke="none" opacity=".6"/><rect x="100" y="44" width="8" height="8" rx="2" fill="currentColor" stroke="none" opacity=".6"/><path d="M60 8V64" /><path d="M66 20H90M66 30H86M66 40H90" opacity=".6"/></svg>',
+        platforms: '<svg viewBox="0 0 120 72" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="10" width="56" height="38" rx="4"/><path d="M8 56H80"/><rect x="84" y="18" width="26" height="44" rx="5"/><path d="M93 56h8" opacity=".6"/><path d="M28 22h32M28 30h24" opacity=".5"/></svg>',
         fixes: '<svg viewBox="0 0 120 72" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="36" r="26" fill="currentColor" fill-opacity=".14"/><path d="M47 37l9 9 18-20" stroke-width="4"/></svg>'
     };
     const NEWS = [
+        { v: '1.1.0', id: 'p2', p: 'physicsmaster', art: 'p2', title: 'Physics 2 in Newton', text: 'Thermodynamics, electricity and magnetism, optics and modern physics: 24 chapters of notes with figures and worked examples, plus practice, flashcards and its own Arcade.', run: 'feat:p2' },
+        { v: '1.1.0', id: 'dyn', p: 'staticsmaster', art: 'dyn', title: 'Dynamics in Varignon', text: 'Particles, systems and rigid bodies after Meriam & Kraige: chapter notes, more than 90 kinds of practice problem, flashcards and Arcade drills.', run: 'feat:dyn' },
+        { v: '1.1.0', id: 'search', p: null, art: 'search', title: 'Search every chapter', text: 'Type a topic on Home and jump straight to the chapter or its practice, in any subject. Ctrl+F or / puts you in the search box.', run: 'home:search' },
+        { v: '1.1.0', id: 'notes', p: null, art: 'fixes', title: 'Fuller chapter notes', text: 'Pre-Calculus, Physics 1, Statics and Organic Chemistry chapters now read like a short textbook, with labelled figures, worked examples and a button to practice.', run: 'news' },
+        { v: '1.1.0', id: 'panel', p: null, art: 'panel', title: 'A tidier side panel', text: 'Calculator, equations and the other tools sit in a slim rail on the right and open one at a time. Customize picks which tools show and in what order.', run: 'news' },
+        { v: '1.1.0', id: 'platforms', p: null, art: 'platforms', title: 'Lyceum for Mac and Linux', text: 'Download buttons for Windows, Mac and Linux, and every version updates itself.', run: 'news' },
         { v: '1.0.3', id: 'smooth', p: null, art: 'fixes', title: 'Steadier pages', text: 'Home stays put when you pick a new daily challenge, the side panel shows up where it helps (Practice, Test, Solver), and Settings has a list of every shortcut.', run: 'settings:keys' },
         { v: '1.0.3', id: 'cards', p: null, art: 'cal', title: 'One way to rate flashcards', text: 'Again, Hard, Good or Easy in every subject. Newton and Varignon now bring cards back on a spaced schedule too.', run: 'news' },
         { v: '1.0.2', id: 'update', p: null, art: 'update', title: 'Lyceum updates itself', text: 'Update now downloads the new version, installs it and restarts Lyceum. No more downloading a new installer, and your progress stays.', run: 'settings:about' },
@@ -624,6 +637,7 @@ const LYH = window.LYH = (() => {
         const [a, arg] = n.run.split(':');
         if (a === 'settings') { setTab = arg || 'appearance'; go('settings'); }
         else if (a === 'news') historyModal('Lyceum', 'The STEM Study Suite', SUITE.history);
+        else if (a === 'home') { go('home'); setTimeout(() => { const i = document.querySelector('#hs input'); if (i) i.focus(); }, 80); }
         else open(n.p, n.run);
         if (view === 'home') render(false);
     }

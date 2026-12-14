@@ -50,15 +50,25 @@
         if (!ref) return null;
         // Newton and Varignon: calculator, the solver boxes, equation sheet
         const pc = $('pcalc');
+        // the second course's own tools (Physics 2, Dynamics) go into the panel too, and show only in that course
+        ['NP2_PANEL', 'DYN_PANEL'].forEach(n => { try { const m = G(n); if (m && m.mount) m.mount(); } catch (e) { } });
+        const course = () => document.documentElement.dataset.course || '';
+        const only = (list) => () => list.includes(course()), not = (list) => () => !list.includes(course());
         const dets = [...ref.querySelectorAll('details')];
         const KNOWN = [[/constant-acceleration/i, 'kin', 'a', 'Kinematics', 'Constant-acceleration solver', 'Enter any three of v₀, v, a, t, Δx'],
             [/vector adder/i, 'vec2', '→', 'Vectors', '2D vector adder', 'Add forces or velocities by magnitude and angle'],
             [/torque/i, 'torque', 'τ', 'Torque', 'Torque τ = r × F', 'Cross product of r and F in 3D'],
-            [/3D vector/i, 'vec3', 'r×F', '3D vectors', '3D vector helper', 'r × F, unit vectors and the moment about an axis λ']];
+            [/3D vector/i, 'vec3', 'r×F', '3D vectors', '3D vector helper', 'r × F, unit vectors and the moment about an axis λ'],
+            [/^\s*Constants/i, 'consts', 'h', 'Constants', 'Physical constants', 'Click one to put it in the calculator'],
+            [/Unit converter/i, 'units', '⇄', 'Units', 'Unit converter', 'Energy, length, pressure, field, charge and more'],
+            [/Path coordinates/i, 'nt', 'n-t', 'n-t', 'Path coordinates (n-t)', 'Speed, radius of curvature and the two acceleration parts'],
+            [/Polar coordinates/i, 'rth', 'r-θ', 'r-θ', 'Polar coordinates (r-θ)', 'Radial and transverse velocity and acceleration']];
+        // which course each tool belongs to (no entry: every course)
+        const WHEN = { kin: not(['p2']), vec2: not(['p2']), torque: not(['p2']), vec3: not(['dy']), consts: only(['p2']), units: only(['p2', 'dy']), nt: only(['dy']), rth: only(['dy']) };
         const tools = [{ id: 'calc', glyph: 'Σ', label: 'Calc', title: 'Calculator', sub: 'Degree-mode scratchpad; Enter saves, Ctrl+Enter sends', els: [pc], calc: true }];
         dets.forEach((d, i) => {
             const t = (d.querySelector('summary') || {}).textContent || '', k = KNOWN.find(x => x[0].test(t));
-            tools.push(k ? { id: k[1], glyph: k[2], label: k[3], title: k[4], sub: k[5], els: [d] } : { id: 'tool' + i, glyph: '•', label: t.trim().split(/\s+/)[0] || 'Tool', title: t.trim(), els: [d] });
+            tools.push(k ? { id: k[1], glyph: k[2], label: k[3], title: k[4], sub: k[5], els: [d], when: WHEN[k[1]] } : { id: 'tool' + i, glyph: '•', label: t.trim().split(/\s+/)[0] || 'Tool', title: t.trim(), els: [d] });
         });
         const stat = !!G('STATICS_TOPICS');
         tools.push({ id: 'sheet', glyph: '≡', label: 'Sheet', title: 'Equation sheet', sub: stat ? 'Filter by chapter or keyword: 3D, truss, belt…' : 'Filter by topic or keyword: projectile, torque, energy…', els: [$('ref-search'), $('formula-sheet-list')], sheet: true, flat: false });

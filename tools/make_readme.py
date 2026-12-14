@@ -39,8 +39,10 @@ Everything is in one window. The tabs at the top switch between **Home** and the
 |---|---|---|---|---|
 {rows}
 
-- **Home** shows what to study next across every subject: where you left off, tests and assignments that are coming up with how ready you are, flashcards that are due and your weakest topics. Its buttons go straight to the review, practice or test prep.
+- **Home** has a search box that finds any chapter in any subject (Ctrl+F or /), and shows what to study next across every subject: where you left off, tests and assignments that are coming up with how ready you are, flashcards that are due and your weakest topics. Its buttons go straight to the review, practice or test prep.
 - **Each subject** has the same sidebar: Home, Learn, Practice, Test and Tools, with lessons, worked examples, practice problems with diagrams and the equations they use, quizzes, flashcards, exam prep and games.
+- **The side panel** on the right of each subject is a slim rail of tools (calculator, equations and more) that open one at a time; **Customize** picks which tools show, their order and when the panel opens.
+- **Chapter notes** read like a short textbook, with labelled figures and worked examples, and end with a button to practice that chapter.
 - **Settings** (the gear at the top right) has Appearance (six looks, dark or light or matching the system, a color for each subject, larger text, reduced motion, the classic layout), Your data (back up and restore everything in one file) and About (versions and what is new).
 
 ## It works like an app, not a web page
