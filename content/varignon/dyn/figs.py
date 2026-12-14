@@ -80,7 +80,7 @@ SKY, AMB, PINK, VIO, TEAL = '#38bdf8', '#f59e0b', '#f472b6', '#a78bfa', '#2dd4bf
 
 # ---- shared finishing step (added for the remaining chapters) ----
 import re as _re
-_SUBRX = _re.compile(r'(?<![A-Za-z_&#;])([A-Za-zαβγδεθλμρτωΣ\u1E00-\u1EFF′]+)_([A-Za-z0-9θφω]+(?:/[A-Z](?![a-z_]))?)')
+_SUBRX = _re.compile(r'(?<![A-Za-z_&#;])([A-Za-zαβγδεθλμρτωΣ\u0100-\u017F\u1E00-\u1EFF′]+)_([A-Za-z0-9θφω]+(?:/[A-Z](?![a-z_]))?)')
 def _subs(seg, svgmode):
     if svgmode:
         return _SUBRX.sub(lambda m: m.group(1) + '<tspan baseline-shift="sub" font-size="8.5">' + m.group(2) + '</tspan>', seg)
