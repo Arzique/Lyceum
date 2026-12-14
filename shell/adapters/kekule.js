@@ -54,4 +54,16 @@
         },
         onRecord: (cb) => { if (typeof window.record === 'function') { const o = window.record; window.record = function () { const r = o.apply(this, arguments); try { cb(); } catch (e) { } return r; }; } }
     };
+    /* ---- Lyceum Home search: one entry per chapter lesson ---- */
+    const curCourse = () => { const c = (window.LY_AD.courses() || []).find(x => x.cur); return c ? c.id : ''; };
+    function index() {
+        const t = window.LY_TXT, L = typeof LESSONS !== 'undefined' ? LESSONS : {}, course = window.LY_AD.course();
+        return chs().map(c => ({ i: 'ch' + c.n, t: t.title((c.n ? c.n + '. ' : '') + (c.title || c.short)), c: course, cid: curCourse(), l: c.n ? 'Ch ' + c.n : 'Toolbox', k: 'Chapter', o: 'learn', a: c.short || '', h: t.heads(L[c.n] || ''), x: t.plain(L[c.n] || ''), p: 'ch' + c.n }));
+    }
+    async function openHit(e, what) {
+        if (e.cid && e.cid !== curCourse()) { window.LY_AD.setCourse(e.cid); await new Promise(r => setTimeout(r, 500)); }
+        if (what === 'practice') { window.LY_AD.practice(e.p || e.i); return 'practice'; }
+        window.LY_AD.notes(e.i); return 'learn';
+    }
+    Object.assign(window.LY_AD, { index, openHit, courseId: curCourse });
 })();

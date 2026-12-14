@@ -16,6 +16,8 @@ Since v1.0.0 (December 2026), Lyceum is one app built with [Tauri 2](https://tau
 
 3. **Try it:** `npm run dev` runs Lyceum from the source. To check a page in a browser instead, run `python tools/build_suite.py` and open `build/suite/index.html` through a local web server (for example `python -m http.server` in `build/suite`); outside the app it runs against a simulated system.
 
+3b. **Remake the Home search index** if any chapter text changed: `python tools/build_suite.py --no-search`, then `node tools/build_search_index.mjs` (needs Playwright; with a global install prefix `NODE_PATH=$(npm root -g)`). It opens each built subject, asks its adapter (`LY_AD.index()`) for every chapter in every ready course and writes `suite/search-index.json`, which ships next to Home. `build_suite.py` prints a WARNING when the index is older than a subject's chapters, and stops if a subject has none. Home also refreshes a subject's part of the index from the subject itself whenever it is open.
+
 4. **Regenerate `programs.json` and the README:**
 
    ```

@@ -239,3 +239,6 @@ body.ly-shell :is(#pc-keys,#tool-calc .grid-cols-6)>button{min-width:0;white-spa
 /* Library and Book index pages use the window's width; reading pages keep a comfortable line length */
 body.ly-shell #slib .sl-wrap:has(.sl-grid),body.ly-shell #mbk .mb-wrap:has(.mb-grid),body.ly-shell #bk .bk-wrap:has(.bk-grid){max-width:1240px}
 body.ly-shell #slib .sl-wrap:has(.sl-grid) :is(p,.sl-lead){max-width:900px}
+/* a word found by Lyceum Home search, lit up for a moment after the chapter opens */
+mark.ly-hit { background: color-mix(in srgb, var(--ly-acc, #f59e0b) 45%, transparent); color: inherit; border-radius: 3px; padding: 0 2px; box-shadow: 0 0 0 2px color-mix(in srgb, var(--ly-acc, #f59e0b) 35%, transparent); transition: background .8s, box-shadow .8s; }
+mark.ly-hit.fade { background: transparent; box-shadow: none; }
