@@ -112,7 +112,8 @@ const NP2_ARCADE = (() => {
         Object.keys(P1).forEach(k => { GAME_ROUNDS[k] = p2 ? P2_ROUNDS[k] : P1[k]; });
         Object.keys(TABS).forEach(k => { const b = $('game-tab-' + k); if (!b) return; if (p2) { const d = b.querySelectorAll('div'); if (d[0]) d[0].textContent = TABS[k][0]; if (d[1]) d[1].textContent = TABS[k][1]; } else if (P1TABS[k]) b.innerHTML = P1TABS[k]; });
         const w = $('pga-wrap'); if (w) w.style.display = p2 ? 'none' : '';
-        try { currentMGRound = null; if (appState && appState.mode === 'minigames') nextMinigameRound(); } catch (e) { }
+        // redraw the round now, even when the Arcade is not on screen, so it never opens on the other course's game
+        try { currentMGRound = null; switchMinigame(typeof currentMinigame === 'string' && currentMinigame ? currentMinigame : 'signs'); } catch (e) { }
     }
     return { set, rounds: P2_ROUNDS };
 })();
