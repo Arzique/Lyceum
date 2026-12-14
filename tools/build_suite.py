@@ -1,11 +1,13 @@
 """Build the pages of the Lyceum app (one Tauri app for every subject).
 
-usage: python tools/build_suite.py
+usage: python tools/build_suite.py [--no-search]
 
 Writes build/suite/, which src-tauri/tauri.conf.json uses as the app's front end:
 
   build/suite/index.html                the Lyceum window: title bar, Home, Settings
   build/suite/subjects/<id>.html        each subject, one per program in programs.src.json
+  build/suite/search-index.json         chapters for the search bar on Home (from suite/search-index.json,
+                                        made by tools/build_search_index.mjs; a warning here means remake it)
 
 Each subject page is made exactly as before (tools/build_app.py: the program's
 apps/<id>/base.html wrapped in the shared shell), then the Neutralino client is
@@ -14,7 +16,7 @@ runs inside the Lyceum window with its saving, files and dialogs served by
 the app. Run `npm run build` (or `npx tauri build`) to build the installers;
 it runs this script first.
 """
-import base64, json, os, re, sys
+import base64, hashlib, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_app
 
@@ -77,6 +79,33 @@ def check_versions(src):
         sys.exit(f'Version mismatch: programs.src.json says {v}, but ' + ', '.join(f'{k} says {x}' for k, x in bad.items()))
 
 
+def src_hash(pid):
+    """Same fingerprint as tools/build_search_index.mjs: the subject's source plus its adapter."""
+    h = hashlib.sha256()
+    h.update(open(R('apps', pid, 'base.html'), 'rb').read())
+    h.update(open(R('shell', 'adapters', 'kekule.js' if pid == 'chemmaster' else 'hub.js'), 'rb').read())
+    return h.hexdigest()[:16]
+
+
+def search_index(src):
+    """Ship the Home search index. A missing or empty index stops the build; an old one only warns,
+    because Home refreshes each subject's part from the subject itself once it has been opened."""
+    path = R('suite', 'search-index.json')
+    if '--no-search' in sys.argv:
+        return
+    if not os.path.exists(path):
+        sys.exit('suite/search-index.json is missing: run python3 tools/build_suite.py --no-search, then node tools/build_search_index.mjs')
+    raw = open(path, encoding='utf-8').read(); ix = json.loads(raw)
+    for p in src['programs']:
+        n = len(ix.get('s', {}).get(p['id']) or [])
+        if not n:
+            sys.exit(f"suite/search-index.json has no chapters for {p['name']}: rerun node tools/build_search_index.mjs")
+        if ix.get('src', {}).get(p['id']) != src_hash(p['id']):
+            print(f"WARNING    search index is older than {p['name']}'s chapters: rerun node tools/build_search_index.mjs")
+    open(os.path.join(OUT, 'search-index.json'), 'w', encoding='utf-8').write(raw)
+    print(f"Search     {sum(len(v) for v in ix['s'].values()):5} entries {len(raw) / 1048576:4.1f} MB -> build/suite/search-index.json")
+
+
 def main():
     src = json.load(open(R('programs.src.json'), encoding='utf-8'))
     check_versions(src)
@@ -85,6 +114,7 @@ def main():
         h, _ = subject_page(p['id'])
         open(os.path.join(OUT, 'subjects', p['id'] + '.html'), 'w', encoding='utf-8').write(h)
         print(f"{p['name']:10} v{p['version']:8} {len(h) / 1048576:5.1f} MB -> build/suite/subjects/{p['id']}.html")
+    search_index(src)
     h = host(src)
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(h)
     print(f"Lyceum     v{src['suite']['version']:8} {len(h) / 1048576:5.1f} MB -> build/suite/index.html")
