@@ -263,7 +263,7 @@
       "color": "#2dd4bf",
       "icon": "assets/icons/physicsmaster.png",
       "tagline": "Physics 1 (Shankar) and Physics 2 (University Physics): lessons, chapter notes, practice and flashcards, plus exam prep and a book companion for Physics 1.",
-      "description": "Choose your course on the start screen: Physics 1 or Physics 2. Physics 2 covers thermodynamics, electric potential and capacitance, magnetism and induction, DC and AC circuits, optics, relativity, quantum and nuclear physics from University Physics, with 24 modules, 81 randomized problem types and flashcards. Physics 1: Exam prep for standards p01 to p17 with six past exams and new versions of every problem type, timed mock exams, 109 randomized problems modeled on the book's end-of-chapter exercises, lessons including Heat & Thermodynamics, a section-by-section companion to Shankar's Fundamentals of Physics, physics games and Study together.",
+      "description": "Choose your course on the start screen: Physics 1 or Physics 2. Physics 2 covers thermodynamics, electric potential and capacitance, magnetism and induction, DC and AC circuits, optics, relativity, quantum and nuclear physics from University Physics, with 24 modules, 86 randomized problem types and flashcards. Physics 1: Exam prep for standards p01 to p17 with six past exams and new versions of every problem type, timed mock exams, 109 randomized problems modeled on the book's end-of-chapter exercises, lessons including Heat & Thermodynamics, a section-by-section companion to Shankar's Fundamentals of Physics, physics games and Study together.",
       "history": [
         {
           "v": "1.1.0",
@@ -558,13 +558,13 @@
       "color": "#38bdf8",
       "icon": "assets/icons/staticsmaster.png",
       "tagline": "Engineering Mechanics: Statics and Dynamics (Meriam & Kraige): lessons, chapter notes, practice with diagrams and flashcards, plus exam prep and a book companion for Statics.",
-      "description": "Choose your course on the start screen: Statics or Dynamics. Dynamics covers particle kinematics and kinetics, work-energy, impulse-momentum and impact, systems of particles, rigid-body kinematics and kinetics, mass moments of inertia and vibration, with 29 modules, 88 randomized problem types with diagrams, a Dynamics library and flashcards. Statics: A 272-page searchable library, a book companion for every Meriam & Kraige article, exam prep by standard built from five real exams with mock exams, 169 practice types with hints and a challenge level, plus a truss solver, drag-and-drop FBDs, games and Study together.",
+      "description": "Choose your course on the start screen: Statics or Dynamics. Dynamics covers particle kinematics and kinetics, work-energy, impulse-momentum and impact, systems of particles, rigid-body kinematics and kinetics, mass moments of inertia and vibration, with 29 modules, 91 randomized problem types with diagrams, a Dynamics library and flashcards. Statics: A 272-page searchable library, a book companion for every Meriam & Kraige article, exam prep by standard built from five real exams with mock exams, 169 practice types with hints and a challenge level, plus a truss solver, drag-and-drop FBDs, games and Study together.",
       "history": [
         {
           "v": "1.1.0",
           "date": "12/14/2026",
           "items": [
-            "Dynamics: particle kinematics and kinetics, systems, and rigid bodies after Meriam & Kraige, with chapter notes, more than 90 problem types, flashcards and Arcade drills",
+            "Dynamics: particle kinematics and kinetics, systems, and rigid bodies after Meriam & Kraige, with notes for all 29 chapters (figures and worked examples), more than 90 problem types, flashcards and Arcade drills",
             "Statics chapters 1 and 2 have full chapter notes",
             "New side panel rail with Customize; Arcade instructions show P_slip and P_tip as subscripts"
           ]
@@ -1084,7 +1084,7 @@
         "date": "12/14/2026",
         "items": [
           "Physics 2 in Newton: thermodynamics, electricity and magnetism, optics and modern physics, with full chapter notes, practice, flashcards and an Arcade",
-          "Dynamics in Varignon: particles, systems and rigid bodies, with chapter notes, practice, flashcards and Arcade drills",
+          "Dynamics in Varignon: particles, systems and rigid bodies, with notes for all 29 chapters, practice, flashcards and Arcade drills",
           "Search every chapter of every subject from Home (Ctrl+F or /)",
           "Fuller chapter notes with figures and worked examples in Pre-Calculus, Physics 1, Statics and Organic Chemistry",
           "New side panel: a rail of tools on the right that opens one at a time, with Customize",

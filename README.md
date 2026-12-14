@@ -59,7 +59,7 @@ Before the Lyceum app (v1.0.0), each subject was its own program (Euler.exe, New
 
 ### Lyceum v1.1.0 (12/14/2026)
 - Physics 2 in Newton: thermodynamics, electricity and magnetism, optics and modern physics, with full chapter notes, practice, flashcards and an Arcade
-- Dynamics in Varignon: particles, systems and rigid bodies, with chapter notes, practice, flashcards and Arcade drills
+- Dynamics in Varignon: particles, systems and rigid bodies, with notes for all 29 chapters, practice, flashcards and Arcade drills
 - Search every chapter of every subject from Home (Ctrl+F or /)
 - Fuller chapter notes with figures and worked examples in Pre-Calculus, Physics 1, Statics and Organic Chemistry
 - New side panel: a rail of tools on the right that opens one at a time, with Customize
@@ -78,7 +78,7 @@ Before the Lyceum app (v1.0.0), each subject was its own program (Euler.exe, New
 - New side panel rail with Customize; Arcade cards fit mid-size windows
 
 ### Varignon v1.1.0 (12/14/2026)
-- Dynamics: particle kinematics and kinetics, systems, and rigid bodies after Meriam & Kraige, with chapter notes, more than 90 problem types, flashcards and Arcade drills
+- Dynamics: particle kinematics and kinetics, systems, and rigid bodies after Meriam & Kraige, with notes for all 29 chapters (figures and worked examples), more than 90 problem types, flashcards and Arcade drills
 - Statics chapters 1 and 2 have full chapter notes
 - New side panel rail with Customize; Arcade instructions show P_slip and P_tip as subscripts
 
