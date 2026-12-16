@@ -1038,20 +1038,56 @@ let MISSQ = [];
 function nextMiss() { const it = MISSQ.shift(); if (!it) return newQ(); newQ(CHEM.make(it.i, it.seed)); }
 
 /* ---------- flashcards ---------- */
-let FC = { ch: 'all', i: 0, flip: false, list: [] };
+// spaced repetition, the same schedule as the other Lyceum subjects: Again 10 min, Hard at least a day, Good and Easy further out
+let FC = { ch: 'all', i: 0, flip: false, list: [], rv: null, msg: '' };
 const box = store.get('boxes', {});
-function deck() { return CARDS.map((c, i) => ({ c, i })).filter(x => FC.ch === 'all' || x.c[0] === +FC.ch).sort((a, b) => (box[a.i] || 0) - (box[b.i] || 0) || a.i - b.i); }
+const FIV = [0.007, 1, 3, 7, 14, 30, 60], FDAY = 864e5;
+const KS = (() => { let s = store.get('srs', null); if (s) return s; s = {}; const now = Date.now(); Object.entries(box).forEach(([i, b]) => { b = Math.min(6, +b || 0); s[i] = { box: b, due: now + Math.max(FIV[0], FIV[b] / 2) * FDAY, n: 1, last: now }; }); store.set('srs', s); return s; })();
+const fcCourse = () => { try { return (window.LY_AD && LY_AD.courseId && LY_AD.courseId()) || 'o1'; } catch (e) { return 'o1'; } };
+const fcDue = (i, now) => KS[i] && KS[i].due <= now;
+function kekDue() { const now = Date.now(); return CARDS.reduce((n, c, i) => n + (fcDue(i, now) ? 1 : 0), 0); }
+function kekNew() { return CARDS.reduce((n, c, i) => n + (KS[i] ? 0 : 1), 0); }
+function deck() {
+  const now = Date.now(), rank = (i) => !KS[i] ? 1 : fcDue(i, now) ? 0 : 2;
+  return CARDS.map((c, i) => ({ c, i })).filter(x => FC.ch === 'all' || x.c[0] === +FC.ch).sort((a, b) => rank(a.i) - rank(b.i) || (KS[a.i] ? KS[a.i].due : 0) - (KS[b.i] ? KS[b.i].due : 0) || a.i - b.i);
+}
+// a review holds exactly the cards due (or up to 10 new ones when none are due) and ends when each is rated
+function kekReview(kind) {
+  const now = Date.now(); let q = kind === 'new' ? [] : CARDS.map((c, i) => i).filter(i => fcDue(i, now)); kind = 'due';
+  if (!q.length) { q = CARDS.map((c, i) => i).filter(i => !KS[i]).slice(0, 10); kind = 'new'; }
+  FC.rv = q.length ? { q, n: q.length, done: 0, again: 0, kind } : null; FC.msg = q.length ? '' : 'Nothing is due right now.';
+  FC.i = 0; FC.flip = false; FC.ch = 'all';
+  go('cards');
+}
 function renderCards() {
-  FC.list = deck(); if (FC.i >= FC.list.length) FC.i = 0;
-  const x = FC.list[FC.i]; const known = FC.list.filter(y => (box[y.i] || 0) >= 2).length;
-  $('v-cards').innerHTML = `<h2>Flashcards</h2><p class="sub">Reagents, rules and numbers to know cold. Cards you mark “Again” come back first.</p>
-  <div class="row" style="margin-bottom:12px"><select id="fc-ch" onchange="FC.ch=this.value;FC.i=0;FC.flip=false;renderCards()"><option value="all">All chapters</option>${CH.map(c => `<option value="${c.n}" ${String(c.n) === String(FC.ch) ? 'selected' : ''}>${c.n ? c.n + '. ' : ''}${c.short}</option>`).join('')}</select>
-  <span class="muted" style="font-size:13px">Card ${FC.i + 1} of ${FC.list.length} · ${known} known</span></div>
+  if (FC.rv) FC.list = FC.rv.q.map(i => ({ c: CARDS[i], i })); else FC.list = deck();
+  if (FC.i >= FC.list.length) FC.i = 0;
+  const x = FC.list[FC.i]; const known = FC.list.filter(y => (KS[y.i] || {}).box >= 2).length, due = kekDue(), fresh = kekNew(), R = FC.rv;
+  const bar = R ? `<div class="row" style="margin-bottom:10px;gap:10px;align-items:center"><span class="btn hot" style="cursor:default">${R.kind === 'new' ? 'New cards' : 'Review'}: ${R.q.length} left</span><span class="muted" style="font-size:13px">${R.done} of ${R.n} done${R.again ? ` · ${R.again} marked Again come back before you finish` : ''}</span><button class="btn" onclick="FC.rv=null;FC.i=0;renderCards()">Stop</button></div>`
+    : `<div class="row" style="margin-bottom:10px;gap:10px;align-items:center">${due ? `<button class="btn hot" onclick="kekReview()">Review ${due} due</button>` : ''}${fresh ? `<button class="btn" onclick="kekReview('new')">Learn new cards</button>` : ''}<span class="muted" style="font-size:13px">${FC.msg ? FC.msg + ' ' : ''}${due} due · ${fresh} new · Again: 10 min · Hard: tomorrow or later · Good and Easy: further out</span></div>`;
+  $('v-cards').innerHTML = `<h2>Flashcards</h2><p class="sub">Reagents, rules and numbers to know cold. Rate each card and it comes back right before you would forget it.</p>${bar}
+  ${R ? '' : `<div class="row" style="margin-bottom:12px"><select id="fc-ch" onchange="FC.ch=this.value;FC.i=0;FC.flip=false;renderCards()"><option value="all">All chapters</option>${CH.map(c => `<option value="${c.n}" ${String(c.n) === String(FC.ch) ? 'selected' : ''}>${c.n ? c.n + '. ' : ''}${c.short}</option>`).join('')}</select>
+  <span class="muted" style="font-size:13px">Card ${FC.i + 1} of ${FC.list.length} · ${known} known</span></div>`}
   ${x ? `<div class="fc" onclick="flip()"><div><div class="k" style="color:${CH[x.c[0]].color}">${CH[x.c[0]].short}</div><div style="margin-top:6px">${x.c[1]}</div>${FC.flip ? `<div class="back">${x.c[2]}</div>` : '<div class="muted" style="font-size:13px;margin-top:14px">Click or press Space to flip</div>'}</div></div>
-  <div class="row" style="margin-top:12px;justify-content:center"><button class="btn" onclick="rate(0)" title="Bring it back right away">Again</button><button class="btn" onclick="rate(1)" title="Keep it close">Hard</button><button class="btn hot" onclick="rate(2)" title="Move it a box further out">Good</button><button class="btn" onclick="rate(3)" title="Move it two boxes further out">Easy</button></div>` : ''}`;
+  <div class="row" style="margin-top:12px;justify-content:center"><button class="btn" onclick="rate(0)" title="Back in 10 minutes">Again</button><button class="btn" onclick="rate(1)" title="Back tomorrow or later">Hard</button><button class="btn hot" onclick="rate(2)" title="Further out">Good</button><button class="btn" onclick="rate(3)" title="Much further out">Easy</button></div>` : ''}`;
 }
 function flip() { FC.flip = !FC.flip; renderCards(); }
-function rate(g) { const x = FC.list[FC.i]; box[x.i] = [0, box[x.i] || 0, (box[x.i] || 0) + 1, (box[x.i] || 0) + 2][g] ?? 0; store.set('boxes', box); FC.flip = false; FC.i = (FC.i + 1) % Math.max(1, FC.list.length); renderCards(); }
+function rate(g) {
+  const x = FC.list[FC.i]; if (!x) return;
+  const r = KS[x.i] || { box: 0, due: 0, n: 0 };
+  if (g === 0) r.box = 0; else if (g === 2) r.box = Math.min(6, r.box + 1); else if (g >= 3) r.box = Math.min(6, r.box + 2);
+  const days = g === 0 ? FIV[0] : g === 1 ? Math.max(1, FIV[r.box] / 2) : FIV[Math.max(1, r.box)];
+  r.due = Date.now() + days * FDAY; r.n++; r.last = Date.now(); r.c = fcCourse(); KS[x.i] = r; store.set('srs', KS);
+  box[x.i] = r.box; store.set('boxes', box); FC.flip = false; FC.msg = '';
+  const R = FC.rv;
+  if (R) {
+    const j = R.q.indexOf(x.i); if (j >= 0) R.q.splice(j, 1); if (g === 0) { R.q.push(x.i); R.again++; } else R.done++;
+    if (!R.q.length) { FC.msg = `${R.kind === 'new' ? 'New cards' : 'Review'} done: ${R.done} card${R.done === 1 ? '' : 's'} rated.`; FC.rv = null; }
+    FC.i = 0;
+  } else FC.i = (FC.i + 1) % Math.max(1, FC.list.length);
+  renderCards();
+  try { window.dispatchEvent(new Event('hub:saved')); } catch (e) { }
+}
 
 /* ---------- reference ---------- */
 function renderRef() {
