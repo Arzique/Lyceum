@@ -8074,7 +8074,7 @@ const CM = (() => {
         document.title = `Euler · ${s.name}`;
         gate(); cur = st.get('page_' + id, null); if (!cur || !P(cur)) cur = C(id).hub; tab = 'read';
         if (toolTabNow() === 'sheet') renderSheet();
-        PROF.use(id);
+        PROF.use(id); try { addLibCards(); migrateFc(); } catch (e) { console.warn('[euler cards]', e); }
         const m = st.get('mode_' + id, 'hub');
         switchMode(C3_ONLY.includes(m) || m === 'lib' ? m : 'hub');
     }
@@ -8200,30 +8200,48 @@ const CM = (() => {
         });
         return out;
     }
-    function fcState() { return st.get('fc_' + sub, {}); }
+    // one schedule for every Euler flashcard: Library cards and the Flashcards page share the Study Hub's ratings.
+    // A Library card that is also in the course deck uses the deck card's id; the rest join the deck under their own id.
+    const normQ = (h) => String(h || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+    let keyMap = null;
+    function keyOf(c) { if (!keyMap || keyMap.sub !== sub) { const m = new Map(); FLASHCARDS.forEach(x => { if (!x.lib) m.set(normQ(x.q), x.id); }); keyMap = { sub, m }; } const k = keyMap.m.get(normQ(c.q)); return k === undefined ? c.id : k; }
+    const SR = () => (typeof Hub !== 'undefined' && Hub.state() && Hub.state().srs) || {};
+    const recOf = (c) => SR()[keyOf(c)];
+    function addLibCards() {
+        keyMap = null; const have = new Set(FLASHCARDS.map(x => normQ(x.q)));
+        const secFor = (u) => { const id = sub === 'c3' ? (C3_SECS[u] || [])[0] : `${CM_CODE[sub]} ${u}`; return SECTIONS.find(x => x.id === id) || SECTIONS[0]; };
+        deck().forEach(c => { const n = normQ(c.q); if (!n || have.has(n)) return; const x = secFor(c.u); FLASHCARDS.push({ id: c.id, sec: x.id, g: x.g, q: c.q, a: c.a, f: '', lib: c.pid }); have.add(n); });
+        keyMap = null;
+    }
+    // ratings made before the decks were joined (kept per course in fc_<course>, by day) move into the shared schedule once
+    function migrateFc() {
+        const old = st.get('fc_' + sub, null); if (!old || st.get('fcmig_' + sub, 0) || typeof Hub === 'undefined' || !Hub.state()) return;
+        const srs = Hub.state().srs;
+        deck().forEach(c => { const o = old[c.id], k = keyOf(c); if (!o || srs[k]) return; srs[k] = { box: Math.min(6, o.box || 0), due: (o.due || 0) * 864e5, n: 1, last: Date.now(), c: sub }; });
+        st.set('fcmig_' + sub, 1); Hub.save();
+    }
     function fcQueue() {
-        const all = (fc && fc.sub === sub) ? fc.all : deck(), S0 = fcState(), t = today();
+        const all = (fc && fc.sub === sub) ? fc.all : deck(), now = Date.now();
         const pool = all.filter(c => fcUnit === 'all' || String(c.u) === String(fcUnit));
-        const due = pool.filter(c => S0[c.id] && S0[c.id].due <= t), fresh = pool.filter(c => !S0[c.id]);
+        const due = pool.filter(c => { const r = recOf(c); return r && r.due <= now; }), fresh = pool.filter(c => !recOf(c));
         fc = { sub, all, q: [...due, ...fresh.slice(0, 20)], i: 0, show: false, pool: pool.length, due: due.length, fresh: fresh.length, done: 0 };
     }
     function fcRender() {
         const main = $('cm-main'); if (!main) return;
         if (!fc || fc.sub !== sub) fcQueue();
-        const c = C(sub), S0 = fcState(), mastered = fc.all.filter(x => (S0[x.id] || {}).box >= 3).length;
+        const c = C(sub), mastered = fc.all.filter(x => (recOf(x) || {}).box >= 3).length;
         const unitSel = `<select class="cm-sel" onchange="CM.fcUnit(this.value)"><option value="all">All units</option>${c.units.map(u => `<option value="${u.n}" ${String(fcUnit) === String(u.n) ? 'selected' : ''}>${esc(P(u.id).name)}</option>`).join('')}</select>`;
         const head = `<h1 class="cm-t">Flashcards</h1><div class="cm-meta"><span>${fc.all.length} cards in ${esc(S(sub).name)}</span><span>${mastered} mastered</span><span>${fc.due} due · ${fc.fresh} new in this set</span>${unitSel}</div>`;
         const card = fc.q[fc.i];
-        if (!card) { main.innerHTML = head + `<div class="cm-flash"><div class="cm-fcard"><div class="cm-fq">Nothing due right now${fc.done ? `. You reviewed ${fc.done} card${fc.done === 1 ? '' : 's'}.` : '.'}</div><p class="cm-fsrc">Cards you rate come back after 1, 3, 7, 16 and 35 days. Pick another unit, or study ahead.</p><div class="cm-fbtns"><button class="cm-btn pri" onclick="CM.fcAhead()">Study ahead</button></div></div></div>`; return; }
+        if (!card) { main.innerHTML = head + `<div class="cm-flash"><div class="cm-fcard"><div class="cm-fq">Nothing due right now${fc.done ? `. You reviewed ${fc.done} card${fc.done === 1 ? '' : 's'}.` : '.'}</div><p class="cm-fsrc">Again brings a card back in 10 minutes, Hard tomorrow or later, Good and Easy further out. These ratings are shared with the Flashcards page. Pick another unit, or study ahead.</p><div class="cm-fbtns"><button class="cm-btn pri" onclick="CM.fcAhead()">Study ahead</button></div></div></div>`; return; }
         main.innerHTML = head + `<div class="cm-flash"><div class="cm-fsrc">Card ${fc.i + 1} of ${fc.q.length} · from <a class="cm-l" style="color:#a5b4fc;cursor:pointer" onclick="CM.open('${card.pid}')">${esc(P(card.pid).name)}</a></div>
             <div class="cm-fcard cm-body"><div class="cm-fq">${card.q}</div>${fc.show ? `<div class="cm-fa">${card.a}</div>` : ''}</div>
             <div class="cm-fbtns">${fc.show ? `<button class="cm-btn bad" onclick="CM.fcRate(0)">Again</button><button class="cm-btn" onclick="CM.fcRate(1)">Hard</button><button class="cm-btn ok" onclick="CM.fcRate(2)">Good</button><button class="cm-btn pri" onclick="CM.fcRate(3)">Easy</button>` : `<button class="cm-btn pri" onclick="CM.fcFlip()">Show answer</button>`}</div></div>`;
         texify(main); wire(main);
     }
     function fcRate(r) {
-        const card = fc.q[fc.i]; if (!card) return; const S0 = fcState(), o = S0[card.id] || { box: 0 };
-        o.box = r === 0 ? 0 : Math.min(5, o.box + (r === 1 ? 0 : r === 2 ? 1 : 2)); o.due = today() + (r === 0 ? 0 : BOX_DAYS[Math.max(1, o.box)]);
-        S0[card.id] = o; st.set('fc_' + sub, S0);
+        const card = fc.q[fc.i]; if (!card) return;
+        Hub.rate(keyOf(card), r);
         if (r === 0) fc.q.push(card);
         fc.i++; fc.show = false; fc.done++; fcRender();
     }
@@ -8309,7 +8327,7 @@ const CM = (() => {
         scope(v) { scope = v; search(query); },
         solAll() { solAll = !solAll; renderLib(); },
         fcFlip() { fc.show = true; fcRender(); }, fcRate, fcUnit(u) { fcUnit = u; fc = null; fcRender(); },
-        fcAhead() { const t = today(), S0 = fcState(); fc.q = fc.all.filter(c => fcUnit === 'all' || String(c.u) === String(fcUnit)).sort((a, b) => ((S0[a.id] || {}).due || 0) - ((S0[b.id] || {}).due || 0)).slice(0, 20); fc.i = 0; fc.show = false; fcRender(); },
+        fcAhead() { fc.q = fc.all.filter(c => fcUnit === 'all' || String(c.u) === String(fcUnit)).sort((a, b) => ((recOf(a) || {}).due || 0) - ((recOf(b) || {}).due || 0)).slice(0, 20); fc.i = 0; fc.show = false; fcRender(); },
         get sub() { return sub; }
     };
 })();
