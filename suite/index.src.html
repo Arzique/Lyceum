@@ -18,11 +18,11 @@ h1,h2,h3,h4{font-family:var(--head);margin:0;letter-spacing:-.01em}
 /* main */
 #main{flex:1;min-width:0;overflow:auto;scroll-behavior:smooth}
 .page{padding:26px 30px 40px;display:flex;flex-direction:column;gap:18px;max-width:1100px}
-.eb{font:700 11px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.eb{font:500 13px var(--body);letter-spacing:0;color:var(--mut)}
 .mut{color:var(--mut);font-size:12.5px;line-height:1.5}
 .crumb{color:var(--mut);font-size:13px}.crumb a{cursor:pointer}.crumb a:hover{color:var(--ink)}.crumb b{color:var(--ink);font-weight:600}
 .hrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.hrow h2{font-size:26px;font-weight:700}
+.hrow h2{font-size:26px;font-weight:600}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
 .btn{font-size:13px;font-weight:600;border-radius:var(--r2);padding:8px 14px;border:1px solid var(--line);background:var(--panel);cursor:pointer;white-space:nowrap;transition:border-color .15s,background .15s,transform .1s}
@@ -39,9 +39,9 @@ h1,h2,h3,h4{font-family:var(--head);margin:0;letter-spacing:-.01em}
 .banner.err{border-color:var(--bad);color:var(--bad);background:transparent}
 .hidden{display:none!important}
 /* continue */
-.hero{background:var(--tint);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;gap:22px;align-items:center}
+.hero{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;gap:22px;align-items:center}
 .hero img{width:64px;height:64px;border-radius:14px;flex:none}
-.hero h3{font-size:22px;font-weight:700;margin:4px 0}
+.hero h3{font-size:22px;font-weight:600;margin:4px 0}
 .hero .acts{display:flex;flex-direction:column;gap:8px}
 .bar{height:6px;border-radius:999px;background:var(--soft);overflow:hidden;max-width:380px}
 .bar>i{display:block;height:100%;width:0;background:var(--c,var(--acc));border-radius:inherit;transition:width .7s cubic-bezier(.2,.8,.2,1)}
@@ -166,20 +166,18 @@ kbd{display:inline-block;min-width:22px;padding:2px 7px;border:1px solid var(--l
 .chal{position:relative;overflow:hidden}
 .chal>*{transition:opacity .22s ease,transform .22s ease}.chal.chal-swap>*{opacity:0;transform:translateY(4px)}
 @media (prefers-reduced-motion:reduce){.chal>*{transition:none}}
-.chal::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--c)}
 .chal select{width:100%;padding:7px 9px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:13px}
 .chal .pick{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
 .nbanner{display:none;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 85%,var(--acc) 10%);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .nbanner .eb{color:var(--acc);white-space:nowrap}.nbanner .nbt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:13.5px}.nbanner .nbg{white-space:nowrap;font-size:12.5px;color:var(--mut)}
 .nbanner:hover{border-color:var(--acc)}
 @media (max-width:1180px){.nbanner{display:flex}.hgrid{grid-template-columns:1fr}.nrail{position:static;height:auto;border-left:0;border-top:1px solid var(--line)}}
-.hstats{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
-.hstat{display:flex;align-items:baseline;gap:6px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:12.5px;color:var(--mut)}
-.hstat b{font:700 15px var(--head);color:var(--ink)}
+.hstats{display:flex;gap:20px;flex-wrap:wrap;margin-left:auto}
+.hstat{display:flex;align-items:baseline;gap:6px;font-size:13px;color:var(--mut)}
+.hstat b{font:600 16px var(--head);color:var(--ink);font-variant-numeric:tabular-nums}
 .subs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .sc{position:relative;padding:14px 14px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);display:flex;flex-direction:column;gap:8px;cursor:pointer;overflow:hidden;transition:border-color .15s,transform .15s,background .15s}
-.sc::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--c)}
-.sc:hover{border-color:var(--c);transform:translateY(-2px);background:var(--ctint)}
+.sc:hover{border-color:var(--c);background:var(--ctint)}
 .sc .top{display:flex;align-items:center;gap:10px}
 .sc img{width:32px;height:32px;border-radius:9px;flex:none}
 .sc .nm{flex:1;min-width:0;display:flex;flex-direction:column}
@@ -200,12 +198,12 @@ kbd{display:inline-block;min-width:22px;padding:2px 7px;border:1px solid var(--l
 .news .nh h3{font-size:16px}
 .nf{margin:0 12px 6px;border-radius:12px;background:var(--ctint);border:1px solid var(--line);overflow:hidden;cursor:pointer;transition:border-color .15s}
 .nf:hover{border-color:var(--c)}
-.nf .art{height:118px;display:flex;align-items:center;justify-content:center;color:var(--c);background:linear-gradient(135deg,transparent,color-mix(in srgb,var(--c) 14%,transparent))}
+.nf .art{height:118px;display:flex;align-items:center;justify-content:center;color:var(--c);background:color-mix(in srgb,var(--c) 6%,transparent)}
 .nf .art svg{height:96px;width:auto}
 .nf .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px}
 .nf h4{font-size:17px}
-.ntag{display:inline-flex;align-items:center;gap:6px;font:700 10.5px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
-.ntag .new{background:var(--c);color:var(--onc);border-radius:999px;padding:1px 7px;letter-spacing:.04em}
+.ntag{display:inline-flex;align-items:center;gap:6px;font:500 12px var(--body);color:var(--mut)}
+.ntag .new{color:var(--c)}.ntag .new::after{content:'·';margin-left:6px;color:var(--mut)}.ni .ntag .new{display:none}
 .ni{display:flex;gap:12px;align-items:center;padding:10px 16px;border-top:1px solid var(--line);cursor:pointer;transition:background .15s}
 .ni:hover{background:var(--soft)}
 .ni .th{width:58px;height:40px;flex:none;border-radius:8px;background:var(--ctint);color:var(--c);display:flex;align-items:center;justify-content:center}
@@ -661,7 +659,7 @@ const LYH = window.LYH = (() => {
         if (NI >= cur.length) NI = 0;
         const who = (n) => { const p = n.p && P(n.p); return { p, st: p ? cvars(p) : '--c:var(--acc);--onc:var(--onacc);--ctint:var(--tint)', lab: p ? `${p.name} · ${p.subject}` : 'Lyceum' }; };
         let h = `<aside class="nrail" onmouseenter="this.classList.add('hold')" onmouseleave="this.classList.remove('hold')"><div class="nh"><h3>What’s new</h3><span class="mut">Lyceum ${esc(cur[0].v)}</span><span class="sp"></span><button class="btn sm ghost" onclick="LYH.news()">All updates</button></div>`;
-        h += `<div class="ncar">${cur.map((n, k) => { const f = who(n); return `<div class="nf${k === NI ? ' on' : ''}" style="${f.st}" onclick="LYH.newsGo('${n.id}')"><div class="art">${ART[n.art] || ''}</div><div class="bd"><span class="ntag">${seen.has(n.id) ? '' : '<span class="new">New</span>'}${esc(f.lab)}</span><h4>${esc(n.title)}</h4><span class="mut">${esc(n.text)}</span><div style="margin-top:auto"><button class="btn sm pri" onclick="event.stopPropagation();LYH.newsGo('${n.id}')">Try it</button></div></div></div>`; }).join('')}</div>`;
+        h += `<div class="ncar">${cur.map((n, k) => { const f = who(n); return `<div class="nf${k === NI ? ' on' : ''}" style="${f.st}" onclick="LYH.newsGo('${n.id}')"><div class="art">${ART[n.art] || ''}</div><div class="bd"><span class="ntag">${seen.has(n.id) ? '' : '<span class="new">New</span>'}${esc(f.lab)}</span><h4>${esc(n.title)}</h4><span class="mut">${esc(n.text)}</span><div style="margin-top:auto"><button class="btn sm" onclick="event.stopPropagation();LYH.newsGo('${n.id}')">Try it</button></div></div></div>`; }).join('')}</div>`;
         h += `<div class="ndots">${cur.map((n, k) => `<button class="${k === NI ? 'on' : ''}" title="${esc(n.title)}" onclick="LYH.newsShow(${k})"></button>`).join('')}</div><div class="nprog"><i class="run"></i></div><div style="height:10px"></div>`;
         h += cur.map((n, k) => { const w = who(n); return `<div class="ni${k === NI ? ' on' : ''}" style="${w.st}" onmouseenter="LYH.newsShow(${k},1)" onclick="LYH.newsGo('${n.id}')" title="${esc(n.text)}"><div class="th">${ART[n.art] || ''}</div><div class="t"><span class="ntag">${seen.has(n.id) ? '' : '<span class="new">New</span>'}${esc(w.p ? w.p.name : 'Lyceum')}</span><b>${esc(n.title)}</b></div><span class="go">›</span></div>`; }).join('');
         return h + `<div class="nfoot mut">Everything works offline. Your progress stays on this computer${SYNC.cfg && SYNC.cfg.folder ? ' and syncs through your folder' : ''}.</div></aside>`;
@@ -724,7 +722,7 @@ const LYH = window.LYH = (() => {
         PROGRAMS.forEach(p => ((SUM[p.id] || {}).upcoming || []).forEach(u => { if (u && u.date && daysTo(u.date) >= 0) items.push(Object.assign({ p }, u)); }));
         items.sort((a, b) => a.date.localeCompare(b.date));
         const due = PROGRAMS.reduce((t, p) => t + ((SUM[p.id] || {}).due || 0), 0), week = items.filter(u => daysTo(u.date) <= 7).length, started = PROGRAMS.reduce((t, p) => t + (((SUM[p.id] || {}).topics || {}).started || 0), 0);
-        let h = `<div class="hrow"><h2>${greeting()}</h2><span class="mut">${esc(date)}</span><div class="hstats"><span class="hstat"><b>${due}</b>card${due === 1 ? '' : 's'} due</span><span class="hstat"><b>${week}</b>due this week</span><span class="hstat"><b>${started}</b>topic${started === 1 ? '' : 's'} started</span></div></div>${updBanner()}`;
+        let h = `<div class="hrow"><h2>${esc(date)}</h2><div class="hstats"><span class="hstat"><b>${due}</b>card${due === 1 ? '' : 's'} due</span><span class="hstat"><b>${week}</b>due this week</span><span class="hstat"><b>${started}</b>topic${started === 1 ? '' : 's'} started</span></div></div>${updBanner()}`;
         h += '<div id="hs-slot"></div>';
         { const cur = newsCur(); if (cur.length) h += `<button class="nbanner" onclick="document.querySelector('.nrail').scrollIntoView({ behavior: 'smooth', block: 'start' })" title="Show what’s new"><span class="eb">What’s new · ${esc(cur[0].v)}</span><span class="nbt">${cur.map(n => esc(n.title)).join(' · ')}</span><span class="nbg">See all ↓</span></button>`; }
         h += `<div class="subs">${PROGRAMS.map(subCard).join('')}</div>`;

@@ -73,19 +73,19 @@ html.ly-on #ly-content .sticky-head{top:0}
 .ly-moreacts>*{font-size:12px!important}
 /* ---- cards ---- */
 .ly-card{background:var(--ly-panel);border:1px solid var(--ly-line);border-radius:var(--ly-r);padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
-.ly-hero{background:var(--ly-tint);border:1px solid var(--ly-line);border-radius:calc(var(--ly-r) + 2px);padding:20px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.ly-hero{background:var(--ly-panel);border:1px solid var(--ly-line);border-radius:calc(var(--ly-r) + 2px);padding:20px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .ly-hero>div{flex:1;min-width:240px;display:flex;flex-direction:column;gap:5px}
-.ly-eb{font:700 11px var(--ly-body);letter-spacing:.1em;text-transform:uppercase;color:var(--ly-mut)}
+.ly-eb{font:500 13px var(--ly-body);letter-spacing:0;color:var(--ly-mut)}
 .ly-eb.acc{color:var(--ly-acc)}
-.ly-h{margin:0;font:700 24px var(--ly-head);letter-spacing:-.01em;color:var(--ly-ink)}
+.ly-h{margin:0;font:600 24px var(--ly-head);letter-spacing:-.01em;color:var(--ly-ink)}
 .ly-h2{margin:0;font:700 17px var(--ly-head);color:var(--ly-ink)}
-.ly-num{font:700 30px var(--ly-head);color:var(--ly-ink);line-height:1.1}
+.ly-num{font:600 30px var(--ly-head);font-variant-numeric:tabular-nums;color:var(--ly-ink);line-height:1.1}
 .ly-mut{color:var(--ly-mut);font-size:13px}
 .ly-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .ly-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.ly-units{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
-.ly-unit{background:var(--ly-panel);border:1px solid var(--ly-line);border-radius:var(--ly-r);padding:12px;display:flex;flex-direction:column;gap:6px;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:border-color var(--ly-dur),transform var(--ly-dur) var(--ly-ease)}
-.ly-unit:hover{border-color:var(--ly-acc);transform:translateY(-1px)}
+.ly-units{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:0 32px}
+.ly-unit{background:none;border:0;border-bottom:1px solid var(--ly-line);border-radius:0;padding:0 4px;height:44px;display:grid;grid-template-columns:minmax(0,1fr) 120px 120px;align-items:center;gap:16px;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:background-color var(--ly-dur)}
+.ly-unit:hover{background:var(--ly-soft)}.ly-unit .ly-bar{height:4px}.ly-unit .ly-mut{order:2;font-size:12px!important;font-variant-numeric:tabular-nums}.ly-unit b{order:1;font-weight:500}.ly-unit .ly-bar{order:3}
 .ly-unit b{font-size:13px;color:var(--ly-ink);line-height:1.3}
 .ly-bar{height:6px;border-radius:6px;background:var(--ly-soft);overflow:hidden}
 .ly-bar>i{display:block;height:100%;width:0;background:var(--ly-acc);border-radius:inherit;transition:width .7s var(--ly-ease)}
@@ -331,3 +331,20 @@ html.ly-sq .lysp-sw :is(i,i:after){border-radius:2px}
 #ly-focusbtn svg{display:inline-block}
 /* Arcade drill cards: three to a row on mid-size windows so their descriptions do not wrap into tall columns */
 @media (max-width:1279px){#view-minigames>.grid.lg\:grid-cols-5{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+/* course picker: quiet chrome (no stripes, no pills, no uppercase badges) */
+body .sp-start,body .cm-start{background:var(--ly-bg,#0b0d14)}
+body .sp-bar,body .cm-card .cm-bar{display:none}
+body .sp-code,body .cm-card .cm-code{font:500 12.5px var(--ly-body);letter-spacing:0;color:var(--c)}
+body .sp-card h2,body .cm-card h2,body .sp-brand h1,body .cm-brand h1{font-weight:600}
+body .sp-ver,body .cm-ver{font:400 13px var(--ly-body);color:var(--ly-mut);border:0;padding:0}
+body .sp-stats,body .cm-stats{gap:0 12px;margin-top:auto}
+body .sp-stats span,body .cm-stats span{font-size:12.5px;color:var(--ly-mut);background:none;border:0;border-radius:0;padding:0}
+body .sp-last,body .cm-last{position:static;order:-1;align-self:flex-start;margin-bottom:6px;font:500 12px var(--ly-body);text-transform:none;letter-spacing:0;color:var(--ly-mut);background:none;border-radius:0;padding:0}
+body .cm-soon .cm-last{display:none}
+body .cm-h2{font:500 14px var(--ly-body);text-transform:none;letter-spacing:0;color:var(--ly-mut)}
+/* labels: sentence case in the body font, never spaced-out caps */
+body .uppercase{text-transform:none!important;letter-spacing:0!important}
+body .uppercase.font-mono{font-family:var(--ly-body)!important;font-size:13px!important;font-weight:600!important}
+body :is(.hb2-st,.hb2-lt,.hb2-mh,.hb2-ut,.hb2-ul,.hb2-mixgh,.hb2-smh,.hb2-smsub){text-transform:none!important;letter-spacing:0!important;font-family:var(--ly-body)!important}
+body :is(.hb2-st,.hb2-mh,.hb2-ut,.hb2-smh){font-size:13px!important;font-weight:600!important}
+body :is(.hb2-lt,.hb2-ul,.hb2-mixgh,.hb2-smsub){font-size:12px!important;font-weight:500!important}

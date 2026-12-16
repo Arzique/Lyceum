@@ -64,7 +64,7 @@ h3{font-size:16px;margin:18px 0 6px;color:#fff}
 .card{background:var(--p1);border:1px solid var(--ln);border-radius:16px;padding:16px}
 .grid{display:grid;gap:12px}
 .g3{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
-.k{font:700 10.5px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.k{font:600 13px "IBM Plex Sans",system-ui,sans-serif;letter-spacing:0;color:var(--acc)}
 .pill{display:inline-block;padding:2px 9px;border-radius:999px;border:1px solid var(--ln2);font-size:12px;color:#cbd5e1}
 .btn{padding:8px 14px;border-radius:10px;border:1px solid var(--ln2);font-weight:600;font-size:14px}
 .btn:hover{border-color:#64748b}
@@ -1059,8 +1059,8 @@ function renderRef() {
   $('v-ref').innerHTML = `<h2>Reference</h2><p class="sub">The numbers and tables most questions lean on.</p><div class="ref grid" style="grid-template-columns:repeat(auto-fill,minmax(320px,1fr))">
   <div class="card"><div class="k">Approximate pK<sub>a</sub> values</div><table>${REF.pka.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table></div>
   <div class="card"><div class="k">Electronegativity (Pauling)</div><table>${REF.en.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table><div class="k" style="margin-top:10px">Atomic masses</div><table>${REF.mass.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table></div>
-  <div class="card"><div class="k">Substitution vs elimination</div>${tables(6)}${tables(5)}</div>
-  <div class="card"><div class="k">Alkene reagents</div>${tables(7)}</div>
+  <div class="card" style="grid-column:1 / -1"><div class="k">Substitution vs elimination</div>${tables(6)}${tables(5)}</div>
+  <div class="card" style="grid-column:span 2"><div class="k">Alkene reagents</div>${tables(7)}</div>
   <div class="card"><div class="k">Alcohol oxidation</div>${tables(8)}<div class="k" style="margin-top:10px">Hybridization</div>${tables(1)}</div>
   <div class="card"><div class="k">IR absorptions</div>${tables(9)}<div class="k" style="margin-top:10px"><sup>1</sup>H NMR shifts (δ, ppm)</div><table><tr><td>alkyl C–H</td><td>0.9–1.8</td></tr><tr><td>H–C next to C=O, aryl, N</td><td>2.0–3.0</td></tr><tr><td>H–C–O, H–C–X</td><td>3.0–4.5</td></tr><tr><td>vinyl</td><td>4.5–6.5</td></tr><tr><td>aromatic</td><td>6.5–8.0</td></tr><tr><td>aldehyde</td><td>9–10</td></tr><tr><td>carboxylic acid</td><td>10–12</td></tr></table></div>
   </div>`;
