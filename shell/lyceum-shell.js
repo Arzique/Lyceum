@@ -800,6 +800,11 @@
         if (what !== 'practice' && q) setTimeout(() => markHit(q), 350);
         return r;
     }
+    // review the due cards of one course (Lyceum Home lists each course you take on its own line)
+    async function reviewIn(cid) {
+        if (cid && AD.setCourse && (call(AD.courses) || []).some(c => c.id === cid && !c.cur)) { call(AD.setCourse, cid); await sleep(500); }
+        call(AD.reviewDue);
+    }
     /* ---------------- summary for Lyceum Home ---------------- */
     let sumT = null, lastSum = '';
     function summarySoon() { clearTimeout(sumT); sumT = setTimeout(writeSummary, 1500); }
@@ -810,11 +815,19 @@
         return {
             id: CFG.id, name: CFG.name, subject: CFG.subject, version: CFG.version, course: call(AD.course) || CFG.course || '', updatedAt: new Date().toISOString(),
             continue: last ? { title: last.title, detail: last.detail || '' } : null, next: { title: ns.title, detail: ns.detail || '' }, due: call(AD.due) || 0,
+            courseId: call(AD.courseId) || '', courses: courseList(),
             weak: w.slice(0, 3).map(t => ({ id: t.id, label: t.label, pct: Math.round(100 * acc(t)) })),
             upcoming: plan().filter(x => daysTo(x.date) >= 0).slice(0, 6).map(x => ({ id: x.id, name: x.name, type: x.type, date: x.date, ready: x.type === 'test' ? readiness(x, list) : null, notes: x.notes || '' })),
             days: (ST.days || []).slice(-120), list: list.map(t => ({ id: t.id, label: t.label, pct: t.n ? Math.round(100 * acc(t)) : null })),
             topics: { total: list.length, started: started.length, avg: started.length ? Math.round(100 * started.reduce((s, t) => s + t.ok / t.n, 0) / started.length) : null }
         };
+    }
+    // every course of this subject with its flashcards due, whether or not it is the one open now
+    function courseList() {
+        const by = call(AD.dueBy) || {}, cur = call(AD.courseId) || '';
+        const list = (call(AD.courses) || []).filter(c => c.id);
+        if (!list.length) return [{ id: cur, name: call(AD.course) || CFG.course || '', ready: true, cur: true, due: call(AD.due) || 0 }];
+        return list.map(c => ({ id: c.id, name: c.name, ready: !!c.ready, cur: !!c.cur, due: c.cur ? (call(AD.due) || 0) : (by[c.id] || 0) }));
     }
     async function writeSummary() {
         let s; try { s = summary(); } catch (e) { return; }
@@ -1079,13 +1092,15 @@
         document.addEventListener('visibilitychange', () => { if (document.hidden) { writeSummary(); if (CFG.mirror) mirror(false); } });
         window.addEventListener('beforeunload', () => { if (CFG.mirror) mirror(false); });
         if (AD.onRecord) call(AD.onRecord, () => { markDay(); summarySoon(); });
+        // a rated flashcard (or any other saved progress) refreshes the counts Lyceum Home shows
+        window.addEventListener('hub:saved', () => { summarySoon(); updateBadge(); });
         // Lyceum's settings (or the old launcher) can change the shared look while this subject is open
         window.addEventListener('focus', syncShared);
     }
     async function syncShared() { if (ST.own) return; const n = await readShared(); if (n && n.classic) { location.reload(); return; } if (JSON.stringify(n) !== JSON.stringify(shared)) { shared = n; applyTheme(); } }
     window.LY = {
         palette, settings, close, addItem, delItem, prepare, welcome, backup, restore, toast, refresh,
-        practice: (id) => call(AD.practice, id), review: () => call(AD.reviewDue), quiz: () => call(AD.quiz), mode: openMode, testPage: openTestPage, today: openToday, exit: exitSection, overlays: () => openOverlays().map(o => o[0]),
+        practice: (id) => call(AD.practice, id), review: reviewIn, quiz: () => call(AD.quiz), mode: openMode, testPage: openTestPage, today: openToday, exit: exitSection, overlays: () => openOverlays().map(o => o[0]),
         toggleAll: () => { showAll = !showAll; openToday(true); }, syncShared, oldSettings: () => call(AD.oldSettings), focus: focusMode, summary, applyTheme, _st: () => ST,
         index: () => call(AD.index) || [], openHit, markHit,
         panel: () => spCustomize(), panelRefresh: () => { refreshModes(); if (SPX) { spRail(); spSelect(spTool, true); } }, tools: (t) => spShow(t ? true : !spOpen, t || null, true)

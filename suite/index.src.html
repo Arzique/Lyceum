@@ -102,6 +102,9 @@ ul.notes{margin:0;padding-left:18px;font-size:13px;line-height:1.6}
 .sw button{width:22px;height:22px;border-radius:50%;border:2px solid var(--panel);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
 .sw button.on{box-shadow:0 0 0 2px var(--ink)}
 .tog{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13.5px;padding:8px 0;cursor:pointer}
+.tog.off{opacity:.55;cursor:default}
+.mypick{display:flex;flex-direction:row;align-items:center;gap:14px;border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.mypick .mut{display:block;margin-top:2px}
 .tog input{appearance:none;width:38px;height:22px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;transition:background .2s;flex:none;margin:0}
 .in{background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;font-size:13px;width:100%;box-sizing:border-box}
 .in:focus{outline:none;border-color:var(--acc)}
@@ -431,6 +434,34 @@ const LYH = window.LYH = (() => {
     }
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (AP.mode === 'system') { applyTheme(); render(false); } });
 
+    /* ---------- my courses: the ones you take; Home shows only these ---------- */
+    // kept in <data>/courses.json so it syncs and other programs (like a planner) can read it
+    let MY = null; // { taking: { <subject id>: [course ids] }, updatedAt }
+    const myPath = () => LAD + sep() + 'courses.json';
+    async function readMy() { try { const j = JSON.parse(await inv('fs_read_text', { path: myPath() })); MY = j && j.taking ? j : null; } catch (e) { MY = null; } }
+    async function saveMy() {
+        MY.updatedAt = new Date().toISOString();
+        MY.courses = PROGRAMS.flatMap(p => (MY.taking[p.id] || []).map(cid => { const c = (p.courses || []).find(x => x.id === cid) || {}; return { id: cid, name: c.name || cid, subject: p.subject, app: p.name, appId: p.id }; }));
+        try { await inv('fs_write_text', { path: myPath(), data: JSON.stringify(MY, null, 1) }); } catch (e) { }
+    }
+    const taking = (p, cid) => !MY ? true : (MY.taking[p.id] || []).includes(cid);
+    const takesAny = (p) => !MY || (MY.taking[p.id] || []).length > 0;
+    const MINE = () => { const m = PROGRAMS.filter(takesAny); return m.length ? m : PROGRAMS; };
+    // flashcards due in each course you take (summaries from before 1.1.1 only know the open course)
+    function dueList(p) {
+        const sm = SUM[p.id]; if (!sm) return [];
+        const cs = sm.courses && sm.courses.length ? sm.courses : [{ id: sm.courseId || '', name: sm.course || '', due: sm.due || 0 }];
+        return cs.filter(c => c.due > 0 && (!c.id || taking(p, c.id)));
+    }
+    const myNames = (p) => MY ? (p.courses || []).filter(c => taking(p, c.id)).map(c => c.name).join(', ') : '';
+    const dueOf = (p) => dueList(p).reduce((t, c) => t + c.due, 0);
+    async function takeCourse(pid, cid, on) {
+        if (!MY) MY = { taking: Object.fromEntries(PROGRAMS.map(p => [p.id, []])) }; // the first tick starts an empty list
+        const cur = new Set(MY.taking[pid] || []); if (on) cur.add(cid); else cur.delete(cid);
+        const p = P(pid); MY.taking[pid] = ((p && p.courses) || []).map(c => c.id).filter(id => cur.has(id));
+        await saveMy(); render(false);
+    }
+
     /* ---------- progress summaries ---------- */
     const sumPath = (id) => `${LAD}${sep()}summary${sep()}${id}.json`;
     function live(id) { try { const w = frames[id] && frames[id].contentWindow; return w && w.LY && w.LY.summary ? w.LY.summary() : null; } catch (e) { return null; } }
@@ -451,7 +482,7 @@ const LYH = window.LYH = (() => {
         document.documentElement.classList.add(INFO.platform === 'macos' ? 'mac' : INFO.platform === 'linux' ? 'linux' : 'win');
         try { LAD = (await inv('env_get', { key: 'LOCALAPPDATA' })) + sep() + 'Lyceum'; } catch (e) { }
         await readAp(); applyTheme();
-        await readSummaries();
+        await readMy(); await readSummaries();
         renderTabs(); render(); newsTimer();
         requestAnimationFrame(() => requestAnimationFrame(() => inv('ready').catch(() => { })));
         try { report = JSON.parse(await inv('migration_report') || 'null'); } catch (e) { report = null; }
@@ -530,6 +561,8 @@ const LYH = window.LYH = (() => {
         const p = P(id), f = document.createElement('iframe');
         f.className = 'view'; f.dataset.v = id; f.title = `${p.name}: ${p.subject}`; f.src = `subjects/${id}.html`;
         $('stage').appendChild(f); frames[id] = f; renderTabs();
+        // a subject opens on a course you take, unless you last chose another one of yours
+        whenReady(f).then(w => { try { const mine = (MY && MY.taking[id]) || [], cur = w && w.LY_AD && w.LY_AD.courseId && w.LY_AD.courseId(); if (mine.length && cur && !mine.includes(cur)) w.LY_AD.setCourse(mine[0]); } catch (e) { } });
         return f;
     }
     async function whenReady(f, ms = 20000) {
@@ -549,7 +582,7 @@ const LYH = window.LYH = (() => {
         if (!then) return;
         const w = await whenReady(f); if (!w) return;
         const [a, arg] = then.split(':');
-        try { if (a === 'feat') { if (FEAT[arg]) FEAT[arg](w); } else if (a === 'review') w.LY.review(); else if (a === 'practice') w.LY.practice(arg); else if (a === 'prepare') w.LY.prepare(arg); else if (a === 'test') w.LY.testPage(); } catch (e) { console.warn(e); }
+        try { if (a === 'feat') { if (FEAT[arg]) FEAT[arg](w); } else if (a === 'review') w.LY.review(arg); else if (a === 'practice') w.LY.practice(arg); else if (a === 'prepare') w.LY.prepare(arg); else if (a === 'test') w.LY.testPage(); } catch (e) { console.warn(e); }
     }
     async function go(page) {
         if (page === 'home') { await readSummaries(); show('home'); render(); $('main').scrollTop = 0; }
@@ -584,7 +617,7 @@ const LYH = window.LYH = (() => {
         return `<div class="tile" style="${cvars(p)}" onclick="LYH.open('${p.id}')" title="Open ${esc(p.name)}">
             <div class="top"><img src="${icon(p)}" alt=""><div class="nm"><b>${esc(p.subject)}</b><span>${esc(p.name)}${sm && sm.course ? ' · ' + esc(sm.course) : ''}</span></div></div>
             <div class="cs">${esc(ready.join(', ') || p.tagline || '')}</div>${soon.length ? `<div class="mut" style="font-size:11.5px">${esc(soon.length > 2 ? soon[0] + ' and ' + (soon.length - 1) + ' more' : soon.join(' and '))} coming soon</div>` : ''}
-            <div class="ft"><span class="chip ok">v${esc(p.version)}</span>${sm && sm.due ? `<span class="chip up">${sm.due} due</span>` : ''}<span class="sp"></span><button class="btn sm" onclick="event.stopPropagation();LYH.open('${p.id}')">Open</button></div></div>`;
+            <div class="ft"><span class="chip ok">v${esc(p.version)}</span>${dueOf(p) ? `<span class="chip up">${dueOf(p)} due</span>` : ''}<span class="sp"></span><button class="btn sm" onclick="event.stopPropagation();LYH.open('${p.id}')">Open</button></div></div>`;
     }
     function greeting() { const h = new Date().getHours(); return h < 5 ? 'Good evening' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; }
     function updBanner() {
@@ -690,7 +723,7 @@ const LYH = window.LYH = (() => {
     let CH = null;
     function chDefault() {
         const tk = ymd(new Date()); let seed = 0; for (const c of tk) seed = (seed * 31 + c.charCodeAt(0)) >>> 0;
-        const pool = []; PROGRAMS.forEach(p => ((SUM[p.id] || {}).list || []).forEach(t => { if (t.pct == null || t.pct < 70) pool.push({ p: p.id, t: t.id }); }));
+        const pool = []; MINE().forEach(p => ((SUM[p.id] || {}).list || []).forEach(t => { if (t.pct == null || t.pct < 70) pool.push({ p: p.id, t: t.id }); }));
         if (pool.length) return pool[seed % pool.length];
         return { p: PROGRAMS[seed % PROGRAMS.length].id, t: '' };
     }
@@ -715,34 +748,35 @@ const LYH = window.LYH = (() => {
     }
     function subCard(p) {
         const sm = SUM[p.id], tp = (sm && sm.topics) || {};
-        return `<div class="sc" style="${cvars(p)}" onclick="LYH.open('${p.id}')" title="Open ${esc(p.name)}"><div class="top"><img src="${icon(p)}" alt=""><div class="nm"><b>${esc(p.subject)}</b><span>${esc(p.name)}${sm && sm.course ? ' · ' + esc(sm.course) : ' · ' + esc(((p.courses || []).find(c => c.ready) || {}).name || '')}</span></div></div>
-            ${bar(tp.total ? 100 * (tp.started || 0) / tp.total : 0)}<div class="ft">${tp.total ? `<span>${tp.started || 0}/${tp.total} topics</span>` : '<span>Not started yet</span>'}<span class="sp"></span>${sm && sm.due ? `<span class="chip up">${sm.due} due</span>` : ''}</div></div>`;
+        return `<div class="sc" style="${cvars(p)}" onclick="LYH.open('${p.id}')" title="Open ${esc(p.name)}"><div class="top"><img src="${icon(p)}" alt=""><div class="nm"><b>${esc(p.subject)}</b><span>${esc(p.name)}${myNames(p) ? ' · ' + esc(myNames(p)) : sm && sm.course ? ' · ' + esc(sm.course) : ' · ' + esc(((p.courses || []).find(c => c.ready) || {}).name || '')}</span></div></div>
+            ${bar(tp.total ? 100 * (tp.started || 0) / tp.total : 0)}<div class="ft">${tp.total ? `<span>${tp.started || 0}/${tp.total} topics</span>` : '<span>Not started yet</span>'}<span class="sp"></span>${dueOf(p) ? `<span class="chip up">${dueOf(p)} due</span>` : ''}</div></div>`;
     }
     function homeHTML() {
         const date = new Date().toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
         const items = [];
-        PROGRAMS.forEach(p => ((SUM[p.id] || {}).upcoming || []).forEach(u => { if (u && u.date && daysTo(u.date) >= 0) items.push(Object.assign({ p }, u)); }));
+        MINE().forEach(p => ((SUM[p.id] || {}).upcoming || []).forEach(u => { if (u && u.date && daysTo(u.date) >= 0) items.push(Object.assign({ p }, u)); }));
         items.sort((a, b) => a.date.localeCompare(b.date));
-        const due = PROGRAMS.reduce((t, p) => t + ((SUM[p.id] || {}).due || 0), 0), week = items.filter(u => daysTo(u.date) <= 7).length, started = PROGRAMS.reduce((t, p) => t + (((SUM[p.id] || {}).topics || {}).started || 0), 0);
+        const due = MINE().reduce((t, p) => t + dueOf(p), 0), week = items.filter(u => daysTo(u.date) <= 7).length, started = MINE().reduce((t, p) => t + (((SUM[p.id] || {}).topics || {}).started || 0), 0);
         let h = `<div class="hrow"><h2>${greeting()}</h2><span class="mut">${esc(date)}</span><div class="hstats"><span class="hstat"><b>${due}</b>card${due === 1 ? '' : 's'} due</span><span class="hstat"><b>${week}</b>due this week</span><span class="hstat"><b>${started}</b>topic${started === 1 ? '' : 's'} started</span></div></div>${updBanner()}`;
         h += '<div id="hs-slot"></div>';
         { const cur = newsCur(); if (cur.length) h += `<button class="nbanner" onclick="document.querySelector('.nrail').scrollIntoView({ behavior: 'smooth', block: 'start' })" title="Show what’s new"><span class="eb">What’s new · ${esc(cur[0].v)}</span><span class="nbt">${cur.map(n => esc(n.title)).join(' · ')}</span><span class="nbg">See all ↓</span></button>`; }
-        h += `<div class="subs">${PROGRAMS.map(subCard).join('')}</div>`;
+        if (!MY) h += `<div class="card mypick"><div style="flex:1;min-width:0"><b>Which courses are you taking?</b><span class="mut">Pick them and Home, Up next and the flashcard counts show only those. Every course stays one click away inside its subject.</span></div><button class="btn sm pri" onclick="LYH.settings('courses')">Choose courses</button></div>`;
+        h += `<div class="subs">${MINE().map(subCard).join('')}</div>`;
         let L = '';
-        const recent = PROGRAMS.filter(p => SUM[p.id]).sort((a, b) => String(SUM[b.id].updatedAt).localeCompare(String(SUM[a.id].updatedAt)))[0];
+        const recent = MINE().filter(p => SUM[p.id]).sort((a, b) => String(SUM[b.id].updatedAt).localeCompare(String(SUM[a.id].updatedAt)))[0];
         if (recent) {
-            const s = SUM[recent.id], st = s.continue || s.next || { title: 'Open ' + recent.name, detail: '' };
+            const s = SUM[recent.id], st = s.continue || (s.next && !/^Review \d+ flashcard/.test(s.next.title) ? s.next : null) || { title: 'Open ' + recent.name, detail: '' };
             L += `<div class="hero sm" style="${cvars(recent)}"><img src="${icon(recent)}" alt=""><div style="flex:1;min-width:0"><span class="eb" style="color:var(--c)">Continue · ${esc(recent.subject)}</span><h3>${esc(st.title)}</h3><div class="mut">${esc(recent.name)}${s.course ? ' · ' + esc(s.course) : ''}${st.detail ? ' · ' + esc(st.detail) : ''}</div></div><button class="btn pri" onclick="LYH.open('${recent.id}')">Continue</button></div>`;
         } else {
             L += `<div class="hero sm"><img src="${ICONS.launcher}" alt=""><div style="flex:1;min-width:0"><span class="eb" style="color:var(--acc)">Welcome to Lyceum</span><h3>Pick a subject to get started</h3><div class="mut">Click a subject above, or switch with the tabs at the top (${MOD()}1 to ${MOD()}5). Each one keeps your place.</div></div></div>`;
         }
         const next = [];
-        PROGRAMS.forEach(p => {
+        MINE().forEach(p => {
             const sm = SUM[p.id];
             if (!sm) { next.push({ p, a: `Start ${p.name}`, d: `${p.subject} · your next step shows up here after you study`, b: 'Open', run: `LYH.open('${p.id}')` }); return; }
-            if (sm.due) next.push({ p, a: `Review ${sm.due} flashcard${sm.due === 1 ? '' : 's'}`, d: `${p.subject}${sm.course ? ' · ' + sm.course : ''} · about ${Math.max(1, Math.round(sm.due / 3))} min`, b: 'Review', run: `LYH.open('${p.id}','review')` });
+            dueList(p).forEach(c => next.push({ p, a: `Review ${c.due} flashcard${c.due === 1 ? '' : 's'}`, d: `${p.subject}${c.name ? ' · ' + c.name : ''} · about ${Math.max(1, Math.round(c.due / 3))} min`, b: 'Review', run: `LYH.open('${p.id}','review:${esc(c.id || '')}')` }));
             const w0 = (sm.weak || [])[0], pr = w0 && w0.id && sm.next && String(sm.next.title).includes(w0.label);
-            if (sm.next) next.push({ p, a: sm.next.title, d: `${p.subject}${sm.course ? ' · ' + sm.course : ''}${sm.next.detail ? ' · ' + sm.next.detail : ''}`, b: pr ? 'Practice' : 'Start', run: pr ? `LYH.open('${p.id}','practice:${esc(w0.id)}')` : `LYH.open('${p.id}')` });
+            if (sm.next && !/^Review \d+ flashcard/.test(sm.next.title)) next.push({ p, a: sm.next.title, d: `${p.subject}${sm.course ? ' · ' + sm.course : ''}${sm.next.detail ? ' · ' + sm.next.detail : ''}`, b: pr ? 'Practice' : 'Start', run: pr ? `LYH.open('${p.id}','practice:${esc(w0.id)}')` : `LYH.open('${p.id}')` });
             const w = (sm.weak || [])[0]; if (w && (!sm.next || !String(sm.next.title).includes(w.label))) next.push({ p, a: `Practice ${w.label}`, d: `${p.subject} · ${w.pct}% right so far`, b: 'Practice', run: w.id ? `LYH.open('${p.id}','practice:${esc(w.id)}')` : `LYH.open('${p.id}')` });
         });
         L += `<div class="sech"><span class="eb">Coming up</span><span class="sp"></span>${items.length ? `<span class="mut">${items.length} test${items.length === 1 ? '' : 's'} and assignment${items.length === 1 ? '' : 's'}</span>` : ''}</div>`;
@@ -753,7 +787,7 @@ const LYH = window.LYH = (() => {
         return `<div class="hgrid"><div class="hmain">${h}</div>${newsHTML()}</div>`;
     }
     function settingsHTML() {
-        const tabs = [['appearance', 'Appearance'], ['data', 'Your data'], ['keys', 'Shortcuts'], ['about', 'About']];
+        const tabs = [['appearance', 'Appearance'], ['courses', 'Courses'], ['data', 'Your data'], ['keys', 'Shortcuts'], ['about', 'About']];
         let h = `<div class="hrow"><h2>Settings</h2></div><div class="tabs">${tabs.map(([k, l]) => `<button class="${setTab === k ? 'on' : ''}" onclick="LYH.setTab('${k}')">${l}</button>`).join('')}</div>`;
         if (setTab === 'appearance') {
             const d = isDark();
@@ -762,6 +796,10 @@ const LYH = window.LYH = (() => {
               <div class="grid2"><div class="card"><b>Subject colors</b>${PROGRAMS.map(p => { const cur = (AP.accents || {})[p.id]; return `<div style="${cvars(p)};padding:8px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px"><div style="display:flex;align-items:center;gap:10px"><img src="${icon(p)}" alt="" style="width:24px;height:24px;border-radius:6px"><b style="font-size:13px">${esc(p.subject)} · ${esc(p.name)}</b></div><div class="sw">${SWATCHES.map(c => `<button title="${c}" style="background:${c}" class="${(cur || p.color) === c ? 'on' : ''}" onclick="LYH.accent('${p.id}','${c}')"></button>`).join('')}${cur ? `<button class="link" style="width:auto;height:auto;box-shadow:none;border:0;background:none" onclick="LYH.accent('${p.id}',null)">Reset</button>` : ''}</div></div>`; }).join('')}</div>
               <div class="card"><b>Comfort</b><label class="tog">Larger text<input type="checkbox" ${AP.big ? 'checked' : ''} onchange="LYH.ap({big:this.checked})"></label><label class="tog">Reduce motion (no animations)<input type="checkbox" ${AP.still ? 'checked' : ''} onchange="LYH.ap({still:this.checked})"></label><label class="tog">Classic layout in the subjects (their original screens, no sidebar)<input type="checkbox" ${AP.classic ? 'checked' : ''} onchange="LYH.ap({classic:this.checked})"></label>
                 <span class="mut">Every subject follows these settings. A subject can keep its own look instead: turn off "Use these settings in every Lyceum program" in that subject's Settings.</span></div></div>`;
+        } else if (setTab === 'courses') {
+            h += `<div class="card"><b>Courses you're taking</b><span class="mut">Home, Up next, the daily challenge and the flashcard counts show only these. ${MY ? 'Saved' : 'Until you pick, every course counts'}; it is kept with your data, so it syncs with your other computers.</span></div>`;
+            h += `<div class="grid2">${PROGRAMS.map(p => `<div class="card" style="${cvars(p)}"><div style="display:flex;align-items:center;gap:10px"><img src="${icon(p)}" alt="" style="width:30px;height:30px;border-radius:8px"><b>${esc(p.subject)} <span class="mut" style="font-weight:400">· ${esc(p.name)}</span></b></div>
+                ${(p.courses || []).filter(c => c.id).map(c => `<label class="tog${c.ready ? '' : ' off'}">${esc(c.name)}${c.ready ? '' : ' <span class="mut">(coming later)</span>'}<input type="checkbox" ${c.ready ? '' : 'disabled'} ${c.ready && MY && taking(p, c.id) ? 'checked' : ''} onchange="LYH.takeCourse('${p.id}','${c.id}',this.checked)"></label>`).join('')}</div>`).join('')}</div>`;
         } else if (setTab === 'data') {
             const imp = (report && report.imported) || [];
             h += syncCard();
@@ -1155,7 +1193,7 @@ const LYH = window.LYH = (() => {
     return {
         init, go, open, key, win, toast, close, quit: () => win('close'), checkUpdates, installUpdate, backupAll, restoreAll, scan, pick, importFound,
         syncNow: () => syncNow('manual'), syncPick, syncSet, _sync: () => SYNC,
-        settings: (tab) => { if (tab) setTab = tab; go('settings'); }, setTab: (t) => { setTab = t; render(false); },
+        settings: (tab) => { if (tab) setTab = tab; go('settings'); }, takeCourse, setTab: (t) => { setTab = t; render(false); },
         ap: (p) => setAp(p), accent: (id, c) => { const a = Object.assign({}, AP.accents || {}); if (c) a[id] = c; else delete a[id]; setAp({ accents: a }); },
         autoUpdate: (on) => { setPref({ autoUpdate: on }); if (on) checkUpdates(false); },
         openFolder: () => inv('open_data_folder').catch(e => toast(String(e))), url: (u) => inv('open_url', { url: u }),

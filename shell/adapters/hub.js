@@ -112,7 +112,9 @@
             return [...h.querySelectorAll('button')].filter(b => !b.closest('nav') && b.id !== 'btn-download' && b.id !== 'cm-subj-btn' && b.id !== 'sp-subj-btn' && !b.classList.contains('av-chip') && !/download|CO\./i.test(b.getAttribute('onclick') || '') && !/study together|download/i.test(b.textContent)).map(b => { b.className = 'ly-btn sm'; return b; });
         },
         topics: () => { const st = S(), at = (st && st.attempts) || {}; return (A().topics() || []).map(t => ({ id: t.id, label: t.label, n: (at[t.id] || {}).n || 0, ok: (at[t.id] || {}).ok || 0 })); },
-        due: () => { const st = S(), now = Date.now(); if (!st) return 0; return (A().cards() || []).filter(c => { const r = st.srs[c.id]; return r && r.due <= now; }).length; },
+        due: () => S() ? H().dueCount() : 0,
+        dueBy: () => S() ? H().dueBy() : {},
+        newCards: () => S() ? H().newCount() : 0,
         reviewDue: () => H().reviewDue(),
         practice: (id) => { if (id) H().go('practice', id); else window.switchMode('practice'); },
         notes: (id) => H().go('curriculum', id),
