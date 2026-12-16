@@ -115,6 +115,7 @@
         due: () => S() ? H().dueCount() : 0,
         dueBy: () => S() ? H().dueBy() : {},
         newCards: () => S() ? H().newCount() : 0,
+        deckBy: () => S() ? H().deckBy() : {}, total: () => S() ? H().total() : 0,
         reviewDue: () => H().reviewDue(),
         practice: (id) => { if (id) H().go('practice', id); else window.switchMode('practice'); },
         notes: (id) => H().go('curriculum', id),

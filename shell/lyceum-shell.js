@@ -827,10 +827,11 @@
     }
     // every course of this subject with its flashcards due, whether or not it is the one open now
     function courseList() {
-        const by = call(AD.dueBy) || {}, cur = call(AD.courseId) || '';
+        const by = call(AD.dueBy) || {}, deck = call(AD.deckBy) || {}, cur = call(AD.courseId) || '', total = call(AD.total) || null;
         const list = (call(AD.courses) || []).filter(c => c.id);
-        if (!list.length) return [{ id: cur, name: call(AD.course) || CFG.course || '', ready: true, cur: true, due: call(AD.due) || 0 }];
-        return list.map(c => ({ id: c.id, name: c.name, ready: !!c.ready, cur: !!c.cur, due: c.cur ? (call(AD.due) || 0) : (by[c.id] || 0) }));
+        const one = (id, name, ready, isCur, due) => Object.assign({ id, name, ready, cur: isCur, due, total: isCur ? total : null }, deck[id] || { rated: 0, known: 0 });
+        if (!list.length) return [one(cur, call(AD.course) || CFG.course || '', true, true, call(AD.due) || 0)];
+        return list.map(c => one(c.id, c.name, !!c.ready, !!c.cur, c.cur ? (call(AD.due) || 0) : (by[c.id] || 0)));
     }
     async function writeSummary() {
         let s; try { s = summary(); } catch (e) { return; }

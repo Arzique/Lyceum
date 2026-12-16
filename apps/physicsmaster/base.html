@@ -6623,6 +6623,8 @@ const Hub = (() => {
     // a rated card remembers its course, so each course's due count is known without opening it
     function tagCourse() { const c = course(); if (!c || !S) return; let ch = false; A.cards().forEach(x => { const r = S.srs[x.id]; if (r && r.c !== c) { r.c = c; ch = true; } }); if (ch) save(); }
     function dueBy() { if (!S) return {}; tagCourse(); const now = Date.now(), out = {}; let left = capLeft(); Object.values(S.srs).forEach(r => { if (isDue(r, now) && left > 0) { const k = r.c || ''; out[k] = (out[k] || 0) + 1; left--; } }); return out; }
+    // per course: cards rated so far and cards known (a week or more between reviews), for Lyceum Home and Dayline
+    function deckBy() { if (!S) return {}; tagCourse(); const out = {}; Object.values(S.srs).forEach(r => { const k = r.c || ''; const o = out[k] = out[k] || { rated: 0, known: 0 }; o.rated++; if (r.box >= 3) o.known++; }); return out; }
     function nextDue() { const now = Date.now(); let t = Infinity; A.cards().forEach(c => { const r = S.srs[c.id]; if (r && r.due > now && r.due < t) t = r.due; }); return t === Infinity ? 0 : t; }
     const whenTxt = (t) => { if (!t) return ''; const m = Math.round((t - Date.now()) / 6e4); if (m < 60) return `in ${Math.max(1, m)} min`; const h = Math.round(m / 60); if (h < 36) return `in ${h} hour${h === 1 ? '' : 's'}`; const d = Math.round(h / 24); return `in ${d} days`; };
     /* ---------- mistake diagnostics ---------- */
@@ -6898,7 +6900,7 @@ const Hub = (() => {
         switchMode(S.lastMode && MODES.includes(S.lastMode) && S.lastMode !== 'quiz' ? S.lastMode : 'hub');
         if (!S.seenTour) { S.seenTour = true; save(); setTimeout(help, 600); }
     }
-    return { init, save, record, diagnose, go, reviewDue, stopReview, rateCurrent, rate, dueCards, dueCount, newCount, dueBy, startQuiz, beginQuiz, quizNext, quitQuiz, addTest, delTest, pickAll, palette, help, tour, focus, printSheet, closePrint, stepCheck, stepShow, stepHTML, parseSteps, renderHome, accuracy, state: () => S, topicLabel };
+    return { init, save, record, diagnose, go, reviewDue, stopReview, rateCurrent, rate, dueCards, dueCount, newCount, dueBy, deckBy, total: () => A.cards().length, startQuiz, beginQuiz, quizNext, quitQuiz, addTest, delTest, pickAll, palette, help, tour, focus, printSheet, closePrint, stepCheck, stepShow, stepHTML, parseSteps, renderHome, accuracy, state: () => S, topicLabel };
 })();
 
 /* Hub adapter for the generator-based apps (PhysicsMaster, StaticsMaster, Studio) */

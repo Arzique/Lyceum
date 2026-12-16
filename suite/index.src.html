@@ -444,6 +444,8 @@ const LYH = window.LYH = (() => {
         MY.updatedAt = new Date().toISOString();
         MY.courses = PROGRAMS.flatMap(p => (MY.taking[p.id] || []).map(cid => { const c = (p.courses || []).find(x => x.id === cid) || {}; return { id: cid, name: c.name || cid, subject: p.subject, app: p.name, appId: p.id }; }));
         try { await inv('fs_write_text', { path: myPath(), data: JSON.stringify(MY, null, 1) }); } catch (e) { }
+        if (SYNC.cfg && SYNC.cfg.folder) await inv('sync_write', { name: 'courses.json', data: JSON.stringify(MY, null, 1) }).catch(() => { });
+        writeFeed().catch(() => { });
     }
     const taking = (p, cid) => !MY ? true : (MY.taking[p.id] || []).includes(cid);
     const takesAny = (p) => !MY || (MY.taking[p.id] || []).length > 0;
@@ -461,6 +463,34 @@ const LYH = window.LYH = (() => {
         const cur = new Set(MY.taking[pid] || []); if (on) cur.add(cid); else cur.delete(cid);
         const p = P(pid); MY.taking[pid] = ((p && p.courses) || []).map(c => c.id).filter(id => cur.has(id));
         await saveMy(); render(false);
+    }
+
+    /* ---------- the Lyceum summary for other programs (Dayline) ---------- */
+    // lyceum-summary.json, in the data folder and, with sync on, in the sync folder beside the subjects.
+    // It has no "subject" field, so programs that read the subject snapshots skip it.
+    function feed() {
+        const totals = PREF.fcTotals || {}, keep = {};
+        const courses = PROGRAMS.flatMap(p => (p.courses || []).filter(c => c.ready && c.id).map(c => {
+            const sm = SUM[p.id] || {}, sc = (sm.courses || []).find(x => x.id === c.id) || (!sm.courses && sm.courseId === c.id ? { due: sm.due || 0 } : {});
+            const k = p.id + ':' + c.id; if (sc.total) keep[k] = sc.total;
+            return { id: c.id, name: c.name, subject: p.subject, app: p.name, appId: p.id, taking: taking(p, c.id), due: sc.due || 0, cards: sc.total || totals[k] || null, rated: sc.rated || 0, known: sc.known || 0, open: sm.courseId === c.id };
+        }));
+        if (Object.keys(keep).some(k => totals[k] !== keep[k])) setPref({ fcTotals: Object.assign({}, totals, keep) });
+        const items = PROGRAMS.flatMap(p => ((SUM[p.id] || {}).upcoming || []).filter(u => u && u.date).map(u => ({ id: u.id, appId: p.id, subject: p.subject, course: u.course || '', courseName: u.courseName || '', type: u.type === 'assignment' ? 'assignment' : 'test', name: u.name, date: u.date, notes: u.notes || '', ready: u.ready == null ? null : u.ready })));
+        return { kind: 'lyceum-summary', version: 1, app: 'Lyceum', appVersion: INFO.version || VERSION, device: (SYNC.cfg || {}).device || '', updatedAt: new Date().toISOString(), coursesChosen: !!MY, limits: Object.assign({ cap: 0, fresh: 10 }, PREF.fc || {}), courses, items, studyDays: [...studyDays()].sort().slice(-60) };
+    }
+    let lastFeed = '';
+    async function writeFeed() {
+        let f; try { f = feed(); } catch (e) { return; }
+        const j = JSON.stringify(f, null, 1), cmp = j.replace(/"updatedAt": "[^"]*"/, ''); if (cmp === lastFeed) return; lastFeed = cmp;
+        try { await inv('fs_write_text', { path: LAD + sep() + 'lyceum-summary.json', data: j }); } catch (e) { }
+        if (SYNC.cfg && SYNC.cfg.folder) { try { await inv('sync_write', { name: 'lyceum-summary.json', data: j }); } catch (e) { } }
+    }
+    // courses.json travels with sync too; the newer list wins
+    async function syncMy() {
+        let rm = null; try { rm = JSON.parse(await inv('sync_read', { name: 'courses.json' }) || 'null'); } catch (e) { rm = null; }
+        if (rm && rm.taking && (!MY || String(rm.updatedAt || '') > String(MY.updatedAt || ''))) { MY = rm; try { await inv('fs_write_text', { path: myPath(), data: JSON.stringify(MY, null, 1) }); } catch (e) { } }
+        else if (MY && (!rm || String(MY.updatedAt || '') > String(rm.updatedAt || ''))) await inv('sync_write', { name: 'courses.json', data: JSON.stringify(MY, null, 1) }).catch(() => { });
     }
 
     /* ---------- reminders: desktop notifications while Lyceum is open ---------- */
@@ -503,6 +533,7 @@ const LYH = window.LYH = (() => {
             if (s && s.id === p.id) out[p.id] = s;
         }
         SUM = out;
+        writeFeed().catch(() => { });
     }
 
     /* ---------- start-up ---------- */
@@ -827,7 +858,7 @@ const LYH = window.LYH = (() => {
               <div class="card"><b>Comfort</b><label class="tog">Larger text<input type="checkbox" ${AP.big ? 'checked' : ''} onchange="LYH.ap({big:this.checked})"></label><label class="tog">Reduce motion (no animations)<input type="checkbox" ${AP.still ? 'checked' : ''} onchange="LYH.ap({still:this.checked})"></label><label class="tog">Classic layout in the subjects (their original screens, no sidebar)<input type="checkbox" ${AP.classic ? 'checked' : ''} onchange="LYH.ap({classic:this.checked})"></label>
                 <span class="mut">Every subject follows these settings. A subject can keep its own look instead: turn off "Use these settings in every Lyceum program" in that subject's Settings.</span></div></div>`;
         } else if (setTab === 'courses') {
-            h += `<div class="card"><b>Courses you're taking</b><span class="mut">Home, Up next, the daily challenge and the flashcard counts show only these. ${MY ? 'Saved' : 'Until you pick, every course counts'}; it is kept with your data, so it syncs with your other computers.</span></div>`;
+            h += `<div class="card"><b>Courses you're taking</b><span class="mut">Home, Up next, the daily challenge and the flashcard counts show only these. ${MY ? 'Saved' : 'Until you pick, every course counts'}. With sync on (Your data), your other computers and Dayline get the same list.</span></div>`;
             h += `<div class="grid2">${PROGRAMS.map(p => `<div class="card" style="${cvars(p)}"><div style="display:flex;align-items:center;gap:10px"><img src="${icon(p)}" alt="" style="width:30px;height:30px;border-radius:8px"><b>${esc(p.subject)} <span class="mut" style="font-weight:400">· ${esc(p.name)}</span></b></div>
                 ${(p.courses || []).filter(c => c.id).map(c => `<label class="tog${c.ready ? '' : ' off'}"><span>${esc(c.name)}${c.ready ? '' : '<small class="mut" style="display:block;font-size:11.5px">Coming later</small>'}</span><input type="checkbox" ${c.ready ? '' : 'disabled'} ${c.ready && MY && taking(p, c.id) ? 'checked' : ''} onchange="LYH.takeCourse('${p.id}','${c.id}',this.checked)"></label>`).join('')}</div>`).join('')}</div>`;
             const F = Object.assign({ cap: 0, fresh: 10 }, PREF.fc || {}), opt = (v, l, cur) => `<option value="${v}"${+cur === v ? ' selected' : ''}>${l}</option>`;
@@ -919,6 +950,7 @@ const LYH = window.LYH = (() => {
                     res.kept.push(p.name);
                 }
             }
+            await syncMy(); lastFeed = ''; await writeFeed();
             let dev = {}; try { dev = JSON.parse(await inv('sync_read', { name: 'devices.json' }) || '{}') || {}; } catch (e) { }
             dev[c.device] = { at: Date.now(), version: INFO.version || VERSION }; await inv('sync_write', { name: 'devices.json', data: JSON.stringify(dev, null, 1) }).catch(() => { });
             SYNC.devices = dev;

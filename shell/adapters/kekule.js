@@ -51,6 +51,7 @@
         due: () => typeof window.kekDue === 'function' ? window.kekDue() : 0,
         dueBy: () => { const n = typeof window.kekDue === 'function' ? window.kekDue() : 0; return n ? { [(window.LY_AD.courseId && window.LY_AD.courseId()) || 'o1']: n } : {}; },
         newCards: () => typeof window.kekNew === 'function' ? window.kekNew() : 0,
+        deckBy: () => { if (typeof window.kekDeck !== 'function') return {}; const d = window.kekDeck(); return { [(window.LY_AD.courseId && window.LY_AD.courseId()) || 'o1']: { rated: d.rated, known: d.known } }; }, total: () => typeof window.kekDeck === 'function' ? window.kekDeck().total : 0,
         reviewDue: () => typeof window.kekReview === 'function' ? window.kekReview() : window.go('cards'),
         practice: (id) => { const n = id ? +String(id).replace('ch', '') : 'all'; if (typeof startPractice === 'function') startPractice(n); else window.go('practice'); },
         notes: (id) => window.go('learn', +String(id).replace('ch', '')),

@@ -1053,6 +1053,7 @@ const capLeft = () => { const c = fcPrefs().cap; return c ? Math.max(0, c - fcTo
 const newLeft = () => Math.max(0, fcPrefs().fresh - fcToday().nn);
 function kekDueAll() { const now = Date.now(); return CARDS.reduce((n, c, i) => n + (fcDue(i, now) ? 1 : 0), 0); }
 function kekDue() { return Math.min(kekDueAll(), capLeft()); }
+function kekDeck() { let rated = 0, known = 0; Object.values(KS).forEach(r => { rated++; if (r.box >= 3) known++; }); return { rated, known, total: CARDS.length }; }
 function kekNew() { return CARDS.reduce((n, c, i) => n + (KS[i] ? 0 : 1), 0); }
 function deck() {
   const now = Date.now(), rank = (i) => !KS[i] ? 1 : fcDue(i, now) ? 0 : 2;
