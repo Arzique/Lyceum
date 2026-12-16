@@ -620,6 +620,13 @@ async fn update_install(app: AppHandle) -> Res<bool> {
     app.restart();
 }
 
+// a desktop notification (flashcards due, a test coming up); Lyceum decides when, the system shows it
+#[tauri::command]
+fn notify(app: AppHandle, title: String, body: String) -> Res<()> {
+    use tauri_plugin_notification::NotificationExt;
+    app.notification().builder().title(title).body(body).show().map_err(|e| e.to_string())
+}
+
 #[tauri::command]
 fn migration_report(app: AppHandle) -> Res<Option<String>> {
     Ok(fs::read_to_string(lyceum_dir(&app)?.join("migration.json")).ok())
@@ -640,6 +647,7 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
+        .plugin(tauri_plugin_notification::init())
         .manage(Picked(Mutex::new(HashSet::new())))
         .setup(|app| {
             first_run_import(app.handle());
@@ -658,7 +666,7 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             storage_get, storage_set, storage_keys, storage_dump, fs_read_text, fs_write_text, fs_write_bytes, fs_mkdir, fs_stats, env_get,
             dialog_save, dialog_open, open_url, open_data_folder, app_info, ready, migrate_scan, migrate_pick, migrate_import, migration_report,
-            sync_config, sync_set, sync_pick_folder, sync_profiles, sync_read, sync_write, update_check, update_install
+            sync_config, sync_set, sync_pick_folder, sync_profiles, sync_read, sync_write, update_check, update_install, notify
         ])
         .run(tauri::generate_context!())
         .expect("error while running Lyceum");
