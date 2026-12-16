@@ -222,11 +222,12 @@
     const acc = (t) => t.n ? t.ok / t.n : null;
     function weak(list = topics()) { return list.filter(t => t.n >= 3 && t.ok / t.n < 0.7).sort((a, b) => a.ok / a.n - b.ok / b.n); }
     function plan() {
-        const tests = (call(AD.tests) || []).map(t => ({ id: t.id, name: t.name, date: t.date, topics: t.topics || [], type: 'test', native: true }));
+        const tests = (call(AD.tests) || []).map(t => ({ id: t.id, name: t.name, date: t.date, topics: t.topics || [], type: 'test', native: true, notes: t.notes || '', course: t.course || '' }));
         const as = (ST.assign || []).map(a => Object.assign({ type: 'assignment' }, a));
         return tests.concat(as).filter(x => x.date && daysTo(x.date) >= -1).sort((a, b) => a.date.localeCompare(b.date));
     }
     function readiness(item, list = topics()) {
+        if (item.course && call(AD.courseId) && item.course !== call(AD.courseId)) return null;
         const ids = new Set(item.topics || []), sel = ids.size ? list.filter(t => ids.has(t.id)) : list;
         if (!sel.length) return null;
         return Math.round(100 * sel.reduce((s, t) => s + (t.n ? Math.min(1, t.ok / Math.max(3, t.n)) : 0), 0) / sel.length);
@@ -553,8 +554,9 @@
 
     /* ---------------- Test page and planner ---------------- */
     function planHTML(pl) {
-        return pl.length ? pl.map(x => { const r = x.type === 'test' ? readiness(x) : null, n = daysTo(x.date); return `<div class="ly-row"><span class="ly-dot" style="background:${x.type === 'test' ? 'var(--ly-acc)' : 'var(--ly-warn)'}"></span><div><b>${esc(x.name)}</b><span class="ly-mut">${x.type === 'test' ? 'Test' : 'Assignment'} · ${fmtDate(x.date)} · <span style="${n <= 2 ? 'color:var(--ly-warn);font-weight:600' : ''}">${when(x.date)}</span>${r !== null ? ` · ${r}% ready` : ''}${x.notes ? ' · ' + esc(x.notes) : ''}</span></div>${x.type === 'test' && AD.practice ? `<button class="ly-btn sm" onclick="LY.prepare('${esc(x.id)}')">Prepare</button>` : ''}<button class="ly-btn sm ghost" title="Remove" aria-label="Remove ${esc(x.name)}" onclick="LY.delItem('${esc(x.id)}','${x.type}')">✕</button></div>`; }).join('') : '<div class="ly-empty">Nothing scheduled. Add your next test or assignment and it shows up here, on Today and in the Lyceum launcher.</div>';
+        return pl.length ? pl.map(x => { const r = x.type === 'test' ? readiness(x) : null, n = daysTo(x.date); return `<div class="ly-row"><span class="ly-dot" style="background:${x.type === 'test' ? 'var(--ly-acc)' : 'var(--ly-warn)'}"></span><div><b>${esc(x.name)}</b><span class="ly-mut">${x.type === 'test' ? 'Test' : 'Assignment'}${x.course && courseName(x.course) ? ' · ' + esc(courseName(x.course)) : ''} · ${fmtDate(x.date)} · <span style="${n <= 2 ? 'color:var(--ly-warn);font-weight:600' : ''}">${when(x.date)}</span>${r !== null ? ` · ${r}% ready` : ''}${x.notes ? ' · ' + esc(x.notes) : ''}</span></div>${x.type === 'test' && AD.practice ? `<button class="ly-btn sm" onclick="LY.prepare('${esc(x.id)}')">Prepare</button>` : ''}<button class="ly-btn sm ghost" title="Remove" aria-label="Remove ${esc(x.name)}" onclick="LY.delItem('${esc(x.id)}','${x.type}')">✕</button></div>`; }).join('') : '<div class="ly-empty">Nothing scheduled. Add your next test or assignment and it shows up here, on Today and in the Lyceum launcher.</div>';
     }
+    const courseName = (id) => ((call(AD.courses) || []).find(c => c.id === id) || {}).name || '';
     function openTestPage() {
         cur = { group: 'test', mode: '__plan', page: 'test' }; ST.last.test = '__plan'; save(); markNav('test'); tabs(groupTabs('test'), '__plan'); crumb(['Test', 'Plan']);
         const el = $('ly-testpage'), list = topics(), w = weak(list).slice(0, 6), tm = MODES.filter(m => m.group === 'test');
@@ -567,10 +569,11 @@
         show('ly-testpage'); fillBars(el);
     }
     function addItem() {
-        const tl = topics(), canTopics = !!AD.addTest && tl.length, outs = (canTopics && call(AD.outcomes)) || [];
+        const tl = topics(), canTopics = !!AD.addTest && tl.length, outs = (canTopics && call(AD.outcomes)) || [], cl = (call(AD.courses) || []).filter(c => c.id && c.ready);
         modal(`<h3>Add a test or assignment</h3><p class="ly-mut" style="margin:0 0 10px">It shows on Today, under Test, and on Lyceum Home.</p>
             <div class="ly-seg" id="ly-itype"><button class="on" data-t="test">Test</button><button data-t="assignment">Assignment</button></div>
             <div style="display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-top:12px"><label class="ly-mut">Name<input class="ly-input" id="ly-iname" style="width:100%" placeholder="Test 2"></label><label class="ly-mut">Date<input class="ly-input" id="ly-idate" type="date" style="width:100%" min="${todayStr()}"></label></div>
+            ${cl.length > 1 ? `<label class="ly-mut" style="display:block;margin-top:10px">Course<select class="ly-input" id="ly-icourse" style="width:100%">${cl.map(c => `<option value="${esc(c.id)}"${c.cur ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>` : ''}
             <label class="ly-mut" style="display:block;margin-top:10px">Notes (optional)<input class="ly-input" id="ly-inotes" style="width:100%" placeholder="Chapters, problem numbers, room…"></label>
             ${canTopics ? `<div id="ly-itopwrap">${outs.length ? `<details open style="margin-top:10px"><summary class="ly-mut" style="cursor:pointer">Outcomes it covers</summary><div id="ly-iouts" style="max-height:180px;overflow:auto;margin-top:6px;display:grid;grid-template-columns:1fr 1fr;gap:2px 12px">${outs.map(o => `<label style="font-size:13px;display:flex;gap:6px;align-items:center" title="${esc(o.title || '')}"><input type="checkbox" value="${esc(o.id)}">${esc(o.label)}</label>`).join('')}</div></details>` : ''}<details style="margin-top:10px"><summary class="ly-mut" style="cursor:pointer">${outs.length ? 'Topics it covers (picking an outcome ticks its topics; all if none are picked)' : 'Topics it covers (all if none are picked)'}</summary><div id="ly-itops" style="max-height:180px;overflow:auto;margin-top:6px;display:grid;grid-template-columns:1fr 1fr;gap:2px 12px">${tl.map(t => `<label style="font-size:13px;display:flex;gap:6px;align-items:center"><input type="checkbox" value="${esc(t.id)}">${esc(t.label)}</label>`).join('')}</div></details></div>` : ''}
             <div class="ly-acts"><button class="ly-btn" onclick="LY.close()">Cancel</button><button class="ly-btn pri" id="ly-isave">Add</button></div>`);
@@ -584,11 +587,11 @@
             document.querySelectorAll('#ly-itops input').forEach(i => { if ((o.topics || []).includes(i.value) && (cb.checked || !keep.has(i.value))) i.checked = cb.checked; });
         });
         $('ly-isave').onclick = () => {
-            const name = $('ly-iname').value.trim() || (type === 'test' ? 'Test' : 'Assignment'), date = $('ly-idate').value, notes = $('ly-inotes').value.trim();
+            const name = $('ly-iname').value.trim() || (type === 'test' ? 'Test' : 'Assignment'), date = $('ly-idate').value, notes = $('ly-inotes').value.trim(), course = $('ly-icourse') ? $('ly-icourse').value : (call(AD.courseId) || '');
             if (!date) { $('ly-idate').focus(); return; }
             const tp = [...document.querySelectorAll('#ly-itops input:checked')].map(i => i.value), oc = [...document.querySelectorAll('#ly-iouts input:checked')].map(i => i.value);
-            if (type === 'test' && AD.addTest) call(AD.addTest, { name, date, topics: tp, outcomes: oc, notes });
-            else ST.assign.push({ id: 'a' + Date.now(), name, date, notes, type, topics: tp });
+            if (type === 'test' && AD.addTest) call(AD.addTest, { name, date, topics: tp, outcomes: oc, notes, course });
+            else ST.assign.push({ id: 'a' + Date.now(), name, date, notes, type, topics: tp, course });
             save(); close(); toast(`${type === 'test' ? 'Test' : 'Assignment'} added`); refresh();
         };
     }
@@ -817,7 +820,7 @@
             continue: last ? { title: last.title, detail: last.detail || '' } : null, next: { title: ns.title, detail: ns.detail || '' }, due: call(AD.due) || 0,
             courseId: call(AD.courseId) || '', courses: courseList(),
             weak: w.slice(0, 3).map(t => ({ id: t.id, label: t.label, pct: Math.round(100 * acc(t)) })),
-            upcoming: plan().filter(x => daysTo(x.date) >= 0).slice(0, 6).map(x => ({ id: x.id, name: x.name, type: x.type, date: x.date, ready: x.type === 'test' ? readiness(x, list) : null, notes: x.notes || '' })),
+            upcoming: plan().filter(x => daysTo(x.date) >= 0).slice(0, 12).map(x => ({ id: x.id, name: x.name, type: x.type, date: x.date, ready: x.type === 'test' ? readiness(x, list) : null, notes: x.notes || '', course: x.course || '', courseName: x.course ? courseName(x.course) : '' })),
             days: (ST.days || []).slice(-120), list: list.map(t => ({ id: t.id, label: t.label, pct: t.n ? Math.round(100 * acc(t)) : null })),
             topics: { total: list.length, started: started.length, avg: started.length ? Math.round(100 * started.reduce((s, t) => s + t.ok / t.n, 0) / started.length) : null }
         };

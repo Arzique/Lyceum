@@ -120,7 +120,7 @@
         notes: (id) => H().go('curriculum', id),
         last: () => { const st = S(); if (!st || !st.lastTopic) return null; const id = st.lastTopic; return { title: 'Continue ' + H().topicLabel(id), detail: 'Practice where you left off', run: () => H().go('practice', id) }; },
         tests: () => (S() && S().tests) || [],
-        addTest: (t) => { const st = S(); st.tests.push({ id: 't' + Date.now(), name: t.name, date: t.date, topics: t.topics && t.topics.length ? t.topics : A().topics().map(x => x.id), outcomes: t.outcomes || [] }); H().save(); },
+        addTest: (t) => { const st = S(); st.tests.push({ id: 't' + Date.now(), name: t.name, date: t.date, topics: t.topics && t.topics.length ? t.topics : A().topics().map(x => x.id), outcomes: t.outcomes || [], notes: t.notes || '', course: t.course || '' }); H().save(); },
         outcomes: () => { const o = G('PRAC_OUTCOMES'); return o ? o.map(x => ({ id: x.id, label: `${x.id} · ${x.short}${x.core ? ' (CORE)' : ''}`, title: x.title, topics: x.topics })) : []; },
         delTest: (id) => H().delTest(id),
         quiz: () => H().startQuiz ? H().startQuiz() : window.switchMode('quiz'),
