@@ -43,6 +43,21 @@ const EXT: &str = ".neustorage";
 /// Files the person chose in a dialog this session; the page may read or write exactly these.
 struct Picked(Mutex<HashSet<PathBuf>>);
 
+// "--open <subject>[:review[:<course>]|:prepare:<test id>|:test]": another program (Dayline) asking Lyceum to open at an item
+struct OpenAt(Mutex<Option<String>>);
+fn open_arg(args: &[String]) -> Option<String> {
+    let i = args.iter().position(|a| a == "--open")?;
+    let v = args.get(i + 1)?.trim().to_string();
+    let ok = !v.is_empty() && v.len() <= 80 && v.chars().all(|c| c.is_ascii_alphanumeric() || c == ':' || c == '_' || c == '-');
+    ok.then_some(v)
+}
+
+// the --open a launch came with, once
+#[tauri::command]
+fn launch_open(state: State<OpenAt>) -> Option<String> {
+    state.0.lock().ok().and_then(|mut g| g.take())
+}
+
 type Res<T> = Result<T, String>;
 fn err<E: std::fmt::Display>(e: E) -> String {
     e.to_string()
@@ -636,7 +651,11 @@ pub fn run() {
     use tauri_plugin_window_state::StateFlags;
     tauri::Builder::default()
         // a second launch brings the open window forward instead of starting another copy
-        .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
+        .plugin(tauri_plugin_single_instance::init(|app, args, _cwd| {
+            if let Some(at) = open_arg(&args) {
+                use tauri::Emitter;
+                let _ = app.emit("open-at", at);
+            }
             if let Some(w) = app.get_webview_window("main") {
                 let _ = w.unminimize();
                 let _ = w.show();
@@ -649,6 +668,7 @@ pub fn run() {
         .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_notification::init())
         .manage(Picked(Mutex::new(HashSet::new())))
+        .manage(OpenAt(Mutex::new(open_arg(&std::env::args().collect::<Vec<_>>()))))
         .setup(|app| {
             first_run_import(app.handle());
             // the page shows the window once it has painted; this is the fallback
@@ -666,7 +686,7 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             storage_get, storage_set, storage_keys, storage_dump, fs_read_text, fs_write_text, fs_write_bytes, fs_mkdir, fs_stats, env_get,
             dialog_save, dialog_open, open_url, open_data_folder, app_info, ready, migrate_scan, migrate_pick, migrate_import, migration_report,
-            sync_config, sync_set, sync_pick_folder, sync_profiles, sync_read, sync_write, update_check, update_install, notify
+            sync_config, sync_set, sync_pick_folder, sync_profiles, sync_read, sync_write, update_check, update_install, notify, launch_open
         ])
         .run(tauri::generate_context!())
         .expect("error while running Lyceum");

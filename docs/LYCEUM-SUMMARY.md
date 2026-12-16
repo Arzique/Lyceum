@@ -32,3 +32,11 @@ every 10 min otherwise, and after each sync). It has no `subject` field, so read
 - `cards` is the deck size, or null until that course has been opened once. `known` = cards a week or more apart.
 - `items[].course` is empty for tests made before courses existed (then use `subject`).
 - Course ids: Euler pc c1 c2 c3, Newton p1 p2, Varignon st dy, Kekulé o1.
+
+## Opening Lyceum at an item
+
+Start Lyceum with `--open <subject>[:review[:<course>]|:prepare:<test id>|:test]`. A running Lyceum comes forward and opens there.
+
+- `physicsmaster:review:p1` reviews Physics 1's due flashcards.
+- `staticsmaster:prepare:t1797459624322` opens that test's prep.
+- `chemmaster:test` opens Kekulé's Test page; `calcmaster` just opens Euler.

@@ -361,7 +361,7 @@ const SYS = T ? {
         storage_keys: ({ subject }) => Object.keys(store).filter(k => k.startsWith(subject + '/')).map(k => k.slice(subject.length + 1)),
         storage_dump: ({ subject }) => Object.fromEntries(Object.entries(store).filter(([k]) => k.startsWith(subject + '/')).map(([k, v]) => [k.slice(subject.length + 1), v])),
         dialog_save: ({ defaultPath }) => 'C:\\Users\\you\\Documents\\' + (defaultPath || 'file'), dialog_open: () => null,
-        open_url: ({ url }) => { window.__opened = url; }, notify: ({ title, body }) => { (window.__notes = window.__notes || []).push([title, body]); }, open_data_folder: () => { }, ready: () => { },
+        open_url: ({ url }) => { window.__opened = url; }, launch_open: () => { const v = window.__simOpen || null; window.__simOpen = null; return v; }, notify: ({ title, body }) => { (window.__notes = window.__notes || []).push([title, body]); }, open_data_folder: () => { }, ready: () => { },
         migrate_scan: () => window.__simFound || [], migrate_pick: () => null, migrate_import: () => 3, migration_report: () => window.__simReport || null,
         sync_config: () => Object.assign({ folder: null, profile: 'Me', device: 'This computer' }, window.__simSync || {}), sync_set: (a) => { const c = sim.sync_config(); if (a.profile) c.profile = a.profile; if (a.device) c.device = a.device; if (a.off) c.folder = null; window.__simSync = c; return c; },
         sync_pick_folder: () => { const c = sim.sync_config(); c.folder = 'C:\\Users\\you\\OneDrive'; window.__simSync = c; return c; }, sync_profiles: () => ['Me'],
@@ -567,6 +567,13 @@ const LYH = window.LYH = (() => {
         setInterval(() => { if (SYNC.cfg && SYNC.cfg.folder) syncNow('timer'); }, 600000);
         if (last) setTimeout(() => frame(last), 1200);
         if (PREF.autoUpdate) setTimeout(() => checkUpdates(false), 4000);
+        // Dayline (or a shortcut) can start Lyceum at an item: --open physicsmaster:review:p1
+        try { const at = await inv('launch_open'); if (at) openAt(at); } catch (e) { }
+        try { if (window.__TAURI__.event) await window.__TAURI__.event.listen('open-at', (e) => openAt(e.payload)); } catch (e) { }
+    }
+    function openAt(at) {
+        const m = /^([a-z]+)(?::(review|prepare|test)(?::([\w-]+))?)?$/.exec(String(at || '')); if (!m || !P(m[1])) return;
+        open(m[1], m[2] === 'review' ? 'review' + (m[3] ? ':' + m[3] : '') : m[2] === 'prepare' && m[3] ? 'prepare:' + m[3] : m[2] === 'test' ? 'test' : undefined);
     }
 
     /* ---------- title bar and window ---------- */
@@ -1264,7 +1271,7 @@ const LYH = window.LYH = (() => {
     return {
         init, go, open, key, win, toast, close, quit: () => win('close'), checkUpdates, installUpdate, backupAll, restoreAll, scan, pick, importFound,
         syncNow: () => syncNow('manual'), syncPick, syncSet, _sync: () => SYNC,
-        settings: (tab) => { if (tab) setTab = tab; go('settings'); }, takeCourse,
+        settings: (tab) => { if (tab) setTab = tab; go('settings'); }, takeCourse, openAt,
         fcLimit: async (p) => { setPref({ fc: Object.assign({ cap: 0, fresh: 10 }, PREF.fc || {}, p) }); for (const id of Object.keys(frames)) { try { const w = frames[id].contentWindow; if (w.LY && w.LY.summary) await inv('fs_write_text', { path: sumPath(id), data: JSON.stringify(w.LY.summary()) }); } catch (e) { } } await readSummaries(); render(false); },
         notify: (p) => { setPref({ notify: Object.assign(NOTE(), p) }); render(false); }, remind,
         notifyTest: () => inv('notify', { title: 'Lyceum reminders are on', body: 'You will see due flashcards and upcoming tests here.' }).then(() => toast('Notification sent')).catch(() => toast('This computer did not show the notification. Check its notification settings for Lyceum.')), setTab: (t) => { setTab = t; render(false); },
