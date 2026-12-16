@@ -171,6 +171,7 @@ kbd{display:inline-block;min-width:22px;padding:2px 7px;border:1px solid var(--l
 @media (prefers-reduced-motion:reduce){.chal>*{transition:none}}
 .chal::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--c)}
 .chal select{width:100%;padding:7px 9px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:13px}
+.tog select.sel{padding:6px 9px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:13px;min-width:110px}
 .chal .pick{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
 .nbanner{display:none;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 85%,var(--acc) 10%);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .nbanner .eb{color:var(--acc);white-space:nowrap}.nbanner .nbt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:13.5px}.nbanner .nbg{white-space:nowrap;font-size:12.5px;color:var(--mut)}
@@ -829,6 +830,10 @@ const LYH = window.LYH = (() => {
             h += `<div class="card"><b>Courses you're taking</b><span class="mut">Home, Up next, the daily challenge and the flashcard counts show only these. ${MY ? 'Saved' : 'Until you pick, every course counts'}; it is kept with your data, so it syncs with your other computers.</span></div>`;
             h += `<div class="grid2">${PROGRAMS.map(p => `<div class="card" style="${cvars(p)}"><div style="display:flex;align-items:center;gap:10px"><img src="${icon(p)}" alt="" style="width:30px;height:30px;border-radius:8px"><b>${esc(p.subject)} <span class="mut" style="font-weight:400">· ${esc(p.name)}</span></b></div>
                 ${(p.courses || []).filter(c => c.id).map(c => `<label class="tog${c.ready ? '' : ' off'}"><span>${esc(c.name)}${c.ready ? '' : '<small class="mut" style="display:block;font-size:11.5px">Coming later</small>'}</span><input type="checkbox" ${c.ready ? '' : 'disabled'} ${c.ready && MY && taking(p, c.id) ? 'checked' : ''} onchange="LYH.takeCourse('${p.id}','${c.id}',this.checked)"></label>`).join('')}</div>`).join('')}</div>`;
+            const F = Object.assign({ cap: 0, fresh: 10 }, PREF.fc || {}), opt = (v, l, cur) => `<option value="${v}"${+cur === v ? ' selected' : ''}>${l}</option>`;
+            h += `<div class="card"><b>Flashcards</b><span class="mut">Daily limits for every subject. Cards past the review limit wait for tomorrow, so a long break doesn't turn into one huge pile. "Study ahead" in Flashcards reviews the cards coming up next.</span>
+                <label class="tog">Most reviews per day<select class="sel" onchange="LYH.fcLimit({cap:+this.value})">${[[0, 'No limit'], [20, '20'], [50, '50'], [100, '100'], [200, '200']].map(([v, l]) => opt(v, l, F.cap)).join('')}</select></label>
+                <label class="tog">New cards per day<select class="sel" onchange="LYH.fcLimit({fresh:+this.value})">${[[0, 'None'], [5, '5'], [10, '10'], [20, '20'], [30, '30']].map(([v, l]) => opt(v, l, F.fresh)).join('')}</select></label></div>`;
             const N = NOTE();
             h += `<div class="card"><b>Reminders</b><span class="mut">Desktop notifications while Lyceum is open (it can be minimized), only for the courses above.</span>
                 <label class="tog">Flashcards are due (at most every 6 hours)<input type="checkbox" ${N.cards ? 'checked' : ''} onchange="LYH.notify({cards:this.checked})"></label>
@@ -1228,6 +1233,7 @@ const LYH = window.LYH = (() => {
         init, go, open, key, win, toast, close, quit: () => win('close'), checkUpdates, installUpdate, backupAll, restoreAll, scan, pick, importFound,
         syncNow: () => syncNow('manual'), syncPick, syncSet, _sync: () => SYNC,
         settings: (tab) => { if (tab) setTab = tab; go('settings'); }, takeCourse,
+        fcLimit: async (p) => { setPref({ fc: Object.assign({ cap: 0, fresh: 10 }, PREF.fc || {}, p) }); for (const id of Object.keys(frames)) { try { const w = frames[id].contentWindow; if (w.LY && w.LY.summary) await inv('fs_write_text', { path: sumPath(id), data: JSON.stringify(w.LY.summary()) }); } catch (e) { } } await readSummaries(); render(false); },
         notify: (p) => { setPref({ notify: Object.assign(NOTE(), p) }); render(false); }, remind,
         notifyTest: () => inv('notify', { title: 'Lyceum reminders are on', body: 'You will see due flashcards and upcoming tests here.' }).then(() => toast('Notification sent')).catch(() => toast('This computer did not show the notification. Check its notification settings for Lyceum.')), setTab: (t) => { setTab = t; render(false); },
         ap: (p) => setAp(p), accent: (id, c) => { const a = Object.assign({}, AP.accents || {}); if (c) a[id] = c; else delete a[id]; setAp({ accents: a }); },
