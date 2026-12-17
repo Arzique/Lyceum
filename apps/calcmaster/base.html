@@ -6615,7 +6615,7 @@ const Hub = (() => {
     }
     function save() {
         clearTimeout(saveT);
-        saveT = setTimeout(() => { const j = JSON.stringify(S); try { localStorage.setItem(A.storeKey, j); } catch (e) { } if (desk()) Neutralino.storage.setData(A.storeKey, j).catch(() => { }); }, 250);
+        saveT = setTimeout(() => { const j = JSON.stringify(S); try { localStorage.setItem(A.storeKey, j); } catch (e) { } if (desk()) Neutralino.storage.setData(A.storeKey, j).catch(() => { }); try { window.dispatchEvent(new Event('hub:saved')); } catch (e) { } }, 250);
     }
     /* ---------- recording ---------- */
     function record(topic, ok, meta = {}) {
@@ -6629,15 +6629,35 @@ const Hub = (() => {
     function accuracy(topic) { const a = S.attempts[topic]; return a && a.n ? a.ok / a.n : null; }
     function streak() { let n = 0; const d = new Date(); if (!S.days[today()]) d.setDate(d.getDate() - 1); for (; ; n++) { const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; if (!S.days[k]) break; d.setDate(d.getDate() - 1); } return n; }
     /* ---------- spaced repetition ---------- */
-    const IV = [0.007, 1, 3, 7, 14, 30, 60];
+    const IV = [0.007, 1, 3, 7, 14, 30, 60]; // days per box: 10 min, then 1, 3, 7, 14, 30, 60 days
+    // daily limits, set in Lyceum's Settings > Courses (shared by every subject): reviews per day (0 = no limit) and new cards per day
+    const fcPrefs = () => { let p = {}; try { p = (JSON.parse((window.parent || window).localStorage.getItem('lyceum:prefs') || '{}') || {}).fc || {}; } catch (e) { } return { cap: +p.cap || 0, fresh: p.fresh == null ? 10 : +p.fresh }; };
+    const dayKey = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+    function fcToday() { if (!S.fcDay || S.fcDay.d !== dayKey()) S.fcDay = { d: dayKey(), n: 0, nn: 0 }; return S.fcDay; }
+    const capLeft = () => { const c = fcPrefs().cap; return c ? Math.max(0, c - fcToday().n) : Infinity; };
+    const newLeft = () => Math.max(0, fcPrefs().fresh - fcToday().nn);
+    let RV = null; // the review session: { q: card ids still to rate, n, done, again, kind: 'due' | 'new' }
+    const course = () => { try { return (window.LY_AD && LY_AD.courseId && LY_AD.courseId()) || ''; } catch (e) { return ''; } };
     function rate(cardId, grade) { // grade 0 again, 1 hard, 2 good, 3 easy
+        const t = fcToday(); if (S.srs[cardId]) t.n++; else t.nn++;
         const r = S.srs[cardId] || { box: 0, due: 0, n: 0 };
-        if (grade === 0) r.box = 0; else if (grade === 1) r.box = Math.max(0, r.box - 1); else if (grade === 2) r.box = Math.min(IV.length - 1, r.box + 1); else r.box = Math.min(IV.length - 1, r.box + 2);
-        r.due = Date.now() + IV[r.box] * DAY; r.n++; r.last = Date.now(); S.srs[cardId] = r; save();
+        if (grade === 0) r.box = 0; else if (grade === 2) r.box = Math.min(IV.length - 1, r.box + 1); else if (grade >= 3) r.box = Math.min(IV.length - 1, r.box + 2);
+        // only Again brings a card back in 10 minutes; Hard keeps its box and waits at least until tomorrow
+        const days = grade === 0 ? IV[0] : grade === 1 ? Math.max(1, IV[r.box] / 2) : IV[Math.max(1, r.box)];
+        r.due = Date.now() + days * DAY; r.n++; r.last = Date.now(); const c = course(); if (c) r.c = c; S.srs[cardId] = r; save();
     }
-    function dueCards() { const now = Date.now(); return A.cards().filter(c => { const r = S.srs[c.id]; return !r || r.due <= now; }); }
-    function dueCount() { const now = Date.now(); return A.cards().filter(c => { const r = S.srs[c.id]; return r && r.due <= now; }).length; }
-    function newCount() { return A.cards().filter(c => !S.srs[c.id]).length; }
+    const isDue = (r, now) => !!r && r.due <= now;
+    function dueCards() { const now = Date.now(); return A.cards().filter(c => isDue(S.srs[c.id], now)); }
+    function dueCount() { return Math.min(dueCards().length, capLeft()); } // what is left to do today
+    function newCards() { return A.cards().filter(c => !S.srs[c.id]); }
+    function newCount() { return newCards().length; }
+    // a rated card remembers its course, so each course's due count is known without opening it
+    function tagCourse() { const c = course(); if (!c || !S) return; let ch = false; A.cards().forEach(x => { const r = S.srs[x.id]; if (r && r.c !== c) { r.c = c; ch = true; } }); if (ch) save(); }
+    function dueBy() { if (!S) return {}; tagCourse(); const now = Date.now(), out = {}; let left = capLeft(); Object.values(S.srs).forEach(r => { if (isDue(r, now) && left > 0) { const k = r.c || ''; out[k] = (out[k] || 0) + 1; left--; } }); return out; }
+    // per course: cards rated so far and cards known (a week or more between reviews), for Lyceum Home and Dayline
+    function deckBy() { if (!S) return {}; tagCourse(); const out = {}; Object.values(S.srs).forEach(r => { const k = r.c || ''; const o = out[k] = out[k] || { rated: 0, known: 0 }; o.rated++; if (r.box >= 3) o.known++; }); return out; }
+    function nextDue() { const now = Date.now(); let t = Infinity; A.cards().forEach(c => { const r = S.srs[c.id]; if (r && r.due > now && r.due < t) t = r.due; }); return t === Infinity ? 0 : t; }
+    const whenTxt = (t) => { if (!t) return ''; const m = Math.round((t - Date.now()) / 6e4); if (m < 60) return `in ${Math.max(1, m)} min`; const h = Math.round(m / 60); if (h < 36) return `in ${h} hour${h === 1 ? '' : 's'}`; const d = Math.round(h / 24); return `in ${d} days`; };
     /* ---------- mistake diagnostics ---------- */
     function diagnose(v, a, opt = {}) {
         if (!Number.isFinite(v) || !Number.isFinite(a)) return 'Enter a number (an expression like 5cos(30) works too).';
@@ -6683,7 +6703,7 @@ const Hub = (() => {
         if (up.length) { const u = up[0], left = u.topics.filter(id => !S.attempts[id] || accuracy(id) < 0.8); if (left.length) sug.push({ k: 'test', h: `${u.name} in ${u.days} day${u.days === 1 ? '' : 's'}`, s: `${left.length} of its ${u.topics.length} modules still under 80%: ${left.slice(0, 3).map(topicLabel).join(', ')}${left.length > 3 ? '…' : ''}.`, act: `Hub.startQuiz(${JSON.stringify(u.topics).replace(/"/g, '&quot;')})`, btn: 'Quiz on it' }); }
         if (untouched.length) sug.push({ k: 'new', h: `${untouched.length} module${untouched.length > 1 ? 's' : ''} not practiced yet`, s: `Start with ${untouched[0].label}.`, act: `Hub.go('practice','${untouched[0].id}')`, btn: 'Start' });
         if (S.lastTopic && !sug.some(x => x.k === 'weak')) sug.push({ k: 'cont', h: `Continue with ${topicLabel(S.lastTopic)}`, s: 'Pick up where you left off.', act: `Hub.go('practice','${S.lastTopic}')`, btn: 'Continue' });
-        if (fresh && cards.length) sug.push({ k: 'fresh', h: `${fresh} flashcards you have not rated`, s: 'Rate each card once so the review schedule can start.', act: `Hub.reviewDue()`, btn: 'Open deck' });
+        if (fresh && cards.length) sug.push({ k: 'fresh', h: `${fresh} flashcards you have not rated`, s: 'Learn them 10 at a time; each rating schedules its next review.', act: `Hub.reviewDue('new')`, btn: 'Learn new cards' });
         if (!sug.length) sug.push({ k: 'ok', h: 'Nothing urgent', s: 'Take a mixed quiz to keep everything fresh.', act: `Hub.startQuiz()`, btn: 'Mixed quiz' });
         // activity (14 days)
         const days = []; for (let i = 13; i >= 0; i--) { const d = new Date(Date.now() - i * DAY), k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; days.push([k, S.days[k] || 0]); }
@@ -6704,7 +6724,7 @@ const Hub = (() => {
             <section class="hb-card"><div class="hb-h2">Recent quizzes</div>${S.quizzes.length ? `<table class="hb-tbl">${S.quizzes.slice(-6).reverse().map(q => `<tr><td>${new Date(q.t).toLocaleDateString()}</td><td>${esc(q.topics.length === A.topics().length ? 'all modules' : q.topics.map(topicLabel).join(', '))}</td><td class="hb-num"><b>${q.ok}/${q.n}</b></td><td class="hb-mini">${Math.round(q.secs / 60)} min</td></tr>`).join('')}</table>` : '<p class="hb-mini">No quizzes yet. A quiz hides hints and solutions until the end, like a test.</p>'}</section>
         </div></div>`;
     }
-    const greeting = () => { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; };
+    const greeting = () => new Date().toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
     function ago(t) { const d = (Date.now() - t) / DAY; return d < 1 / 24 ? 'just now' : d < 1 ? `${Math.round(d * 24)} h ago` : d < 2 ? 'yesterday' : `${Math.round(d)} d ago`; }
     function upcoming() { const now = new Date(today()); return S.tests.map(t => ({ ...t, days: Math.round((new Date(t.date) - now) / DAY) })).filter(t => t.days >= 0).sort((a, b) => a.days - b.days); }
     function testsHTML() {
@@ -6727,17 +6747,41 @@ const Hub = (() => {
         if (mode === 'practice') A.goPractice(topic); else if (mode === 'curriculum') A.goCurriculum(topic); else if (mode === 'flashcards') A.goFlashcards(topic); else switchMode(mode);
         window.scrollTo({ top: 0 });
     }
-    function reviewDue() { switchMode(A.flashMode); const list = dueCards(); A.setCardList(list.length ? shuffle(list) : A.cards()); flashToolbar(); }
+    // a review session holds exactly the due cards (or up to 10 new ones when nothing is due) and ends when each is rated
+    function reviewDue(kind) {
+        switchMode(A.flashMode);
+        let list = kind === 'new' || kind === 'ahead' ? [] : shuffle(dueCards()).slice(0, capLeft()), k0 = kind; kind = 'due';
+        if (!list.length && k0 !== 'ahead') { list = newCards().slice(0, k0 === 'new' ? Math.max(newLeft(), 10) : newLeft()); kind = 'new'; }
+        // study ahead: the cards coming due soonest, for a day with time to spare
+        if (!list.length && k0 !== 'new') { const now = Date.now(); list = A.cards().filter(c => S.srs[c.id] && S.srs[c.id].due > now).sort((a, b) => S.srs[a.id].due - S.srs[b.id].due).slice(0, 20); kind = 'ahead'; if (k0 !== 'ahead') list = []; }
+        if (!list.length) { RV = null; A.setCardList(A.cards()); flashToolbar(capLeft() === 0 && dueCards().length ? `You have done today's ${fcPrefs().cap} reviews; the rest wait for tomorrow.` : 'Nothing is due right now.'); return; }
+        RV = { q: list.map(c => c.id), n: list.length, done: 0, again: 0, kind };
+        A.setCardList(list); flashToolbar();
+    }
+    function stopReview() { RV = null; A.setCardList(A.cards()); flashToolbar(); }
     const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
     /* ---------- flashcard toolbar: due filter and SRS buttons ---------- */
-    function flashToolbar() {
+    function flashToolbar(msg) {
         const host = A.flashToolbarHost && A.flashToolbarHost(); if (!host) return;
         let el = $('hb-fcbar'); if (!el) { el = document.createElement('div'); el.id = 'hb-fcbar'; el.className = 'hb-fcbar'; host.appendChild(el); }
+        if (RV) { const c = A.currentCard && A.currentCard(); if (!c || !RV.q.includes(c.id)) RV = null; } // the deck was changed (a filter or another course)
         const due = dueCount(), fresh = newCount();
-        el.innerHTML = `<button class="hb-btn hb-sm ${due ? 'hb-pri' : ''}" onclick="Hub.reviewDue()">Due now: ${due}</button><span class="hb-mini">${fresh} unrated · ratings below schedule the next review (again 10 min · hard sooner · good later · easy much later)</span>`;
+        if (RV) el.innerHTML = `<span class="hb-btn hb-sm hb-pri" style="cursor:default">${RV.kind === 'new' ? 'New cards' : RV.kind === 'ahead' ? 'Studying ahead' : 'Review'}: ${RV.q.length} left</span><span class="hb-mini">${RV.done} of ${RV.n} done${RV.again ? ` · ${RV.again} marked Again come back before you finish` : ''} · flip, then rate each card below</span><button class="hb-btn hb-sm" onclick="Hub.stopReview()">Stop</button>`;
+        else el.innerHTML = `<button class="hb-btn hb-sm ${due ? 'hb-pri' : ''}" onclick="Hub.reviewDue()">${due ? `Review ${due} due` : fresh && newLeft() ? 'Learn new cards' : 'Nothing due'}</button>${fresh && (due || !newLeft()) ? `<button class="hb-btn hb-sm" onclick="Hub.reviewDue('new')">Learn new cards</button>` : ''}${!due && nextDue() ? `<button class="hb-btn hb-sm" onclick="Hub.reviewDue('ahead')">Study ahead</button>` : ''}<span class="hb-mini">${msg ? esc(msg) + ' ' : ''}${due} due · ${fresh} new${!due && nextDue() ? ` · next card due ${whenTxt(nextDue())}` : ''} · Again: 10 min · Hard: tomorrow or later · Good and Easy: further out</span>`;
         if (A.flashRateHost) { const rh = A.flashRateHost(); if (rh && !$('hb-rate')) { const r = document.createElement('div'); r.id = 'hb-rate'; r.className = 'hb-rate'; r.innerHTML = ['Again', 'Hard', 'Good', 'Easy'].map((l, i) => `<button class="hb-rt hb-r${i}" onclick="Hub.rateCurrent(${i})">${l}</button>`).join(''); rh.appendChild(r); } }
     }
-    function rateCurrent(g) { const c = A.currentCard && A.currentCard(); if (!c) return; rate(c.id, g); if (A.afterRate) A.afterRate(g); flashToolbar(); }
+    function rateCurrent(g) {
+        const c = A.currentCard && A.currentCard(); if (!c) return;
+        rate(c.id, g);
+        const i = RV ? RV.q.indexOf(c.id) : -1;
+        if (A.afterRate) A.afterRate(g, i >= 0);
+        if (i >= 0) {
+            RV.q.splice(i, 1); if (g === 0) { RV.q.push(c.id); RV.again++; } else RV.done++;
+            if (!RV.q.length) { const n = RV.done, k = RV.kind; RV = null; A.setCardList(A.cards()); flashToolbar(`${k === 'new' ? 'New cards' : k === 'ahead' ? 'Studying ahead' : 'Review'} done: ${n} card${n === 1 ? '' : 's'} rated.`); return; }
+            const byId = new Map(A.cards().map(x => [x.id, x])); A.setCardList(RV.q.map(id => byId.get(id)).filter(Boolean));
+        }
+        flashToolbar();
+    }
     /* ---------- quiz ---------- */
     function quizSetupHTML() {
         const topics = A.topics(), last = S.quizTopics || [];
@@ -6887,7 +6931,7 @@ const Hub = (() => {
         switchMode(S.lastMode && MODES.includes(S.lastMode) && S.lastMode !== 'quiz' ? S.lastMode : 'hub');
         if (!S.seenTour) { S.seenTour = true; save(); setTimeout(help, 600); }
     }
-    return { init, save, record, diagnose, go, reviewDue, rateCurrent, rate, dueCards, startQuiz, beginQuiz, quizNext, quitQuiz, addTest, delTest, pickAll, palette, help, tour, focus, printSheet, closePrint, stepCheck, stepShow, stepHTML, parseSteps, renderHome, accuracy, state: () => S, topicLabel };
+    return { init, save, record, diagnose, go, reviewDue, stopReview, rateCurrent, rate, dueCards, dueCount, newCount, dueBy, deckBy, total: () => A.cards().length, startQuiz, beginQuiz, quizNext, quitQuiz, addTest, delTest, pickAll, palette, help, tour, focus, printSheet, closePrint, stepCheck, stepShow, stepHTML, parseSteps, renderHome, accuracy, state: () => S, topicLabel };
 })();
 
 /* Hub adapter for CalcMaster III */
@@ -6918,7 +6962,7 @@ function HubCalcAdapter(cfg) {
         goCard(c) { switchMode('flashcards'); setFcFilter(c.g); const i = fcList.findIndex(x => x.id === c.id); if (i >= 0) { fcIdx = i; fcFlip = false; renderFlashcard(); } },
         setCardList(list) { fcList = list; fcIdx = 0; fcFlip = false; renderFlashcard(); },
         currentCard: () => fcList[fcIdx],
-        afterRate: (g) => { const c = fcList[fcIdx]; if (c) { if (g >= 2) { if (!appState.masteredCards[c.id]) addXP(2); appState.masteredCards[c.id] = 1; } else delete appState.masteredCards[c.id]; saveState(); } moveCard(1); },
+        afterRate: (g, stay) => { const c = fcList[fcIdx]; if (c) { if (g >= 2) { if (!appState.masteredCards[c.id]) addXP(2); appState.masteredCards[c.id] = 1; } else delete appState.masteredCards[c.id]; saveState(); } if (!stay) moveCard(1); },
         flashToolbarHost: () => $('view-flashcards') && $('view-flashcards').firstElementChild,
         flashRateHost: () => $('view-flashcards') && $('view-flashcards').lastElementChild,
         setRail(show) { const r = $('tools-rail'); if (r) r.classList.toggle('hidden', !show); },
@@ -8040,7 +8084,7 @@ const CM = (() => {
         document.title = `Euler · ${s.name}`;
         gate(); cur = st.get('page_' + id, null); if (!cur || !P(cur)) cur = C(id).hub; tab = 'read';
         if (toolTabNow() === 'sheet') renderSheet();
-        PROF.use(id);
+        PROF.use(id); try { addLibCards(); migrateFc(); } catch (e) { console.warn('[euler cards]', e); }
         const m = st.get('mode_' + id, 'hub');
         switchMode(C3_ONLY.includes(m) || m === 'lib' ? m : 'hub');
     }
@@ -8166,30 +8210,48 @@ const CM = (() => {
         });
         return out;
     }
-    function fcState() { return st.get('fc_' + sub, {}); }
+    // one schedule for every Euler flashcard: Library cards and the Flashcards page share the Study Hub's ratings.
+    // A Library card that is also in the course deck uses the deck card's id; the rest join the deck under their own id.
+    const normQ = (h) => String(h || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+    let keyMap = null;
+    function keyOf(c) { if (!keyMap || keyMap.sub !== sub) { const m = new Map(); FLASHCARDS.forEach(x => { if (!x.lib) m.set(normQ(x.q), x.id); }); keyMap = { sub, m }; } const k = keyMap.m.get(normQ(c.q)); return k === undefined ? c.id : k; }
+    const SR = () => (typeof Hub !== 'undefined' && Hub.state() && Hub.state().srs) || {};
+    const recOf = (c) => SR()[keyOf(c)];
+    function addLibCards() {
+        keyMap = null; const have = new Set(FLASHCARDS.map(x => normQ(x.q)));
+        const secFor = (u) => { const id = sub === 'c3' ? (C3_SECS[u] || [])[0] : `${CM_CODE[sub]} ${u}`; return SECTIONS.find(x => x.id === id) || SECTIONS[0]; };
+        deck().forEach(c => { const n = normQ(c.q); if (!n || have.has(n)) return; const x = secFor(c.u); FLASHCARDS.push({ id: c.id, sec: x.id, g: x.g, q: c.q, a: c.a, f: '', lib: c.pid }); have.add(n); });
+        keyMap = null;
+    }
+    // ratings made before the decks were joined (kept per course in fc_<course>, by day) move into the shared schedule once
+    function migrateFc() {
+        const old = st.get('fc_' + sub, null); if (!old || st.get('fcmig_' + sub, 0) || typeof Hub === 'undefined' || !Hub.state()) return;
+        const srs = Hub.state().srs;
+        deck().forEach(c => { const o = old[c.id], k = keyOf(c); if (!o || srs[k]) return; srs[k] = { box: Math.min(6, o.box || 0), due: (o.due || 0) * 864e5, n: 1, last: Date.now(), c: sub }; });
+        st.set('fcmig_' + sub, 1); Hub.save();
+    }
     function fcQueue() {
-        const all = (fc && fc.sub === sub) ? fc.all : deck(), S0 = fcState(), t = today();
+        const all = (fc && fc.sub === sub) ? fc.all : deck(), now = Date.now();
         const pool = all.filter(c => fcUnit === 'all' || String(c.u) === String(fcUnit));
-        const due = pool.filter(c => S0[c.id] && S0[c.id].due <= t), fresh = pool.filter(c => !S0[c.id]);
+        const due = pool.filter(c => { const r = recOf(c); return r && r.due <= now; }), fresh = pool.filter(c => !recOf(c));
         fc = { sub, all, q: [...due, ...fresh.slice(0, 20)], i: 0, show: false, pool: pool.length, due: due.length, fresh: fresh.length, done: 0 };
     }
     function fcRender() {
         const main = $('cm-main'); if (!main) return;
         if (!fc || fc.sub !== sub) fcQueue();
-        const c = C(sub), S0 = fcState(), mastered = fc.all.filter(x => (S0[x.id] || {}).box >= 3).length;
+        const c = C(sub), mastered = fc.all.filter(x => (recOf(x) || {}).box >= 3).length;
         const unitSel = `<select class="cm-sel" onchange="CM.fcUnit(this.value)"><option value="all">All units</option>${c.units.map(u => `<option value="${u.n}" ${String(fcUnit) === String(u.n) ? 'selected' : ''}>${esc(P(u.id).name)}</option>`).join('')}</select>`;
         const head = `<h1 class="cm-t">Flashcards</h1><div class="cm-meta"><span>${fc.all.length} cards in ${esc(S(sub).name)}</span><span>${mastered} mastered</span><span>${fc.due} due · ${fc.fresh} new in this set</span>${unitSel}</div>`;
         const card = fc.q[fc.i];
-        if (!card) { main.innerHTML = head + `<div class="cm-flash"><div class="cm-fcard"><div class="cm-fq">Nothing due right now${fc.done ? `. You reviewed ${fc.done} card${fc.done === 1 ? '' : 's'}.` : '.'}</div><p class="cm-fsrc">Cards you rate come back after 1, 3, 7, 16 and 35 days. Pick another unit, or study ahead.</p><div class="cm-fbtns"><button class="cm-btn pri" onclick="CM.fcAhead()">Study ahead</button></div></div></div>`; return; }
+        if (!card) { main.innerHTML = head + `<div class="cm-flash"><div class="cm-fcard"><div class="cm-fq">Nothing due right now${fc.done ? `. You reviewed ${fc.done} card${fc.done === 1 ? '' : 's'}.` : '.'}</div><p class="cm-fsrc">Again brings a card back in 10 minutes, Hard tomorrow or later, Good and Easy further out. These ratings are shared with the Flashcards page. Pick another unit, or study ahead.</p><div class="cm-fbtns"><button class="cm-btn pri" onclick="CM.fcAhead()">Study ahead</button></div></div></div>`; return; }
         main.innerHTML = head + `<div class="cm-flash"><div class="cm-fsrc">Card ${fc.i + 1} of ${fc.q.length} · from <a class="cm-l" style="color:#a5b4fc;cursor:pointer" onclick="CM.open('${card.pid}')">${esc(P(card.pid).name)}</a></div>
             <div class="cm-fcard cm-body"><div class="cm-fq">${card.q}</div>${fc.show ? `<div class="cm-fa">${card.a}</div>` : ''}</div>
             <div class="cm-fbtns">${fc.show ? `<button class="cm-btn bad" onclick="CM.fcRate(0)">Again</button><button class="cm-btn" onclick="CM.fcRate(1)">Hard</button><button class="cm-btn ok" onclick="CM.fcRate(2)">Good</button><button class="cm-btn pri" onclick="CM.fcRate(3)">Easy</button>` : `<button class="cm-btn pri" onclick="CM.fcFlip()">Show answer</button>`}</div></div>`;
         texify(main); wire(main);
     }
     function fcRate(r) {
-        const card = fc.q[fc.i]; if (!card) return; const S0 = fcState(), o = S0[card.id] || { box: 0 };
-        o.box = r === 0 ? 0 : Math.min(5, o.box + (r === 1 ? 0 : r === 2 ? 1 : 2)); o.due = today() + (r === 0 ? 0 : BOX_DAYS[Math.max(1, o.box)]);
-        S0[card.id] = o; st.set('fc_' + sub, S0);
+        const card = fc.q[fc.i]; if (!card) return;
+        Hub.rate(keyOf(card), r);
         if (r === 0) fc.q.push(card);
         fc.i++; fc.show = false; fc.done++; fcRender();
     }
@@ -8275,7 +8337,7 @@ const CM = (() => {
         scope(v) { scope = v; search(query); },
         solAll() { solAll = !solAll; renderLib(); },
         fcFlip() { fc.show = true; fcRender(); }, fcRate, fcUnit(u) { fcUnit = u; fc = null; fcRender(); },
-        fcAhead() { const t = today(), S0 = fcState(); fc.q = fc.all.filter(c => fcUnit === 'all' || String(c.u) === String(fcUnit)).sort((a, b) => ((S0[a.id] || {}).due || 0) - ((S0[b.id] || {}).due || 0)).slice(0, 20); fc.i = 0; fc.show = false; fcRender(); },
+        fcAhead() { fc.q = fc.all.filter(c => fcUnit === 'all' || String(c.u) === String(fcUnit)).sort((a, b) => ((recOf(a) || {}).due || 0) - ((recOf(b) || {}).due || 0)).slice(0, 20); fc.i = 0; fc.show = false; fcRender(); },
         get sub() { return sub; }
     };
 })();

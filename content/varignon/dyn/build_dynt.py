@@ -52,9 +52,9 @@ P = (C[0] + r * math.cos(math.radians(th)), C[1] - r * math.sin(math.radians(th)
 b += line(C[0], C[1], P[0], P[1], 'ax') + line(C[0], C[1], C[0] + r + 20, C[1], 'gr', '4 3') + arcp(C[0], C[1], 32, 0, th, 'ax') + t(C[0] + 40, C[1] - 10, 'θ', 'ti')
 b += t((C[0] + P[0]) / 2 - 4, (C[1] + P[1]) / 2 - 8, 'r', 'ti', 'end')
 tdir = (-math.sin(math.radians(th)), -math.cos(math.radians(th)))
-b += carrow(P[0], P[1], P[0] + 80 * tdir[0], P[1] + 80 * tdir[1], TEAL) + ct(P[0] + 84 * tdir[0] - 4, P[1] + 84 * tdir[1] - 4, 'v = rθ̇', TEAL, 'end', 12, True)
-b += carrow(P[0], P[1], P[0] - 0.45 * (P[0] - C[0]), P[1] - 0.45 * (P[1] - C[1]), PINK) + ct(P[0] + 8, P[1] + 22, 'aₙ = rθ̇²', PINK, 'start', 12, True)
-b += t(400, 90, 'Circle: ρ = r (constant)', 'ti') + t(400, 114, 'v = rω', 'sm') + t(400, 132, 'aₜ = rα', 'sm') + t(400, 150, 'aₙ = rω² = v²/r = vω', 'sm') + t(400, 176, 'ω = θ̇ in rad/s, α = θ̈', 'sm')
+b += carrow(P[0], P[1], P[0] + 80 * tdir[0], P[1] + 80 * tdir[1], TEAL) + ct(P[0] + 84 * tdir[0] - 4, P[1] + 84 * tdir[1] - 4, 'v = rω', TEAL, 'end', 12, True)
+b += carrow(P[0], P[1], P[0] - 0.45 * (P[0] - C[0]), P[1] - 0.45 * (P[1] - C[1]), PINK) + ct(P[0] + 8, P[1] + 22, 'aₙ = rω²', PINK, 'start', 12, True)
+b += t(400, 90, 'Circle: ρ = r (constant)', 'ti') + t(400, 114, 'v = rω', 'sm') + t(400, 132, 'aₜ = rα', 'sm') + t(400, 150, 'aₙ = rω² = v²/r = vω', 'sm') + t(400, 176, 'ω = dθ/dt (rad/s), α = dω/dt', 'sm')
 fig3 = fig(3, svg(680, 290, 'A particle on a circle of radius r at angle theta; velocity r theta-dot along the tangent and normal acceleration r theta-dot squared toward the center', b),
            'Circular motion is the most common use of n-t coordinates. The radius of curvature is the circle’s radius, and every quantity can be written with the angular velocity ω = θ̇ and angular acceleration α = θ̈ of the line from the center.')
 

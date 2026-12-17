@@ -57,12 +57,13 @@ def host(src):
     h = read(R('suite', 'index.src.html'))
     icon = lambda n: 'data:image/png;base64,' + base64.b64encode(open(R('assets', 'icons', n + '.png'), 'rb').read()).decode()
     icons = {p['id']: icon(p['id']) for p in src['programs']}; icons['launcher'] = icon('launcher')
+    svgs = {p['id']: read(R('assets', 'icons', p['id'] + '.svg')) for p in src['programs']}
     keep = ('id', 'name', 'subject', 'version', 'color', 'tagline', 'courses', 'history', 'date')
     programs = [{k: p[k] for k in keep if k in p} for p in src['programs']]
     suite = src['suite']
     for a, b in [('/*FONTS*/', read(R('launcher', 'fonts.css'))), ('/*ICON_launcher*/', icons['launcher']), ("'/*VERSION*/'", json.dumps(suite['version'])),
                  ('/*PROGRAMS*/', json.dumps(programs, ensure_ascii=False)), ('/*SUITE*/', json.dumps({'version': suite['version'], 'history': suite['history']}, ensure_ascii=False)),
-                 ('/*ICONS*/', json.dumps(icons)), ('/*LOOKS*/', looks())]:
+                 ('/*ICONS*/', json.dumps(icons)), ('/*ICON_SVG*/', json.dumps(svgs)), ('/*LOOKS*/', looks())]:
         assert h.count(a) == 1, a; h = h.replace(a, b)
     m = re.search(r'<head[^>]*>', h)
     return h[:m.end()] + f'<script>{read(R("suite", "native.js"))}</script>' + h[m.end():]
