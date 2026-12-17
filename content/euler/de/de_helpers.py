@@ -173,3 +173,14 @@ def rng(a, b, step):
     while v <= b + 1e-9:
         out.append(round(v, 6)); v += step
     return out
+
+def sv(t):
+    """^{..} and _{..} -> svg tspans (for figure labels)"""
+    t = re.sub(r'\^\{(.+?)\}', r'<tspan baseline-shift="super" font-size="9">\1</tspan>', t)
+    return re.sub(r'_\{(.+?)\}', r'<tspan baseline-shift="sub" font-size="9">\1</tspan>', t)
+
+_ptxt = Plot.txt
+def _txt(self, x, y, t, cls='tx', anchor='middle'): return _ptxt(self, x, y, sv(t), cls, anchor)
+Plot.txt = _txt
+_tx0 = tx
+def tx(x, y, s, cls='tx', a='middle'): return _tx0(x, y, sv(s), cls, a)
