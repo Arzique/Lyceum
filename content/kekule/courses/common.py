@@ -84,6 +84,7 @@ def arrow(x1, y1, x2, y2, cls='b', col=None, h=8):
 def svg(w, h, label, inner):
     return '<svg viewBox="0 0 %d %d" role="img" aria-label="%s">%s</svg>' % (w, h, esc(label), inner)
 def fig(svgs, cap):
+    if isinstance(svgs, (list, tuple)): svgs = ''.join(svgs)
     return '<figure class="lf">%s<figcaption>%s</figcaption></figure>' % (svgs, inline(cap))
 
 COL = ['#38bdf8', '#fb7185', '#34d399', '#fbbf24', '#a78bfa', '#f97316']
@@ -172,11 +173,13 @@ def num_choices(v, n=3, wrongs=(), unit='', k=4, rnd=random):
     return out[:k]
 
 # ---------------- questions ----------------
+def _i(x): return inline(x) if isinstance(x, str) else x
 def mc(s, right, wrongs, e, h=None, m=None, sort=None, ml=None):
+    s, e, h, right, wrongs = _i(s), _i(e), _i(h), _i(right), [_i(w) for w in wrongs]
     c = [right] + [w for w in wrongs if w != right]
     seen, cc = set(), []
     for x in c:
-        key = json.dumps(x, sort_keys=True)
+        key = json.dumps(x, sort_keys=True).replace(' ', '')
         if key in seen: continue
         seen.add(key); cc.append(x)
     q = {'s': s, 'c': cc[:4], 'e': e}
@@ -186,21 +189,25 @@ def mc(s, right, wrongs, e, h=None, m=None, sort=None, ml=None):
     if sort: q['sort'] = sort
     return q
 def fill(s, answers, e, u='number', tol=None, h=None, m=None):
+    s, e, h = _i(s), _i(e), _i(h)
     q = {'s': s, 'a': [str(a) for a in answers], 'u': u, 'e': e, 'f': 'fill'}
     if tol: q['tol'] = tol
     if h: q['h'] = h
     if m: q['m'] = m
     return q
 def multi(s, choices, right_idx, e, h=None, m=None):
+    s, e, h, choices = _i(s), _i(e), _i(h), [_i(c) for c in choices]
     q = {'s': s, 'c': choices, 'a': sorted(right_idx), 'e': e, 'f': 'multi'}
     if h: q['h'] = h
     if m: q['m'] = m
     return q
 def order(s, items_in_order, ends, e, h=None):
+    s, e, h, items_in_order = _i(s), _i(e), _i(h), [_i(c) for c in items_in_order]
     q = {'s': s, 'c': items_in_order, 'ends': ends, 'e': e, 'f': 'order'}
     if h: q['h'] = h
     return q
 def match(s, left, right_in_order, e, h=None):
+    s, e, h, left, right_in_order = _i(s), _i(e), _i(h), [_i(c) for c in left], [_i(c) for c in right_in_order]
     q = {'s': s, 'L': left, 'c': right_in_order, 'e': e, 'f': 'match'}
     if h: q['h'] = h
     return q
@@ -236,3 +243,20 @@ class Bank:
                 if f == 'mc' and (len(q['c']) < 3 or len(set(json.dumps(c) for c in q['c'])) != len(q['c'])): bad.append((t['id'], q['s'][:60], q['c']))
                 if t['n'] < 8: bad.append((t['id'], 'few', t['n']))
         return bad
+
+def rank(k, p, items_in_order, e, rnd=random):
+    """Rank-it item: items given best-first (in the order the prompt asks for); shuffled for display."""
+    idx = list(range(len(items_in_order))); rnd.shuffle(idx)
+    if idx == sorted(idx): idx.reverse()
+    items = [{'t': inline(items_in_order[i])} for i in idx]
+    order = [idx.index(i) for i in range(len(items_in_order))]
+    return {'k': k, 'p': inline(p), 'items': items, 'order': order, 'e': inline(e)}
+
+def drill(p, answers, e='', h=None, mode=None, tol=None):
+    d = {'p': inline(p), 'a': [str(a) for a in answers], 'e': inline(e)}
+    if h: d['h'] = inline(h)
+    if mode: d['mode'] = mode
+    if tol: d['tol'] = tol
+    return d
+
+def mcq(rnd, s, right, wrongs, e, **kw): return mc(s, right, wrongs, e, **kw)

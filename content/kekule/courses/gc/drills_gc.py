@@ -1,0 +1,25 @@
+"""Typed-answer drill decks for General Chemistry. Items come from the chapter modules (DRILLS)."""
+ORDER = ['balance', 'names', 'formulas', 'molar', 'econfig', 'oxnum', 'lewis']
+DECKS = {
+    'balance': {'title': 'Balance it', 'color': '#2dd4bf', 'mode': 'list',
+                'desc': 'Type the smallest whole-number coefficients for each equation, in order.',
+                'ph': 'e.g. 2, 13, 8, 10', 'help': 'Type every coefficient, including 1s, separated by commas or spaces.'},
+    'names': {'title': 'Name the compound', 'color': '#34d399', 'mode': 'text',
+              'desc': 'Ionic compounds, acids and molecular compounds: type the systematic name.',
+              'ph': 'e.g. iron(III) sulfate', 'help': 'Roman numerals for metals with more than one charge; Greek prefixes only for two nonmetals.'},
+    'formulas': {'title': 'Write the formula', 'color': '#38bdf8', 'mode': 'formula',
+                 'desc': 'From the name to the formula: balance the charges, use parentheses for more than one polyatomic ion.',
+                 'ph': 'e.g. Fe2(SO4)3', 'help': 'Plain digits are fine: Fe2(SO4)3. Case matters (Co is cobalt, CO is carbon monoxide).'},
+    'molar': {'title': 'Molar mass sprint', 'color': '#fbbf24', 'mode': 'num', 'tol': 0.003,
+              'desc': 'Type the molar mass in g/mol. Within 0.3% counts.', 'ph': 'g/mol',
+              'help': 'Add the atomic masses times their subscripts; a parenthesis multiplies everything inside.'},
+    'econfig': {'title': 'Electron configurations', 'color': '#a78bfa', 'mode': 'sym',
+                'desc': 'Type the ground-state configuration, full or with a noble-gas core.',
+                'ph': 'e.g. [Ar] 4s2 3d6', 'help': 'Write superscripts as plain numbers: [Ne]3s23p4 or 1s2 2s2 2p6 3s2 3p4. Either order of 4s/3d is accepted.'},
+    'oxnum': {'title': 'Oxidation numbers', 'color': '#f97316', 'mode': 'num', 'tol': 1e-9,
+              'desc': 'Type the oxidation number of the highlighted element.', 'ph': 'e.g. +6 or -1',
+              'help': 'O is −2 (except peroxides), H is +1 with nonmetals, the sum equals the overall charge.'},
+    'lewis': {'title': 'Count the electrons', 'color': '#e879f9', 'mode': 'num', 'tol': 1e-9,
+              'desc': 'Valence electrons, lone pairs and bonds in Lewis structures.', 'ph': 'a whole number',
+              'help': 'Valence electrons: group number for main-group atoms; add one per negative charge, remove one per positive charge.'},
+}
