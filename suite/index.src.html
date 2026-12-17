@@ -18,11 +18,11 @@ h1,h2,h3,h4{font-family:var(--head);margin:0;letter-spacing:-.01em}
 /* main */
 #main{flex:1;min-width:0;overflow:auto;scroll-behavior:smooth}
 .page{padding:26px 30px 40px;display:flex;flex-direction:column;gap:18px;max-width:1100px}
-.eb{font:700 11px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.eb{font:500 13px var(--body);letter-spacing:0;color:var(--mut)}
 .mut{color:var(--mut);font-size:12.5px;line-height:1.5}
 .crumb{color:var(--mut);font-size:13px}.crumb a{cursor:pointer}.crumb a:hover{color:var(--ink)}.crumb b{color:var(--ink);font-weight:600}
 .hrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.hrow h2{font-size:26px;font-weight:700}
+.hrow h2{font-size:26px;font-weight:600}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
 .btn{font-size:13px;font-weight:600;border-radius:var(--r2);padding:8px 14px;border:1px solid var(--line);background:var(--panel);cursor:pointer;white-space:nowrap;transition:border-color .15s,background .15s,transform .1s}
@@ -39,9 +39,9 @@ h1,h2,h3,h4{font-family:var(--head);margin:0;letter-spacing:-.01em}
 .banner.err{border-color:var(--bad);color:var(--bad);background:transparent}
 .hidden{display:none!important}
 /* continue */
-.hero{background:var(--tint);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;gap:22px;align-items:center}
+.hero{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;gap:22px;align-items:center}
 .hero img{width:64px;height:64px;border-radius:14px;flex:none}
-.hero h3{font-size:22px;font-weight:700;margin:4px 0}
+.hero h3{font-size:22px;font-weight:600;margin:4px 0}
 .hero .acts{display:flex;flex-direction:column;gap:8px}
 .bar{height:6px;border-radius:999px;background:var(--soft);overflow:hidden;max-width:380px}
 .bar>i{display:block;height:100%;width:0;background:var(--c,var(--acc));border-radius:inherit;transition:width .7s cubic-bezier(.2,.8,.2,1)}
@@ -102,6 +102,9 @@ ul.notes{margin:0;padding-left:18px;font-size:13px;line-height:1.6}
 .sw button{width:22px;height:22px;border-radius:50%;border:2px solid var(--panel);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
 .sw button.on{box-shadow:0 0 0 2px var(--ink)}
 .tog{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13.5px;padding:8px 0;cursor:pointer}
+.tog.off{opacity:.55;cursor:default}
+.mypick{display:flex;flex-direction:row;align-items:center;gap:14px;border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.mypick .mut{display:block;margin-top:2px}
 .tog input{appearance:none;width:38px;height:22px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;transition:background .2s;flex:none;margin:0}
 .in{background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;font-size:13px;width:100%;box-sizing:border-box}
 .in:focus{outline:none;border-color:var(--acc)}
@@ -166,20 +169,19 @@ kbd{display:inline-block;min-width:22px;padding:2px 7px;border:1px solid var(--l
 .chal{position:relative;overflow:hidden}
 .chal>*{transition:opacity .22s ease,transform .22s ease}.chal.chal-swap>*{opacity:0;transform:translateY(4px)}
 @media (prefers-reduced-motion:reduce){.chal>*{transition:none}}
-.chal::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--c)}
 .chal select{width:100%;padding:7px 9px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:13px}
+.tog select.sel{padding:6px 9px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:13px;min-width:110px}
 .chal .pick{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
 .nbanner{display:none;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 85%,var(--acc) 10%);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .nbanner .eb{color:var(--acc);white-space:nowrap}.nbanner .nbt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:13.5px}.nbanner .nbg{white-space:nowrap;font-size:12.5px;color:var(--mut)}
 .nbanner:hover{border-color:var(--acc)}
 @media (max-width:1180px){.nbanner{display:flex}.hgrid{grid-template-columns:1fr}.nrail{position:static;height:auto;border-left:0;border-top:1px solid var(--line)}}
-.hstats{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
-.hstat{display:flex;align-items:baseline;gap:6px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:12.5px;color:var(--mut)}
-.hstat b{font:700 15px var(--head);color:var(--ink)}
+.hstats{display:flex;gap:20px;flex-wrap:wrap;margin-left:auto}
+.hstat{display:flex;align-items:baseline;gap:6px;font-size:13px;color:var(--mut)}
+.hstat b{font:600 16px var(--head);color:var(--ink);font-variant-numeric:tabular-nums}
 .subs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .sc{position:relative;padding:14px 14px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);display:flex;flex-direction:column;gap:8px;cursor:pointer;overflow:hidden;transition:border-color .15s,transform .15s,background .15s}
-.sc::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--c)}
-.sc:hover{border-color:var(--c);transform:translateY(-2px);background:var(--ctint)}
+.sc:hover{border-color:var(--c);background:var(--ctint)}
 .sc .top{display:flex;align-items:center;gap:10px}
 .sc img{width:32px;height:32px;border-radius:9px;flex:none}
 .sc .nm{flex:1;min-width:0;display:flex;flex-direction:column}
@@ -200,12 +202,12 @@ kbd{display:inline-block;min-width:22px;padding:2px 7px;border:1px solid var(--l
 .news .nh h3{font-size:16px}
 .nf{margin:0 12px 6px;border-radius:12px;background:var(--ctint);border:1px solid var(--line);overflow:hidden;cursor:pointer;transition:border-color .15s}
 .nf:hover{border-color:var(--c)}
-.nf .art{height:118px;display:flex;align-items:center;justify-content:center;color:var(--c);background:linear-gradient(135deg,transparent,color-mix(in srgb,var(--c) 14%,transparent))}
+.nf .art{height:118px;display:flex;align-items:center;justify-content:center;color:var(--c);background:color-mix(in srgb,var(--c) 6%,transparent)}
 .nf .art svg{height:96px;width:auto}
 .nf .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px}
 .nf h4{font-size:17px}
-.ntag{display:inline-flex;align-items:center;gap:6px;font:700 10.5px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
-.ntag .new{background:var(--c);color:var(--onc);border-radius:999px;padding:1px 7px;letter-spacing:.04em}
+.ntag{display:inline-flex;align-items:center;gap:6px;font:500 12px var(--body);color:var(--mut)}
+.ntag .new{color:var(--c)}.ntag .new::after{content:'·';margin-left:6px;color:var(--mut)}.ni .ntag .new{display:none}
 .ni{display:flex;gap:12px;align-items:center;padding:10px 16px;border-top:1px solid var(--line);cursor:pointer;transition:background .15s}
 .ni:hover{background:var(--soft)}
 .ni .th{width:58px;height:40px;flex:none;border-radius:8px;background:var(--ctint);color:var(--c);display:flex;align-items:center;justify-content:center}
@@ -289,7 +291,7 @@ html.still .view{transition:none}
 #hs .hsr .t .s{font-size:12.5px;color:var(--mut);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #hs .hsr mark{background:color-mix(in srgb,var(--c,var(--acc)) 28%,transparent);color:var(--ink);border-radius:3px;padding:0 1px}
 #hs .hsr .a{display:flex;gap:6px;flex:none;align-self:center}
-#hs .hsr .btn.pri{background:var(--c,var(--acc));color:var(--onc,var(--onacc));border-color:transparent}
+#hs .hsr .btn.pri{background:var(--c,var(--acc));color:var(--onc,var(--onacc));border-color:transparent}#hs .hsr:not(.on):not(:hover) .btn.pri{background:var(--panel);color:var(--ink);border-color:var(--line)}
 #hs .hsr.pr{align-items:center;padding:7px 10px}
 #hs .hsh{padding:8px 10px;font-size:12.5px;color:var(--mut);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 #hs .chip{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:4px 11px;font-size:12.5px;cursor:pointer;color:var(--ink)}
@@ -333,7 +335,7 @@ window.VERSION_LY = VERSION; // the subjects show it in their sidebar footer
 const REPO = 'Arzique/lyceum';
 const PROGRAMS = /*PROGRAMS*/;
 const SUITE = /*SUITE*/;
-const ICONS = /*ICONS*/;
+const ICONS = /*ICONS*/, ICON_SVG = /*ICON_SVG*/;
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const vcmp = (a, b) => { const x = String(a || '0').split('.').map(Number), y = String(b || '0').split('.').map(Number); for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d > 0 ? 1 : -1; } return 0; };
@@ -357,7 +359,7 @@ const SYS = T ? {
         storage_keys: ({ subject }) => Object.keys(store).filter(k => k.startsWith(subject + '/')).map(k => k.slice(subject.length + 1)),
         storage_dump: ({ subject }) => Object.fromEntries(Object.entries(store).filter(([k]) => k.startsWith(subject + '/')).map(([k, v]) => [k.slice(subject.length + 1), v])),
         dialog_save: ({ defaultPath }) => 'C:\\Users\\you\\Documents\\' + (defaultPath || 'file'), dialog_open: () => null,
-        open_url: ({ url }) => { window.__opened = url; }, open_data_folder: () => { }, ready: () => { },
+        open_url: ({ url }) => { window.__opened = url; }, launch_open: () => { const v = window.__simOpen || null; window.__simOpen = null; return v; }, notify: ({ title, body }) => { (window.__notes = window.__notes || []).push([title, body]); }, open_data_folder: () => { }, ready: () => { },
         migrate_scan: () => window.__simFound || [], migrate_pick: () => null, migrate_import: () => 3, migration_report: () => window.__simReport || null,
         sync_config: () => Object.assign({ folder: null, profile: 'Me', device: 'This computer' }, window.__simSync || {}), sync_set: (a) => { const c = sim.sync_config(); if (a.profile) c.profile = a.profile; if (a.device) c.device = a.device; if (a.off) c.folder = null; window.__simSync = c; return c; },
         sync_pick_folder: () => { const c = sim.sync_config(); c.folder = 'C:\\Users\\you\\OneDrive'; window.__simSync = c; return c; }, sync_profiles: () => ['Me'],
@@ -376,6 +378,19 @@ const LIGHT_ACC = { calcmaster: '#6b4fd8', physicsmaster: '#0f7a70', staticsmast
 const hex = (h) => { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
 const toHex = (a) => '#' + a.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
 const mix = (a, b, t) => { const x = hex(a), y = hex(b); return toHex(x.map((v, i) => v + (y[i] - v) * t)); };
+/* subject color: move one hue family (the subject's own accent, or an icon's main color) to the chosen color */
+const rgb2hsl = ([r, g, b]) => { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; if (mx === mn) return [0, 0, l]; const d = mx - mn, s = d / (1 - Math.abs(2 * l - 1)); let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return [(h * 60 + 360) % 360, s, l]; };
+const hsl2rgb = ([h, s, l]) => { const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2; const [r, g, b] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x]; return [r, g, b].map(v => (v + m) * 255); };
+const hueGap = (a, b) => { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; };
+// a shift from one color to another: colors within `tol` degrees of the first one's hue (and saturated) take the second one's hue
+function hueShift(from, to, tol) {
+    if (!from || !to || from.toLowerCase() === to.toLowerCase()) return null;
+    const [fh, fs, fl] = rgb2hsl(hex(from)), [th, ts, tl] = rgb2hsl(hex(to));
+    return (c) => { const [h, s, l] = rgb2hsl(c); if (s < .3 || l < .08 || l > .97 || hueGap(h, fh) > tol) return null; return hsl2rgb([(th + (h - fh) + 360) % 360, Math.min(1, s * Math.sqrt(ts / Math.max(fs, .01))), Math.max(0, Math.min(1, l + (tl - fl) * (1 - Math.abs(2 * l - 1)) * .6))]); };
+}
+// an icon's main color: the saturated color it uses most
+function iconHue(svg) { const n = {}; (svg.match(/#[0-9a-f]{6}\b/gi) || []).forEach(c => { const [, s, l] = rgb2hsl(hex(c)); if (s > .45 && l > .3 && l < .8) n[c.toLowerCase()] = (n[c.toLowerCase()] || 0) + 1; }); return Object.entries(n).sort((a, b) => b[1] - a[1])[0]?.[0] || null; }
+function tintIcon(svg, to) { const f = hueShift(iconHue(svg), to, 14); if (!f) return null; return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace(/#[0-9a-f]{6}\b/gi, (m) => { const o = f(hex(m)); return o ? toHex(o) : m; })); }
 const lum = (h) => { const [r, g, b] = hex(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * r + .7152 * g + .0722 * b; };
 const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
 function readable(acc, bg) { let c = acc; for (let i = 0; i < 12 && contrast(c, bg) < 4.5; i++) c = mix(c, lum(bg) > .5 ? '#000000' : '#ffffff', .12); return c; }
@@ -397,7 +412,8 @@ const LYH = window.LYH = (() => {
     let PREF = (() => { try { return JSON.parse(localStorage.getItem(PREF_KEY) || '{}') || {}; } catch (e) { return {}; } })();
     const setPref = (p) => { PREF = Object.assign({}, PREF, p); try { localStorage.setItem(PREF_KEY, JSON.stringify(PREF)); } catch (e) { } };
     const P = (id) => PROGRAMS.find(p => p.id === id);
-    const icon = (p) => ICONS[p.id] || ICONS.launcher;
+    const tinted = {};
+    const icon = (p) => { const c = (AP.accents || {})[p.id]; if (!c || !ICON_SVG[p.id]) return ICONS[p.id] || ICONS.launcher; const k = p.id + c; return tinted[k] || (tinted[k] = tintIcon(ICON_SVG[p.id], c) || ICONS[p.id]); };
     const sep = () => (INFO.platform === 'windows' ? '\\' : '/');
     const andList = (a) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
     const MOD = () => INFO.platform === 'macos' ? '⌘' : 'Ctrl+';
@@ -406,11 +422,11 @@ const LYH = window.LYH = (() => {
     /* ---------- appearance ---------- */
     const isDark = () => AP.mode === 'system' ? matchMedia('(prefers-color-scheme: dark)').matches : AP.mode !== 'light';
     function color(p) { const LK = LOOKS[AP.look] || LOOKS.lyceum, panel = (isDark() ? LK.dark : LK.light)[1]; return readable((AP.accents || {})[p.id] || (isDark() ? p.color : (LIGHT_ACC[p.id] || p.color)) || '#818cf8', panel); }
-    function cvars(p) { const c = color(p), LK = LOOKS[AP.look] || LOOKS.lyceum, panel = (isDark() ? LK.dark : LK.light)[1]; return `--c:${c};--onc:${lum(c) > .45 ? '#0b0d14' : '#ffffff'};--ctint:${mix(panel, c, isDark() ? .15 : .09)}`; }
+    function cvars(p) { const c = color(p), LK = LOOKS[AP.look] || LOOKS.lyceum, panel = (isDark() ? LK.dark : LK.light)[1]; return `--c:${c};--onc:${(contrast(c, '#0b0d14') > contrast(c, '#ffffff') ? '#0b0d14' : '#ffffff')};--ctint:${mix(panel, c, isDark() ? .15 : .09)}`; }
     function applyTheme() {
         const dark = isDark(), LK = LOOKS[AP.look] || LOOKS.lyceum, [bg, panel, ink, side] = dark ? LK.dark : LK.light, r = document.documentElement, s = r.style;
         const acc = readable(dark ? '#a5b4fc' : '#4f46e5', panel);
-        const v = { bg, panel, ink, side, line: LK.thick && !dark ? ink : mix(panel, ink, dark ? .13 : .12), mut: mix(panel, ink, .6), soft: mix(panel, ink, dark ? .07 : .05), acc, onacc: lum(acc) > .45 ? '#0b0d14' : '#ffffff', tint: mix(panel, acc, dark ? .15 : .09), warn: dark ? '#fcd34d' : '#8a5a00', warnbg: dark ? '#2a2210' : '#fff4d6', bad: dark ? '#fca5a5' : '#b42318' };
+        const v = { bg, panel, ink, side, line: LK.thick && !dark ? ink : mix(panel, ink, dark ? .13 : .12), mut: mix(panel, ink, .6), soft: mix(panel, ink, dark ? .07 : .05), acc, onacc: (contrast(acc, '#0b0d14') > contrast(acc, '#ffffff') ? '#0b0d14' : '#ffffff'), tint: mix(panel, acc, dark ? .15 : .09), warn: dark ? '#fcd34d' : '#8a5a00', warnbg: dark ? '#2a2210' : '#fff4d6', bad: dark ? '#fca5a5' : '#b42318' };
         Object.entries(v).forEach(([k, x]) => s.setProperty('--' + k, x));
         s.setProperty('--body', LK.body || "'IBM Plex Sans',system-ui,'Segoe UI',sans-serif");
         s.setProperty('--head', LK.head || "'Space Grotesk','IBM Plex Sans',system-ui,sans-serif");
@@ -431,6 +447,92 @@ const LYH = window.LYH = (() => {
     }
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (AP.mode === 'system') { applyTheme(); render(false); } });
 
+    /* ---------- my courses: the ones you take; Home shows only these ---------- */
+    // kept in <data>/courses.json so it syncs and other programs (like a planner) can read it
+    let MY = null; // { taking: { <subject id>: [course ids] }, updatedAt }
+    const myPath = () => LAD + sep() + 'courses.json';
+    async function readMy() { try { const j = JSON.parse(await inv('fs_read_text', { path: myPath() })); MY = j && j.taking ? j : null; } catch (e) { MY = null; } }
+    async function saveMy() {
+        MY.updatedAt = new Date().toISOString();
+        MY.courses = PROGRAMS.flatMap(p => (MY.taking[p.id] || []).map(cid => { const c = (p.courses || []).find(x => x.id === cid) || {}; return { id: cid, name: c.name || cid, subject: p.subject, app: p.name, appId: p.id }; }));
+        try { await inv('fs_write_text', { path: myPath(), data: JSON.stringify(MY, null, 1) }); } catch (e) { }
+        if (SYNC.cfg && SYNC.cfg.folder) await inv('sync_write', { name: 'courses.json', data: JSON.stringify(MY, null, 1) }).catch(() => { });
+        writeFeed().catch(() => { });
+    }
+    const taking = (p, cid) => !MY ? true : (MY.taking[p.id] || []).includes(cid);
+    const takesAny = (p) => !MY || (MY.taking[p.id] || []).length > 0;
+    const MINE = () => { const m = PROGRAMS.filter(takesAny); return m.length ? m : PROGRAMS; };
+    // flashcards due in each course you take (summaries from before 1.1.1 only know the open course)
+    function dueList(p) {
+        const sm = SUM[p.id]; if (!sm) return [];
+        const cs = sm.courses && sm.courses.length ? sm.courses : [{ id: sm.courseId || '', name: sm.course || '', due: sm.due || 0 }];
+        return cs.filter(c => c.due > 0 && (!c.id || taking(p, c.id)));
+    }
+    const myNames = (p) => MY ? (p.courses || []).filter(c => taking(p, c.id)).map(c => c.name).join(', ') : '';
+    const dueOf = (p) => dueList(p).reduce((t, c) => t + c.due, 0);
+    async function takeCourse(pid, cid, on) {
+        if (!MY) MY = { taking: Object.fromEntries(PROGRAMS.map(p => [p.id, []])) }; // the first tick starts an empty list
+        const cur = new Set(MY.taking[pid] || []); if (on) cur.add(cid); else cur.delete(cid);
+        const p = P(pid); MY.taking[pid] = ((p && p.courses) || []).map(c => c.id).filter(id => cur.has(id));
+        await saveMy(); render(false);
+    }
+
+    /* ---------- the Lyceum summary for other programs (Dayline) ---------- */
+    // lyceum-summary.json, in the data folder and, with sync on, in the sync folder beside the subjects.
+    // It has no "subject" field, so programs that read the subject snapshots skip it.
+    function feed() {
+        const totals = PREF.fcTotals || {}, keep = {};
+        const courses = PROGRAMS.flatMap(p => (p.courses || []).filter(c => c.ready && c.id).map(c => {
+            const sm = SUM[p.id] || {}, sc = (sm.courses || []).find(x => x.id === c.id) || (!sm.courses && sm.courseId === c.id ? { due: sm.due || 0 } : {});
+            const k = p.id + ':' + c.id; if (sc.total) keep[k] = sc.total;
+            return { id: c.id, name: c.name, subject: p.subject, app: p.name, appId: p.id, taking: taking(p, c.id), due: sc.due || 0, cards: sc.total || totals[k] || null, rated: sc.rated || 0, known: sc.known || 0, open: sm.courseId === c.id };
+        }));
+        if (Object.keys(keep).some(k => totals[k] !== keep[k])) setPref({ fcTotals: Object.assign({}, totals, keep) });
+        const items = PROGRAMS.flatMap(p => ((SUM[p.id] || {}).upcoming || []).filter(u => u && u.date).map(u => ({ id: u.id, appId: p.id, subject: p.subject, course: u.course || '', courseName: u.courseName || '', type: u.type === 'assignment' ? 'assignment' : 'test', name: u.name, date: u.date, notes: u.notes || '', ready: u.ready == null ? null : u.ready })));
+        return { kind: 'lyceum-summary', version: 1, app: 'Lyceum', appVersion: INFO.version || VERSION, device: (SYNC.cfg || {}).device || '', updatedAt: new Date().toISOString(), coursesChosen: !!MY, limits: Object.assign({ cap: 0, fresh: 10 }, PREF.fc || {}), courses, items, studyDays: [...studyDays()].sort().slice(-60) };
+    }
+    let lastFeed = '';
+    async function writeFeed() {
+        let f; try { f = feed(); } catch (e) { return; }
+        const j = JSON.stringify(f, null, 1), cmp = j.replace(/"updatedAt": "[^"]*"/, ''); if (cmp === lastFeed) return; lastFeed = cmp;
+        try { await inv('fs_write_text', { path: LAD + sep() + 'lyceum-summary.json', data: j }); } catch (e) { }
+        if (SYNC.cfg && SYNC.cfg.folder) { try { await inv('sync_write', { name: 'lyceum-summary.json', data: j }); } catch (e) { } }
+    }
+    // courses.json travels with sync too; the newer list wins
+    async function syncMy() {
+        let rm = null; try { rm = JSON.parse(await inv('sync_read', { name: 'courses.json' }) || 'null'); } catch (e) { rm = null; }
+        if (rm && rm.taking && (!MY || String(rm.updatedAt || '') > String(MY.updatedAt || ''))) { MY = rm; try { await inv('fs_write_text', { path: myPath(), data: JSON.stringify(MY, null, 1) }); } catch (e) { } }
+        else if (MY && (!rm || String(MY.updatedAt || '') > String(rm.updatedAt || ''))) await inv('sync_write', { name: 'courses.json', data: JSON.stringify(MY, null, 1) }).catch(() => { });
+    }
+
+    /* ---------- reminders: desktop notifications while Lyceum is open ---------- */
+    // flashcards: at most every 6 hours while cards are due; tests and assignments: 3 days before, the day before and the day of
+    const NOTE = () => Object.assign({ cards: true, tests: true }, PREF.notify || {});
+    async function remind() {
+        const N = NOTE(); if (!N.cards && !N.tests) return;
+        const send = (title, body) => inv('notify', { title, body }).catch(() => { });
+        if (N.cards) {
+            const due = MINE().reduce((t, p) => t + dueOf(p), 0);
+            if (due > 0 && Date.now() - (PREF.noteCards || 0) > 6 * 36e5) {
+                const per = MINE().flatMap(p => dueList(p).map(c => `${c.name || p.subject}: ${c.due}`)).join(', ');
+                await send(`${due} flashcard${due === 1 ? '' : 's'} due`, `${per}. A review takes about ${Math.max(1, Math.round(due / 3))} min.`);
+                setPref({ noteCards: Date.now() });
+            }
+        }
+        if (N.tests) {
+            const done = new Set(PREF.noteTests || []), add = [];
+            for (const p of MINE()) for (const u of ((SUM[p.id] || {}).upcoming || [])) {
+                if (!u || !u.date || (u.course && !taking(p, u.course))) continue;
+                const n = daysTo(u.date), k = `${p.id}|${u.id}|${u.date}|${n}`;
+                if (![0, 1, 3].includes(n) || done.has(k)) continue;
+                const what = u.type === 'assignment' ? 'Assignment' : 'Test';
+                await send(`${what} ${n === 0 ? 'today' : n === 1 ? 'tomorrow' : 'in 3 days'}: ${u.name}`, `${u.courseName || p.subject}${u.ready != null ? ` · ${u.ready}% ready` : ''}${u.notes ? ' · ' + u.notes : ''}`);
+                add.push(k);
+            }
+            if (add.length) setPref({ noteTests: [...done, ...add].slice(-60) });
+        }
+    }
+
     /* ---------- progress summaries ---------- */
     const sumPath = (id) => `${LAD}${sep()}summary${sep()}${id}.json`;
     function live(id) { try { const w = frames[id] && frames[id].contentWindow; return w && w.LY && w.LY.summary ? w.LY.summary() : null; } catch (e) { return null; } }
@@ -443,6 +545,7 @@ const LYH = window.LYH = (() => {
             if (s && s.id === p.id) out[p.id] = s;
         }
         SUM = out;
+        writeFeed().catch(() => { });
     }
 
     /* ---------- start-up ---------- */
@@ -451,7 +554,7 @@ const LYH = window.LYH = (() => {
         document.documentElement.classList.add(INFO.platform === 'macos' ? 'mac' : INFO.platform === 'linux' ? 'linux' : 'win');
         try { LAD = (await inv('env_get', { key: 'LOCALAPPDATA' })) + sep() + 'Lyceum'; } catch (e) { }
         await readAp(); applyTheme();
-        await readSummaries();
+        await readMy(); await readSummaries();
         renderTabs(); render(); newsTimer();
         requestAnimationFrame(() => requestAnimationFrame(() => inv('ready').catch(() => { })));
         try { report = JSON.parse(await inv('migration_report') || 'null'); } catch (e) { report = null; }
@@ -469,12 +572,20 @@ const LYH = window.LYH = (() => {
         }, true);
         window.addEventListener('focus', async () => { const before = JSON.stringify(AP); await readAp(); if (JSON.stringify(AP) !== before) { applyTheme(); render(false); } });
         setInterval(async () => { if (view === 'home') { await readSummaries(); render(false); } }, 30000);
+        setTimeout(() => remind().catch(() => { }), 20000); setInterval(async () => { if (view !== 'home') await readSummaries(); remind().catch(() => { }); }, 600000);
         // the subject used last opens in the background, so it is ready when it is wanted
         const last = PREF.last && P(PREF.last) ? PREF.last : null;
         await syncCfg(); if (SYNC.cfg && SYNC.cfg.folder) { await Promise.race([syncNow('start'), sleep(8000)]); SYNC.profiles = await inv('sync_profiles').catch(() => []); }
         setInterval(() => { if (SYNC.cfg && SYNC.cfg.folder) syncNow('timer'); }, 600000);
         if (last) setTimeout(() => frame(last), 1200);
         if (PREF.autoUpdate) setTimeout(() => checkUpdates(false), 4000);
+        // Dayline (or a shortcut) can start Lyceum at an item: --open physicsmaster:review:p1
+        try { const at = await inv('launch_open'); if (at) openAt(at); } catch (e) { }
+        try { if (window.__TAURI__.event) await window.__TAURI__.event.listen('open-at', (e) => openAt(e.payload)); } catch (e) { }
+    }
+    function openAt(at) {
+        const m = /^([a-z]+)(?::(review|prepare|test)(?::([\w-]+))?)?$/.exec(String(at || '')); if (!m || !P(m[1])) return;
+        open(m[1], m[2] === 'review' ? 'review' + (m[3] ? ':' + m[3] : '') : m[2] === 'prepare' && m[3] ? 'prepare:' + m[3] : m[2] === 'test' ? 'test' : undefined);
     }
 
     /* ---------- title bar and window ---------- */
@@ -530,6 +641,8 @@ const LYH = window.LYH = (() => {
         const p = P(id), f = document.createElement('iframe');
         f.className = 'view'; f.dataset.v = id; f.title = `${p.name}: ${p.subject}`; f.src = `subjects/${id}.html`;
         $('stage').appendChild(f); frames[id] = f; renderTabs();
+        // a subject opens on a course you take, unless you last chose another one of yours
+        whenReady(f).then(w => { try { const mine = (MY && MY.taking[id]) || [], cur = w && w.LY_AD && w.LY_AD.courseId && w.LY_AD.courseId(); if (mine.length && cur && !mine.includes(cur)) w.LY_AD.setCourse(mine[0]); } catch (e) { } });
         return f;
     }
     async function whenReady(f, ms = 20000) {
@@ -549,7 +662,7 @@ const LYH = window.LYH = (() => {
         if (!then) return;
         const w = await whenReady(f); if (!w) return;
         const [a, arg] = then.split(':');
-        try { if (a === 'feat') { if (FEAT[arg]) FEAT[arg](w); } else if (a === 'review') w.LY.review(); else if (a === 'practice') w.LY.practice(arg); else if (a === 'prepare') w.LY.prepare(arg); else if (a === 'test') w.LY.testPage(); } catch (e) { console.warn(e); }
+        try { if (a === 'feat') { if (FEAT[arg]) FEAT[arg](w); } else if (a === 'review') w.LY.review(arg); else if (a === 'practice') w.LY.practice(arg); else if (a === 'prepare') w.LY.prepare(arg); else if (a === 'test') w.LY.testPage(); } catch (e) { console.warn(e); }
     }
     async function go(page) {
         if (page === 'home') { await readSummaries(); show('home'); render(); $('main').scrollTop = 0; }
@@ -584,7 +697,7 @@ const LYH = window.LYH = (() => {
         return `<div class="tile" style="${cvars(p)}" onclick="LYH.open('${p.id}')" title="Open ${esc(p.name)}">
             <div class="top"><img src="${icon(p)}" alt=""><div class="nm"><b>${esc(p.subject)}</b><span>${esc(p.name)}${sm && sm.course ? ' · ' + esc(sm.course) : ''}</span></div></div>
             <div class="cs">${esc(ready.join(', ') || p.tagline || '')}</div>${soon.length ? `<div class="mut" style="font-size:11.5px">${esc(soon.length > 2 ? soon[0] + ' and ' + (soon.length - 1) + ' more' : soon.join(' and '))} coming soon</div>` : ''}
-            <div class="ft"><span class="chip ok">v${esc(p.version)}</span>${sm && sm.due ? `<span class="chip up">${sm.due} due</span>` : ''}<span class="sp"></span><button class="btn sm" onclick="event.stopPropagation();LYH.open('${p.id}')">Open</button></div></div>`;
+            <div class="ft"><span class="chip ok">v${esc(p.version)}</span>${dueOf(p) ? `<span class="chip up">${dueOf(p)} due</span>` : ''}<span class="sp"></span><button class="btn sm" onclick="event.stopPropagation();LYH.open('${p.id}')">Open</button></div></div>`;
     }
     function greeting() { const h = new Date().getHours(); return h < 5 ? 'Good evening' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; }
     function updBanner() {
@@ -610,6 +723,12 @@ const LYH = window.LYH = (() => {
         fixes: '<svg viewBox="0 0 120 72" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="36" r="26" fill="currentColor" fill-opacity=".14"/><path d="M47 37l9 9 18-20" stroke-width="4"/></svg>'
     };
     const NEWS = [
+        { v: '1.1.1', id: 'look', p: null, art: 'fixes', title: 'A calmer Lyceum', text: 'Plain labels, no stripes or badge clutter, the date instead of a greeting, and one main button on each screen, so the content stands out.', run: 'news' },
+        { v: '1.1.1', id: 'colors', p: null, art: 'panel', title: 'Make a subject your color', text: 'Pick a color for any subject in Settings and its icon, buttons and highlights all change with it.', run: 'settings:appearance' },
+        { v: '1.1.1', id: 'due', p: null, art: 'cal', title: 'Reviews clear your due cards', text: 'Review now works through the cards that are due, with daily limits for reviews and new cards.', run: 'news' },
+        { v: '1.1.1', id: 'courses', p: null, art: 'outcomes', title: 'Pick your courses', text: 'Choose the courses you take in Settings > Courses. Home, Up next and due counts then show only those.', run: 'settings:courses' },
+        { v: '1.1.1', id: 'remind', p: null, art: 'update', title: 'Reminders', text: 'Lyceum can remind you when flashcards are due and before a test or assignment.', run: 'settings:courses' },
+        { v: '1.1.1', id: 'dayline', p: null, art: 'sync', title: 'Works with Dayline', text: 'Dayline can show your Lyceum progress and open Lyceum right at a review or a test.', run: 'news' },
         { v: '1.1.0', id: 'p2', p: 'physicsmaster', art: 'p2', title: 'Physics 2 in Newton', text: 'Thermodynamics, electricity and magnetism, optics and modern physics: 24 chapters of notes with figures and worked examples, plus practice, flashcards and its own Arcade.', run: 'feat:p2' },
         { v: '1.1.0', id: 'dyn', p: 'staticsmaster', art: 'dyn', title: 'Dynamics in Varignon', text: 'Particles, systems and rigid bodies after Meriam & Kraige: 29 chapters of notes with figures and worked examples, more than 90 kinds of practice problem, flashcards and Arcade drills.', run: 'feat:dyn' },
         { v: '1.1.0', id: 'search', p: null, art: 'search', title: 'Search every chapter', text: 'Type a topic on Home and jump straight to the chapter or its practice, in any subject. Ctrl+F or / puts you in the search box.', run: 'home:search' },
@@ -661,7 +780,7 @@ const LYH = window.LYH = (() => {
         if (NI >= cur.length) NI = 0;
         const who = (n) => { const p = n.p && P(n.p); return { p, st: p ? cvars(p) : '--c:var(--acc);--onc:var(--onacc);--ctint:var(--tint)', lab: p ? `${p.name} · ${p.subject}` : 'Lyceum' }; };
         let h = `<aside class="nrail" onmouseenter="this.classList.add('hold')" onmouseleave="this.classList.remove('hold')"><div class="nh"><h3>What’s new</h3><span class="mut">Lyceum ${esc(cur[0].v)}</span><span class="sp"></span><button class="btn sm ghost" onclick="LYH.news()">All updates</button></div>`;
-        h += `<div class="ncar">${cur.map((n, k) => { const f = who(n); return `<div class="nf${k === NI ? ' on' : ''}" style="${f.st}" onclick="LYH.newsGo('${n.id}')"><div class="art">${ART[n.art] || ''}</div><div class="bd"><span class="ntag">${seen.has(n.id) ? '' : '<span class="new">New</span>'}${esc(f.lab)}</span><h4>${esc(n.title)}</h4><span class="mut">${esc(n.text)}</span><div style="margin-top:auto"><button class="btn sm pri" onclick="event.stopPropagation();LYH.newsGo('${n.id}')">Try it</button></div></div></div>`; }).join('')}</div>`;
+        h += `<div class="ncar">${cur.map((n, k) => { const f = who(n); return `<div class="nf${k === NI ? ' on' : ''}" style="${f.st}" onclick="LYH.newsGo('${n.id}')"><div class="art">${ART[n.art] || ''}</div><div class="bd"><span class="ntag">${seen.has(n.id) ? '' : '<span class="new">New</span>'}${esc(f.lab)}</span><h4>${esc(n.title)}</h4><span class="mut">${esc(n.text)}</span><div style="margin-top:auto"><button class="btn sm" onclick="event.stopPropagation();LYH.newsGo('${n.id}')">Try it</button></div></div></div>`; }).join('')}</div>`;
         h += `<div class="ndots">${cur.map((n, k) => `<button class="${k === NI ? 'on' : ''}" title="${esc(n.title)}" onclick="LYH.newsShow(${k})"></button>`).join('')}</div><div class="nprog"><i class="run"></i></div><div style="height:10px"></div>`;
         h += cur.map((n, k) => { const w = who(n); return `<div class="ni${k === NI ? ' on' : ''}" style="${w.st}" onmouseenter="LYH.newsShow(${k},1)" onclick="LYH.newsGo('${n.id}')" title="${esc(n.text)}"><div class="th">${ART[n.art] || ''}</div><div class="t"><span class="ntag">${seen.has(n.id) ? '' : '<span class="new">New</span>'}${esc(w.p ? w.p.name : 'Lyceum')}</span><b>${esc(n.title)}</b></div><span class="go">›</span></div>`; }).join('');
         return h + `<div class="nfoot mut">Everything works offline. Your progress stays on this computer${SYNC.cfg && SYNC.cfg.folder ? ' and syncs through your folder' : ''}.</div></aside>`;
@@ -690,7 +809,7 @@ const LYH = window.LYH = (() => {
     let CH = null;
     function chDefault() {
         const tk = ymd(new Date()); let seed = 0; for (const c of tk) seed = (seed * 31 + c.charCodeAt(0)) >>> 0;
-        const pool = []; PROGRAMS.forEach(p => ((SUM[p.id] || {}).list || []).forEach(t => { if (t.pct == null || t.pct < 70) pool.push({ p: p.id, t: t.id }); }));
+        const pool = []; MINE().forEach(p => ((SUM[p.id] || {}).list || []).forEach(t => { if (t.pct == null || t.pct < 70) pool.push({ p: p.id, t: t.id }); }));
         if (pool.length) return pool[seed % pool.length];
         return { p: PROGRAMS[seed % PROGRAMS.length].id, t: '' };
     }
@@ -715,45 +834,46 @@ const LYH = window.LYH = (() => {
     }
     function subCard(p) {
         const sm = SUM[p.id], tp = (sm && sm.topics) || {};
-        return `<div class="sc" style="${cvars(p)}" onclick="LYH.open('${p.id}')" title="Open ${esc(p.name)}"><div class="top"><img src="${icon(p)}" alt=""><div class="nm"><b>${esc(p.subject)}</b><span>${esc(p.name)}${sm && sm.course ? ' · ' + esc(sm.course) : ' · ' + esc(((p.courses || []).find(c => c.ready) || {}).name || '')}</span></div></div>
-            ${bar(tp.total ? 100 * (tp.started || 0) / tp.total : 0)}<div class="ft">${tp.total ? `<span>${tp.started || 0}/${tp.total} topics</span>` : '<span>Not started yet</span>'}<span class="sp"></span>${sm && sm.due ? `<span class="chip up">${sm.due} due</span>` : ''}</div></div>`;
+        return `<div class="sc" style="${cvars(p)}" onclick="LYH.open('${p.id}')" title="Open ${esc(p.name)}"><div class="top"><img src="${icon(p)}" alt=""><div class="nm"><b>${esc(p.subject)}</b><span>${esc(p.name)}${myNames(p) ? ' · ' + esc(myNames(p)) : sm && sm.course ? ' · ' + esc(sm.course) : ' · ' + esc(((p.courses || []).find(c => c.ready) || {}).name || '')}</span></div></div>
+            ${bar(tp.total ? 100 * (tp.started || 0) / tp.total : 0)}<div class="ft">${tp.total ? `<span>${tp.started || 0}/${tp.total} topics</span>` : '<span>Not started yet</span>'}<span class="sp"></span>${dueOf(p) ? `<span class="chip up">${dueOf(p)} due</span>` : ''}</div></div>`;
     }
     function homeHTML() {
         const date = new Date().toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
         const items = [];
-        PROGRAMS.forEach(p => ((SUM[p.id] || {}).upcoming || []).forEach(u => { if (u && u.date && daysTo(u.date) >= 0) items.push(Object.assign({ p }, u)); }));
+        MINE().forEach(p => ((SUM[p.id] || {}).upcoming || []).forEach(u => { if (u && u.date && daysTo(u.date) >= 0 && (!u.course || taking(p, u.course))) items.push(Object.assign({ p }, u)); }));
         items.sort((a, b) => a.date.localeCompare(b.date));
-        const due = PROGRAMS.reduce((t, p) => t + ((SUM[p.id] || {}).due || 0), 0), week = items.filter(u => daysTo(u.date) <= 7).length, started = PROGRAMS.reduce((t, p) => t + (((SUM[p.id] || {}).topics || {}).started || 0), 0);
-        let h = `<div class="hrow"><h2>${greeting()}</h2><span class="mut">${esc(date)}</span><div class="hstats"><span class="hstat"><b>${due}</b>card${due === 1 ? '' : 's'} due</span><span class="hstat"><b>${week}</b>due this week</span><span class="hstat"><b>${started}</b>topic${started === 1 ? '' : 's'} started</span></div></div>${updBanner()}`;
+        const due = MINE().reduce((t, p) => t + dueOf(p), 0), week = items.filter(u => daysTo(u.date) <= 7).length, started = MINE().reduce((t, p) => t + (((SUM[p.id] || {}).topics || {}).started || 0), 0);
+        let h = `<div class="hrow"><h2>${esc(date)}</h2><div class="hstats"><span class="hstat"><b>${due}</b>card${due === 1 ? '' : 's'} due</span><span class="hstat"><b>${week}</b>due this week</span><span class="hstat"><b>${started}</b>topic${started === 1 ? '' : 's'} started</span></div></div>${updBanner()}`;
         h += '<div id="hs-slot"></div>';
         { const cur = newsCur(); if (cur.length) h += `<button class="nbanner" onclick="document.querySelector('.nrail').scrollIntoView({ behavior: 'smooth', block: 'start' })" title="Show what’s new"><span class="eb">What’s new · ${esc(cur[0].v)}</span><span class="nbt">${cur.map(n => esc(n.title)).join(' · ')}</span><span class="nbg">See all ↓</span></button>`; }
-        h += `<div class="subs">${PROGRAMS.map(subCard).join('')}</div>`;
+        if (!MY) h += `<div class="card mypick"><div style="flex:1;min-width:0"><b>Which courses are you taking?</b><span class="mut">Pick them and Home, Up next and the flashcard counts show only those. Every course stays one click away inside its subject.</span></div><button class="btn sm pri" onclick="LYH.settings('courses')">Choose courses</button></div>`;
+        h += `<div class="subs">${MINE().map(subCard).join('')}</div>`;
         let L = '';
-        const recent = PROGRAMS.filter(p => SUM[p.id]).sort((a, b) => String(SUM[b.id].updatedAt).localeCompare(String(SUM[a.id].updatedAt)))[0];
+        const recent = MINE().filter(p => SUM[p.id]).sort((a, b) => String(SUM[b.id].updatedAt).localeCompare(String(SUM[a.id].updatedAt)))[0];
         if (recent) {
-            const s = SUM[recent.id], st = s.continue || s.next || { title: 'Open ' + recent.name, detail: '' };
+            const s = SUM[recent.id], st = s.continue || (s.next && !/^Review \d+ flashcard/.test(s.next.title) ? s.next : null) || { title: 'Open ' + recent.name, detail: '' };
             L += `<div class="hero sm" style="${cvars(recent)}"><img src="${icon(recent)}" alt=""><div style="flex:1;min-width:0"><span class="eb" style="color:var(--c)">Continue · ${esc(recent.subject)}</span><h3>${esc(st.title)}</h3><div class="mut">${esc(recent.name)}${s.course ? ' · ' + esc(s.course) : ''}${st.detail ? ' · ' + esc(st.detail) : ''}</div></div><button class="btn pri" onclick="LYH.open('${recent.id}')">Continue</button></div>`;
         } else {
             L += `<div class="hero sm"><img src="${ICONS.launcher}" alt=""><div style="flex:1;min-width:0"><span class="eb" style="color:var(--acc)">Welcome to Lyceum</span><h3>Pick a subject to get started</h3><div class="mut">Click a subject above, or switch with the tabs at the top (${MOD()}1 to ${MOD()}5). Each one keeps your place.</div></div></div>`;
         }
         const next = [];
-        PROGRAMS.forEach(p => {
+        MINE().forEach(p => {
             const sm = SUM[p.id];
             if (!sm) { next.push({ p, a: `Start ${p.name}`, d: `${p.subject} · your next step shows up here after you study`, b: 'Open', run: `LYH.open('${p.id}')` }); return; }
-            if (sm.due) next.push({ p, a: `Review ${sm.due} flashcard${sm.due === 1 ? '' : 's'}`, d: `${p.subject}${sm.course ? ' · ' + sm.course : ''} · about ${Math.max(1, Math.round(sm.due / 3))} min`, b: 'Review', run: `LYH.open('${p.id}','review')` });
+            dueList(p).forEach(c => next.push({ p, a: `Review ${c.due} flashcard${c.due === 1 ? '' : 's'}`, d: `${p.subject}${c.name ? ' · ' + c.name : ''} · about ${Math.max(1, Math.round(c.due / 3))} min`, b: 'Review', run: `LYH.open('${p.id}','review:${esc(c.id || '')}')` }));
             const w0 = (sm.weak || [])[0], pr = w0 && w0.id && sm.next && String(sm.next.title).includes(w0.label);
-            if (sm.next) next.push({ p, a: sm.next.title, d: `${p.subject}${sm.course ? ' · ' + sm.course : ''}${sm.next.detail ? ' · ' + sm.next.detail : ''}`, b: pr ? 'Practice' : 'Start', run: pr ? `LYH.open('${p.id}','practice:${esc(w0.id)}')` : `LYH.open('${p.id}')` });
+            if (sm.next && !/^Review \d+ flashcard/.test(sm.next.title)) next.push({ p, a: sm.next.title, d: `${p.subject}${sm.course ? ' · ' + sm.course : ''}${sm.next.detail ? ' · ' + sm.next.detail : ''}`, b: pr ? 'Practice' : 'Start', run: pr ? `LYH.open('${p.id}','practice:${esc(w0.id)}')` : `LYH.open('${p.id}')` });
             const w = (sm.weak || [])[0]; if (w && (!sm.next || !String(sm.next.title).includes(w.label))) next.push({ p, a: `Practice ${w.label}`, d: `${p.subject} · ${w.pct}% right so far`, b: 'Practice', run: w.id ? `LYH.open('${p.id}','practice:${esc(w.id)}')` : `LYH.open('${p.id}')` });
         });
         L += `<div class="sech"><span class="eb">Coming up</span><span class="sp"></span>${items.length ? `<span class="mut">${items.length} test${items.length === 1 ? '' : 's'} and assignment${items.length === 1 ? '' : 's'}</span>` : ''}</div>`;
-        L += items.length ? `<div class="card agenda" style="padding:4px 16px"><div class="list">${items.slice(0, 6).map(u => { const n = daysTo(u.date), d = new Date(u.date + 'T00:00'); return `<div class="row" style="${cvars(u.p)}"><div class="dblk"><small>${esc(d.toLocaleDateString([], { month: 'short' }))}</small><b>${d.getDate()}</b></div><div class="t"><b>${esc(u.name)}</b><span class="mut">${u.type === 'assignment' ? 'Assignment' : 'Test'} · ${esc(u.p.name)}${u.type !== 'assignment' && u.ready != null ? ` · ${u.ready}% ready` : ''}</span></div><span class="when${n <= 3 ? ' soon' : ''}">${esc(when(u.date))}</span><button class="btn sm" onclick="LYH.open('${u.p.id}','${u.type === 'assignment' ? 'test' : 'prepare:' + esc(u.id || '')}')">${u.type === 'assignment' ? 'Open' : 'Prepare'}</button></div>`; }).join('')}</div></div>`
+        L += items.length ? `<div class="card agenda" style="padding:4px 16px"><div class="list">${items.slice(0, 6).map(u => { const n = daysTo(u.date), d = new Date(u.date + 'T00:00'); return `<div class="row" style="${cvars(u.p)}"><div class="dblk"><small>${esc(d.toLocaleDateString([], { month: 'short' }))}</small><b>${d.getDate()}</b></div><div class="t"><b>${esc(u.name)}</b><span class="mut">${u.type === 'assignment' ? 'Assignment' : 'Test'} · ${esc(u.courseName || u.p.name)}${u.type !== 'assignment' && u.ready != null ? ` · ${u.ready}% ready` : ''}</span></div><span class="when${n <= 3 ? ' soon' : ''}">${esc(when(u.date))}</span><button class="btn sm" onclick="LYH.open('${u.p.id}','${u.type === 'assignment' ? 'test' : 'prepare:' + esc(u.id || '')}')">${u.type === 'assignment' ? 'Open' : 'Prepare'}</button></div>`; }).join('')}</div></div>`
             : `<div class="empty">No tests or assignments yet. In any subject, open <b>Test</b> and add a date; it shows up here with a countdown and how ready you are.</div>`;
         L += `<div class="sech"><span class="eb">Up next</span></div><div class="card" style="padding:4px 16px"><div class="list">${next.slice(0, 5).map(x => `<div class="row" style="${cvars(x.p)}"><span class="dot"></span><div class="t"><b>${esc(x.a)}</b><span class="mut">${esc(x.d)}</span></div><button class="btn sm" onclick="${x.run}">${x.b}</button></div>`).join('')}</div></div>`;
         h += `<div class="hcols"><div class="hcol">${L}</div><div class="hcol">${calHTML()}${chalHTML()}</div></div>`;
         return `<div class="hgrid"><div class="hmain">${h}</div>${newsHTML()}</div>`;
     }
     function settingsHTML() {
-        const tabs = [['appearance', 'Appearance'], ['data', 'Your data'], ['keys', 'Shortcuts'], ['about', 'About']];
+        const tabs = [['appearance', 'Appearance'], ['courses', 'Courses'], ['data', 'Your data'], ['keys', 'Shortcuts'], ['about', 'About']];
         let h = `<div class="hrow"><h2>Settings</h2></div><div class="tabs">${tabs.map(([k, l]) => `<button class="${setTab === k ? 'on' : ''}" onclick="LYH.setTab('${k}')">${l}</button>`).join('')}</div>`;
         if (setTab === 'appearance') {
             const d = isDark();
@@ -762,6 +882,19 @@ const LYH = window.LYH = (() => {
               <div class="grid2"><div class="card"><b>Subject colors</b>${PROGRAMS.map(p => { const cur = (AP.accents || {})[p.id]; return `<div style="${cvars(p)};padding:8px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px"><div style="display:flex;align-items:center;gap:10px"><img src="${icon(p)}" alt="" style="width:24px;height:24px;border-radius:6px"><b style="font-size:13px">${esc(p.subject)} · ${esc(p.name)}</b></div><div class="sw">${SWATCHES.map(c => `<button title="${c}" style="background:${c}" class="${(cur || p.color) === c ? 'on' : ''}" onclick="LYH.accent('${p.id}','${c}')"></button>`).join('')}${cur ? `<button class="link" style="width:auto;height:auto;box-shadow:none;border:0;background:none" onclick="LYH.accent('${p.id}',null)">Reset</button>` : ''}</div></div>`; }).join('')}</div>
               <div class="card"><b>Comfort</b><label class="tog">Larger text<input type="checkbox" ${AP.big ? 'checked' : ''} onchange="LYH.ap({big:this.checked})"></label><label class="tog">Reduce motion (no animations)<input type="checkbox" ${AP.still ? 'checked' : ''} onchange="LYH.ap({still:this.checked})"></label><label class="tog">Classic layout in the subjects (their original screens, no sidebar)<input type="checkbox" ${AP.classic ? 'checked' : ''} onchange="LYH.ap({classic:this.checked})"></label>
                 <span class="mut">Every subject follows these settings. A subject can keep its own look instead: turn off "Use these settings in every Lyceum program" in that subject's Settings.</span></div></div>`;
+        } else if (setTab === 'courses') {
+            h += `<div class="card"><b>Courses you're taking</b><span class="mut">Home, Up next, the daily challenge and the flashcard counts show only these. ${MY ? 'Saved' : 'Until you pick, every course counts'}. With sync on (Your data), your other computers and Dayline get the same list.</span></div>`;
+            h += `<div class="grid2">${PROGRAMS.map(p => `<div class="card" style="${cvars(p)}"><div style="display:flex;align-items:center;gap:10px"><img src="${icon(p)}" alt="" style="width:30px;height:30px;border-radius:8px"><b>${esc(p.subject)} <span class="mut" style="font-weight:400">· ${esc(p.name)}</span></b></div>
+                ${(p.courses || []).filter(c => c.id).map(c => `<label class="tog${c.ready ? '' : ' off'}"><span>${esc(c.name)}${c.ready ? '' : '<small class="mut" style="display:block;font-size:11.5px">Coming later</small>'}</span><input type="checkbox" ${c.ready ? '' : 'disabled'} ${c.ready && MY && taking(p, c.id) ? 'checked' : ''} onchange="LYH.takeCourse('${p.id}','${c.id}',this.checked)"></label>`).join('')}</div>`).join('')}</div>`;
+            const F = Object.assign({ cap: 0, fresh: 10 }, PREF.fc || {}), opt = (v, l, cur) => `<option value="${v}"${+cur === v ? ' selected' : ''}>${l}</option>`;
+            h += `<div class="card"><b>Flashcards</b><span class="mut">Daily limits for every subject. Cards past the review limit wait for tomorrow, so a long break doesn't turn into one huge pile. "Study ahead" in Flashcards reviews the cards coming up next.</span>
+                <label class="tog">Most reviews per day<select class="sel" onchange="LYH.fcLimit({cap:+this.value})">${[[0, 'No limit'], [20, '20'], [50, '50'], [100, '100'], [200, '200']].map(([v, l]) => opt(v, l, F.cap)).join('')}</select></label>
+                <label class="tog">New cards per day<select class="sel" onchange="LYH.fcLimit({fresh:+this.value})">${[[0, 'None'], [5, '5'], [10, '10'], [20, '20'], [30, '30']].map(([v, l]) => opt(v, l, F.fresh)).join('')}</select></label></div>`;
+            const N = NOTE();
+            h += `<div class="card"><b>Reminders</b><span class="mut">Desktop notifications while Lyceum is open (it can be minimized), only for the courses above.</span>
+                <label class="tog">Flashcards are due (at most every 6 hours)<input type="checkbox" ${N.cards ? 'checked' : ''} onchange="LYH.notify({cards:this.checked})"></label>
+                <label class="tog">A test or assignment is 3 days away, tomorrow, or today<input type="checkbox" ${N.tests ? 'checked' : ''} onchange="LYH.notify({tests:this.checked})"></label>
+                <div><button class="btn sm" onclick="LYH.notifyTest()">Send a test notification</button></div></div>`;
         } else if (setTab === 'data') {
             const imp = (report && report.imported) || [];
             h += syncCard();
@@ -842,6 +975,7 @@ const LYH = window.LYH = (() => {
                     res.kept.push(p.name);
                 }
             }
+            await syncMy(); lastFeed = ''; await writeFeed();
             let dev = {}; try { dev = JSON.parse(await inv('sync_read', { name: 'devices.json' }) || '{}') || {}; } catch (e) { }
             dev[c.device] = { at: Date.now(), version: INFO.version || VERSION }; await inv('sync_write', { name: 'devices.json', data: JSON.stringify(dev, null, 1) }).catch(() => { });
             SYNC.devices = dev;
@@ -1044,16 +1178,16 @@ const LYH = window.LYH = (() => {
     }
     function hsMarkup(text, words) {
         let h = esc(text); const ws = words.filter(w => w.length > 1).sort((a, b) => b.length - a.length);
-        if (!ws.length) return h;
+        if (!ws.length) return h.replace(/(\p{L})_(\p{L}{1,6}|\d{1,3})(?![\p{L}\p{N}])/gu, '$1<sub>$2</sub>');
         const re = new RegExp('(^|[^\\p{L}\\p{N}])(' + ws.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'giu');
-        return h.replace(re, '$1<mark>$2</mark>');
+        return h.replace(re, '$1<mark>$2</mark>').replace(/(\p{L})_(\p{L}{1,6}|\d{1,3})(?![\p{L}\p{N}])/gu, '$1<sub>$2</sub>');
     }
     function hsSnippet(e, words) {
-        const x = e.x || ''; if (!x) return '';
+        const x = (e.x || '').replace(/(?:· )?(?:previous [^·]{1,40} · )?next [^·]{1,40} · home [^.]{1,60} \.\s*/g, ''); if (!x) return '';
         const low = x.toLowerCase(); let at = -1;
         for (const w of words) { for (const s of stems(w)) { const m = new RegExp('(^|[^\\p{L}\\p{N}])' + s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'iu').exec(x); if (m) { at = m.index + m[1].length; break; } } if (at >= 0) break; }
         if (at < 0) return hsMarkup(x.slice(0, 170) + (x.length > 170 ? '…' : ''), words);
-        let a = Math.max(0, at - 60); const sp = x.lastIndexOf(' ', a); if (a > 0 && sp > at - 90) a = sp + 1;
+        let a = Math.max(0, at - 60); const sp = x.lastIndexOf(' ', a); if (a > 0) a = sp >= 0 && sp > a - 40 ? sp + 1 : x.indexOf(' ', a) + 1 || a;
         const s = (a > 0 ? '…' : '') + x.slice(a, a + 190).trim() + (a + 190 < x.length ? '…' : '');
         return hsMarkup(s, words.concat(...words.map(stems)));
     }
@@ -1155,7 +1289,10 @@ const LYH = window.LYH = (() => {
     return {
         init, go, open, key, win, toast, close, quit: () => win('close'), checkUpdates, installUpdate, backupAll, restoreAll, scan, pick, importFound,
         syncNow: () => syncNow('manual'), syncPick, syncSet, _sync: () => SYNC,
-        settings: (tab) => { if (tab) setTab = tab; go('settings'); }, setTab: (t) => { setTab = t; render(false); },
+        settings: (tab) => { if (tab) setTab = tab; go('settings'); }, takeCourse, openAt,
+        fcLimit: async (p) => { setPref({ fc: Object.assign({ cap: 0, fresh: 10 }, PREF.fc || {}, p) }); for (const id of Object.keys(frames)) { try { const w = frames[id].contentWindow; if (w.LY && w.LY.summary) await inv('fs_write_text', { path: sumPath(id), data: JSON.stringify(w.LY.summary()) }); } catch (e) { } } await readSummaries(); render(false); },
+        notify: (p) => { setPref({ notify: Object.assign(NOTE(), p) }); render(false); }, remind,
+        notifyTest: () => inv('notify', { title: 'Lyceum reminders are on', body: 'You will see due flashcards and upcoming tests here.' }).then(() => toast('Notification sent')).catch(() => toast('This computer did not show the notification. Check its notification settings for Lyceum.')), setTab: (t) => { setTab = t; render(false); },
         ap: (p) => setAp(p), accent: (id, c) => { const a = Object.assign({}, AP.accents || {}); if (c) a[id] = c; else delete a[id]; setAp({ accents: a }); },
         autoUpdate: (on) => { setPref({ autoUpdate: on }); if (on) checkUpdates(false); },
         openFolder: () => inv('open_data_folder').catch(e => toast(String(e))), url: (u) => inv('open_url', { url: u }),
