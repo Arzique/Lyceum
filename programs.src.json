@@ -3,9 +3,23 @@
   "repo": "Arzique/Sams-Math-and-Engineering-Programs",
   "suite": {
     "repo": "Arzique/lyceum",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "name": "Lyceum",
     "history": [
+      {
+        "v": "1.1.1",
+        "date": "12/17/2026",
+        "items": [
+          "A calmer look everywhere: plain sentence-case labels, no colored stripes or badge clutter, the date instead of a greeting, and one main button per screen",
+          "Subject colors reach the whole subject: pick a color in Settings and its icon, buttons and highlights change with it",
+          "Flashcard reviews now clear your due cards, with daily review and new-card limits",
+          "Pick the courses you take in Settings > Courses; Home, Up next and due counts show only those",
+          "Desktop reminders for due flashcards and upcoming tests",
+          "Dayline can read your Lyceum progress and open Lyceum straight to a review or test",
+          "Fixes: correct breadcrumbs in Exam prep and the Library, readable text on bright buttons, clearer light mode, cleaner search snippets",
+          "More full chapter notes in every subject"
+        ]
+      },
       {
         "v": "1.1.0",
         "date": "12/14/2026",
@@ -88,7 +102,7 @@
       "id": "calcmaster",
       "name": "Euler",
       "subject": "Mathematics",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "color": "#a78bfa",
       "icon": "assets/icons/calcmaster.png",
       "tagline": "Mathematics from Pre-Calculus through Calculus III, following Stewart. Differential Equations, College Algebra, Introductory Statistics and Fundamental Concepts of Math coming soon.",
@@ -96,6 +110,15 @@
       "file": "Euler.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.1.1",
+          "date": "12/17/2026",
+          "items": [
+            "Subject color now changes Euler's icon and accents",
+            "Flashcards in the Library now count toward your due reviews",
+            "Calmer labels and the date on Overview"
+          ]
+        },
         {
           "v": "1.1.0",
           "date": "12/14/2026",
@@ -292,34 +315,42 @@
       "date": "12/9/2026",
       "courses": [
         {
+          "id": "pc",
           "name": "Pre-Calculus",
           "ready": true
         },
         {
+          "id": "c1",
           "name": "Calculus I",
           "ready": true
         },
         {
+          "id": "c2",
           "name": "Calculus II",
           "ready": true
         },
         {
+          "id": "c3",
           "name": "Calculus III",
           "ready": true
         },
         {
+          "id": "de",
           "name": "Differential Equations",
           "ready": false
         },
         {
+          "id": "ca",
           "name": "College Algebra",
           "ready": false
         },
         {
+          "id": "is",
           "name": "Introductory Statistics",
           "ready": false
         },
         {
+          "id": "fm",
           "name": "Fundamental Concepts of Math",
           "ready": false
         }
@@ -329,7 +360,7 @@
       "id": "physicsmaster",
       "name": "Newton",
       "subject": "Physics",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "color": "#2dd4bf",
       "icon": "assets/icons/physicsmaster.png",
       "tagline": "Physics 1 (Shankar) and Physics 2 (University Physics): lessons, chapter notes, practice and flashcards, plus exam prep and a book companion for Physics 1.",
@@ -337,6 +368,16 @@
       "file": "Newton.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.1.1",
+          "date": "12/17/2026",
+          "items": [
+            "Subject color now changes Newton's icon and accents",
+            "Due flashcards clear as you review; tests remember their course",
+            "Sentence-case labels in Exam prep, Arcade and Learn; readable light mode values",
+            "More chapter notes for Physics 1 and Physics 2"
+          ]
+        },
         {
           "v": "1.1.0",
           "date": "12/14/2026",
@@ -602,10 +643,12 @@
       "date": "12/9/2026",
       "courses": [
         {
+          "id": "p1",
           "name": "Physics 1",
           "ready": true
         },
         {
+          "id": "p2",
           "name": "Physics 2",
           "ready": true
         }
@@ -615,7 +658,7 @@
       "id": "staticsmaster",
       "name": "Varignon",
       "subject": "Engineering Mechanics",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "color": "#38bdf8",
       "icon": "assets/icons/staticsmaster.png",
       "tagline": "Engineering Mechanics: Statics and Dynamics (Meriam & Kraige): lessons, chapter notes, practice with diagrams and flashcards, plus exam prep and a book companion for Statics.",
@@ -623,6 +666,16 @@
       "file": "Varignon.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.1.1",
+          "date": "12/17/2026",
+          "items": [
+            "Subject color now changes Varignon's icon and accents",
+            "Readable text on the blue buttons; correct breadcrumb in the Library and Exam prep",
+            "Calmer Library and Exam prep labels",
+            "More chapter notes for Statics and Dynamics"
+          ]
+        },
         {
           "v": "1.1.0",
           "date": "12/14/2026",
@@ -878,10 +931,12 @@
       "date": "12/9/2026",
       "courses": [
         {
+          "id": "st",
           "name": "Statics",
           "ready": true
         },
         {
+          "id": "dy",
           "name": "Dynamics",
           "ready": true
         }
@@ -891,7 +946,7 @@
       "id": "chemmaster",
       "name": "Kekulé",
       "subject": "Chemistry",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "color": "#fb7185",
       "icon": "assets/icons/chemmaster.png",
       "tagline": "Organic Chemistry I: drawn-structure practice, a timed practice exam, games and drills, notes and flashcards. General Chemistry and Organic Chemistry II coming soon.",
@@ -899,6 +954,16 @@
       "file": "Kekule.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.1.1",
+          "date": "12/17/2026",
+          "items": [
+            "Subject color now changes Kekulé's icon and accents",
+            "Kekulé flashcards use the same review schedule as the other subjects",
+            "Wider reference tables; clearer chapter labels",
+            "More chapter notes for Organic Chemistry I"
+          ]
+        },
         {
           "v": "1.1.0",
           "date": "12/14/2026",
@@ -1049,14 +1114,17 @@
       "date": "12/9/2026",
       "courses": [
         {
+          "id": "o1",
           "name": "Organic Chemistry I",
           "ready": true
         },
         {
+          "id": "gc",
           "name": "General Chemistry",
           "ready": false
         },
         {
+          "id": "o2",
           "name": "Organic Chemistry II",
           "ready": false
         }

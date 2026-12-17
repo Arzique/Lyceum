@@ -210,5 +210,5 @@ html = '''<h4>What this chapter is for</h4>
 <h4>Summary</h4>
 <p>Natural processes are irreversible and go one way. A heat engine takes Q<sub>H</sub>, does W and rejects |Q<sub>C</sub>|, with e = W/Q<sub>H</sub> = 1 − |Q<sub>C</sub>|/Q<sub>H</sub>; a refrigerator uses work to move heat from cold to hot, with K = Q<sub>C</sub>/|W|. The Otto cycle gives e = 1 − 1/r<sup>γ−1</sup>. The second law says no engine turns heat completely into work and no refrigerator works without work input. The reversible Carnot cycle is the best possible engine between two temperatures: e = 1 − T<sub>C</sub>/T<sub>H</sub>, K = T<sub>C</sub>/(T<sub>H</sub> − T<sub>C</sub>), kelvin only. Entropy, dS = dQ/T along a reversible path, is a state function; ΔS = Q/T at constant T, mc ln(T₂/T₁) for heating, nR ln(V₂/V₁) for an isothermal or free expansion. The total entropy of an isolated system never decreases. Microscopically, S = k ln w: systems move toward the macrostates with the most arrangements.</p>'''
 
-open('law2.html', 'w', encoding='utf-8').write(html)
+finish('law2', html)
 print('law2.html', len(html.split()), 'words (rough)')
