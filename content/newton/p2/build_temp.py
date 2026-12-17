@@ -171,5 +171,5 @@ html = '''<h4>What this chapter is for</h4>
 <h4>Summary</h4>
 <p>Temperature decides the direction of heat flow, and objects in thermal equilibrium share a temperature (zeroth law). The Kelvin scale starts at absolute zero, −273.15°C, and must be used whenever T appears alone, in a ratio or to a power. Solids expand by ΔL = αL₀ΔT and ΔV = βV₀ΔT with β ≈ 3α; a clamped rod develops stress −YαΔT. Heat changes temperature by Q = mcΔT or phase by Q = ±mL at constant T. In an isolated mixture ΣQ = 0, after first checking whether any ice melts completely. Heat moves by conduction (H = kAΔT/L, resistances L/k in series), convection, and radiation (H = AeσT⁴, net Aeσ(T⁴ − T<sub>s</sub>⁴)).</p>'''
 
-open('temp.html', 'w', encoding='utf-8').write(html)
+finish('temp', html)
 print('temp.html', len(html.split()), 'words (rough)')

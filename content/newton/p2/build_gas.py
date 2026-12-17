@@ -152,5 +152,5 @@ html = '''<h4>What this chapter is for</h4>
 <h4>Summary</h4>
 <p>A dilute gas obeys pV = nRT = NkT, with T in kelvin and absolute p. Kinetic theory derives this from elastic molecular collisions and shows that the average translational kinetic energy of a molecule is (3/2)kT, so temperature measures molecular motion. Molecular speeds follow the Maxwell–Boltzmann distribution, with v<sub>rms</sub> = √(3RT/M). Equipartition gives ½kT per degree of freedom: C<sub>V</sub> = (3/2)R for monatomic gases, (5/2)R for diatomic gases near room temperature, and about 3R for solids. Phase diagrams show which phase is stable at each p and T, with the triple point where all three coexist and the critical point where liquid and vapor merge.</p>'''
 
-open('gas.html', 'w', encoding='utf-8').write(html)
+finish('gas', html)
 print('gas.html', len(html.split()), 'words (rough)')
