@@ -55,6 +55,19 @@
     const hex = (h) => { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
     const toHex = (a) => '#' + a.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
     const mix = (a, b, t) => { const x = hex(a), y = hex(b); return toHex(x.map((v, i) => v + (y[i] - v) * t)); };
+    /* subject color: move one hue family (the subject's own accent, or an icon's main color) to the chosen color */
+    const rgb2hsl = ([r, g, b]) => { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; if (mx === mn) return [0, 0, l]; const d = mx - mn, s = d / (1 - Math.abs(2 * l - 1)); let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return [(h * 60 + 360) % 360, s, l]; };
+    const hsl2rgb = ([h, s, l]) => { const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2; const [r, g, b] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x]; return [r, g, b].map(v => (v + m) * 255); };
+    const hueGap = (a, b) => { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; };
+    // a shift from one color to another: colors within `tol` degrees of the first one's hue (and saturated) take the second one's hue
+    function hueShift(from, to, tol) {
+        if (!from || !to || from.toLowerCase() === to.toLowerCase()) return null;
+        const [fh, fs, fl] = rgb2hsl(hex(from)), [th, ts, tl] = rgb2hsl(hex(to));
+        return (c) => { const [h, s, l] = rgb2hsl(c); if (s < .3 || l < .08 || l > .97 || hueGap(h, fh) > tol) return null; return hsl2rgb([(th + (h - fh) + 360) % 360, Math.min(1, s * Math.sqrt(ts / Math.max(fs, .01))), Math.max(0, Math.min(1, l + (tl - fl) * (1 - Math.abs(2 * l - 1)) * .6))]); };
+    }
+    // an icon's main color: the saturated color it uses most
+    function iconHue(svg) { const n = {}; (svg.match(/#[0-9a-f]{6}\b/gi) || []).forEach(c => { const [, s, l] = rgb2hsl(hex(c)); if (s > .45 && l > .3 && l < .8) n[c.toLowerCase()] = (n[c.toLowerCase()] || 0) + 1; }); return Object.entries(n).sort((a, b) => b[1] - a[1])[0]?.[0] || null; }
+    function tintIcon(svg, to) { const f = hueShift(iconHue(svg), to, 14); if (!f) return null; return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace(/#[0-9a-f]{6}\b/gi, (m) => { const o = f(hex(m)); return o ? toHex(o) : m; })); }
     const lum = (h) => { const [r, g, b] = hex(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * r + .7152 * g + .0722 * b; };
     const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
     function readable(acc, bg) { let c = acc; for (let i = 0; i < 12 && contrast(c, bg) < 4.5; i++) c = mix(c, lum(bg) > .5 ? '#000000' : '#ffffff', .12); return c; }
@@ -63,6 +76,7 @@
     const DEF_AP = { look: 'lyceum', mode: 'dark', big: false, still: false, accents: {} };
     function appearance() { return Object.assign({}, DEF_AP, ST.own ? (ST.ap || {}) : (shared || ST.ap || {})); }
     function isDark(ap) { return ap.mode === 'system' ? matchMedia('(prefers-color-scheme: dark)').matches : ap.mode !== 'light'; }
+    let curIcon = null;
     function applyTheme() {
         const ap = appearance(), L = LOOKS[ap.look] || LOOKS.lyceum, dark = isDark(ap), [bg, panel, ink, side] = dark ? L.dark : L.light;
         const root = document.documentElement, s = root.style, steps = { 950: bg, 900: panel };
@@ -70,6 +84,9 @@
         Object.entries(steps).forEach(([k, v]) => { s.setProperty('--s' + k, v); s.setProperty('--s' + k + 'r', hex(v).join(' ')); });
         let acc = (ap.accents || {})[CFG.id] || (dark ? CFG.accent : (CFG.accentLight || CFG.accent)) || '#818cf8';
         acc = readable(acc, panel);
+        { const own = (ap.accents || {})[CFG.id], base = dark ? CFG.accent : (CFG.accentLight || CFG.accent), key = own ? base + '>' + acc : '';
+          if (key !== shiftKey) { shiftKey = key; SHIFT = own ? hueShift(base, acc, 8) : null; if (deepOn) { styled.forEach(el => el.isConnected ? deepStyle(el, true) : styled.delete(el)); deepInline(document.body); } }
+          curIcon = own && CFG.iconSvg ? tintIcon(CFG.iconSvg, acc) : null; document.querySelectorAll('.ly-glyph img,#ly-splash img').forEach(i => { i.src = curIcon || CFG.icon; }); }
         const vars = { bg, panel, ink, sidebg: side, line: L.thick && !dark ? ink : mix(panel, ink, dark ? .13 : .12), mut: dark ? steps[400] : readable(steps[400], panel), soft: mix(panel, ink, dark ? .07 : .05), acc, onacc: (contrast(acc, '#0b0d14') > contrast(acc, '#ffffff') ? '#0b0d14' : '#ffffff'), tint: mix(panel, acc, dark ? .15 : .09), warn: dark ? '#fcd34d' : '#8a5a00', warnbg: dark ? '#2d2410' : '#fff3d6', bad: dark ? '#fca5a5' : '#b91c1c' };
         vars.hi = dark ? '#ffffff' : ink; vars.tkc = dark ? '100%' : '45%';
         Object.entries(vars).forEach(([k, v]) => s.setProperty('--ly-' + k, v));
@@ -113,8 +130,14 @@
         return null;
     }
     const COLRE = /#([0-9a-f]{6}|[0-9a-f]{3})(?![0-9a-f\w])|rgba?\(\s*(\d{1,3})\s*[, ]\s*(\d{1,3})\s*[, ]\s*(\d{1,3})\s*(?:[,/]\s*([\d.]+%?|var\(--tw-[\w-]+,\s*1\))\s*)?\)/gi;
+    let SHIFT = null, shiftKey = '';
+    const shiftVal = (val) => !SHIFT ? val : val.replace(COLRE, (m, hx, r, g, b, a) => {
+        const o = SHIFT(hx ? hex(hx) : [+r, +g, +b]); if (!o) return m;
+        if (hx) return toHex(o); const [R, G, B] = o.map(v => Math.round(v)); return a != null ? `rgb(${R} ${G} ${B} / ${a})` : `rgb(${R} ${G} ${B})`;
+    });
     function themeValue(prop, val, hasBg) {
         const text = prop === 'color';
+        if (SHIFT && /^(color|background|background-color|background-image|border|border-(top|right|bottom|left)|border-color|border-(top|right|bottom|left)-color|outline|outline-color|box-shadow|fill|stroke|text-decoration-color|caret-color|accent-color|--[\w-]+)$/i.test(prop)) val = shiftVal(val);
         if (text && hasBg) return val;
         if (!text && !/^(background|background-color|background-image|border|border-(top|right|bottom|left)|border-color|border-(top|right|bottom|left)-color|outline|outline-color|box-shadow|--[\w-]+)$/i.test(prop)) return val;
         return val.replace(COLRE, (m, hx, r, g, b, a) => {
@@ -138,14 +161,20 @@
     }
     const themeCss = (css) => css.replace(/([^{}]*\{)([^{}]*)(\})/g, (m, a, b, c) => a + themeBlock(b) + c);
     const doneCss = new WeakMap(), seenBoard = new WeakSet();
-    function deepStyle(el) {
+    const origCss = new WeakMap(), origInline = new WeakMap(), styled = new Set();
+    function deepStyle(el, again) {
         if (!el || el.tagName !== 'STYLE' || /^ly-/.test(el.id || '')) return;
-        const t = el.textContent; if (!t || doneCss.get(el) === t) return;
-        const out = themeCss(t); doneCss.set(el, out); if (out !== t) el.textContent = out;
+        const t = el.textContent; if (!t) return;
+        if (doneCss.get(el) === t) { if (!again) return; } else origCss.set(el, t);
+        const src = origCss.get(el), out = themeCss(src); doneCss.set(el, out); styled.add(el); if (out !== t) el.textContent = out;
     }
     function deepInline(root) {
         const list = root.nodeType === 1 ? [root, ...root.querySelectorAll('[style]')] : [];
-        list.forEach(el => { if (!el.getAttribute || el.closest('#ly-side,#ly-main>#ly-top,.ly-ov,#ly-splash')) return; const st = el.getAttribute('style'); if (!st || !/#|rgb/i.test(st)) return; const out = themeBlock(';' + st).slice(1); if (out !== st) el.setAttribute('style', out); });
+        list.forEach(el => {
+            if (!el.getAttribute || el.closest('#ly-side,#ly-main>#ly-top,.ly-ov,#ly-splash')) return; const st = el.getAttribute('style'); if (!st) return;
+            const o = origInline.get(el), src = o && o[1] === st ? o[0] : st; if (!/#|rgb/i.test(src)) return;
+            const out = themeBlock(';' + src).slice(1); origInline.set(el, [src, out]); if (out !== st) el.setAttribute('style', out);
+        });
     }
     function markBoards() {
         document.querySelectorAll('canvas, svg').forEach(el => {
@@ -159,8 +188,9 @@
         });
     }
     let deepT = null, deepQ = new Set();
+    let deepOn = false;
     function deepTheme() {
-        document.querySelectorAll('style').forEach(deepStyle); deepInline(document.body); markBoards();
+        deepOn = true; document.querySelectorAll('style').forEach(el => deepStyle(el)); deepInline(document.body); markBoards();
         new MutationObserver((ms) => {
             ms.forEach(m => {
                 if (m.target.tagName === 'STYLE') return deepStyle(m.target);
@@ -271,7 +301,7 @@
         // #ly-content they would vanish whenever Home or the Test page hides the program's own view
         [...document.body.childNodes].forEach(n => { if (n.nodeType === 1 && (/^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(n.tagName) || getComputedStyle(n).position === 'fixed')) return; content.appendChild(n); });
         const side = document.createElement('aside'); side.id = 'ly-side'; side.setAttribute('aria-label', 'Sections');
-        const glyph = CFG.icon ? `<img src="${CFG.icon}" alt="">` : esc((CFG.name || '?')[0]);
+        const glyph = CFG.icon ? `<img src="${curIcon || CFG.icon}" alt="">` : esc((CFG.name || '?')[0]);
         side.innerHTML = `<div class="ly-brand"><div class="ly-glyph">${glyph}</div><div><h1>${esc(CFG.name)}</h1><small>${esc(CFG.subject || '')}</small></div></div>
             <button class="ly-course" id="ly-course" title="Course"><span id="ly-coursel">${esc(call(AD.course) || CFG.course || '')}</span>${call(AD.hasCourses) ? '▾' : ''}</button>
             ${GROUPS.filter(([g]) => g === 'home' || g === 'test' || MODES.some(m => m.group === g)).map(([g, l]) => `<button class="ly-nav" data-g="${g}" title="${l}">${svg(g)}<span>${l}</span>${g === 'test' ? '<span class="ly-badge warn ly-hidden" id="ly-testbadge"></span>' : ''}</button>`).join('')}

@@ -10,7 +10,7 @@ One app for college math, science and engineering, with a subject for each field
 <a href="https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Mac.dmg"><img src="assets/buttons/download-mac.svg" alt="Download Lyceum for macOS" height="56"></a>
 <a href="https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Linux.AppImage"><img src="assets/buttons/download-linux.svg" alt="Download Lyceum for Linux" height="56"></a>
 
-The buttons always get the newest version (now **v1.1.0**, 12/14/2026). Also available: [Windows .msi](https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Windows.msi) · [Linux .deb](https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Linux.deb) · [Linux .rpm](https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Linux.rpm) · [all releases](https://github.com/Arzique/lyceum/releases)
+The buttons always get the newest version (now **v1.1.1**, 12/17/2026). Also available: [Windows .msi](https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Windows.msi) · [Linux .deb](https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Linux.deb) · [Linux .rpm](https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Linux.rpm) · [all releases](https://github.com/Arzique/lyceum/releases)
 
 ### Installing
 
@@ -57,35 +57,38 @@ Before the Lyceum app (v1.0.0), each subject was its own program (Euler.exe, New
 
 ## Latest changes
 
-### Lyceum v1.1.0 (12/14/2026)
-- Physics 2 in Newton: thermodynamics, electricity and magnetism, optics and modern physics, with full chapter notes, practice, flashcards and an Arcade
-- Dynamics in Varignon: particles, systems and rigid bodies, with notes for all 29 chapters, practice, flashcards and Arcade drills
-- Search every chapter of every subject from Home (Ctrl+F or /)
-- Fuller chapter notes with figures and worked examples in Pre-Calculus, Physics 1, Statics and Organic Chemistry
-- New side panel: a rail of tools on the right that opens one at a time, with Customize
-- Lyceum for Mac and Linux: a download button for each system, and every version updates itself
-- Fixes: Physics 2 Arcade opens on its own games, Varignon Arcade subscripts, Focus button icon, Arcade cards on mid-size windows, sidebar footer shows the Lyceum version
+### Lyceum v1.1.1 (12/17/2026)
+- A calmer look everywhere: plain sentence-case labels, no colored stripes or badge clutter, the date instead of a greeting, and one main button per screen
+- Subject colors reach the whole subject: pick a color in Settings and its icon, buttons and highlights change with it
+- Flashcard reviews now clear your due cards, with daily review and new-card limits
+- Pick the courses you take in Settings > Courses; Home, Up next and due counts show only those
+- Desktop reminders for due flashcards and upcoming tests
+- Dayline can read your Lyceum progress and open Lyceum straight to a review or test
+- Fixes: correct breadcrumbs in Exam prep and the Library, readable text on bright buttons, clearer light mode, cleaner search snippets
+- More full chapter notes in every subject
 
-### Euler v1.1.0 (12/14/2026)
-- Pre-Calculus units 1 to 4 have full chapter notes with labelled figures and worked examples
-- Every Library page can be found from the Lyceum Home search
-- New side panel rail with Customize
+### Euler v1.1.1 (12/17/2026)
+- Subject color now changes Euler's icon and accents
+- Flashcards in the Library now count toward your due reviews
+- Calmer labels and the date on Overview
 
-### Newton v1.1.0 (12/14/2026)
-- Physics 2: 24 chapters after University Physics (thermodynamics, E&M, optics, modern physics) with notes, figures and worked examples
-- Physics 2 practice (more than 80 problem types), flashcards and its own Arcade games
-- Physics 1 chapters 1 to 4 have full chapter notes
-- New side panel rail with Customize; Arcade cards fit mid-size windows
+### Newton v1.1.1 (12/17/2026)
+- Subject color now changes Newton's icon and accents
+- Due flashcards clear as you review; tests remember their course
+- Sentence-case labels in Exam prep, Arcade and Learn; readable light mode values
+- More chapter notes for Physics 1 and Physics 2
 
-### Varignon v1.1.0 (12/14/2026)
-- Dynamics: particle kinematics and kinetics, systems, and rigid bodies after Meriam & Kraige, with notes for all 29 chapters (figures and worked examples), more than 90 problem types, flashcards and Arcade drills
-- Statics chapters 1 and 2 have full chapter notes
-- New side panel rail with Customize; Arcade instructions show P_slip and P_tip as subscripts
+### Varignon v1.1.1 (12/17/2026)
+- Subject color now changes Varignon's icon and accents
+- Readable text on the blue buttons; correct breadcrumb in the Library and Exam prep
+- Calmer Library and Exam prep labels
+- More chapter notes for Statics and Dynamics
 
-### Kekulé v1.1.0 (12/14/2026)
-- Chapters 1 to 4 (structure, nomenclature, stereochemistry, acids and bases) have expanded lessons with figures and examples
-- Practice this chapter button at the end of each lesson
-- New side panel rail with Customize
+### Kekulé v1.1.1 (12/17/2026)
+- Subject color now changes Kekulé's icon and accents
+- Kekulé flashcards use the same review schedule as the other subjects
+- Wider reference tables; clearer chapter labels
+- More chapter notes for Organic Chemistry I
 
 Each subject's full history is in **Settings > About** in Lyceum, and inside the subject (click the version number).
 
