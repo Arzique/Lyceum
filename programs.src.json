@@ -292,34 +292,42 @@
       "date": "12/9/2026",
       "courses": [
         {
+          "id": "pc",
           "name": "Pre-Calculus",
           "ready": true
         },
         {
+          "id": "c1",
           "name": "Calculus I",
           "ready": true
         },
         {
+          "id": "c2",
           "name": "Calculus II",
           "ready": true
         },
         {
+          "id": "c3",
           "name": "Calculus III",
           "ready": true
         },
         {
+          "id": "de",
           "name": "Differential Equations",
           "ready": false
         },
         {
+          "id": "ca",
           "name": "College Algebra",
           "ready": false
         },
         {
+          "id": "is",
           "name": "Introductory Statistics",
           "ready": false
         },
         {
+          "id": "fm",
           "name": "Fundamental Concepts of Math",
           "ready": false
         }
@@ -602,10 +610,12 @@
       "date": "12/9/2026",
       "courses": [
         {
+          "id": "p1",
           "name": "Physics 1",
           "ready": true
         },
         {
+          "id": "p2",
           "name": "Physics 2",
           "ready": true
         }
@@ -878,10 +888,12 @@
       "date": "12/9/2026",
       "courses": [
         {
+          "id": "st",
           "name": "Statics",
           "ready": true
         },
         {
+          "id": "dy",
           "name": "Dynamics",
           "ready": true
         }
@@ -1049,14 +1061,17 @@
       "date": "12/9/2026",
       "courses": [
         {
+          "id": "o1",
           "name": "Organic Chemistry I",
           "ready": true
         },
         {
+          "id": "gc",
           "name": "General Chemistry",
           "ready": false
         },
         {
+          "id": "o2",
           "name": "Organic Chemistry II",
           "ready": false
         }
