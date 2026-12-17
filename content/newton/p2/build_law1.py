@@ -208,5 +208,5 @@ html = '''<h4>What this chapter is for</h4>
 <h4>Summary</h4>
 <p>Heat Q (into the system) and work W (by the system) both depend on the path, but their difference does not: ΔU = Q − W, the first law of thermodynamics, with U a state function. A gas does work W = ∫p dV, the area under its path on a pV diagram; for a cycle the net work is the enclosed area and Q = W. For an ideal gas U depends only on T, so ΔU = nC<sub>V</sub>ΔT for any process, C<sub>p</sub> = C<sub>V</sub> + R, and γ = C<sub>p</sub>/C<sub>V</sub> (5/3 monatomic, 7/5 diatomic). Isochoric: W = 0. Isobaric: W = pΔV. Isothermal: ΔU = 0 and W = Q = nRT ln(V₂/V₁). Adiabatic: Q = 0, pV<sup>γ</sup> and TV<sup>γ−1</sup> are constant, and W = (p₁V₁ − p₂V₂)/(γ − 1).</p>'''
 
-open('law1.html', 'w', encoding='utf-8').write(html)
+finish('law1', html)
 print('law1.html', len(html.split()), 'words (rough)')

@@ -113,3 +113,33 @@ def loop_arrow(cx, cy, r, cw=True, cls='c3', col='#f472b6'):
     s = poly(pts, cls)
     (x1, y1), (x2, y2) = pts[-2], pts[-1]
     return s + arrow(x1, y1, x2, y2, cls, col, 8)
+
+
+# ---- shared finishing step (added for the remaining chapters) ----
+import re as _re
+_SUBRX = _re.compile(r'(?<![A-Za-z_&#;])([A-Za-zαβγδεθλμρτωΣ\u0100-\u017F\u1E00-\u1EFF′]+)_([A-Za-z0-9θφω]+(?:/[A-Z](?![a-z_]))?)')
+def _subs(seg, svgmode):
+    if svgmode:
+        return _SUBRX.sub(lambda m: m.group(1) + '<tspan baseline-shift="sub" font-size="8.5">' + m.group(2) + '</tspan>', seg)
+    return _SUBRX.sub(lambda m: m.group(1) + '<sub>' + m.group(2) + '</sub>', seg)
+def _sci(seg):
+    return _re.sub(r'(?<![\w.])(-?)(\d+\.\d+)e([+-])(\d+)\b',
+                   lambda m: ('−' if m.group(1) else '') + m.group(2) + ' × 10<sup>' + ('−' if m.group(3) == '-' else '') + str(int(m.group(4))) + '</sup>', seg)
+def finish(tid, html):
+    """x_y -> subscripts (tspan inside SVG text, <sub> in prose), e-notation -> x 10^n, write <tid>.html"""
+    out = []
+    html = _re.sub(r'<(?=[\s\d=√])', '&lt;', html)   # a bare '<' in text would hide everything up to the next '>' from the subscript pass
+    for part in _re.split(r'(<svg.*?</svg>)', html, flags=_re.S):
+        svgmode = part.startswith('<svg')
+        # only touch text between tags, never attributes
+        pieces = _re.split(r'(<[^>]+>)', part)
+        pieces = [p if p.startswith('<') else _subs(_sci(p), svgmode) for p in pieces]
+        s = ''.join(pieces)
+        if svgmode:  # attributes: plain letters for screen readers
+            s = _re.sub(r'aria-label="([^"]*)"', lambda m: 'aria-label="%s"' % m.group(1).replace('_', ''), s)
+        out.append(s)
+    html = ''.join(out)
+    assert '`' not in html and '${' not in html
+    open(tid + '.html', 'w', encoding='utf-8').write(html)
+    print(tid + '.html', len(_re.sub(r'<svg.*?</svg>|<[^>]+>', ' ', html, flags=_re.S).split()), 'words (rough)')
+
