@@ -6704,7 +6704,7 @@ const Hub = (() => {
             <section class="hb-card"><div class="hb-h2">Recent quizzes</div>${S.quizzes.length ? `<table class="hb-tbl">${S.quizzes.slice(-6).reverse().map(q => `<tr><td>${new Date(q.t).toLocaleDateString()}</td><td>${esc(q.topics.length === A.topics().length ? 'all modules' : q.topics.map(topicLabel).join(', '))}</td><td class="hb-num"><b>${q.ok}/${q.n}</b></td><td class="hb-mini">${Math.round(q.secs / 60)} min</td></tr>`).join('')}</table>` : '<p class="hb-mini">No quizzes yet. A quiz hides hints and solutions until the end, like a test.</p>'}</section>
         </div></div>`;
     }
-    const greeting = () => { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; };
+    const greeting = () => new Date().toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
     function ago(t) { const d = (Date.now() - t) / DAY; return d < 1 / 24 ? 'just now' : d < 1 ? `${Math.round(d * 24)} h ago` : d < 2 ? 'yesterday' : `${Math.round(d)} d ago`; }
     function upcoming() { const now = new Date(today()); return S.tests.map(t => ({ ...t, days: Math.round((new Date(t.date) - now) / DAY) })).filter(t => t.days >= 0).sort((a, b) => a.days - b.days); }
     function testsHTML() {

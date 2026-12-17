@@ -287,7 +287,7 @@ html.still .view{transition:none}
 #hs .hsr .t .s{font-size:12.5px;color:var(--mut);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #hs .hsr mark{background:color-mix(in srgb,var(--c,var(--acc)) 28%,transparent);color:var(--ink);border-radius:3px;padding:0 1px}
 #hs .hsr .a{display:flex;gap:6px;flex:none;align-self:center}
-#hs .hsr .btn.pri{background:var(--c,var(--acc));color:var(--onc,var(--onacc));border-color:transparent}
+#hs .hsr .btn.pri{background:var(--c,var(--acc));color:var(--onc,var(--onacc));border-color:transparent}#hs .hsr:not(.on):not(:hover) .btn.pri{background:var(--panel);color:var(--ink);border-color:var(--line)}
 #hs .hsr.pr{align-items:center;padding:7px 10px}
 #hs .hsh{padding:8px 10px;font-size:12.5px;color:var(--mut);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 #hs .chip{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:4px 11px;font-size:12.5px;cursor:pointer;color:var(--ink)}
@@ -404,11 +404,11 @@ const LYH = window.LYH = (() => {
     /* ---------- appearance ---------- */
     const isDark = () => AP.mode === 'system' ? matchMedia('(prefers-color-scheme: dark)').matches : AP.mode !== 'light';
     function color(p) { const LK = LOOKS[AP.look] || LOOKS.lyceum, panel = (isDark() ? LK.dark : LK.light)[1]; return readable((AP.accents || {})[p.id] || (isDark() ? p.color : (LIGHT_ACC[p.id] || p.color)) || '#818cf8', panel); }
-    function cvars(p) { const c = color(p), LK = LOOKS[AP.look] || LOOKS.lyceum, panel = (isDark() ? LK.dark : LK.light)[1]; return `--c:${c};--onc:${lum(c) > .45 ? '#0b0d14' : '#ffffff'};--ctint:${mix(panel, c, isDark() ? .15 : .09)}`; }
+    function cvars(p) { const c = color(p), LK = LOOKS[AP.look] || LOOKS.lyceum, panel = (isDark() ? LK.dark : LK.light)[1]; return `--c:${c};--onc:${(contrast(c, '#0b0d14') > contrast(c, '#ffffff') ? '#0b0d14' : '#ffffff')};--ctint:${mix(panel, c, isDark() ? .15 : .09)}`; }
     function applyTheme() {
         const dark = isDark(), LK = LOOKS[AP.look] || LOOKS.lyceum, [bg, panel, ink, side] = dark ? LK.dark : LK.light, r = document.documentElement, s = r.style;
         const acc = readable(dark ? '#a5b4fc' : '#4f46e5', panel);
-        const v = { bg, panel, ink, side, line: LK.thick && !dark ? ink : mix(panel, ink, dark ? .13 : .12), mut: mix(panel, ink, .6), soft: mix(panel, ink, dark ? .07 : .05), acc, onacc: lum(acc) > .45 ? '#0b0d14' : '#ffffff', tint: mix(panel, acc, dark ? .15 : .09), warn: dark ? '#fcd34d' : '#8a5a00', warnbg: dark ? '#2a2210' : '#fff4d6', bad: dark ? '#fca5a5' : '#b42318' };
+        const v = { bg, panel, ink, side, line: LK.thick && !dark ? ink : mix(panel, ink, dark ? .13 : .12), mut: mix(panel, ink, .6), soft: mix(panel, ink, dark ? .07 : .05), acc, onacc: (contrast(acc, '#0b0d14') > contrast(acc, '#ffffff') ? '#0b0d14' : '#ffffff'), tint: mix(panel, acc, dark ? .15 : .09), warn: dark ? '#fcd34d' : '#8a5a00', warnbg: dark ? '#2a2210' : '#fff4d6', bad: dark ? '#fca5a5' : '#b42318' };
         Object.entries(v).forEach(([k, x]) => s.setProperty('--' + k, x));
         s.setProperty('--body', LK.body || "'IBM Plex Sans',system-ui,'Segoe UI',sans-serif");
         s.setProperty('--head', LK.head || "'Space Grotesk','IBM Plex Sans',system-ui,sans-serif");
@@ -1042,16 +1042,16 @@ const LYH = window.LYH = (() => {
     }
     function hsMarkup(text, words) {
         let h = esc(text); const ws = words.filter(w => w.length > 1).sort((a, b) => b.length - a.length);
-        if (!ws.length) return h;
+        if (!ws.length) return h.replace(/(\p{L})_(\p{L}{1,6}|\d{1,3})(?![\p{L}\p{N}])/gu, '$1<sub>$2</sub>');
         const re = new RegExp('(^|[^\\p{L}\\p{N}])(' + ws.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'giu');
-        return h.replace(re, '$1<mark>$2</mark>');
+        return h.replace(re, '$1<mark>$2</mark>').replace(/(\p{L})_(\p{L}{1,6}|\d{1,3})(?![\p{L}\p{N}])/gu, '$1<sub>$2</sub>');
     }
     function hsSnippet(e, words) {
-        const x = e.x || ''; if (!x) return '';
+        const x = (e.x || '').replace(/(?:· )?(?:previous [^·]{1,40} · )?next [^·]{1,40} · home [^.]{1,60} \.\s*/g, ''); if (!x) return '';
         const low = x.toLowerCase(); let at = -1;
         for (const w of words) { for (const s of stems(w)) { const m = new RegExp('(^|[^\\p{L}\\p{N}])' + s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'iu').exec(x); if (m) { at = m.index + m[1].length; break; } } if (at >= 0) break; }
         if (at < 0) return hsMarkup(x.slice(0, 170) + (x.length > 170 ? '…' : ''), words);
-        let a = Math.max(0, at - 60); const sp = x.lastIndexOf(' ', a); if (a > 0 && sp > at - 90) a = sp + 1;
+        let a = Math.max(0, at - 60); const sp = x.lastIndexOf(' ', a); if (a > 0) a = sp >= 0 && sp > a - 40 ? sp + 1 : x.indexOf(' ', a) + 1 || a;
         const s = (a > 0 ? '…' : '') + x.slice(a, a + 190).trim() + (a + 190 < x.length ? '…' : '');
         return hsMarkup(s, words.concat(...words.map(stems)));
     }

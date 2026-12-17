@@ -83,7 +83,7 @@ html.ly-on #ly-content .sticky-head{top:0}
 .ly-mut{color:var(--ly-mut);font-size:13px}
 .ly-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .ly-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.ly-units{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:0 32px}
+.ly-units{columns:2 420px;column-gap:32px}.ly-units>.ly-unit{break-inside:avoid;width:100%}
 .ly-unit{background:none;border:0;border-bottom:1px solid var(--ly-line);border-radius:0;padding:0 4px;height:44px;display:grid;grid-template-columns:minmax(0,1fr) 120px 120px;align-items:center;gap:16px;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:background-color var(--ly-dur)}
 .ly-unit:hover{background:var(--ly-soft)}.ly-unit .ly-bar{height:4px}.ly-unit .ly-mut{order:2;font-size:12px!important;font-variant-numeric:tabular-nums}.ly-unit b{order:1;font-weight:500}.ly-unit .ly-bar{order:3}
 .ly-unit b{font-size:13px;color:var(--ly-ink);line-height:1.3}
@@ -348,3 +348,13 @@ body .uppercase.font-mono{font-family:var(--ly-body)!important;font-size:13px!im
 body :is(.hb2-st,.hb2-lt,.hb2-mh,.hb2-ut,.hb2-ul,.hb2-mixgh,.hb2-smh,.hb2-smsub){text-transform:none!important;letter-spacing:0!important;font-family:var(--ly-body)!important}
 body :is(.hb2-st,.hb2-mh,.hb2-ut,.hb2-smh){font-size:13px!important;font-weight:600!important}
 body :is(.hb2-lt,.hb2-ul,.hb2-mixgh,.hb2-smsub){font-size:12px!important;font-weight:500!important}
+/* pass 2: spaced-out caps labels in the subject pages become sentence-case labels */
+body :is(#bk .bk-h,#co .co-h,#curr-body .lb-head,#mbk .mb-h,#px .px-eqt,#px .px-h,#px .px-page h5,#px .px-tqh,#slib .sl-sub,#vm .vm-h,#vx-panel .vx-h,.bk-currbox b,.bk-h,.cm-toc .cm-h,.g-step,.hb-h2,.hb-palg,.lb .lb-ex > b:first-child,.mb-currbox b,.panel-h,.pga-h,.px-scope .px-eqt,.px-scope .px-h,.px-scope .px-page h5,.px-scope .px-tqh,.sv-h,.sv-solh,.tl-sub2){text-transform:none!important;letter-spacing:0!important;font-family:var(--ly-body)!important;font-size:13px!important;font-weight:600!important}
+body :is(#av-box .av-k,#co .co-sol .co-k,#gr .gr-l,#gr .gr-top small,#pg .pg-tt small,#px .px-top .px-t small,#vm .vm-top small,.bk-lbl,.cl-tbl th,.cm-pn small,.hb-kicker,.hb-nav .grp>span,.hb-nav .hb-navl,.hb-tbl th,.hint .tag,.mpad-lbl,.pga-card .pga-tag,.pp-lbl,.ptab th,.px-scope .px-top .px-t small,.qh .tag,.sv-padt,.sv-tag,.tl-tag){text-transform:none!important;letter-spacing:0!important;font-family:var(--ly-body)!important;font-weight:500!important;font-size:12px!important}
+body #slib h2:not(.sl-hero h2){text-transform:none!important;letter-spacing:0!important;font-family:var(--ly-body)!important;font-size:13px!important;font-weight:600!important}
+body :is(#bk .bk-h,#co .co-h,#curr-body .lb-head,#mbk .mb-h,#px .px-eqt,#px .px-h,#px .px-page h5,#px .px-tqh,#slib .sl-sub,#vm .vm-h,#vx-panel .vx-h,.bk-currbox b,.bk-h,.cm-toc .cm-h,.g-step,.hb-h2,.hb-palg,.lb .lb-ex > b:first-child,.mb-currbox b,.panel-h,.pga-h,.px-scope .px-eqt,.px-scope .px-h,.px-scope .px-page h5,.px-scope .px-tqh,.sv-h,.sv-solh,.tl-sub2,#av-box .av-k,#co .co-sol .co-k,#gr .gr-l,#gr .gr-top small,#pg .pg-tt small,#px .px-top .px-t small,#vm .vm-top small,.bk-lbl,.cl-tbl th,.cm-pn small,.hb-kicker,.hb-nav .grp>span,.hb-nav .hb-navl,.hb-tbl th,.hint .tag,.mpad-lbl,.pga-card .pga-tag,.pp-lbl,.ptab th,.px-scope .px-top .px-t small,.qh .tag,.sv-padt,.sv-tag,.tl-tag)::first-letter{text-transform:uppercase}
+/* pass 2: hero panels are plain panels, no tinted gradients */
+body :is(.hb-hero,#bk .bk-hero,#mbk .mb-hero,#slib .sl-hero){background:var(--ly-panel)!important;border-color:var(--ly-line)!important;box-shadow:none!important}
+/* pass 2: light mode keeps highlighted values and required chips readable (4.5:1 on white) */
+html.ly-light .t-teal{color:#0f766e!important}html.ly-light .t-amb{color:#b45309!important}html.ly-light .t-sky{color:#0369a1!important}html.ly-light .t-rose{color:#be123c!important}html.ly-light .t-vio{color:#6d28d9!important}html.ly-light .t-grn{color:#15803d!important}html.ly-light .t-orange{color:#c2410c!important}
+html.ly-light .hb2-eq.hb2-req{color:#92400e!important;border-color:#d97706!important}

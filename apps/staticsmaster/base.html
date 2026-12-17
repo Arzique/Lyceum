@@ -830,7 +830,7 @@ html.hb2-large .hb2-sl { font-size: 13.5px; } html.hb2-xl .hb2-sl { font-size: 1
                         </div>
                         <div class="flex items-center gap-2">
                             <button onclick="openTopicPractice()" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold transition">Practice this module</button>
-                            <button onclick="openTopicFlashcards()" class="px-3 py-1.5 rounded-lg bg-purple-600/20 hover:bg-purple-600/30 text-purple-300 border border-purple-500/30 text-xs font-semibold transition">Module flashcards</button>
+                            <button onclick="openTopicFlashcards()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition">Module flashcards</button>
                         </div>
                     </div>
                     <div id="curriculum-topic-pills" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-1.5"></div>
@@ -9321,7 +9321,7 @@ const Hub = (() => {
             <section class="hb-card"><div class="hb-h2">Recent quizzes</div>${S.quizzes.length ? `<table class="hb-tbl">${S.quizzes.slice(-6).reverse().map(q => `<tr><td>${new Date(q.t).toLocaleDateString()}</td><td>${esc(q.topics.length === A.topics().length ? 'all modules' : q.topics.map(topicLabel).join(', '))}</td><td class="hb-num"><b>${q.ok}/${q.n}</b></td><td class="hb-mini">${Math.round(q.secs / 60)} min</td></tr>`).join('')}</table>` : '<p class="hb-mini">No quizzes yet. A quiz hides hints and solutions until the end, like a test.</p>'}</section>
         </div></div>`;
     }
-    const greeting = () => { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; };
+    const greeting = () => new Date().toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
     function ago(t) { const d = (Date.now() - t) / DAY; return d < 1 / 24 ? 'just now' : d < 1 ? `${Math.round(d * 24)} h ago` : d < 2 ? 'yesterday' : `${Math.round(d)} d ago`; }
     function upcoming() { const now = new Date(today()); return S.tests.map(t => ({ ...t, days: Math.round((new Date(t.date) - now) / DAY) })).filter(t => t.days >= 0).sort((a, b) => a.days - b.days); }
     function testsHTML() {
@@ -11047,14 +11047,14 @@ const SLIB = (() => {
         add('home', 'hub', (DY() ? 'Dynamics' : 'Statics') + ' library', 'Start', () => hubHTML());
         // chapters and articles
         B.ch.forEach(c => {
-            add('ch:' + c.n, 'ch', `${chName(c)} · ${c.t}`, 'Chapters', () => `<div class="sl-hero"><span class="sl-pill">${chName(c).toUpperCase()} · book p. ${c.p}</span><h2>${esc(c.t)}</h2><p class="sl-lead">${linkTerms(c.big)}</p></div>
+            add('ch:' + c.n, 'ch', `${chName(c)} · ${c.t}`, 'Chapters', () => `<div class="sl-hero"><span class="sl-pill">${chName(c)} · book p. ${c.p}</span><h2>${esc(c.t)}</h2><p class="sl-lead">${linkTerms(c.big)}</p></div>
                 ${c.focus ? `<h2>What you need from this chapter</h2><ul>${c.focus.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
                 <h2>Articles</h2><div class="sl-list">${c.secs.map(s => `<a class="sl-l sl-row" data-p="art:${s.id}"><span class="sl-id">${s.id}</span><span>${esc(s.t)}</span><span class="sl-pg">p. ${s.p}</span></a>`).join('')}</div>
                 <h2>Lessons and worked examples</h2><div class="sl-chips">${modsOf(c.go).map(m => L('mod:' + m, esc(topic(m).short.replace(/^(Ch [^·]*|App\. A) · /, ''))) + L('ex:' + m, 'examples')).join('')}</div>
                 ${DY() ? '' : `<h2>Standards that use this chapter</h2><div class="sl-chips">${stdsFor(c.go).map(s => L('std:' + s.id, `${s.id} ${esc(s.short)}`)).join('') || '<span class="sl-mini">none</span>'}</div>`}`, { ch: c.n });
             c.secs.forEach(s => add(artId(s.id), 'art', `Art. ${s.id} ${s.t}`, chName(c), () => {
                 const mods = modsOf(s.go), terms = SLIB_GLOSS.filter(g => (g[2] || []).includes(s.id));
-                return `<p class="sl-crumb">${L('ch:' + c.n, chName(c) + ': ' + esc(c.t))}</p><div class="sl-hero"><span class="sl-pill">ART. ${s.id} · book p. ${s.p}</span><h2>${esc(s.t)}</h2><p class="sl-lead">${linkTerms(s.s)}</p></div>
+                return `<p class="sl-crumb">${L('ch:' + c.n, chName(c) + ': ' + esc(c.t))}</p><div class="sl-hero"><span class="sl-pill">Art. ${s.id} · book p. ${s.p}</span><h2>${esc(s.t)}</h2><p class="sl-lead">${linkTerms(s.s)}</p></div>
                     ${s.k ? `<h2>Key ideas</h2><ul>${s.k.map(x => `<li>${linkTerms(x)}</li>`).join('')}</ul>` : ''}
                     ${s.e ? `<h2>Equations</h2><div class="sl-eq">${s.e.map(x => `<div>${ef(x)}</div>`).join('')}</div>` : ''}
                     ${s.n ? `<h2>You should be able to</h2><ul>${s.n.map(x => `<li>${ef(x)}</li>`).join('')}</ul>` : ''}
@@ -11081,17 +11081,17 @@ const SLIB = (() => {
         // standards and exams
         if (typeof PX !== 'undefined' && !DY()) {
             PX.STD.forEach(s => add('std:' + s.id, 'std', `${s.id} · ${s.short}`, 'Standards', () => { const past = PX.PAST.filter(q => q.std === s.id), exs = [...new Set(past.map(q => q.ex))];
-                return `<div class="sl-hero"><span class="sl-pill">STANDARD ${s.id}${s.core ? ' · CORE' : ''}</span><h2>${esc(s.name)}</h2><p class="sl-lead">${exs.length ? `Seen on past exams ${exs.join(', ')}.` : 'Not yet on a past exam; it follows the last exam.'} Problem types: ${s.types.map(k => esc(PX.T[k].title)).join('; ')}.</p><div class="sl-chips"><button class="sl-btn" onclick="SLIB.exam('${s.id}')">Practice in Exam prep</button>${exs.map(e => L('exam:' + e, 'Exam ' + e)).join('')}</div></div>
+                return `<div class="sl-hero"><span class="sl-pill">Standard ${s.id}${s.core ? ' · core' : ''}</span><h2>${esc(s.name)}</h2><p class="sl-lead">${exs.length ? `Seen on past exams ${exs.join(', ')}.` : 'Not yet on a past exam; it follows the last exam.'} Problem types: ${s.types.map(k => esc(PX.T[k].title)).join('; ')}.</p><div class="sl-chips"><button class="sl-btn" onclick="SLIB.exam('${s.id}')">Practice in Exam prep</button>${exs.map(e => L('exam:' + e, 'Exam ' + e)).join('')}</div></div>
                     <h2>Formula sheet</h2><div class="sl-eq">${s.fx.map(x => `<div>${ef(x)}</div>`).join('')}</div>
                     ${past.length ? `<h2>From the past exams</h2>${past.map(q => pxBlock(q.key, q.p, `<span class="sl-pill">Exam ${q.ex}</span> ${s.id}`, q.key_ans)).join('')}` : ''}
                     <h2>More of each type</h2>${s.types.filter(k => !past.some(q => q.key === k)).map((k, i) => seeded(700 + i * 13, () => pxBlock(k, null, `<span class="sl-pill">New version</span> ${s.id}`))).join('') || '<p class="sl-mini">Every type for this standard appears above.</p>'}`; }, { std: s.id }));
             [...new Set(PX.PAST.map(q => q.ex))].forEach(e => add('exam:' + e, 'exam', `Past exam ${e}`, 'Past exams', () => { const qs = PX.PAST.filter(q => q.ex === e);
-                return `<div class="sl-hero"><span class="sl-pill">PAST EXAM ${e}</span><h2>Exam ${e}, worked in full</h2><p class="sl-lead">${qs.length} pages, one per standard: ${[...new Set(qs.map(q => q.std))].map(s => L('std:' + s, s)).join(', ')}. Each is solved in the Given, Required, equations and numbers layout. Try them on paper first.</p></div>${qs.map(q => pxBlock(q.key, q.p, `<span class="sl-pill">${q.std}</span> ${esc(PX.STD.find(x => x.id === q.std).short)}`, q.key_ans)).join('')}`; }));
+                return `<div class="sl-hero"><span class="sl-pill">Past exam ${e}</span><h2>Exam ${e}, worked in full</h2><p class="sl-lead">${qs.length} pages, one per standard: ${[...new Set(qs.map(q => q.std))].map(s => L('std:' + s, s)).join(', ')}. Each is solved in the Given, Required, equations and numbers layout. Try them on paper first.</p></div>${qs.map(q => pxBlock(q.key, q.p, `<span class="sl-pill">${q.std}</span> ${esc(PX.STD.find(x => x.id === q.std).short)}`, q.key_ans)).join('')}`; }));
         }
         // reference, procedures, glossary
-        SLIB_REF.forEach(r => add('ref:' + r.id, 'ref', r.t, 'Reference tables', () => `<div class="sl-hero"><span class="sl-pill">${esc(r.tag).toUpperCase()}</span><h2>${esc(r.t)}</h2></div>${r.h}<h2>Related</h2><div class="sl-chips">${r.arts.map(artLink).map(x => `<span class="sl-chipw">${x}</span>`).join('')}</div>`));
-        SLIB_PROC.forEach(r => add('ref:' + r.id, 'proc', r.t, 'Procedures', () => `<div class="sl-hero"><span class="sl-pill">PROCEDURE</span><h2>${esc(r.t.replace(/^Procedure: /, ''))}</h2></div><ol class="sl-steps">${r.steps.map(x => `<li>${linkTerms(x)}</li>`).join('')}</ol><h2>Related</h2><div class="sl-chips">${r.arts.map(artLink).map(x => `<span class="sl-chipw">${x}</span>`).join('')}</div>`));
-        SLIB_GLOSS.forEach(([t, d, arts, rel]) => add('g:' + slug(t), 'g', t, 'Glossary', () => `<p class="sl-crumb">${L('idx:glossary', 'Glossary')}</p><div class="sl-hero"><span class="sl-pill">TERM</span><h2>${esc(t)}</h2><p class="sl-lead">${linkTerms(d, 'g:' + slug(t))}</p></div>
+        SLIB_REF.forEach(r => add('ref:' + r.id, 'ref', r.t, 'Reference tables', () => `<div class="sl-hero"><span class="sl-pill">${esc(r.tag)}</span><h2>${esc(r.t)}</h2></div>${r.h}<h2>Related</h2><div class="sl-chips">${r.arts.map(artLink).map(x => `<span class="sl-chipw">${x}</span>`).join('')}</div>`));
+        SLIB_PROC.forEach(r => add('ref:' + r.id, 'proc', r.t, 'Procedures', () => `<div class="sl-hero"><span class="sl-pill">Procedure</span><h2>${esc(r.t.replace(/^Procedure: /, ''))}</h2></div><ol class="sl-steps">${r.steps.map(x => `<li>${linkTerms(x)}</li>`).join('')}</ol><h2>Related</h2><div class="sl-chips">${r.arts.map(artLink).map(x => `<span class="sl-chipw">${x}</span>`).join('')}</div>`));
+        SLIB_GLOSS.forEach(([t, d, arts, rel]) => add('g:' + slug(t), 'g', t, 'Glossary', () => `<p class="sl-crumb">${L('idx:glossary', 'Glossary')}</p><div class="sl-hero"><span class="sl-pill">Term</span><h2>${esc(t)}</h2><p class="sl-lead">${linkTerms(d, 'g:' + slug(t))}</p></div>
             <h2>Where it is used</h2><div class="sl-chips">${(arts || []).map(a => `<span class="sl-chipw">${artLink(a)}</span>`).join('')}${(arts || []).flatMap(a => { const s = B.ch.flatMap(c => c.secs).find(x => x.id === a); return modsOf(s && s.go); }).filter((m, i, a) => a.indexOf(m) === i).map(m => L('mod:' + m, 'Lesson: ' + esc(topic(m).short.replace(/^(Ch [^·]*|App\. A) · /, '')))).join('')}</div>
             ${(rel || []).length ? `<h2>Related terms</h2><div class="sl-chips">${rel.filter(x => gTerms.includes(x)).map(x => L('g:' + slug(x), esc(x))).join('')}</div>` : ''}`));
         // indexes
@@ -11110,7 +11110,7 @@ const SLIB = (() => {
         const rec = store.get(RKEY, []).filter(id => P[id] && id !== 'home').slice(0, 8), marks = store.get(MKEY, []).filter(id => P[id]);
         const card = (id, t, n, d) => `<a class="sl-l sl-tile" data-p="${id}"><b>${t}</b><span class="sl-n">${n}</span><span class="sl-mini">${d}</span></a>`;
         const B = typeof MBOOK !== 'undefined' ? MBOOK : { ch: [] };
-        return `<div class="sl-hero"><span class="sl-pill">VARIGNON LIBRARY</span><h2>${DY() ? 'Dynamics' : 'Statics'}, all in one place</h2><p class="sl-lead">${ORDER.length} cross-linked pages: a note for every article in the book, every lesson in full, worked examples for every module, ${DY() ? '' : 'the exam standards with the past exams solved, '}reference tables, step-by-step procedures and a glossary. Blue words are links. Search covers every page.</p></div>
+        return `<div class="sl-hero"><span class="sl-pill">Varignon library</span><h2>${DY() ? 'Dynamics' : 'Statics'}, all in one place</h2><p class="sl-lead">${ORDER.length} cross-linked pages: a note for every article in the book, every lesson in full, worked examples for every module, ${DY() ? '' : 'the exam standards with the past exams solved, '}reference tables, step-by-step procedures and a glossary. Blue words are links. Search covers every page.</p></div>
             ${rec.length ? `<h2>Recently read</h2><div class="sl-chips">${rec.map(id => L(id, esc(P[id].t))).join('')}</div>` : ''}${marks.length ? `<h2>Bookmarks</h2><div class="sl-chips">${marks.map(id => L(id, '★ ' + esc(P[id].t))).join('')}</div>` : ''}
             <h2>Chapters</h2><div class="sl-grid">${B.ch.map(c => card('ch:' + c.n, `${chName(c)}`, `${c.secs.length} articles`, esc(c.t))).join('')}</div>
             <h2>Study</h2><div class="sl-grid">${card('idx:mods', 'Lessons', count('mod') + ' pages', 'Every Learn module with its in-depth notes')}${card('idx:ex', 'Worked examples', count('ex') + ' pages', 'Fully solved problems for each module')}${DY() ? '' : card('idx:std', 'Exam standards', count('std') + ' pages', 'Formula sheet and past problems per standard') + card('idx:exams', 'Past exams', count('exam') + ' exams', 'Every exam page worked in full')}</div>
@@ -11144,8 +11144,8 @@ const SLIB = (() => {
 #slib .sl-hero{background:linear-gradient(135deg,#2a210f,#0f172a);border:1px solid #713f12;border-radius:16px;padding:16px}
 #slib .sl-lead{color:#e2e8f0;font-size:15.5px;margin:0}
 #slib .sl-mini{font-size:12.5px;color:#94a3b8}
-#slib .sl-pill{display:inline-block;font:700 10.5px "JetBrains Mono",monospace;padding:2px 8px;border-radius:999px;border:1px solid #92400e;color:#fcd34d}
-#slib .sl-pill.sl-hot{border-color:#be123c;color:#fda4af}
+#slib .sl-pill{display:inline-block;font:500 13px "IBM Plex Sans",system-ui,sans-serif;color:#fcd34d}
+#slib .sl-pill.sl-hot{color:#fda4af}#slib .sl-pill::first-letter{text-transform:uppercase}
 #slib .sl-crumb{margin:0 0 8px;font-size:13px}
 #slib a.sl-l{color:#7dd3fc;cursor:pointer;text-decoration:none;border-bottom:1px dotted #38bdf8}
 #slib a.sl-l:hover{color:#fff}

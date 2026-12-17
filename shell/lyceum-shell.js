@@ -70,7 +70,7 @@
         Object.entries(steps).forEach(([k, v]) => { s.setProperty('--s' + k, v); s.setProperty('--s' + k + 'r', hex(v).join(' ')); });
         let acc = (ap.accents || {})[CFG.id] || (dark ? CFG.accent : (CFG.accentLight || CFG.accent)) || '#818cf8';
         acc = readable(acc, panel);
-        const vars = { bg, panel, ink, sidebg: side, line: L.thick && !dark ? ink : mix(panel, ink, dark ? .13 : .12), mut: steps[400], soft: mix(panel, ink, dark ? .07 : .05), acc, onacc: lum(acc) > .45 ? '#0b0d14' : '#ffffff', tint: mix(panel, acc, dark ? .15 : .09), warn: dark ? '#fcd34d' : '#8a5a00', warnbg: dark ? '#2d2410' : '#fff3d6', bad: dark ? '#fca5a5' : '#b91c1c' };
+        const vars = { bg, panel, ink, sidebg: side, line: L.thick && !dark ? ink : mix(panel, ink, dark ? .13 : .12), mut: dark ? steps[400] : readable(steps[400], panel), soft: mix(panel, ink, dark ? .07 : .05), acc, onacc: (contrast(acc, '#0b0d14') > contrast(acc, '#ffffff') ? '#0b0d14' : '#ffffff'), tint: mix(panel, acc, dark ? .15 : .09), warn: dark ? '#fcd34d' : '#8a5a00', warnbg: dark ? '#2d2410' : '#fff3d6', bad: dark ? '#fca5a5' : '#b91c1c' };
         vars.hi = dark ? '#ffffff' : ink; vars.tkc = dark ? '100%' : '45%';
         Object.entries(vars).forEach(([k, v]) => s.setProperty('--ly-' + k, v));
         // the look's dark palette, for diagram boards that stay dark in light mode
@@ -417,6 +417,7 @@
     }
     /* full-window panels of the programs: id, how to close it, the sidebar section it belongs to */
     const OVERLAYS = [['bk', 'BK.hide', 'learn'], ['mbk', 'MBK.hide', 'learn'], ['slib', 'SLIB.hide', 'learn'], ['px', 'PX.close', 'test'], ['pg', 'PG.close', 'practice'], ['gr', 'GR.close', 'tools'], ['vm', 'VM.close', 'practice'], ['co', 'CO.hide', null]];
+    const OVNAME = { bk: 'Book', mbk: 'Book', slib: 'Library', px: 'Exam prep', pg: 'Arcade', gr: 'Grapher', vm: 'Beam diagrams' }, GROUPNAME = { learn: 'Learn', practice: 'Practice', test: 'Test', tools: 'Tools' };
     const shown = (el) => !!el && getComputedStyle(el).display !== 'none' && getComputedStyle(el).visibility !== 'hidden';
     function openOverlays() { return OVERLAYS.filter(([id]) => shown($(id))); }
     function closeOverlays() {
@@ -432,6 +433,7 @@
         document.body.classList.toggle('ly-ovopen', !!open.length);
         if ($('ly-together')) $('ly-together').classList.toggle('on', co);
         markNav(co ? null : o ? o[2] : cur.group);
+        if ($('ly-crumb')) drawCrumb(o && OVNAME[o[0]] ? [GROUPNAME[o[2]] || '', OVNAME[o[0]]].filter(Boolean) : crumbParts);
         const x = $('ly-exit'); if (x && o) x.classList.remove('ly-hidden');
         spAuto();
     }
@@ -458,7 +460,9 @@
         setTimeout(() => document.addEventListener('click', off, true), 0);
         const f = m.querySelector('button.on') || m.querySelector('button[data-c]'); if (f) f.focus();
     }
-    function crumb(parts) { $('ly-crumb').innerHTML = [esc(call(AD.course) || CFG.course || CFG.name)].concat(parts.map((p, i) => i === parts.length - 1 ? `<b>${esc(p)}</b>` : esc(p))).join(' &rsaquo; '); }
+    let crumbParts = [];
+    function drawCrumb(parts) { $('ly-crumb').innerHTML = [esc(call(AD.course) || CFG.course || CFG.name)].concat(parts.map((p, i) => i === parts.length - 1 ? `<b>${esc(p)}</b>` : esc(p))).join(' &rsaquo; '); }
+    function crumb(parts) { crumbParts = parts; drawCrumb(parts); }
     function tabs(list, on) {
         const t = $('ly-tabs');
         t.innerHTML = list.length > 1 ? list.map(x => `<button role="tab" class="${x.id === on ? 'on' : ''}" data-id="${esc(x.id)}" title="${esc(x.desc || '')}">${esc(x.label)}</button>`).join('') : '';
