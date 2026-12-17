@@ -86,7 +86,7 @@ def page(pid):
     if a.get('client'): head += read(R('launcher', 'neutralino_client.html'))
     icon = 'data:image/png;base64,' + __import__('base64').b64encode(open(R('assets', 'icons', pid + '.png'), 'rb').read()).decode()
     cfg = dict(id=pid, name=p['name'], subject=a['subject'], course=a['course'], accent=a['accent'], accentLight=a['accentLight'], version=p['version'], tagline=p['tagline'],
-               history=p['history'][:5], testModes=a['testModes'], homeMode=a['homeMode'], mirror=a.get('mirror'), icon=icon, bootDelay=200)
+               history=p['history'][:5], testModes=a['testModes'], homeMode=a['homeMode'], mirror=a.get('mirror'), icon=icon, iconSvg=read(R('assets', 'icons', pid + '.svg')), bootDelay=200)
     tail = f'<script>window.LY_CFG={json.dumps(cfg, ensure_ascii=False)};</script><script>{read(R("shell", "adapters", a["adapter"] + ".js"))}</script><script>{read(R("shell", "lyceum-shell.js"))}</script>'
     assert h.count('</head>') >= 1 and h.rfind('</body>') > 0
     # loading screen: the program's own layout stays hidden until the shell has built the new one

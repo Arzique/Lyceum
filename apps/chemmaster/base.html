@@ -64,7 +64,7 @@ h3{font-size:16px;margin:18px 0 6px;color:#fff}
 .card{background:var(--p1);border:1px solid var(--ln);border-radius:16px;padding:16px}
 .grid{display:grid;gap:12px}
 .g3{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
-.k{font:700 10.5px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.k{font:600 13px "IBM Plex Sans",system-ui,sans-serif;letter-spacing:0;color:var(--acc)}
 .pill{display:inline-block;padding:2px 9px;border-radius:999px;border:1px solid var(--ln2);font-size:12px;color:#cbd5e1}
 .btn{padding:8px 14px;border-radius:10px;border:1px solid var(--ln2);font-weight:600;font-size:14px}
 .btn:hover{border-color:#64748b}
@@ -1099,7 +1099,7 @@ function go(v, arg) {
 document.querySelectorAll('.hb-nav .hb-btn[data-v]').forEach(b => b.onclick = () => go(b.dataset.v));
 
 /* ---------- home ---------- */
-function greet() { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; }
+function greet() { return new Date().toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' }); }
 function totals() { let r = 0, t = 0; Object.values(stats).forEach(([a, b]) => { r += a; t += b; }); return [r, t]; }
 function dayStreak() { const d = new Set(store.get('days', [])), x = new Date(); let n = 0; if (!d.has(x.toISOString().slice(0, 10))) x.setDate(x.getDate() - 1); while (d.has(x.toISOString().slice(0, 10))) { n++; x.setDate(x.getDate() - 1); } return n; }
 function lastSeen(n) { const l = store.get('lastch', {})[n]; return l ? new Date(l).toLocaleDateString() : ''; }
@@ -1125,7 +1125,7 @@ function renderHome() {
     <div class="card"><div class="k">Upcoming tests <span class="muted" style="text-transform:none;letter-spacing:0;font-family:inherit;font-weight:400">plan backwards from the date</span></div><div id="tests"></div></div></div>
   <div class="card" style="margin-top:14px"><div class="k" style="margin-bottom:6px">Progress by chapter</div><table class="ptab"><tr><th>Chapter</th><th>Right</th><th>Accuracy</th><th>Cards</th><th>Last</th><th></th></tr>
     ${CH.map(c => { const [a, b] = chStats(c.n), cc = CARDS.map((x, i) => [x, i]).filter(([x]) => x[0] === c.n), cm = cc.filter(([x, i]) => (box[i] || 0) >= 2).length;
-      return `<tr><td><b style="color:#fff">${c.short}</b><small>${c.n ? 'Ch ' + c.n : 'Toolbox'}</small></td><td>${b ? a + '/' + b : '<span class="muted">none</span>'}</td><td style="min-width:110px"><div class="bar"><i style="width:${b ? 100 * a / b : 0}%;background:${c.color}"></i></div></td><td>${cm}/${cc.length}</td><td class="muted" style="font-size:12px">${lastSeen(c.n)}</td>
+      return `<tr><td><b style="color:#fff">${c.short}</b><small>${c.n ? 'Ch ' + c.n : 'Before Ch 1'}</small></td><td>${b ? a + '/' + b : '<span class="muted">none</span>'}</td><td style="min-width:110px"><div class="bar"><i style="width:${b ? 100 * a / b : 0}%;background:${c.color}"></i></div></td><td>${cm}/${cc.length}</td><td class="muted" style="font-size:12px">${lastSeen(c.n)}</td>
       <td style="white-space:nowrap"><button class="btn" style="padding:5px 10px" onclick="renderLearnGo(${c.n})">Notes</button> <button class="btn" style="padding:5px 10px" onclick="startPractice(${c.n})">Practice</button> <button class="btn" style="padding:5px 10px" onclick="FC.ch='${c.n}';FC.i=0;go('cards')">Cards</button></td></tr>`; }).join('')}</table></div>
   ${ex.length ? `<div class="card" style="margin-top:14px"><div class="k">Recent practice exams</div><table class="mini"><tr><th>Date</th><th>Questions</th><th>Score</th><th>Time</th></tr>${ex.slice(-6).reverse().map(e => `<tr><td>${e.d}</td><td>${e.n}</td><td>${e.r}/${e.n} (${Math.round(100 * e.r / e.n)}%)</td><td>${e.t}</td></tr>`).join('')}</table></div>` : ''}`;
   renderTests();
@@ -1181,9 +1181,9 @@ function renderLearn(n) {
   n = n ?? store.get('lesson', 1); store.set('lesson', n); const c = CH[n];
   const tys = T.map((t, i) => [t, i]).filter(([t]) => t.ch === n), nc = CARDS.filter(x => x[0] === n).length;
   $('v-learn').innerHTML = `<div class="card"><h2 style="font-size:19px;margin:0">Course map, in chapter order</h2><div class="muted" style="font-size:13px">Each chapter: notes, key tables and common traps, then practice by topic.</div>
-    <div class="row" style="margin-top:10px"><button class="btn hot" onclick="startPractice(${n})">Practice this chapter</button>${T.some(t => t.ch === n && t.lv) ? `<button class="btn" style="border-color:#f43f5e;color:#fda4af" onclick="startPractice(${n}, null, '2')">Challenge questions</button>` : ''}<button class="btn" onclick="go('ref')">Reference sheet</button><button class="btn" style="border-color:#7c3aed;color:#c4b5fd" onclick="FC.ch='${n}';FC.i=0;go('cards')">Chapter flashcards (${nc})</button></div>
-    <div class="mapgrid">${CH.map(x => `<button class="${x.n === n ? 'on' : ''}" onclick="renderLearn(${x.n})"><small>${x.n ? 'Ch ' + x.n : 'Toolbox'}</small>${x.short}</button>`).join('')}</div></div>
-  <div class="card lesson" style="margin-top:14px"><div class="row"><span class="pill" style="border-color:${c.color};color:${c.color};font:700 11px 'JetBrains Mono',monospace">${c.n ? 'CHAPTER ' + c.n : 'TOOLBOX'}</span></div><h2 style="margin-top:8px">${c.title}</h2>${LESSONS[n]}
+    <div class="row" style="margin-top:10px"><button class="btn hot" onclick="startPractice(${n})">Practice this chapter</button>${T.some(t => t.ch === n && t.lv) ? `<button class="btn" style="border-color:#f43f5e;color:#fda4af" onclick="startPractice(${n}, null, '2')">Challenge questions</button>` : ''}<button class="btn" onclick="go('ref')">Reference sheet</button><button class="btn" onclick="FC.ch='${n}';FC.i=0;go('cards')">Chapter flashcards (${nc})</button></div>
+    <div class="mapgrid">${CH.map(x => `<button class="${x.n === n ? 'on' : ''}" onclick="renderLearn(${x.n})"><small>${x.n ? 'Ch ' + x.n : 'Before Ch 1'}</small>${x.short}</button>`).join('')}</div></div>
+  <div class="card lesson" style="margin-top:14px"><div class="row"><span style="color:var(--ly-mut,#94a3b8);font-size:13px;font-weight:500">${c.n ? 'Chapter ' + c.n : 'Toolbox, before Chapter 1'}</span></div><h2 style="margin-top:8px">${c.title}</h2>${LESSONS[n]}
     <div class="row" style="margin-top:14px">${n > 0 ? `<button class="btn" onclick="renderLearn(${n - 1})">← ${CH[n - 1].short}</button>` : ''}<button class="btn hot" style="margin-left:10px" onclick="startPractice(${n})">Practice this chapter</button><span style="margin-left:auto"></span>${n < CH.length - 1 ? `<button class="btn" onclick="renderLearn(${n + 1})">${CH[n + 1].short} →</button>` : ''}</div></div>
   <h3>Practice by topic</h3><div class="grid g3">${tys.map(([t, i]) => { const st = stats[t.id]; return `<div class="card chc" onclick="startPractice(${n},${i})"><div style="font-weight:600;color:#fff">${t.title}</div><div class="muted" style="font-size:12.5px">${t.n ?? t.qs.length} questions${st ? ` · ${st[0]}/${st[1]} correct` : ''}</div></div>`; }).join('')}</div>`;
   window.scrollTo(0, 0);
@@ -1253,20 +1253,66 @@ let MISSQ = [];
 function nextMiss() { const it = MISSQ.shift(); if (!it) return newQ(); newQ(CHEM.make(it.i, it.seed)); }
 
 /* ---------- flashcards ---------- */
-let FC = { ch: 'all', i: 0, flip: false, list: [] };
+// spaced repetition, the same schedule as the other Lyceum subjects: Again 10 min, Hard at least a day, Good and Easy further out
+let FC = { ch: 'all', i: 0, flip: false, list: [], rv: null, msg: '' };
 const box = store.get('boxes', {});
-function deck() { return CARDS.map((c, i) => ({ c, i })).filter(x => FC.ch === 'all' || x.c[0] === +FC.ch).sort((a, b) => (box[a.i] || 0) - (box[b.i] || 0) || a.i - b.i); }
+const FIV = [0.007, 1, 3, 7, 14, 30, 60], FDAY = 864e5;
+const KS = (() => { let s = store.get('srs', null); if (s) return s; s = {}; const now = Date.now(); Object.entries(box).forEach(([i, b]) => { b = Math.min(6, +b || 0); s[i] = { box: b, due: now + Math.max(FIV[0], FIV[b] / 2) * FDAY, n: 1, last: now }; }); store.set('srs', s); return s; })();
+const fcCourse = () => { try { return (window.LY_AD && LY_AD.courseId && LY_AD.courseId()) || 'o1'; } catch (e) { return 'o1'; } };
+const fcDue = (i, now) => KS[i] && KS[i].due <= now;
+// daily limits from Lyceum's Settings > Courses: reviews per day (0 = no limit) and new cards per day
+const fcPrefs = () => { let p = {}; try { p = (JSON.parse((window.parent || window).localStorage.getItem('lyceum:prefs') || '{}') || {}).fc || {}; } catch (e) { } return { cap: +p.cap || 0, fresh: p.fresh == null ? 10 : +p.fresh }; };
+const fcDayKey = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+function fcToday() { let t = store.get('fcday', null); if (!t || t.d !== fcDayKey()) t = { d: fcDayKey(), n: 0, nn: 0 }; return t; }
+const capLeft = () => { const c = fcPrefs().cap; return c ? Math.max(0, c - fcToday().n) : Infinity; };
+const newLeft = () => Math.max(0, fcPrefs().fresh - fcToday().nn);
+function kekDueAll() { const now = Date.now(); return CARDS.reduce((n, c, i) => n + (fcDue(i, now) ? 1 : 0), 0); }
+function kekDue() { return Math.min(kekDueAll(), capLeft()); }
+function kekDeck() { let rated = 0, known = 0; Object.values(KS).forEach(r => { rated++; if (r.box >= 3) known++; }); return { rated, known, total: CARDS.length }; }
+function kekNew() { return CARDS.reduce((n, c, i) => n + (KS[i] ? 0 : 1), 0); }
+function deck() {
+  const now = Date.now(), rank = (i) => !KS[i] ? 1 : fcDue(i, now) ? 0 : 2;
+  return CARDS.map((c, i) => ({ c, i })).filter(x => FC.ch === 'all' || x.c[0] === +FC.ch).sort((a, b) => rank(a.i) - rank(b.i) || (KS[a.i] ? KS[a.i].due : 0) - (KS[b.i] ? KS[b.i].due : 0) || a.i - b.i);
+}
+// a review holds exactly the cards due (or up to 10 new ones when none are due) and ends when each is rated
+function kekReview(kind) {
+  const now = Date.now(), k0 = kind; let q = kind === 'new' || kind === 'ahead' ? [] : CARDS.map((c, i) => i).filter(i => fcDue(i, now)).slice(0, capLeft()); kind = 'due';
+  if (!q.length && k0 !== 'ahead') { q = CARDS.map((c, i) => i).filter(i => !KS[i]).slice(0, k0 === 'new' ? Math.max(newLeft(), 10) : newLeft()); kind = 'new'; }
+  if (!q.length && k0 === 'ahead') { q = CARDS.map((c, i) => i).filter(i => KS[i] && KS[i].due > now).sort((a, b) => KS[a].due - KS[b].due).slice(0, 20); kind = 'ahead'; }
+  FC.rv = q.length ? { q, n: q.length, done: 0, again: 0, kind } : null; FC.msg = q.length ? '' : capLeft() === 0 && kekDueAll() ? `You have done today's ${fcPrefs().cap} reviews; the rest wait for tomorrow.` : 'Nothing is due right now.';
+  FC.i = 0; FC.flip = false; FC.ch = 'all';
+  go('cards');
+}
 function renderCards() {
-  FC.list = deck(); if (FC.i >= FC.list.length) FC.i = 0;
-  const x = FC.list[FC.i]; const known = FC.list.filter(y => (box[y.i] || 0) >= 2).length;
-  $('v-cards').innerHTML = `<h2>Flashcards</h2><p class="sub">Reagents, rules and numbers to know cold. Cards you mark “Again” come back first.</p>
-  <div class="row" style="margin-bottom:12px"><select id="fc-ch" onchange="FC.ch=this.value;FC.i=0;FC.flip=false;renderCards()"><option value="all">All chapters</option>${CH.map(c => `<option value="${c.n}" ${String(c.n) === String(FC.ch) ? 'selected' : ''}>${c.n ? c.n + '. ' : ''}${c.short}</option>`).join('')}</select>
-  <span class="muted" style="font-size:13px">Card ${FC.i + 1} of ${FC.list.length} · ${known} known</span></div>
+  if (FC.rv) FC.list = FC.rv.q.map(i => ({ c: CARDS[i], i })); else FC.list = deck();
+  if (FC.i >= FC.list.length) FC.i = 0;
+  const x = FC.list[FC.i]; const known = FC.list.filter(y => (KS[y.i] || {}).box >= 2).length, due = kekDue(), fresh = kekNew(), R = FC.rv;
+  const bar = R ? `<div class="row" style="margin-bottom:10px;gap:10px;align-items:center"><span class="btn hot" style="cursor:default">${R.kind === 'new' ? 'New cards' : R.kind === 'ahead' ? 'Studying ahead' : 'Review'}: ${R.q.length} left</span><span class="muted" style="font-size:13px">${R.done} of ${R.n} done${R.again ? ` · ${R.again} marked Again come back before you finish` : ''}</span><button class="btn" onclick="FC.rv=null;FC.i=0;renderCards()">Stop</button></div>`
+    : `<div class="row" style="margin-bottom:10px;gap:10px;align-items:center">${due ? `<button class="btn hot" onclick="kekReview()">Review ${due} due</button>` : ''}${fresh ? `<button class="btn" onclick="kekReview('new')">Learn new cards</button>` : ''}${!due && Object.keys(KS).length ? `<button class="btn" onclick="kekReview('ahead')">Study ahead</button>` : ''}<span class="muted" style="font-size:13px">${FC.msg ? FC.msg + ' ' : ''}${due} due · ${fresh} new · Again: 10 min · Hard: tomorrow or later · Good and Easy: further out</span></div>`;
+  $('v-cards').innerHTML = `<h2>Flashcards</h2><p class="sub">Reagents, rules and numbers to know cold. Rate each card and it comes back right before you would forget it.</p>${bar}
+  ${R ? '' : `<div class="row" style="margin-bottom:12px"><select id="fc-ch" onchange="FC.ch=this.value;FC.i=0;FC.flip=false;renderCards()"><option value="all">All chapters</option>${CH.map(c => `<option value="${c.n}" ${String(c.n) === String(FC.ch) ? 'selected' : ''}>${c.n ? c.n + '. ' : ''}${c.short}</option>`).join('')}</select>
+  <span class="muted" style="font-size:13px">Card ${FC.i + 1} of ${FC.list.length} · ${known} known</span></div>`}
   ${x ? `<div class="fc" onclick="flip()"><div><div class="k" style="color:${CH[x.c[0]].color}">${CH[x.c[0]].short}</div><div style="margin-top:6px">${x.c[1]}</div>${FC.flip ? `<div class="back">${x.c[2]}</div>` : '<div class="muted" style="font-size:13px;margin-top:14px">Click or press Space to flip</div>'}</div></div>
-  <div class="row" style="margin-top:12px;justify-content:center"><button class="btn" onclick="rate(0)" title="Bring it back right away">Again</button><button class="btn" onclick="rate(1)" title="Keep it close">Hard</button><button class="btn hot" onclick="rate(2)" title="Move it a box further out">Good</button><button class="btn" onclick="rate(3)" title="Move it two boxes further out">Easy</button></div>` : ''}`;
+  <div class="row" style="margin-top:12px;justify-content:center"><button class="btn" onclick="rate(0)" title="Back in 10 minutes">Again</button><button class="btn" onclick="rate(1)" title="Back tomorrow or later">Hard</button><button class="btn hot" onclick="rate(2)" title="Further out">Good</button><button class="btn" onclick="rate(3)" title="Much further out">Easy</button></div>` : ''}`;
 }
 function flip() { FC.flip = !FC.flip; renderCards(); }
-function rate(g) { const x = FC.list[FC.i]; box[x.i] = [0, box[x.i] || 0, (box[x.i] || 0) + 1, (box[x.i] || 0) + 2][g] ?? 0; store.set('boxes', box); FC.flip = false; FC.i = (FC.i + 1) % Math.max(1, FC.list.length); renderCards(); }
+function rate(g) {
+  const x = FC.list[FC.i]; if (!x) return;
+  const t = fcToday(); if (KS[x.i]) t.n++; else t.nn++; store.set('fcday', t);
+  const r = KS[x.i] || { box: 0, due: 0, n: 0 };
+  if (g === 0) r.box = 0; else if (g === 2) r.box = Math.min(6, r.box + 1); else if (g >= 3) r.box = Math.min(6, r.box + 2);
+  const days = g === 0 ? FIV[0] : g === 1 ? Math.max(1, FIV[r.box] / 2) : FIV[Math.max(1, r.box)];
+  r.due = Date.now() + days * FDAY; r.n++; r.last = Date.now(); r.c = fcCourse(); KS[x.i] = r; store.set('srs', KS);
+  box[x.i] = r.box; store.set('boxes', box); FC.flip = false; FC.msg = '';
+  const R = FC.rv;
+  if (R) {
+    const j = R.q.indexOf(x.i); if (j >= 0) R.q.splice(j, 1); if (g === 0) { R.q.push(x.i); R.again++; } else R.done++;
+    if (!R.q.length) { FC.msg = `${R.kind === 'new' ? 'New cards' : R.kind === 'ahead' ? 'Studying ahead' : 'Review'} done: ${R.done} card${R.done === 1 ? '' : 's'} rated.`; FC.rv = null; }
+    FC.i = 0;
+  } else FC.i = (FC.i + 1) % Math.max(1, FC.list.length);
+  renderCards();
+  try { window.dispatchEvent(new Event('hub:saved')); } catch (e) { }
+}
 
 /* ---------- reference ---------- */
 function renderRef() {
@@ -1274,8 +1320,8 @@ function renderRef() {
   $('v-ref').innerHTML = `<h2>Reference</h2><p class="sub">The numbers and tables most questions lean on.</p><div class="ref grid" style="grid-template-columns:repeat(auto-fill,minmax(320px,1fr))">
   <div class="card"><div class="k">Approximate pK<sub>a</sub> values</div><table>${REF.pka.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table></div>
   <div class="card"><div class="k">Electronegativity (Pauling)</div><table>${REF.en.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table><div class="k" style="margin-top:10px">Atomic masses</div><table>${REF.mass.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table></div>
-  <div class="card"><div class="k">Substitution vs elimination</div>${tables(6)}${tables(5)}</div>
-  <div class="card"><div class="k">Alkene reagents</div>${tables(7)}</div>
+  <div class="card" style="grid-column:1 / -1"><div class="k">Substitution vs elimination</div>${tables(6)}${tables(5)}</div>
+  <div class="card" style="grid-column:span 2"><div class="k">Alkene reagents</div>${tables(7)}</div>
   <div class="card"><div class="k">Alcohol oxidation</div>${tables(8)}<div class="k" style="margin-top:10px">Hybridization</div>${tables(1)}</div>
   <div class="card"><div class="k">IR absorptions</div>${tables(9)}<div class="k" style="margin-top:10px"><sup>1</sup>H NMR shifts (δ, ppm)</div><table><tr><td>alkyl C–H</td><td>0.9–1.8</td></tr><tr><td>H–C next to C=O, aryl, N</td><td>2.0–3.0</td></tr><tr><td>H–C–O, H–C–X</td><td>3.0–4.5</td></tr><tr><td>vinyl</td><td>4.5–6.5</td></tr><tr><td>aromatic</td><td>6.5–8.0</td></tr><tr><td>aldehyde</td><td>9–10</td></tr><tr><td>carboxylic acid</td><td>10–12</td></tr></table></div>
   </div>`;

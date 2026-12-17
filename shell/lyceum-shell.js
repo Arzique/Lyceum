@@ -55,6 +55,19 @@
     const hex = (h) => { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
     const toHex = (a) => '#' + a.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
     const mix = (a, b, t) => { const x = hex(a), y = hex(b); return toHex(x.map((v, i) => v + (y[i] - v) * t)); };
+    /* subject color: move one hue family (the subject's own accent, or an icon's main color) to the chosen color */
+    const rgb2hsl = ([r, g, b]) => { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; if (mx === mn) return [0, 0, l]; const d = mx - mn, s = d / (1 - Math.abs(2 * l - 1)); let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return [(h * 60 + 360) % 360, s, l]; };
+    const hsl2rgb = ([h, s, l]) => { const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2; const [r, g, b] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x]; return [r, g, b].map(v => (v + m) * 255); };
+    const hueGap = (a, b) => { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; };
+    // a shift from one color to another: colors within `tol` degrees of the first one's hue (and saturated) take the second one's hue
+    function hueShift(from, to, tol) {
+        if (!from || !to || from.toLowerCase() === to.toLowerCase()) return null;
+        const [fh, fs, fl] = rgb2hsl(hex(from)), [th, ts, tl] = rgb2hsl(hex(to));
+        return (c) => { const [h, s, l] = rgb2hsl(c); if (s < .3 || l < .08 || l > .97 || hueGap(h, fh) > tol) return null; return hsl2rgb([(th + (h - fh) + 360) % 360, Math.min(1, s * Math.sqrt(ts / Math.max(fs, .01))), Math.max(0, Math.min(1, l + (tl - fl) * (1 - Math.abs(2 * l - 1)) * .6))]); };
+    }
+    // an icon's main color: the saturated color it uses most
+    function iconHue(svg) { const n = {}; (svg.match(/#[0-9a-f]{6}\b/gi) || []).forEach(c => { const [, s, l] = rgb2hsl(hex(c)); if (s > .45 && l > .3 && l < .8) n[c.toLowerCase()] = (n[c.toLowerCase()] || 0) + 1; }); return Object.entries(n).sort((a, b) => b[1] - a[1])[0]?.[0] || null; }
+    function tintIcon(svg, to) { const f = hueShift(iconHue(svg), to, 14); if (!f) return null; return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace(/#[0-9a-f]{6}\b/gi, (m) => { const o = f(hex(m)); return o ? toHex(o) : m; })); }
     const lum = (h) => { const [r, g, b] = hex(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * r + .7152 * g + .0722 * b; };
     const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
     function readable(acc, bg) { let c = acc; for (let i = 0; i < 12 && contrast(c, bg) < 4.5; i++) c = mix(c, lum(bg) > .5 ? '#000000' : '#ffffff', .12); return c; }
@@ -63,6 +76,7 @@
     const DEF_AP = { look: 'lyceum', mode: 'dark', big: false, still: false, accents: {} };
     function appearance() { return Object.assign({}, DEF_AP, ST.own ? (ST.ap || {}) : (shared || ST.ap || {})); }
     function isDark(ap) { return ap.mode === 'system' ? matchMedia('(prefers-color-scheme: dark)').matches : ap.mode !== 'light'; }
+    let curIcon = null;
     function applyTheme() {
         const ap = appearance(), L = LOOKS[ap.look] || LOOKS.lyceum, dark = isDark(ap), [bg, panel, ink, side] = dark ? L.dark : L.light;
         const root = document.documentElement, s = root.style, steps = { 950: bg, 900: panel };
@@ -70,7 +84,10 @@
         Object.entries(steps).forEach(([k, v]) => { s.setProperty('--s' + k, v); s.setProperty('--s' + k + 'r', hex(v).join(' ')); });
         let acc = (ap.accents || {})[CFG.id] || (dark ? CFG.accent : (CFG.accentLight || CFG.accent)) || '#818cf8';
         acc = readable(acc, panel);
-        const vars = { bg, panel, ink, sidebg: side, line: L.thick && !dark ? ink : mix(panel, ink, dark ? .13 : .12), mut: steps[400], soft: mix(panel, ink, dark ? .07 : .05), acc, onacc: lum(acc) > .45 ? '#0b0d14' : '#ffffff', tint: mix(panel, acc, dark ? .15 : .09), warn: dark ? '#fcd34d' : '#8a5a00', warnbg: dark ? '#2d2410' : '#fff3d6', bad: dark ? '#fca5a5' : '#b91c1c' };
+        { const own = (ap.accents || {})[CFG.id], base = dark ? CFG.accent : (CFG.accentLight || CFG.accent), key = own ? base + '>' + acc : '';
+          if (key !== shiftKey) { shiftKey = key; SHIFT = own ? hueShift(base, acc, 8) : null; if (deepOn) { styled.forEach(el => el.isConnected ? deepStyle(el, true) : styled.delete(el)); deepInline(document.body); } }
+          curIcon = own && CFG.iconSvg ? tintIcon(CFG.iconSvg, acc) : null; document.querySelectorAll('.ly-glyph img,#ly-splash img').forEach(i => { i.src = curIcon || CFG.icon; }); }
+        const vars = { bg, panel, ink, sidebg: side, line: L.thick && !dark ? ink : mix(panel, ink, dark ? .13 : .12), mut: dark ? steps[400] : readable(steps[400], panel), soft: mix(panel, ink, dark ? .07 : .05), acc, onacc: (contrast(acc, '#0b0d14') > contrast(acc, '#ffffff') ? '#0b0d14' : '#ffffff'), tint: mix(panel, acc, dark ? .15 : .09), warn: dark ? '#fcd34d' : '#8a5a00', warnbg: dark ? '#2d2410' : '#fff3d6', bad: dark ? '#fca5a5' : '#b91c1c' };
         vars.hi = dark ? '#ffffff' : ink; vars.tkc = dark ? '100%' : '45%';
         Object.entries(vars).forEach(([k, v]) => s.setProperty('--ly-' + k, v));
         // the look's dark palette, for diagram boards that stay dark in light mode
@@ -113,8 +130,14 @@
         return null;
     }
     const COLRE = /#([0-9a-f]{6}|[0-9a-f]{3})(?![0-9a-f\w])|rgba?\(\s*(\d{1,3})\s*[, ]\s*(\d{1,3})\s*[, ]\s*(\d{1,3})\s*(?:[,/]\s*([\d.]+%?|var\(--tw-[\w-]+,\s*1\))\s*)?\)/gi;
+    let SHIFT = null, shiftKey = '';
+    const shiftVal = (val) => !SHIFT ? val : val.replace(COLRE, (m, hx, r, g, b, a) => {
+        const o = SHIFT(hx ? hex(hx) : [+r, +g, +b]); if (!o) return m;
+        if (hx) return toHex(o); const [R, G, B] = o.map(v => Math.round(v)); return a != null ? `rgb(${R} ${G} ${B} / ${a})` : `rgb(${R} ${G} ${B})`;
+    });
     function themeValue(prop, val, hasBg) {
         const text = prop === 'color';
+        if (SHIFT && /^(color|background|background-color|background-image|border|border-(top|right|bottom|left)|border-color|border-(top|right|bottom|left)-color|outline|outline-color|box-shadow|fill|stroke|text-decoration-color|caret-color|accent-color|--[\w-]+)$/i.test(prop)) val = shiftVal(val);
         if (text && hasBg) return val;
         if (!text && !/^(background|background-color|background-image|border|border-(top|right|bottom|left)|border-color|border-(top|right|bottom|left)-color|outline|outline-color|box-shadow|--[\w-]+)$/i.test(prop)) return val;
         return val.replace(COLRE, (m, hx, r, g, b, a) => {
@@ -138,14 +161,20 @@
     }
     const themeCss = (css) => css.replace(/([^{}]*\{)([^{}]*)(\})/g, (m, a, b, c) => a + themeBlock(b) + c);
     const doneCss = new WeakMap(), seenBoard = new WeakSet();
-    function deepStyle(el) {
+    const origCss = new WeakMap(), origInline = new WeakMap(), styled = new Set();
+    function deepStyle(el, again) {
         if (!el || el.tagName !== 'STYLE' || /^ly-/.test(el.id || '')) return;
-        const t = el.textContent; if (!t || doneCss.get(el) === t) return;
-        const out = themeCss(t); doneCss.set(el, out); if (out !== t) el.textContent = out;
+        const t = el.textContent; if (!t) return;
+        if (doneCss.get(el) === t) { if (!again) return; } else origCss.set(el, t);
+        const src = origCss.get(el), out = themeCss(src); doneCss.set(el, out); styled.add(el); if (out !== t) el.textContent = out;
     }
     function deepInline(root) {
         const list = root.nodeType === 1 ? [root, ...root.querySelectorAll('[style]')] : [];
-        list.forEach(el => { if (!el.getAttribute || el.closest('#ly-side,#ly-main>#ly-top,.ly-ov,#ly-splash')) return; const st = el.getAttribute('style'); if (!st || !/#|rgb/i.test(st)) return; const out = themeBlock(';' + st).slice(1); if (out !== st) el.setAttribute('style', out); });
+        list.forEach(el => {
+            if (!el.getAttribute || el.closest('#ly-side,#ly-main>#ly-top,.ly-ov,#ly-splash')) return; const st = el.getAttribute('style'); if (!st) return;
+            const o = origInline.get(el), src = o && o[1] === st ? o[0] : st; if (!/#|rgb/i.test(src)) return;
+            const out = themeBlock(';' + src).slice(1); origInline.set(el, [src, out]); if (out !== st) el.setAttribute('style', out);
+        });
     }
     function markBoards() {
         document.querySelectorAll('canvas, svg').forEach(el => {
@@ -159,8 +188,9 @@
         });
     }
     let deepT = null, deepQ = new Set();
+    let deepOn = false;
     function deepTheme() {
-        document.querySelectorAll('style').forEach(deepStyle); deepInline(document.body); markBoards();
+        deepOn = true; document.querySelectorAll('style').forEach(el => deepStyle(el)); deepInline(document.body); markBoards();
         new MutationObserver((ms) => {
             ms.forEach(m => {
                 if (m.target.tagName === 'STYLE') return deepStyle(m.target);
@@ -222,11 +252,12 @@
     const acc = (t) => t.n ? t.ok / t.n : null;
     function weak(list = topics()) { return list.filter(t => t.n >= 3 && t.ok / t.n < 0.7).sort((a, b) => a.ok / a.n - b.ok / b.n); }
     function plan() {
-        const tests = (call(AD.tests) || []).map(t => ({ id: t.id, name: t.name, date: t.date, topics: t.topics || [], type: 'test', native: true }));
+        const tests = (call(AD.tests) || []).map(t => ({ id: t.id, name: t.name, date: t.date, topics: t.topics || [], type: 'test', native: true, notes: t.notes || '', course: t.course || '' }));
         const as = (ST.assign || []).map(a => Object.assign({ type: 'assignment' }, a));
         return tests.concat(as).filter(x => x.date && daysTo(x.date) >= -1).sort((a, b) => a.date.localeCompare(b.date));
     }
     function readiness(item, list = topics()) {
+        if (item.course && call(AD.courseId) && item.course !== call(AD.courseId)) return null;
         const ids = new Set(item.topics || []), sel = ids.size ? list.filter(t => ids.has(t.id)) : list;
         if (!sel.length) return null;
         return Math.round(100 * sel.reduce((s, t) => s + (t.n ? Math.min(1, t.ok / Math.max(3, t.n)) : 0), 0) / sel.length);
@@ -270,7 +301,7 @@
         // #ly-content they would vanish whenever Home or the Test page hides the program's own view
         [...document.body.childNodes].forEach(n => { if (n.nodeType === 1 && (/^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(n.tagName) || getComputedStyle(n).position === 'fixed')) return; content.appendChild(n); });
         const side = document.createElement('aside'); side.id = 'ly-side'; side.setAttribute('aria-label', 'Sections');
-        const glyph = CFG.icon ? `<img src="${CFG.icon}" alt="">` : esc((CFG.name || '?')[0]);
+        const glyph = CFG.icon ? `<img src="${curIcon || CFG.icon}" alt="">` : esc((CFG.name || '?')[0]);
         side.innerHTML = `<div class="ly-brand"><div class="ly-glyph">${glyph}</div><div><h1>${esc(CFG.name)}</h1><small>${esc(CFG.subject || '')}</small></div></div>
             <button class="ly-course" id="ly-course" title="Course"><span id="ly-coursel">${esc(call(AD.course) || CFG.course || '')}</span>${call(AD.hasCourses) ? '▾' : ''}</button>
             ${GROUPS.filter(([g]) => g === 'home' || g === 'test' || MODES.some(m => m.group === g)).map(([g, l]) => `<button class="ly-nav" data-g="${g}" title="${l}">${svg(g)}<span>${l}</span>${g === 'test' ? '<span class="ly-badge warn ly-hidden" id="ly-testbadge"></span>' : ''}</button>`).join('')}
@@ -417,6 +448,7 @@
     }
     /* full-window panels of the programs: id, how to close it, the sidebar section it belongs to */
     const OVERLAYS = [['bk', 'BK.hide', 'learn'], ['mbk', 'MBK.hide', 'learn'], ['slib', 'SLIB.hide', 'learn'], ['px', 'PX.close', 'test'], ['pg', 'PG.close', 'practice'], ['gr', 'GR.close', 'tools'], ['vm', 'VM.close', 'practice'], ['co', 'CO.hide', null]];
+    const OVNAME = { bk: 'Book', mbk: 'Book', slib: 'Library', px: 'Exam prep', pg: 'Arcade', gr: 'Grapher', vm: 'Beam diagrams' }, GROUPNAME = { learn: 'Learn', practice: 'Practice', test: 'Test', tools: 'Tools' };
     const shown = (el) => !!el && getComputedStyle(el).display !== 'none' && getComputedStyle(el).visibility !== 'hidden';
     function openOverlays() { return OVERLAYS.filter(([id]) => shown($(id))); }
     function closeOverlays() {
@@ -432,6 +464,7 @@
         document.body.classList.toggle('ly-ovopen', !!open.length);
         if ($('ly-together')) $('ly-together').classList.toggle('on', co);
         markNav(co ? null : o ? o[2] : cur.group);
+        if ($('ly-crumb')) drawCrumb(o && OVNAME[o[0]] ? [GROUPNAME[o[2]] || '', OVNAME[o[0]]].filter(Boolean) : crumbParts);
         const x = $('ly-exit'); if (x && o) x.classList.remove('ly-hidden');
         spAuto();
     }
@@ -458,7 +491,9 @@
         setTimeout(() => document.addEventListener('click', off, true), 0);
         const f = m.querySelector('button.on') || m.querySelector('button[data-c]'); if (f) f.focus();
     }
-    function crumb(parts) { $('ly-crumb').innerHTML = [esc(call(AD.course) || CFG.course || CFG.name)].concat(parts.map((p, i) => i === parts.length - 1 ? `<b>${esc(p)}</b>` : esc(p))).join(' &rsaquo; '); }
+    let crumbParts = [];
+    function drawCrumb(parts) { $('ly-crumb').innerHTML = [esc(call(AD.course) || CFG.course || CFG.name)].concat(parts.map((p, i) => i === parts.length - 1 ? `<b>${esc(p)}</b>` : esc(p))).join(' &rsaquo; '); }
+    function crumb(parts) { crumbParts = parts; drawCrumb(parts); }
     function tabs(list, on) {
         const t = $('ly-tabs');
         t.innerHTML = list.length > 1 ? list.map(x => `<button role="tab" class="${x.id === on ? 'on' : ''}" data-id="${esc(x.id)}" title="${esc(x.desc || '')}">${esc(x.label)}</button>`).join('') : '';
@@ -529,20 +564,20 @@
         cur = { group: 'home', mode: '__today', page: 'today' }; markNav('home'); tabs(groupTabs('home'), '__today'); crumb(['Home']);
         const el = $('ly-today'), list = topics(), ns = nextStep(), due = call(AD.due) || 0, pl = plan(), w = weak(list);
         const nt = pl.find(x => daysTo(x.date) >= 0), r = nt && nt.type === 'test' ? readiness(nt, list) : null;
-        const greet = (() => { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; })();
         const up = [];
         w.slice(0, 2).forEach(t => up.push({ t: `Practice ${t.label}`, d: `${Math.round(100 * acc(t))}% correct so far`, b: 'Practice', run: `LY.practice('${esc(t.id)}')` }));
         if (due) up.push({ t: `Review ${due} flashcard${due > 1 ? 's' : ''}`, d: 'Spaced review keeps them fresh', b: 'Review', run: 'LY.review()' });
         pl.slice(0, 2).forEach(x => up.push({ t: `${x.type === 'test' ? 'Prepare for' : 'Finish'} ${x.name}`, d: `${x.type === 'test' ? 'Test' : 'Assignment'} · ${fmtDate(x.date)} · ${when(x.date)}`, b: 'Open', run: x.type === 'test' ? 'LY.testPage()' : 'LY.testPage()' }));
         const fresh = list.find(t => !t.n); if (up.length < 4 && fresh) up.push({ t: `Start ${fresh.label}`, d: 'Not practiced yet', b: 'Start', run: `LY.practice('${esc(fresh.id)}')` });
         const shown = showAll ? list : list.slice(0, 12);
-        el.innerHTML = `<div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><h2 class="ly-h">${greet}</h2><span class="ly-mut">${new Date().toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' })}</span></div>
+        const more = up.filter(u => u.t !== ns.title);
+        el.innerHTML = `<div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><h2 class="ly-h">${new Date().toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' })}</h2></div>
             <div class="ly-hero"><div><span class="ly-eb acc">${esc(ns.eb || 'Next step')}</span><h3 class="ly-h" style="font-size:22px">${esc(ns.title)}</h3><span class="ly-mut">${esc(ns.detail || '')}</span></div><button class="ly-btn pri" id="ly-nextgo">Start</button><button class="ly-btn" onclick="LY.palette()">Choose something else</button></div>
-            <div class="ly-grid3">
+            <div class="${more.length ? 'ly-grid3' : 'ly-grid2'}">
               <div class="ly-card"><span class="ly-eb">Flashcards due</span><div class="ly-num">${due}</div><span class="ly-mut">${due ? 'About ' + Math.max(1, Math.round(due / 3)) + ' minutes' : 'Nothing due right now'}</span>${AD.reviewDue ? `<div><button class="ly-btn sm" onclick="LY.review()">${due ? 'Review now' : 'Open flashcards'}</button></div>` : ''}</div>
               <div class="ly-card"><span class="ly-eb">${nt ? (nt.type === 'test' ? 'Next test' : 'Next assignment') : 'Upcoming'}</span>${nt ? `<div class="ly-num" style="font-size:22px">${esc(nt.name)}</div><span class="ly-mut">${fmtDate(nt.date)} · ${when(nt.date)}</span>${r !== null ? `${bar(r)}<span class="ly-mut">${r}% ready, from your practice on its topics</span>` : ''}` : `<div class="ly-mut">No tests or assignments yet. Add one so ${esc(CFG.name)} and Lyceum Home can remind you.</div>`}<div><button class="ly-btn sm" onclick="LY.addItem()">Add a test or assignment</button></div></div>
-              <div class="ly-card" style="grid-row:span 2"><span class="ly-eb">Up next</span><div>${up.length ? up.slice(0, 5).map(u => `<div class="ly-row"><div><b>${esc(u.t)}</b><span class="ly-mut">${esc(u.d)}</span></div><button class="ly-btn sm" onclick="${u.run}">${u.b}</button></div>`).join('') : '<div class="ly-empty">Practice a few problems and suggestions show up here.</div>'}</div></div>
-              <div class="ly-card" style="grid-column:span 2"><div style="display:flex;align-items:center;gap:8px"><span class="ly-eb">Topics</span><span class="ly-mut" style="margin-left:auto">Bar = share of your answers that were right</span></div>
+              ${more.length ? `<div class="ly-card" style="grid-row:span 2"><span class="ly-eb">Up next</span><div>${more.length ? more.slice(0, 5).map(u => `<div class="ly-row"><div><b>${esc(u.t)}</b><span class="ly-mut">${esc(u.d)}</span></div><button class="ly-btn sm" onclick="${u.run}">${u.b}</button></div>`).join('') : '<div class="ly-empty">Practice a few problems and suggestions show up here.</div>'}</div></div>` : ''}
+              <div class="ly-card" style="grid-column:${more.length ? 'span 2' : '1 / -1'}"><div style="display:flex;align-items:center;gap:8px"><span class="ly-eb">Topics</span><span class="ly-mut" style="margin-left:auto">Bar = share of your answers that were right</span></div>
                 <div class="ly-units">${shown.map(t => { const a = acc(t); return `<button class="ly-unit" onclick="LY.practice('${esc(t.id)}')" title="Practice ${esc(t.label)}"><span class="ly-mut" style="font-size:11.5px">${a === null ? 'Not started' : Math.round(100 * a) + '% · ' + t.n + ' tries'}</span><b>${esc(t.label)}</b>${bar(a === null ? 0 : 100 * a)}</button>`; }).join('') || '<div class="ly-empty">No topics found.</div>'}</div>
                 ${list.length > 12 ? `<div><button class="ly-btn sm ghost" onclick="LY.toggleAll()">${showAll ? 'Show fewer' : `Show all ${list.length} topics`}</button></div>` : ''}</div>
             </div>
@@ -553,8 +588,9 @@
 
     /* ---------------- Test page and planner ---------------- */
     function planHTML(pl) {
-        return pl.length ? pl.map(x => { const r = x.type === 'test' ? readiness(x) : null, n = daysTo(x.date); return `<div class="ly-row"><span class="ly-dot" style="background:${x.type === 'test' ? 'var(--ly-acc)' : 'var(--ly-warn)'}"></span><div><b>${esc(x.name)}</b><span class="ly-mut">${x.type === 'test' ? 'Test' : 'Assignment'} · ${fmtDate(x.date)} · <span style="${n <= 2 ? 'color:var(--ly-warn);font-weight:600' : ''}">${when(x.date)}</span>${r !== null ? ` · ${r}% ready` : ''}${x.notes ? ' · ' + esc(x.notes) : ''}</span></div>${x.type === 'test' && AD.practice ? `<button class="ly-btn sm" onclick="LY.prepare('${esc(x.id)}')">Prepare</button>` : ''}<button class="ly-btn sm ghost" title="Remove" aria-label="Remove ${esc(x.name)}" onclick="LY.delItem('${esc(x.id)}','${x.type}')">✕</button></div>`; }).join('') : '<div class="ly-empty">Nothing scheduled. Add your next test or assignment and it shows up here, on Today and in the Lyceum launcher.</div>';
+        return pl.length ? pl.map(x => { const r = x.type === 'test' ? readiness(x) : null, n = daysTo(x.date); return `<div class="ly-row"><span class="ly-dot" style="background:${x.type === 'test' ? 'var(--ly-acc)' : 'var(--ly-warn)'}"></span><div><b>${esc(x.name)}</b><span class="ly-mut">${x.type === 'test' ? 'Test' : 'Assignment'}${x.course && courseName(x.course) ? ' · ' + esc(courseName(x.course)) : ''} · ${fmtDate(x.date)} · <span style="${n <= 2 ? 'color:var(--ly-warn);font-weight:600' : ''}">${when(x.date)}</span>${r !== null ? ` · ${r}% ready` : ''}${x.notes ? ' · ' + esc(x.notes) : ''}</span></div>${x.type === 'test' && AD.practice ? `<button class="ly-btn sm" onclick="LY.prepare('${esc(x.id)}')">Prepare</button>` : ''}<button class="ly-btn sm ghost" title="Remove" aria-label="Remove ${esc(x.name)}" onclick="LY.delItem('${esc(x.id)}','${x.type}')">✕</button></div>`; }).join('') : '<div class="ly-empty">Nothing scheduled. Add your next test or assignment and it shows up here, on Today and in the Lyceum launcher.</div>';
     }
+    const courseName = (id) => ((call(AD.courses) || []).find(c => c.id === id) || {}).name || '';
     function openTestPage() {
         cur = { group: 'test', mode: '__plan', page: 'test' }; ST.last.test = '__plan'; save(); markNav('test'); tabs(groupTabs('test'), '__plan'); crumb(['Test', 'Plan']);
         const el = $('ly-testpage'), list = topics(), w = weak(list).slice(0, 6), tm = MODES.filter(m => m.group === 'test');
@@ -567,10 +603,11 @@
         show('ly-testpage'); fillBars(el);
     }
     function addItem() {
-        const tl = topics(), canTopics = !!AD.addTest && tl.length, outs = (canTopics && call(AD.outcomes)) || [];
+        const tl = topics(), canTopics = !!AD.addTest && tl.length, outs = (canTopics && call(AD.outcomes)) || [], cl = (call(AD.courses) || []).filter(c => c.id && c.ready);
         modal(`<h3>Add a test or assignment</h3><p class="ly-mut" style="margin:0 0 10px">It shows on Today, under Test, and on Lyceum Home.</p>
             <div class="ly-seg" id="ly-itype"><button class="on" data-t="test">Test</button><button data-t="assignment">Assignment</button></div>
             <div style="display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-top:12px"><label class="ly-mut">Name<input class="ly-input" id="ly-iname" style="width:100%" placeholder="Test 2"></label><label class="ly-mut">Date<input class="ly-input" id="ly-idate" type="date" style="width:100%" min="${todayStr()}"></label></div>
+            ${cl.length > 1 ? `<label class="ly-mut" style="display:block;margin-top:10px">Course<select class="ly-input" id="ly-icourse" style="width:100%">${cl.map(c => `<option value="${esc(c.id)}"${c.cur ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>` : ''}
             <label class="ly-mut" style="display:block;margin-top:10px">Notes (optional)<input class="ly-input" id="ly-inotes" style="width:100%" placeholder="Chapters, problem numbers, room…"></label>
             ${canTopics ? `<div id="ly-itopwrap">${outs.length ? `<details open style="margin-top:10px"><summary class="ly-mut" style="cursor:pointer">Outcomes it covers</summary><div id="ly-iouts" style="max-height:180px;overflow:auto;margin-top:6px;display:grid;grid-template-columns:1fr 1fr;gap:2px 12px">${outs.map(o => `<label style="font-size:13px;display:flex;gap:6px;align-items:center" title="${esc(o.title || '')}"><input type="checkbox" value="${esc(o.id)}">${esc(o.label)}</label>`).join('')}</div></details>` : ''}<details style="margin-top:10px"><summary class="ly-mut" style="cursor:pointer">${outs.length ? 'Topics it covers (picking an outcome ticks its topics; all if none are picked)' : 'Topics it covers (all if none are picked)'}</summary><div id="ly-itops" style="max-height:180px;overflow:auto;margin-top:6px;display:grid;grid-template-columns:1fr 1fr;gap:2px 12px">${tl.map(t => `<label style="font-size:13px;display:flex;gap:6px;align-items:center"><input type="checkbox" value="${esc(t.id)}">${esc(t.label)}</label>`).join('')}</div></details></div>` : ''}
             <div class="ly-acts"><button class="ly-btn" onclick="LY.close()">Cancel</button><button class="ly-btn pri" id="ly-isave">Add</button></div>`);
@@ -584,11 +621,11 @@
             document.querySelectorAll('#ly-itops input').forEach(i => { if ((o.topics || []).includes(i.value) && (cb.checked || !keep.has(i.value))) i.checked = cb.checked; });
         });
         $('ly-isave').onclick = () => {
-            const name = $('ly-iname').value.trim() || (type === 'test' ? 'Test' : 'Assignment'), date = $('ly-idate').value, notes = $('ly-inotes').value.trim();
+            const name = $('ly-iname').value.trim() || (type === 'test' ? 'Test' : 'Assignment'), date = $('ly-idate').value, notes = $('ly-inotes').value.trim(), course = $('ly-icourse') ? $('ly-icourse').value : (call(AD.courseId) || '');
             if (!date) { $('ly-idate').focus(); return; }
             const tp = [...document.querySelectorAll('#ly-itops input:checked')].map(i => i.value), oc = [...document.querySelectorAll('#ly-iouts input:checked')].map(i => i.value);
-            if (type === 'test' && AD.addTest) call(AD.addTest, { name, date, topics: tp, outcomes: oc, notes });
-            else ST.assign.push({ id: 'a' + Date.now(), name, date, notes, type, topics: tp });
+            if (type === 'test' && AD.addTest) call(AD.addTest, { name, date, topics: tp, outcomes: oc, notes, course });
+            else ST.assign.push({ id: 'a' + Date.now(), name, date, notes, type, topics: tp, course });
             save(); close(); toast(`${type === 'test' ? 'Test' : 'Assignment'} added`); refresh();
         };
     }
@@ -800,6 +837,11 @@
         if (what !== 'practice' && q) setTimeout(() => markHit(q), 350);
         return r;
     }
+    // review the due cards of one course (Lyceum Home lists each course you take on its own line)
+    async function reviewIn(cid) {
+        if (cid && AD.setCourse && (call(AD.courses) || []).some(c => c.id === cid && !c.cur)) { call(AD.setCourse, cid); await sleep(500); }
+        call(AD.reviewDue);
+    }
     /* ---------------- summary for Lyceum Home ---------------- */
     let sumT = null, lastSum = '';
     function summarySoon() { clearTimeout(sumT); sumT = setTimeout(writeSummary, 1500); }
@@ -810,11 +852,20 @@
         return {
             id: CFG.id, name: CFG.name, subject: CFG.subject, version: CFG.version, course: call(AD.course) || CFG.course || '', updatedAt: new Date().toISOString(),
             continue: last ? { title: last.title, detail: last.detail || '' } : null, next: { title: ns.title, detail: ns.detail || '' }, due: call(AD.due) || 0,
+            courseId: call(AD.courseId) || '', courses: courseList(),
             weak: w.slice(0, 3).map(t => ({ id: t.id, label: t.label, pct: Math.round(100 * acc(t)) })),
-            upcoming: plan().filter(x => daysTo(x.date) >= 0).slice(0, 6).map(x => ({ id: x.id, name: x.name, type: x.type, date: x.date, ready: x.type === 'test' ? readiness(x, list) : null, notes: x.notes || '' })),
+            upcoming: plan().filter(x => daysTo(x.date) >= 0).slice(0, 12).map(x => ({ id: x.id, name: x.name, type: x.type, date: x.date, ready: x.type === 'test' ? readiness(x, list) : null, notes: x.notes || '', course: x.course || '', courseName: x.course ? courseName(x.course) : '' })),
             days: (ST.days || []).slice(-120), list: list.map(t => ({ id: t.id, label: t.label, pct: t.n ? Math.round(100 * acc(t)) : null })),
             topics: { total: list.length, started: started.length, avg: started.length ? Math.round(100 * started.reduce((s, t) => s + t.ok / t.n, 0) / started.length) : null }
         };
+    }
+    // every course of this subject with its flashcards due, whether or not it is the one open now
+    function courseList() {
+        const by = call(AD.dueBy) || {}, deck = call(AD.deckBy) || {}, cur = call(AD.courseId) || '', total = call(AD.total) || null;
+        const list = (call(AD.courses) || []).filter(c => c.id);
+        const one = (id, name, ready, isCur, due) => Object.assign({ id, name, ready, cur: isCur, due, total: isCur ? total : null }, deck[id] || { rated: 0, known: 0 });
+        if (!list.length) return [one(cur, call(AD.course) || CFG.course || '', true, true, call(AD.due) || 0)];
+        return list.map(c => one(c.id, c.name, !!c.ready, !!c.cur, c.cur ? (call(AD.due) || 0) : (by[c.id] || 0)));
     }
     async function writeSummary() {
         let s; try { s = summary(); } catch (e) { return; }
@@ -1079,13 +1130,15 @@
         document.addEventListener('visibilitychange', () => { if (document.hidden) { writeSummary(); if (CFG.mirror) mirror(false); } });
         window.addEventListener('beforeunload', () => { if (CFG.mirror) mirror(false); });
         if (AD.onRecord) call(AD.onRecord, () => { markDay(); summarySoon(); });
+        // a rated flashcard (or any other saved progress) refreshes the counts Lyceum Home shows
+        window.addEventListener('hub:saved', () => { summarySoon(); updateBadge(); });
         // Lyceum's settings (or the old launcher) can change the shared look while this subject is open
         window.addEventListener('focus', syncShared);
     }
     async function syncShared() { if (ST.own) return; const n = await readShared(); if (n && n.classic) { location.reload(); return; } if (JSON.stringify(n) !== JSON.stringify(shared)) { shared = n; applyTheme(); } }
     window.LY = {
         palette, settings, close, addItem, delItem, prepare, welcome, backup, restore, toast, refresh,
-        practice: (id) => call(AD.practice, id), review: () => call(AD.reviewDue), quiz: () => call(AD.quiz), mode: openMode, testPage: openTestPage, today: openToday, exit: exitSection, overlays: () => openOverlays().map(o => o[0]),
+        practice: (id) => call(AD.practice, id), review: reviewIn, quiz: () => call(AD.quiz), mode: openMode, testPage: openTestPage, today: openToday, exit: exitSection, overlays: () => openOverlays().map(o => o[0]),
         toggleAll: () => { showAll = !showAll; openToday(true); }, syncShared, oldSettings: () => call(AD.oldSettings), focus: focusMode, summary, applyTheme, _st: () => ST,
         index: () => call(AD.index) || [], openHit, markHit,
         panel: () => spCustomize(), panelRefresh: () => { refreshModes(); if (SPX) { spRail(); spSelect(spTool, true); } }, tools: (t) => spShow(t ? true : !spOpen, t || null, true)
