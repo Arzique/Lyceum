@@ -44,7 +44,7 @@ def fig_heating():
     p.poly([(x * sc, y) for x, y in pts], '#22d3ee')
     s = txt(20, 24, 'Heating curve of water (1 mol, −25 °C to 125 °C)', 'ti', 'start') + p.s
     for (x, y, t, dx, dy) in [(0.45, -12, 'A', 10, 4), (3.9, 0, 'B', 0, -8), (10.65, 50, 'C', -12, 0), (34.7, 100, 'D', 0, -8), (55.5, 112, 'E', -12, 0)]:
-        s += txt(p.X(x * sc) + dx, p.Y(y) + dy, t, 'sm b')
+        s += txt(p.X(x * sc) + dx, p.Y(y) + dy, t, 'at')
     for i, t in enumerate(['A  ice warms (−25 → 0 °C): 0.9 kJ', 'B  melting at 0 °C: 6.0 kJ', 'C  water warms (0 → 100 °C): 7.5 kJ', 'D  boiling at 100 °C: 40.7 kJ', 'E  steam warms (100 → 125 °C): 0.9 kJ']):
         s += txt(p.X(270), p.Y(80) + i * 16, t, 'sm', 'start')
     s += txt(p.X(270), p.Y(80) + 5 * 16 + 4, 'temperature is constant on the flat (phase-change) segments', 'sm', 'start')

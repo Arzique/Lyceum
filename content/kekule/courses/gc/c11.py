@@ -47,7 +47,7 @@ def fig_dissolve():
         s += circ(ox, oy, 7, '#fb7185', 'none')
         for d in (-0.55, 0.55):
             s += circ(ox + 11 * math.cos(a + d), oy + 11 * math.sin(a + d), 4, '#e2e8f0', 'none')
-    s += circ(cx, cy, 10, '#a78bfa', 'none') + txt(cx, cy + 4, '+', 'sm b')
+    s += circ(cx, cy, 10, '#a78bfa', 'none') + txt(cx, cy + 4, '+', 'at')
     s += txt(cx, 176, 'Na⁺: water\'s O (δ−) faces the ion', 'sm')
     # Cl- hydrated: H toward the ion
     cx = 480
@@ -57,7 +57,7 @@ def fig_dissolve():
         ox, oy = cx + 35 * math.cos(a), cy + 35 * math.sin(a)
         s += circ(hx, hy, 4, '#e2e8f0', 'none') + circ(ox, oy, 7, '#fb7185', 'none')
         s += circ(ox + 11 * math.cos(a + 1.3), oy + 11 * math.sin(a + 1.3), 4, '#e2e8f0', 'none')
-    s += circ(cx, cy, 13, '#4ade80', 'none') + txt(cx, cy + 4, '−', 'sm b')
+    s += circ(cx, cy, 13, '#4ade80', 'none') + txt(cx, cy + 4, '−', 'at')
     s += txt(cx, 176, 'Cl⁻: water\'s H (δ+) faces the ion', 'sm')
     s += txt(320, 204, 'ΔH(soln) = energy to break the lattice (+) + energy released by hydration (−)', 'sm')
     return svg(640, 216, 'Hydration of sodium and chloride ions', s)
