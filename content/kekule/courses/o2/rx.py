@@ -127,3 +127,138 @@ reagent('H2SO4heat', 'conc. H<sub>2</sub>SO<sub>4</sub>, heat', lambda s: zaitse
 reagent('tBuOK', 'KOC(CH<sub>3</sub>)<sub>3</sub>, heat', lambda s: hofmann(s, '[Cl,Br,I]'))
 reagent('NaOEt', 'NaOCH<sub>2</sub>CH<sub>3</sub>, heat', lambda s: zaitsev(s, '[Cl,Br,I]'))
 reagent('NaCN', 'NaCN, DMSO', lambda s: rx1('[CH2,CH3;!$(C=*):1][Cl,Br,I]>>[C:1]C#N', s))
+
+# ---------- electrophilic aromatic substitution ----------
+from rdkit.Chem import rdmolops
+def sub_class(m, ring_atom, a):
+    """classify the substituent attached through atom a: returns (kind, weight) with kind 'op' or 'm'"""
+    s = a.GetSymbol(); ch = a.GetFormalCharge()
+    nb = [x for x in a.GetNeighbors() if x.GetIdx() != ring_atom]
+    def dbl_o(x): return any(b.GetBondType() == Chem.BondType.DOUBLE and b.GetOtherAtom(x).GetSymbol() == 'O' for b in x.GetBonds())
+    if s in ('F', 'Cl', 'Br', 'I'): return ('op', 2, 'halogen: weakly deactivating, ortho/para')
+    if s == 'N':
+        if ch == 1: return ('m', 1, 'strongly deactivating, meta')
+        if any(dbl_o(x) for x in nb if x.GetSymbol() == 'C'): return ('op', 6, 'amide N: moderately activating, ortho/para')
+        return ('op', 10, 'amino group: strongly activating, ortho/para')
+    if s == 'O':
+        if ch == -1: return ('op', 11, 'oxide: strongly activating, ortho/para')
+        if a.GetTotalNumHs() == 1: return ('op', 10, 'OH: strongly activating, ortho/para')
+        if any(dbl_o(x) for x in nb if x.GetSymbol() == 'C'): return ('op', 5, 'ester O: moderately activating, ortho/para')
+        return ('op', 7, 'alkoxy: strongly/moderately activating, ortho/para')
+    if s == 'S': return ('m', 1, 'SO₃H: strongly deactivating, meta')
+    if s == 'C':
+        if a.GetIsAromatic(): return ('op', 3, 'aryl: weakly activating, ortho/para')
+        if dbl_o(a): return ('m', 1, 'carbonyl: moderately deactivating, meta')
+        if any(b.GetBondType() == Chem.BondType.TRIPLE for b in a.GetBonds()): return ('m', 1, 'cyano: strongly deactivating, meta')
+        if sum(1 for x in nb if x.GetSymbol() == 'F') >= 3: return ('m', 1, 'CF₃: strongly deactivating, meta')
+        if any(b.GetBondType() == Chem.BondType.DOUBLE for b in a.GetBonds()): return ('op', 3, 'vinyl: weakly activating, ortho/para')
+        return ('op', 3, 'alkyl: weakly activating, ortho/para')
+    return ('op', 1, '')
+def ring_subs(smi):
+    m = Chem.MolFromSmiles(smi)
+    ri = m.GetRingInfo()
+    ring = next(set(r) for r in ri.AtomRings() if len(r) == 6 and all(m.GetAtomWithIdx(i).GetIsAromatic() for i in r))
+    subs = []
+    for i in ring:
+        for x in m.GetAtomWithIdx(i).GetNeighbors():
+            if x.GetIdx() not in ring: subs.append((i, x.GetIdx()) + sub_class(m, i, x))
+    return m, ring, subs
+def eas_sites(smi):
+    """scores for each free ring CH; returns list of (score, ring idx, notes)"""
+    m, ring, subs = ring_subs(smi)
+    dm = rdmolops.GetDistanceMatrix(m)
+    out = []
+    for p in ring:
+        a = m.GetAtomWithIdx(p)
+        if a.GetTotalNumHs() == 0: continue
+        sc, ortho_n = 0.0, 0
+        for (ri_, sa, kind, w, why) in subs:
+            d = int(dm[p][ri_])
+            rel = {1: 'o', 2: 'm', 3: 'p'}[d]
+            if rel == 'o': ortho_n += 1
+            if kind == 'op' and rel in 'op': sc += w + (0.5 if rel == 'p' else 0)
+            if kind == 'm' and rel == 'm': sc += w
+            bulky = m.GetAtomWithIdx(sa).GetSymbol() == 'C' and m.GetAtomWithIdx(sa).GetDegree() >= 4
+            if rel == 'o' and bulky: sc -= 2.5
+        if ortho_n >= 2: sc -= 4
+        out.append((sc, p))
+    out.sort(reverse=True)
+    return m, ring, subs, out
+EAS_E = {'Br': ('Br', 'Br<sub>2</sub>, FeBr<sub>3</sub>'), 'Cl': ('Cl', 'Cl<sub>2</sub>, AlCl<sub>3</sub>'), 'NO2': ('[N+](=O)[O-]', 'HNO<sub>3</sub>, H<sub>2</sub>SO<sub>4</sub>'),
+         'SO3H': ('S(=O)(=O)O', 'SO<sub>3</sub>, H<sub>2</sub>SO<sub>4</sub>'), 'Ac': ('C(C)=O', 'CH<sub>3</sub>COCl, AlCl<sub>3</sub>'), 'Me': ('C', 'CH<sub>3</sub>Cl, AlCl<sub>3</sub>'),
+         'Et': ('CC', 'CH<sub>3</sub>CH<sub>2</sub>Cl, AlCl<sub>3</sub>'), 'iPr': ('C(C)C', '(CH<sub>3</sub>)<sub>2</sub>CHCl, AlCl<sub>3</sub>'), 'tBu': ('C(C)(C)C', '(CH<sub>3</sub>)<sub>3</sub>CCl, AlCl<sub>3</sub>'),
+         'Prop': ('C(=O)CC', 'CH<sub>3</sub>CH<sub>2</sub>COCl, AlCl<sub>3</sub>'), 'Bz': ('C(=O)c1ccccc1', 'C<sub>6</sub>H<sub>5</sub>COCl, AlCl<sub>3</sub>')}
+def add_at(m, p, frag):
+    rw = Chem.RWMol(m)
+    f = Chem.MolFromSmiles(frag)
+    combo = Chem.RWMol(Chem.CombineMols(rw, f))
+    combo.AddBond(p, m.GetNumAtoms(), Chem.BondType.SINGLE)
+    a = combo.GetAtomWithIdx(p); a.SetNoImplicit(False); a.SetNumExplicitHs(0)
+    out = combo.GetMol(); Chem.SanitizeMol(out)
+    return canon(Chem.MolToSmiles(out))
+def eas_ok(smi, E):
+    m, ring, subs = ring_subs(smi)
+    if E in ('Ac', 'Me', 'Et', 'iPr', 'tBu', 'Prop', 'Bz'):
+        if any(k == 'm' for (_, _, k, w, _) in subs): return False, 'Friedel–Crafts reactions fail on rings with a meta-directing (moderately or strongly deactivating) group.'
+        if any(m.GetAtomWithIdx(sa).GetSymbol() == 'N' and w >= 10 for (_, sa, k, w, _) in subs): return False, 'Friedel–Crafts reactions fail with amino groups: the N lone pair binds AlCl<sub>3</sub> and turns the group into a strong deactivator.'
+    if E in ('NO2', 'SO3H') and any(m.GetAtomWithIdx(sa).GetSymbol() == 'N' and w >= 10 for (_, sa, k, w, _) in subs): return False, 'In strong acid the amino group is protonated (–NH<sub>3</sub><sup>+</sup>, a meta director) and the ring is oxidized; protect it as an amide first.'
+    return True, ''
+def eas(smi, E):
+    """major monosubstitution product (para preferred for o/p directors) or None"""
+    ok, _ = eas_ok(smi, E)
+    if not ok: return None
+    m, ring, subs, sc = eas_sites(smi)
+    if not sc: return None
+    best = sc[0][0]
+    tops = {add_at(m, p, EAS_E[E][0]) for s, p in sc if abs(s - best) < 1e-6}
+    if len(tops) != 1: return None
+    return tops.pop()
+def eas_all(smi, E):
+    m, ring, subs, sc = eas_sites(smi)
+    return list(dict.fromkeys(add_at(m, p, EAS_E[E][0]) for s, p in sc))
+def eas_major_sites(smi, tol=1.0):
+    """ring indices of the main sites, counting ortho and para of an o/p director as main"""
+    m, ring, subs, sc = eas_sites(smi)
+    best = sc[0][0]
+    return [p for s, p in sc if s >= best - tol]
+for k, (frag, lab) in EAS_E.items():
+    reagent('EAS_' + k, lab, (lambda kk: lambda s: eas(s, kk))(k))
+def side_ox(smi):
+    """KMnO4, heat: every alkyl chain on an aromatic ring whose benzylic carbon has an H becomes COOH"""
+    cur = smi; changed = False
+    for _ in range(4):
+        m = Chem.MolFromSmiles(cur)
+        hits = [h for h in m.GetSubstructMatches(Chem.MolFromSmarts('[c][CX4;!H0]'))]
+        if not hits: break
+        ca, cb = hits[0]
+        from collections import deque
+        remove, seen, q = {cb}, {ca, cb}, deque(n.GetIdx() for n in m.GetAtomWithIdx(cb).GetNeighbors() if n.GetIdx() != ca)
+        while q:
+            x = q.popleft()
+            if x in seen: continue
+            seen.add(x)
+            at = m.GetAtomWithIdx(x)
+            if at.GetIsAromatic() or at.IsInRing(): return None
+            remove.add(x); q.extend(n.GetIdx() for n in at.GetNeighbors())
+        rw = Chem.RWMol(m); rw.GetAtomWithIdx(ca).SetAtomMapNum(99)
+        for x in sorted(remove, reverse=True): rw.RemoveAtom(x)
+        mm = rw.GetMol(); Chem.SanitizeMol(mm)
+        idx = next(a.GetIdx() for a in mm.GetAtoms() if a.GetAtomMapNum() == 99)
+        mm.GetAtomWithIdx(idx).SetAtomMapNum(0)
+        cur = add_at(mm, idx, 'C(=O)O'); changed = True
+    return canon(cur) if changed else None
+def nbs(smi):
+    m = Chem.MolFromSmiles(smi)
+    best = None
+    for patt in ['[c:1][CX4;H1:2]', '[c:1][CX4;H2:2]', '[c:1][CX4;H3:2]']:
+        o = rxn(patt + '>>' + patt.replace(';H1', '').replace(';H2', '').replace(';H3', '').replace('[CX4', '[C') + 'Br', smi)
+        if o: return o[0]
+    return None
+reagent('KMnO4', 'KMnO<sub>4</sub>, H<sub>2</sub>O, heat', side_ox)
+reagent('NBS', 'NBS, hν', nbs)
+reagent('Clem', 'Zn(Hg), HCl, heat', lambda s: rx1('[c:1][CX3:2](=O)[#6:3]>>[c:1][C:2][#6:3]', s))
+reagent('FeHCl', 'Fe, HCl; then NaOH', lambda s: rx1('[c:1][N+](=O)[O-]>>[c:1]N', s))
+reagent('H2PdArom', 'H<sub>2</sub>, Pd/C', lambda s: rx1('[c:1][N+](=O)[O-]>>[c:1]N', s) or rx1('[C:1]=[C:2]>>[C:1][C:2]', s))
+reagent('Ac2Opyr', '(CH<sub>3</sub>CO)<sub>2</sub>O, pyridine', lambda s: rx1('[c:1][NH2]>>[c:1]NC(C)=O', s))
+reagent('amidehyd', 'H<sub>3</sub>O<sup>+</sup>, heat', lambda s: rx1('[c:1]NC(C)=O>>[c:1]N', s))
+reagent('desulf', 'dilute H<sub>2</sub>SO<sub>4</sub>, heat', lambda s: rx1('[c:1]S(=O)(=O)O>>[cH:1]', s))
