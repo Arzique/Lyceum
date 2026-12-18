@@ -106,7 +106,7 @@
       "color": "#a78bfa",
       "icon": "assets/icons/calcmaster.png",
       "tagline": "Mathematics from Pre-Calculus through Calculus III (Stewart) and Differential Equations (Lebl). College Algebra, Introductory Statistics and Fundamental Concepts of Math coming soon.",
-      "description": "Pick a subject on the start screen: Pre-Calculus, Calculus I, Calculus II or Calculus III, with Differential Equations, College Algebra, Introductory Statistics and Fundamental Concepts of Math coming soon. Every subject has full course notes that follow Stewart section by section, worked example banks, a Home page with progress by unit, a Course Map with key ideas, formulas, a worked example and common mistakes for every unit, sample and randomized tests plus a final, guided step-by-step practice, timed quizzes, arcade games, spaced-repetition flashcards, formula sheets by test, an equation solver, a 3D lab and Study together.",
+      "description": "Pick a subject on the start screen: Pre-Calculus, Calculus I, Calculus II, Calculus III or Differential Equations, with College Algebra, Introductory Statistics and Fundamental Concepts of Math coming soon. Differential Equations follows Jiří Lebl’s open-licensed Notes on Diffy Qs: twelve units and 46 topics covering first-order equations and their applications, second-order linear equations, forced oscillations and resonance, power series solutions, the Laplace transform, systems and the matrix exponential, eigenvalue methods and phase portraits, nonlinear systems and stability, Fourier series and boundary value problems, the heat and wave equations, and numerical methods, with 52 randomized problem types, matrix and vector-field rendering, and two arcade games (name that phase portrait, pick the method). Every subject has full course notes that follow Stewart section by section, worked example banks, a Home page with progress by unit, a Course Map with key ideas, formulas, a worked example and common mistakes for every unit, sample and randomized tests plus a final, guided step-by-step practice, timed quizzes, arcade games, spaced-repetition flashcards, formula sheets by test, an equation solver, a 3D lab and Study together.",
       "file": "Euler.exe",
       "other": [],
       "history": [
@@ -337,7 +337,7 @@
         {
           "id": "de",
           "name": "Differential Equations",
-          "ready": false
+          "ready": true
         },
         {
           "id": "ca",
