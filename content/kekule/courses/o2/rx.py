@@ -262,3 +262,36 @@ reagent('H2PdArom', 'H<sub>2</sub>, Pd/C', lambda s: rx1('[c:1][N+](=O)[O-]>>[c:
 reagent('Ac2Opyr', '(CH<sub>3</sub>CO)<sub>2</sub>O, pyridine', lambda s: rx1('[c:1][NH2]>>[c:1]NC(C)=O', s))
 reagent('amidehyd', 'H<sub>3</sub>O<sup>+</sup>, heat', lambda s: rx1('[c:1]NC(C)=O>>[c:1]N', s))
 reagent('desulf', 'dilute H<sub>2</sub>SO<sub>4</sub>, heat', lambda s: rx1('[c:1]S(=O)(=O)O>>[cH:1]', s))
+
+# ---------- aldehydes and ketones ----------
+AK = '[CX3;!$(C-[O,N,S,Cl,Br]);!$(C=C);$(C=O):1]=[O:2]'   # aldehyde/ketone carbonyl carbon
+def ak(prod, smi):
+    o = rxn(AK + '>>' + prod, smi)
+    return o[0] if len(o) == 1 else None
+reagent('NaBH4', 'NaBH<sub>4</sub>, CH<sub>3</sub>OH', lambda s: ak('[C:1]-[O:2]', s))
+reagent('LiAlH4k', '1. LiAlH<sub>4</sub>; 2. H<sub>3</sub>O<sup>+</sup>', lambda s: ak('[C:1]-[O:2]', s))
+for R, lab in [('C', 'CH<sub>3</sub>MgBr'), ('CC', 'CH<sub>3</sub>CH<sub>2</sub>MgBr'), ('c1ccccc1', 'C<sub>6</sub>H<sub>5</sub>MgBr'), ('C=C', 'CH<sub>2</sub>=CHMgBr'), ('CC(C)', '(CH<sub>3</sub>)<sub>2</sub>CHMgBr')]:
+    reagent('RMgBr_' + R, '1. %s, ether; 2. H<sub>3</sub>O<sup>+</sup>' % lab, (lambda RR: lambda s: ak('[C:1](-%s)-[O:2]' % RR, s))(R))
+reagent('HCN', 'NaCN, HCl (HCN)', lambda s: ak('[C:1](-C#N)-[O:2]', s))
+reagent('acetalMe', 'CH<sub>3</sub>OH (excess), H<sup>+</sup>', lambda s: ak('[C:1](-OC)-OC.[O:2]', s) and canon(ak('[C:1](-OC)-OC.[O:2]', s).split('.')[0] if '.' in ak('[C:1](-OC)-OC.[O:2]', s) else ak('[C:1](-OC)-OC.[O:2]', s)))
+reagent('acetalEG', 'HOCH<sub>2</sub>CH<sub>2</sub>OH, H<sup>+</sup>', lambda s: _drop_o(ak('[C:1]1-OCCO1.[O:2]', s)))
+reagent('hydrate', 'H<sub>2</sub>O', lambda s: ak('[C:1](-O)-[O:2]', s))
+reagent('imineMe', 'CH<sub>3</sub>NH<sub>2</sub>, mild H<sup>+</sup>', lambda s: _drop_o(ak('[C:1]=NC.[O:2]', s)))
+reagent('oxime', 'NH<sub>2</sub>OH, mild H<sup>+</sup>', lambda s: _drop_o(ak('[C:1]=NO.[O:2]', s)))
+reagent('hydrazone', 'NH<sub>2</sub>NH<sub>2</sub>, mild H<sup>+</sup>', lambda s: _drop_o(ak('[C:1]=NN.[O:2]', s)))
+reagent('wittig1', 'Ph<sub>3</sub>P=CH<sub>2</sub>', lambda s: _drop_o(ak('[C:1]=C.[O:2]', s)))
+reagent('wittig2', 'Ph<sub>3</sub>P=CHCH<sub>3</sub>', lambda s: _drop_o(ak('[C:1]=CC.[O:2]', s)))
+reagent('WK', 'H<sub>2</sub>NNH<sub>2</sub>, KOH, heat', lambda s: _drop_o(ak('[C:1].[O:2]', s)))
+reagent('redam', 'CH<sub>3</sub>NH<sub>2</sub>, NaBH<sub>3</sub>CN', lambda s: _drop_o(ak('[C:1]NC.[O:2]', s)))
+def _drop_o(x):
+    if not x: return None
+    parts = [p for p in x.split('.') if p not in ('O', '[OH2]')]
+    return canon('.'.join(parts)) if parts else None
+def enamine(smi, amine='N1CCCC1'):
+    for h in ('H2', 'H1', 'H3'):
+        o = rxn('[CX3;!$(C-[O,N,S,Cl,Br]);$(C=O):1](=[O:2])-[CX4;%s:3]>>[C:1](%s)=[C:3].[O:2]' % (h, amine), smi)
+        o = [x for x in dict.fromkeys(_drop_o(y) for y in o) if x]
+        if o: return o[0]
+    return None
+reagent('enamine', 'pyrrolidine, mild H<sup>+</sup>', enamine)
+reagent('tollens', 'Ag<sub>2</sub>O, NH<sub>3</sub>, H<sub>2</sub>O (Tollens)', lambda s: rx1('[CX3H1;!$(C-[O,N]):1]=[O:2]>>[C:1](=[O:2])O', s))
