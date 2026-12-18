@@ -317,7 +317,7 @@ def bank(B, n):
           ('For a reaction with K<sub>c</sub> = 1.0, at equilibrium', 'the mass-action ratio equals 1, so both reactants and products are significant', ['the reaction is complete', 'no reaction occurs', 'the rate constants are both 1'], 'K near 1 means neither side dominates.')]
     def concept(r):
         s_, a, w, e = r.choice(CQ); return mc(s_, a, w, e)
-    B.add('g13_concept', n, 'Equilibrium: concepts', concept, 6)
+    B.add('g13_concept', n, 'Equilibrium: concepts', concept, 10)
 
 RANK = []
 def _r():

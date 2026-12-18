@@ -1,5 +1,5 @@
 """Typed-answer drill decks for General Chemistry. Items come from the chapter modules (DRILLS)."""
-ORDER = ['balance', 'names', 'formulas', 'molar', 'econfig', 'oxnum', 'lewis']
+ORDER = ['balance', 'names', 'formulas', 'molar', 'econfig', 'oxnum', 'lewis', 'ph']
 DECKS = {
     'balance': {'title': 'Balance it', 'color': '#2dd4bf', 'mode': 'list',
                 'desc': 'Type the smallest whole-number coefficients for each equation, in order.',
@@ -22,4 +22,7 @@ DECKS = {
     'lewis': {'title': 'Count the electrons', 'color': '#e879f9', 'mode': 'num', 'tol': 1e-9,
               'desc': 'Valence electrons, lone pairs and bonds in Lewis structures.', 'ph': 'a whole number',
               'help': 'Valence electrons: group number for main-group atoms; add one per negative charge, remove one per positive charge.'},
+    'ph': {'title': 'pH sprint', 'color': '#fb7185', 'mode': 'num', 'tol': 0.005,
+           'desc': 'Type the pH at 25 °C from [H<sub>3</sub>O<sup>+</sup>], [OH<sup>−</sup>] or a strong acid or base concentration.', 'ph': 'e.g. 3.27',
+           'help': 'pH = −log[H<sub>3</sub>O<sup>+</sup>]; pOH = −log[OH<sup>−</sup>]; pH + pOH = 14.00. Two decimal places are enough.'},
 }
