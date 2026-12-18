@@ -454,7 +454,7 @@ def bank(B, n):
         deg = {'S': 1, 'P': 3, 'D': 5, 'F': 7, 'G': 9}[l]
         return mc('Into what does an %s term split in an octahedral field?' % l, right, w[:3],
                   'An %s term is %d-fold degenerate, and the components must add back to %d: %s.' % (l, deg, deg, right))
-    B.add('ic9_split', n, 'Splitting of a term in O_{h}', g_split, 10)
+    B.add('ic9_split', n, 'Splitting of a term in an octahedral field', g_split, 10)
 
     def g_bands(r):
         d = r.randint(1, 9)
@@ -482,7 +482,7 @@ def bank(B, n):
                     'ν̄ = 10^{7}/%d ≈ %s cm^{−1}. %s is d^{%d}, whose ground component is A_{2g} or E_{g}, so the lowest band is Δ_{o} itself.'
                     % (lam, '{:,}'.format(v), name, d),
                     u='cm^{−1}', tol=200)
-    B.add('ic9_delta', n, 'Δ_{o} from a spectrum', g_delta, 12, lv=2)
+    B.add('ic9_delta', n, 'Ligand field splitting from a spectrum', g_delta, 12, lv=2)
 
     def g_eps(r):
         e_, lab, note = r.choice(EPSK)

@@ -308,7 +308,7 @@ CARDS = [('Number of vibrations', '3N − 6, or 3N − 5 for a linear molecule.'
          ('EPR hyperfine lines', '2I + 1 from the metal nucleus: 4 for ^{63}Cu, 6 for ^{55}Mn, 8 for ^{51}V.'),
          ('Mössbauer isomer shift', 's-electron density at the nucleus: separates Fe(II) from Fe(III), high spin from low.'),
          ('Quadrupole splitting', 'Asymmetry of the electric field: large for high-spin Fe(II), near zero for high-spin Fe(III).'),
-         ('μ_{eff} from susceptibility', 'μ_{eff} = 2.828√(χ_{M}T) μ_{B}; compare with √(n(n + 2)).'),
+         ('Magnetic moment from susceptibility', 'μ_{eff} = 2.828√(χ_{M}T) μ_{B}; compare with √(n(n + 2)).'),
          ('Curie and Curie–Weiss', 'χ = C/T, or C/(T − θ); θ > 0 ferromagnetic coupling, θ < 0 antiferromagnetic.'),
          ('Chlorine isotope pattern', '^{35}Cl : ^{37}Cl ≈ 3 : 1, so one Cl gives M and M+2 at 3:1 and two give 9:6:1.'),
          ('Bromine isotope pattern', '^{79}Br : ^{81}Br ≈ 1 : 1, so one Br gives 1:1 and two give 1:2:1.'),
@@ -448,8 +448,9 @@ def bank(B, n):
         nuc, I, ab, note = r.choice([x for x in NUC if x[1] <= 3.5])
         k = r.randint(1, 3) if I == 0.5 else 1
         lines = int(2 * k * I + 1)
-        return fill('Into how many lines does coupling to %s equivalent %s nucleus%s (I = %s) split a signal?'
-                    % (k, nuc, '' if k == 1 else 'es', '½' if I == 0.5 else ('%g' % I if I == int(I) else '%d/2' % int(2 * I))),
+        return fill('Into how many lines does coupling to %s %s %s (I = %s) split a signal?'
+                    % ('a single' if k == 1 else ('two', 'three')[k - 2], nuc, 'nucleus' if k == 1 else 'equivalent nuclei',
+                       '½' if I == 0.5 else ('%g' % I if I == int(I) else '%d/2' % int(2 * I))),
                     [lines], '2nI + 1 = 2(%d)(%s) + 1 = %d.' % (k, '½' if I == 0.5 else '%g' % I, lines), u='lines', tol=1e-9)
     t = B.add('ic10_mult', n, 'NMR multiplicity', g_mult, 16); t['rush'] = True
 
@@ -518,7 +519,7 @@ def bank(B, n):
                         % (chi, T, m, min(range(6), key=lambda k: abs(math.sqrt(k * (k + 2)) - m))),
                         u='μ_{B}', tol=0.05)
         return g
-    B.add('ic10_mu', n, 'μ_{eff} from susceptibility', g_mu(n), 16, lv=2)
+    B.add('ic10_mu', n, 'Magnetic moment from susceptibility', g_mu(n), 16, lv=2)
 
     def g_tech(r):
         q, right, why = r.choice(TECH)

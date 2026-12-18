@@ -16,8 +16,19 @@ AA = [('C(C(=O)O)N', 'glycine', 'Gly', 'G', 'nonpolar', 6.0), ('C[C@@H](C(=O)O)N
       ('Oc1ccc(C[C@@H](C(=O)O)N)cc1', 'tyrosine', 'Tyr', 'Y', 'polar', 5.7), ('C[C@H](O)[C@@H](C(=O)O)N', 'threonine', 'Thr', 'T', 'polar', 5.6),
       ('CC(C)[C@@H](C(=O)O)N', 'valine', 'Val', 'V', 'nonpolar', 6.0), ('NC(=O)C[C@@H](C(=O)O)N', 'asparagine', 'Asn', 'N', 'polar', 5.4),
       ('OC(=O)[C@@H]1CCCN1', 'proline', 'Pro', 'P', 'nonpolar', 6.3), ('c1cc2ccccc2[nH]1', 'indole ring of tryptophan', 'Trp', 'W', 'nonpolar', 5.9)]
-FATS = [('CCCCCCCCCCCCCCCC(=O)O', 'palmitic acid (16:0)', 0), ('CCCCCCCCCCCCCCCCCC(=O)O', 'stearic acid (18:0)', 0),
-        ('CCCCCCCC/C=C\\CCCCCCCC(=O)O', 'oleic acid (18:1 cis-9)', 1), ('CCCCC/C=C\\C/C=C\\CCCCCCCC(=O)O', 'linoleic acid (18:2)', 2)]
+# (SMILES, name, cis/trans double bonds, melting point in °C)
+FATS = [('CCCCCCCCCCCC(=O)O', 'lauric acid (12:0)', 0, 44),
+        ('CCCCCCCCCCCCCC(=O)O', 'myristic acid (14:0)', 0, 54),
+        ('CCCCCCCCCCCCCCCC(=O)O', 'palmitic acid (16:0)', 0, 63),
+        ('CCCCCCCCCCCCCCCCCC(=O)O', 'stearic acid (18:0)', 0, 69),
+        ('CCCCCCCCCCCCCCCCCCCC(=O)O', 'arachidic acid (20:0)', 0, 76),
+        ('CCCCCCCC/C=C/CCCCCCCC(=O)O', 'elaidic acid (18:1 trans-9)', 1, 45),
+        ('CCCCCCCC/C=C\\CCCCCCCCCCCC(=O)O', 'erucic acid (22:1 cis-13)', 1, 34),
+        ('CCCCCC/C=C\\CCCCCCCC(=O)O', 'palmitoleic acid (16:1 cis-9)', 1, 0),
+        ('CCCCCCCC/C=C\\CCCCCCCC(=O)O', 'oleic acid (18:1 cis-9)', 1, 13),
+        ('CCCCC/C=C\\C/C=C\\CCCCCCCC(=O)O', 'linoleic acid (18:2 cis)', 2, -5),
+        ('CC/C=C\\C/C=C\\C/C=C\\CCCCCCCC(=O)O', 'linolenic acid (18:3 cis)', 3, -11),
+        ('CCCCC/C=C\\C/C=C\\C/C=C\\C/C=C\\CCCC(=O)O', 'arachidonic acid (20:4 cis)', 4, -49)]
 
 # ---------- figures ----------
 def fig_fischer():
@@ -297,11 +308,14 @@ def bank(B, n):
     B.add('c8_lipid', n, 'Lipids, fats and membranes', g_lipid, 18)
 
     def g_mp(r):
-        xs = r.sample(FATS, 3)
-        xs.sort(key=lambda x: x[2])
-        return mq('Which fatty acid has the highest melting point?', xs[0][0], [x[0] for x in xs[1:]],
-                  'Number of cis double bonds: ' + ', '.join('%s %d' % (x[1], x[2]) for x in xs) + '. Fewer kinks, better packing, higher melting point.')
-    B.add('c8_fat', n, 'Fatty acid melting points', g_mp, 12)
+        xs = r.sample(FATS, 4)
+        if len({x[3] for x in xs}) < 4: return None
+        hi = r.random() < .5
+        xs.sort(key=lambda x: -x[3] if hi else x[3])
+        return mq('Which fatty acid has the %s melting point?' % ('highest' if hi else 'lowest'), xs[0][0], [x[0] for x in xs[1:]],
+                  'Melting points: ' + ', '.join('%s %d °C' % (x[1], x[3]) for x in sorted(xs, key=lambda y: -y[3]))
+                  + '. A longer saturated chain packs better and melts higher; every cis double bond puts a kink in the chain and drops the melting point sharply, while a trans double bond leaves the chain nearly straight.')
+    B.add('c8_fat', n, 'Fatty acid melting points', g_mp, 20)
 
     def g_name(r):
         s, names = r.choice(NAMES)

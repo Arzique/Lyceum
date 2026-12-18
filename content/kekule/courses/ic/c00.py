@@ -230,7 +230,7 @@ def bank(B, n):
         return fill('Use Slater’s rules: what is Z_{eff} for %s electron of %s (Z = %d)?' % ('a ' + orb_ if orb_ else 'a valence', e[2], e[0]),
                     ['%.2f' % z, '%.1f' % round(z, 1)], 'σ = %.2f, so Z_{eff} = %d − %.2f = %.2f. Group the configuration %s and apply 0.35 / 0.85 / 1.00 (or 0.35 / 1.00 for a d electron).' % (sg, e[0], sg, z, e[3]),
                     u='number', tol=0.02)
-    t = B.add('ic0_zeff', n, 'Slater’s rules and Z_{eff}', g_zeff, 36); t['rush'] = True
+    t = B.add('ic0_zeff', n, 'Slater’s rules and effective nuclear charge', g_zeff, 36); t['rush'] = True
 
     def g_hyd(r):
         Z = r.choice([1, 2, 3, 4]); nq = r.randint(1, 4)
@@ -243,7 +243,7 @@ def bank(B, n):
         dE = abs(-13.6 * Z * Z / (n2 * n2) - E)
         lam = 1239.8 / dE
         return fill('What wavelength (nm) of light does the n = %d → n = %d transition of %s absorb?' % (nq, n2, ion), [sigp(lam, 3)],
-                    'ΔE = 13.6 Z²(1/n₁² − 1/n₂²) = %s eV; λ = 1240/ΔE = %s nm.' % (sig(dE, 3), sig(lam, 3)), u='nm', tol=0.03)
+                    'ΔE = 13.6 Z²(1/n₁² − 1/n₂²) = %s eV; λ = 1240/ΔE = %s nm.' % (sig(dE, 3), sig(lam, 3)), u='nm', tol=max(1.0, lam * 0.01))
     B.add('ic0_hydrogenic', n, 'Hydrogenic energies and spectra', g_hyd, 32)
 
     def g_nodes(r):

@@ -420,10 +420,10 @@ def bank(B, n):
                       b if lb > la else a, [a if lb > la else b, 'they are equally stable', 'neither forms in water'],
                       'The chelate complex wins: %s. The difference is mostly entropic.' % note)
         d = abs(lb - la)
-        return fill('%s has log β = %.1f and %s has log β = %.1f. By what factor is the chelate more stable?' % (a, la, b, lb),
-                    ['10^{%.1f}' % d, round(10 ** d, 0), '%.1f' % d],
-                    'Δlog β = %.1f, so the chelate is 10^{%.1f} ≈ %.0e times more stable. (Answer %.1f if you are quoting the log difference.)'
-                    % (d, d, 10 ** d, d), u='Δlog β or the factor', tol=max(0.05, 10 ** d * 0.02))
+        return fill('%s has log β = %.1f and %s has log β = %.1f. What is Δlog β between them?' % (a, la, b, lb),
+                    ['%.1f' % d],
+                    'Δlog β = %.1f − %.1f = **%.1f**, so the chelate is about 10^{%.1f} ≈ %.0e times more stable. %s'
+                    % (max(la, lb), min(la, lb), d, d, 10 ** d, note), u='log units', tol=0.05)
     B.add('ic7_beta', n, 'Stability constants and the chelate effect', g_beta, 8)
 
     def g_18(r):

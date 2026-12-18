@@ -188,9 +188,60 @@ def mc(s, right, wrongs, e, h=None, m=None, sort=None, ml=None):
     if ml: q['ml'] = ml
     if sort: q['sort'] = sort
     return q
+SUPC = {'0':'\u2070','1':'\u00b9','2':'\u00b2','3':'\u00b3','4':'\u2074','5':'\u2075','6':'\u2076','7':'\u2077',
+        '8':'\u2078','9':'\u2079','+':'\u207a','-':'\u207b','\u2212':'\u207b','n':'\u207f','i':'\u2071'}
+SUBC = {'0':'\u2080','1':'\u2081','2':'\u2082','3':'\u2083','4':'\u2084','5':'\u2085','6':'\u2086','7':'\u2087',
+        '8':'\u2088','9':'\u2089','+':'\u208a','-':'\u208b','a':'\u2090','e':'\u2091','o':'\u2092','x':'\u2093',
+        'h':'\u2095','k':'\u2096','l':'\u2097','m':'\u2098','n':'\u2099','p':'\u209a','s':'\u209b','t':'\u209c'}
+
+def plain_label(t):
+    """A short unit label as plain text: 'cm^{-1}' -> 'cm⁻¹'. Used where HTML cannot render."""
+    def rep(m, table):
+        body = m.group(1)
+        return ''.join(table.get(c, c) for c in body) if all(c in table for c in body) else body
+    t = re.sub(r'\^\{(.+?)\}', lambda m: rep(m, SUPC), str(t))
+    t = re.sub(r'_\{(.+?)\}', lambda m: rep(m, SUBC), t)
+    return re.sub(r'<[^>]+>', '', t)
+
+def _numlike(a):
+    try:
+        float(str(a).replace('−', '-')); return True
+    except Exception:
+        return False
+
+def _tidy(a, win):
+    """Trim binary float noise and over-precision from a typed numeric answer.
+
+    win is the absolute half-width the grader will accept; the rounded value stays
+    within a tenth of it, so grading is unchanged and the revealed answer is readable."""
+    s0 = str(a)
+    if '.' not in s0 and 'e' not in s0.lower(): return s0
+    try:
+        v = float(s0.replace('−', '-'))
+    except Exception:
+        return s0
+    lim = win / 10.0 if win else abs(v) * 1e-9
+    for n in range(4, 13):
+        t = '%.*g' % (n, v)
+        if abs(float(t) - v) <= lim: return t
+    return s0
+
 def fill(s, answers, e, u='number', tol=None, h=None, m=None):
+    """Typed answer. For a numeric answer tol is the absolute tolerance when u names a
+    unit ('cm^{-1}', 'V', 'lines'...), and the fraction of the answer when u is 'number'.
+    Either way the question that reaches the app carries u='number' and a relative tol,
+    which is the only form the grader treats as a number."""
     s, e, h = _i(s), _i(e), _i(h)
-    q = {'s': s, 'a': [str(a) for a in answers], 'u': u, 'e': e, 'f': 'fill'}
+    aa = [str(a) for a in answers]
+    label = None
+    if aa and all(_numlike(a) for a in aa):
+        v0 = abs(float(aa[0].replace('−', '-')))
+        if u not in ('number', 'formula', 'name'):
+            label, u = u, 'number'
+            if tol is not None: tol = (tol / v0) if v0 else 1e-9
+        aa = [_tidy(a, (tol or 0) * v0) for a in aa]
+    q = {'s': s, 'a': aa, 'u': u, 'e': e, 'f': 'fill'}
+    if label: q['un'] = plain_label(label)
     if tol: q['tol'] = tol
     if h: q['h'] = h
     if m: q['m'] = m

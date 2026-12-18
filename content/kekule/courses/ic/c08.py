@@ -369,14 +369,17 @@ def bank(B, n):
     t = B.add('ic8_set', n, 'Which set does an orbital belong to?', g_set, 12); t['rush'] = True
 
     def g_conf(r):
-        m, ox, d = r.choice(DIONS)
+        m, ox, d = r.choice([x for x in DIONS if 1 <= x[2] <= 9])
         low = r.random() < .5
         t_, e_, up, cfse, extra = oct_fill(d, low)
         right = 't_{2g}^{%d}e_{g}^{%d}' % (t_, e_)
         other = oct_fill(d, not low)
-        w = ['t_{2g}^{%d}e_{g}^{%d}' % (other[0], other[1]), 't_{2g}^{%d}e_{g}^{%d}' % (min(6, d), max(0, d - 6)),
-             'e_{g}^{%d}t_{2g}^{%d}' % (min(4, d), max(0, d - 4))]
-        w = [x for x in dict.fromkeys(w) if x != right]
+        pool = ['t_{2g}^{%d}e_{g}^{%d}' % (other[0], other[1]),
+                'e_{g}^{%d}t_{2g}^{%d}' % (min(4, d), max(0, d - 4)),
+                'e^{%d}t_{2}^{%d}' % (min(4, d), max(0, d - 4))]
+        if t_ >= 1 and e_ <= 3: pool.append('t_{2g}^{%d}e_{g}^{%d}' % (t_ - 1, e_ + 1))
+        if e_ >= 1 and t_ <= 5: pool.append('t_{2g}^{%d}e_{g}^{%d}' % (t_ + 1, e_ - 1))
+        w = [x for x in dict.fromkeys(pool) if x != right]
         if len(w) < 3: return None
         return mc('What is the configuration of %s^{%d+} (d^{%d}) in a %s octahedral field?'
                   % (m, ox, d, 'strong' if low else 'weak'), right, w[:3],

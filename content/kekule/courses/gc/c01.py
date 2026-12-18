@@ -250,7 +250,7 @@ def bank(B, n):
         v = sum(m * a / 100 for A, m, a in jit)
         st = ', '.join('<sup>%d</sup>%s %.4f u (%.2f%%)' % (A, e, m, a) for A, m, a in jit)
         return fill('Calculate the average atomic mass of %s from its isotopes: %s.' % (NAME[e], st), [repr(v)],
-                    'Average = Σ(fraction × mass) = ' + ' + '.join('%.4f(%.4f)' % (a / 100, m) for A, m, a in jit) + ' = %.3f u.' % v, tol=0.0005,
+                    'Average = Σ(fraction × mass) = ' + ' + '.join('%.4f(%.4f)' % (a / 100, m) for A, m, a in jit) + ' = %.3f u.' % v, tol=0.002,
                     h='Convert each percentage to a fraction, multiply by the isotope mass, and add.')
     B.add('g1_avgmass', n, 'Average atomic mass', avg, 10)
 
@@ -261,7 +261,7 @@ def bank(B, n):
         k = r.choice(['avg', 'ab'])
         if k == 'avg':
             return fill('Element X has two isotopes: %.4f u (%.1f%%) and %.4f u (%.1f%%). What is its average atomic mass?' % (m1, f1 * 100, m2, 100 - f1 * 100), [repr(v)],
-                        '%.3f(%.4f) + %.3f(%.4f) = %.3f u.' % (f1, m1, 1 - f1, m2, v), tol=0.0003)
+                        '%.3f(%.4f) + %.3f(%.4f) = %.3f u.' % (f1, m1, 1 - f1, m2, v), tol=0.002)
         vv = round(v, 3); f = (m2 - vv) / (m2 - m1)
         return fill('Element X (average atomic mass %.3f u) has two isotopes, %.4f u and %.4f u. What percentage of X is the lighter isotope?' % (vv, m1, m2), [repr(f * 100)],
                     'Let x = fraction of the lighter isotope: %.4f x + %.4f(1 − x) = %.3f, so x = (%.4f − %.3f)/(%.4f − %.4f) = %.3f, i.e. %.1f%%.' % (m1, m2, vv, m2, vv, m2, m1, f, f * 100), tol=0.01)
