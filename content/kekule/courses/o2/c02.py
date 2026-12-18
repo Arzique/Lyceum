@@ -307,3 +307,15 @@ TAP = [
 ]
 NAMES_ACT = [{'m': M(s), 'a': names, 'f': formula(s)} for s, names in NAMES]
 SYNTH = []
+
+PI = [('c1ccccc1', 6, 'benzene: three C=C in the ring'), ('c1ccc2ccccc2c1', 10, 'naphthalene: five ring C=C'),
+      ('c1cc[nH]c1', 6, 'pyrrole: two C=C plus the N lone pair'), ('c1ccncc1', 6, 'pyridine: three C=C; the N lone pair is in an sp<sup>2</sup> orbital in the ring plane'),
+      ('c1ccoc1', 6, 'furan: two C=C plus one O lone pair'), ('c1ccsc1', 6, 'thiophene: two C=C plus one S lone pair'),
+      ('[cH-]1cccc1', 6, 'cyclopentadienyl anion: two C=C plus the carbanion lone pair'), ('C1=CC=CC=CC=C1', 8, 'cyclooctatetraene: four C=C (antiaromatic count, so it tub-folds)'),
+      ('C1=CC=CC=C1', 6, 'benzene drawn in Kekulé form'), ('c1ccc2[nH]ccc2c1', 10, 'indole: four ring C=C plus the N–H lone pair'),
+      ('C1=CC1', 2, 'cyclopropene: one C=C'), ('[CH+]1C=CC=C1', 4, 'cyclopentadienyl cation: two C=C, empty p orbital (antiaromatic)'),
+      ('c1ccc2cc3ccccc3cc2c1', 14, 'anthracene: seven ring C=C'), ('c1ncc2nc[nH]c2n1', 10, 'purine: four ring C=C/C=N plus the N–H lone pair'),
+      ('C1=CC=CC=CC=CC=C1', 10, 'cyclodecapentaene: five C=C (10 π, but not planar)'), ('c1ccc2c(c1)Cc1ccccc1-2', 12, 'fluorene: six ring C=C (the CH2 carbon is sp3 and contributes none)')]
+DRILLS = {'pi': [{'p': 'How many π electrons are in the ring system of the compound shown?', 'a': [str(n)], 'e': e + '.', 'm': [M(s)]} for s, n, e in PI]}
+DRILLS['pi'] += [{'p': 'How many π electrons are in the ring system of the tropylium cation (C<sub>7</sub>H<sub>7</sub><sup>+</sup>)?', 'a': ['6'], 'e': 'Three C=C bonds and an empty p orbital on the seventh carbon: 6 π electrons, so it is aromatic (4n + 2, n = 1).'},
+                 {'p': 'How many π electrons are in the ring system of the cyclooctatetraene dianion?', 'a': ['10'], 'e': 'Four C=C plus the two added electrons: 10 π, a 4n + 2 count, and the ring flattens to become aromatic.'}]
