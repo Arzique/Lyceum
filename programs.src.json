@@ -949,8 +949,8 @@
       "version": "1.1.1",
       "color": "#fb7185",
       "icon": "assets/icons/chemmaster.png",
-      "tagline": "Organic Chemistry I: drawn-structure practice, a timed practice exam, games and drills, notes and flashcards. General Chemistry and Organic Chemistry II coming soon.",
-      "description": "Choose your course on the start screen: Organic Chemistry I now, General Chemistry and Organic Chemistry II coming soon. A general chemistry toolbox plus ten chapters (structure and bonding, naming, isomers and stereochemistry, acids and bases, SN1/SN2, E1/E2, alkene and alkyne additions, alcohols and ethers, spectroscopy, radicals) with about 3,800 questions with drawn structures, hints and explanations, in many formats (multiple choice, tap the atom, select all, put in order, matching, fill in a reaction scheme, typed answers, spectrum reading), including a Challenge level, a timed practice exam scored by chapter, eight activities (daily challenge, Reaction Rush, synthesis puzzles, tap the atoms, name it, a spectra lab, rank it, match-up), a review queue for missed questions, chapter notes, flashcards, reference tables and Study together.",
+      "tagline": "Four chemistry courses in one app: General Chemistry, Organic Chemistry I and II and Inorganic Chemistry, each with chapter notes, drawn-structure practice, a timed practice exam, games, drills and flashcards.",
+      "description": "Choose your course on the start screen: General Chemistry, Organic Chemistry I, Organic Chemistry II or Inorganic Chemistry. Each course has its own chapter notes with drawn figures, its own practice bank, flashcards, reference sheet, practice exam and activities, and its own progress, so you can switch between them from the header without losing your place. General Chemistry: 19 chapters from measurement and atomic structure through stoichiometry, gases, thermochemistry, bonding, kinetics, equilibrium, acids and bases, thermodynamics, electrochemistry and nuclear chemistry, with 165 question types, about 6,700 questions and eight typed drills (balance it, name the compound, write the formula, molar mass, electron configurations, oxidation numbers, counting electrons and a pH sprint). Organic Chemistry I: a general chemistry toolbox plus ten chapters (structure and bonding, naming, isomers and stereochemistry, acids and bases, SN1/SN2, E1/E2, alkene and alkyne additions, alcohols and ethers, spectroscopy, radicals) with about 3,800 questions with drawn structures. Organic Chemistry II: nine chapters covering conjugation and the Diels–Alder reaction, aromaticity, electrophilic aromatic substitution, aldehydes and ketones, carboxylic acids and their derivatives, enols and enolates, multistep synthesis and retrosynthesis, and biomolecules, with about 2,600 questions, computed products and synthesis puzzles. Inorganic Chemistry: eleven chapters covering atomic structure and periodic trends, VSEPR and valence bond theory, molecular orbitals, solids and band theory, acids and bases, redox with Latimer and Frost diagrams, symmetry and character tables, coordination compounds, crystal and ligand field theory, terms and Tanabe–Sugano diagrams, and the spectroscopic and instrumental methods, with about 2,500 questions. Every question has a hint and an explanation, every course has a timed practice exam scored by chapter, a review queue for missed questions and Study together.",
       "file": "Kekule.exe",
       "other": [],
       "history": [
@@ -1121,12 +1121,17 @@
         {
           "id": "gc",
           "name": "General Chemistry",
-          "ready": false
+          "ready": true
         },
         {
           "id": "o2",
           "name": "Organic Chemistry II",
-          "ready": false
+          "ready": true
+        },
+        {
+          "id": "ic",
+          "name": "Inorganic Chemistry",
+          "ready": true
         }
       ]
     }
