@@ -27,7 +27,7 @@ for name in MODS:
     LESSONS[n] = m.lesson()
     for q, a in m.CARDS: CARDS.append([n, q, a])
     m.bank(B, n)
-    for k in ('rank', 'tap', 'names', 'synth'): ACT[k] += getattr(m, k.upper(), [])
+    for k in ('rank', 'tap', 'names', 'synth'): ACT[k] += getattr(m, 'NAMES_ACT' if k == 'names' else k.upper(), [])
     for k, items in getattr(m, 'DRILLS', {}).items(): DRILLS.setdefault(k, []).extend(items)
 
 import ref_o2
