@@ -295,3 +295,73 @@ def enamine(smi, amine='N1CCCC1'):
     return None
 reagent('enamine', 'pyrrolidine, mild H<sup>+</sup>', enamine)
 reagent('tollens', 'Ag<sub>2</sub>O, NH<sub>3</sub>, H<sub>2</sub>O (Tollens)', lambda s: rx1('[CX3H1;!$(C-[O,N]):1]=[O:2]>>[C:1](=[O:2])O', s))
+
+# ---------- carboxylic acids and derivatives ----------
+ACYL = {
+    'chloride': '[CX3:1](=[O:2])-[Cl]', 'anhydride': '[CX3:1](=[O:2])-[OX2]-[CX3]=O', 'ester': '[CX3:1](=[O:2])-[OX2]-[#6;!$(C=O)]',
+    'acid': '[CX3:1](=[O:2])-[OX2H1]', 'amide': '[CX3:1](=[O:2])-[NX3]', 'nitrile': '[CX2:1]#[NX1:2]'}
+def acyl_class(smi):
+    m = Chem.MolFromSmiles(smi)
+    for k in ('chloride', 'anhydride', 'ester', 'acid', 'amide', 'nitrile'):
+        if m.HasSubstructMatch(Chem.MolFromSmarts(ACYL[k])): return k
+    return None
+def _major(prods):
+    """from 'A.B' strings keep the fragment with the most heavy atoms unless keepall"""
+    out = []
+    for p in prods:
+        fr = sorted(p.split('.'), key=lambda x: -Chem.MolFromSmiles(x).GetNumHeavyAtoms())
+        out.append(canon(fr[0]))
+    out = list(dict.fromkeys(out))
+    return out[0] if len(out) == 1 else None
+def acyl_sub(smi, nu):
+    """replace the leaving group of an acid derivative by nu (SMILES fragment); keeps the acyl part"""
+    k = acyl_class(smi)
+    if k in (None, 'nitrile'): return None
+    lg = {'chloride': '[CX3:1](=[O:2])-Cl', 'anhydride': '[CX3:1](=[O:2])-[OX2:3]-[CX3:4]=[O:5]', 'ester': '[CX3:1](=[O:2])-[OX2:3]-[#6;!$(C=O):4]',
+          'acid': '[CX3:1](=[O:2])-[OX2H1:3]', 'amide': '[CX3:1](=[O:2])-[NX3:3]'}[k]
+    keep = {'chloride': '', 'anhydride': '.[O:3][C:4]=[O:5]', 'ester': '.[O:3][#6:4]', 'acid': '.[O:3]', 'amide': '.[N:3]'}[k]
+    o = rxn(lg + '>>([C:1](=[O:2])' + nu + keep + ')', smi)
+    return _major(o) if o else None
+def acyl_red(smi, kind):
+    """kind: 'alc' (LiAlH4 to alcohol / amide to amine), 'ald' (DIBAL / LiAlH(OtBu)3)"""
+    k = acyl_class(smi)
+    if k == 'nitrile':
+        return rx1('[CX2:1]#[NX1:2]>>[CH2:1][NH2:2]', smi) if kind == 'alc' else _major(rxn('[CX2:1]#[NX1:2]>>[CH1:1]=O.[N:2]', smi))
+    if k == 'amide' and kind == 'alc': return _major(rxn('[CX3:1](=[O:2])-[NX3:3]>>[CH2:1]-[N:3].[O:2]', smi))
+    if k in ('ester', 'chloride', 'anhydride', 'acid'):
+        prod = '[CH2:1]-[OH:2]' if kind == 'alc' else '[CH1:1]=[O:2]'
+        lg = {'chloride': '[CX3:1](=[O:2])-Cl', 'anhydride': '[CX3:1](=[O:2])-[OX2]-[CX3]=O', 'ester': '[CX3:1](=[O:2])-[OX2:3]-[#6;!$(C=O):4]', 'acid': '[CX3:1](=[O:2])-[OX2H1]'}[k]
+        keep = '.[O:3][#6:4]' if k == 'ester' else ''
+        o = rxn(lg + '>>(' + prod + keep + ')', smi)
+        if not o: return None
+        if k == 'ester' and kind == 'alc': return canon(o[0]) if len(set(o)) == 1 else None
+        return _major(o)
+        return _major(o)
+    return None
+def acyl_grig(smi, R):
+    k = acyl_class(smi)
+    if k == 'nitrile': return _major(rxn('[CX2:1]#[NX1:2]>>[C:1](%s)=O.[N:2]' % R, smi))
+    lg = {'chloride': '[CX3:1](=[O:2])-Cl', 'ester': '[CX3:1](=[O:2])-[OX2:3]-[#6;!$(C=O):4]', 'anhydride': None, 'acid': None, 'amide': None}.get(k)
+    if not lg: return None
+    keep = '.[O:3][#6:4]' if k == 'ester' else ''
+    return _major(rxn(lg + '>>([C:1](%s)(%s)-[OH:2]%s)' % (R, R, keep), smi))
+def gilman(smi, R):
+    if acyl_class(smi) != 'chloride': return None
+    return rx1('[CX3:1](=[O:2])-Cl>>[C:1](=[O:2])%s' % R, smi)
+reagent('SOCl2a', 'SOCl<sub>2</sub>', lambda s: acyl_sub(s, 'Cl') if acyl_class(s) == 'acid' else None)
+reagent('H2Oa', 'H<sub>2</sub>O (pyridine)', lambda s: acyl_sub(s, 'O') if acyl_class(s) in ('chloride', 'anhydride') else None)
+reagent('MeOHpyr', 'CH<sub>3</sub>OH, pyridine', lambda s: acyl_sub(s, 'OC') if acyl_class(s) in ('chloride', 'anhydride') else None)
+reagent('EtOHH', 'CH<sub>3</sub>CH<sub>2</sub>OH, H<sub>2</sub>SO<sub>4</sub>, heat', lambda s: acyl_sub(s, 'OCC') if acyl_class(s) in ('acid', 'ester') else None)
+reagent('NH3a', 'NH<sub>3</sub> (excess)', lambda s: acyl_sub(s, 'N') if acyl_class(s) in ('chloride', 'anhydride', 'ester') else None)
+reagent('Me2NH', '(CH<sub>3</sub>)<sub>2</sub>NH (2 equiv)', lambda s: acyl_sub(s, 'N(C)C') if acyl_class(s) in ('chloride', 'anhydride') else None)
+reagent('NaOHsap', '1. NaOH, H<sub>2</sub>O, heat; 2. H<sub>3</sub>O<sup>+</sup>', lambda s: acyl_sub(s, 'O') if acyl_class(s) in ('ester', 'amide', 'chloride', 'anhydride') else (_major(rxn('[CX2:1]#[NX1:2]>>[C:1](=O)O.[N:2]', s)) if acyl_class(s) == 'nitrile' else None))
+reagent('H3Oheat', 'H<sub>3</sub>O<sup>+</sup>, heat', lambda s: acyl_sub(s, 'O') if acyl_class(s) in ('ester', 'amide', 'anhydride', 'chloride') else (_major(rxn('[CX2:1]#[NX1:2]>>[C:1](=O)O.[N:2]', s)) if acyl_class(s) == 'nitrile' else None))
+reagent('LiAlH4a', '1. LiAlH<sub>4</sub>; 2. H<sub>2</sub>O', lambda s: acyl_red(s, 'alc'))
+reagent('DIBAL', '1. DIBAL-H, −78 °C; 2. H<sub>2</sub>O', lambda s: acyl_red(s, 'ald') if acyl_class(s) in ('ester', 'nitrile') else None)
+reagent('LTBA', 'LiAlH(Ot-Bu)<sub>3</sub>, −78 °C', lambda s: acyl_red(s, 'ald') if acyl_class(s) == 'chloride' else None)
+reagent('MeMgBr2', '1. CH<sub>3</sub>MgBr (excess); 2. H<sub>3</sub>O<sup>+</sup>', lambda s: acyl_grig(s, 'C'))
+reagent('PhMgBr2', '1. C<sub>6</sub>H<sub>5</sub>MgBr (excess); 2. H<sub>3</sub>O<sup>+</sup>', lambda s: acyl_grig(s, 'c1ccccc1'))
+reagent('Me2CuLi', '(CH<sub>3</sub>)<sub>2</sub>CuLi', lambda s: gilman(s, 'C'))
+reagent('Et2CuLi', '(CH<sub>3</sub>CH<sub>2</sub>)<sub>2</sub>CuLi', lambda s: gilman(s, 'CC'))
+reagent('dehyd', 'SOCl<sub>2</sub>, heat (or P<sub>4</sub>O<sub>10</sub>)', lambda s: rx1('[CX3:1](=O)[NH2]>>[C:1]#N', s))
+reagent('NaCNalk', 'NaCN, DMSO', lambda s: rx1('[CH2,CH3;!$(C=*):1][Cl,Br,I]>>[C:1]C#N', s))
