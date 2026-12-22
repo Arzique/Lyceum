@@ -49,16 +49,16 @@ b += loop_arrow(170, 155, 26, True) + t(170, 159, '1', 'ti', 'middle') + loop_ar
 b += t(505, 80, 'Junction: I₃ = I₁ + I₂', 'sm')
 b += t(505, 104, 'Loop 1 (clockwise):', 'sm') + t(505, 120, '12 − 2.0 I₁ − 6.0 I₃ = 0', 'sm')
 b += t(505, 144, 'Loop 2 (counter-clockwise):', 'sm') + t(505, 160, '6 − 4.0 I₂ − 6.0 I₃ = 0', 'sm')
-b += t(505, 190, 'Result:', 'sm') + t(505, 206, 'I₁ = %.2f A,  I₃ = %.2f A' % (I1, I3), 'sm') + t(505, 222, 'I₂ = %.2f A (negative!)' % I2, 'sm')
+b += t(505, 190, 'Result:', 'sm') + t(505, 206, 'I₁ = %.2f A,  I₃ = %.2f A' % (I1, I3), 'sm') + t(505, 222, 'I₂ = −%.2f A (negative!)' % abs(I2), 'sm')
 fig2 = fig(2, svg(700, 266, 'A two-loop circuit with a 12 volt and a 6 volt battery and three resistors, with assumed currents and loop directions', b),
            'Kirchhoff’s rules at work. Guess a direction for each branch current, apply the junction rule at one junction, and walk each window loop adding rises and drops. Here the answer for I₂ comes out negative, which only means that current really flows <i>down</i> through the 6 V battery: the 12 V battery is charging it.')
 
 # ---------- Figure 3: meters ----------
 b = t(20, 26, 'Ammeter in series, voltmeter in parallel', 'ti')
 b += wire((60, 70), (60, 80)) + batv(60, 80, 180, 'ℰ') + wire((60, 180), (60, 230), (360, 230), (360, 180))
-b += res(360, 180, 360, 100, 'R', lx=10) + wire((360, 100), (360, 70), (250, 70))
+b += res(360, 180, 360, 100, 'R', lx=10) + wire((360, 100), (360, 70), (236, 70))
 b += '<circle class="ax" cx="220" cy="70" r="16"/>' + t(220, 75, 'A', 'ti', 'middle') + wire((204, 70), (60, 70))
-b += wire((360, 120), (440, 120), (440, 124)) + '<circle class="ax" cx="440" cy="140" r="16"/>' + t(440, 145, 'V', 'ti', 'middle') + wire((440, 156), (440, 160), (360, 160))
+b += wire((360, 112), (440, 112), (440, 124)) + '<circle class="ax" cx="440" cy="140" r="16"/>' + t(440, 145, 'V', 'ti', 'middle') + wire((440, 156), (440, 168), (360, 168))
 b += t(150, 98, 'the current must pass through it:', 'sm', 'middle') + t(150, 112, 'resistance as SMALL as possible', 'sm', 'middle')
 b += t(470, 120, 'connected across R:', 'sm') + t(470, 136, 'resistance as LARGE', 'sm') + t(470, 152, 'as possible', 'sm')
 b += t(60, 262, 'A real meter disturbs the circuit slightly; a good one disturbs it very little.', 'sm')
@@ -127,7 +127,7 @@ html = f'''<h4>What this chapter is for</h4>
 ''' + fig2 + f'''
 <div class="lb-ex"><b>Example 2 · Solving the two-loop circuit</b>Find all three currents in Figure 2 and the power of each battery.
 <p>The junction rule gives I₃ = I₁ + I₂. Loop 1 runs clockwise round the left window, starting at the bottom left corner. Going up the left branch we cross the 12 V battery from − to + (+12) and then the 2.0 Ω resistor in the direction of I₁ (−2.0I₁); coming down the middle branch we cross the 6.0 Ω resistor with I₃ (−6.0I₃). So 12 − 2.0I₁ − 6.0I₃ = 0. Loop 2 runs counter-clockwise round the right window, so it too goes up the outer branch and down the middle: 6 − 4.0I₂ − 6.0I₃ = 0.</p>
-<p>Substituting I₃ = I₁ + I₂: 8.0I₁ + 6.0I₂ = 12 and 6.0I₁ + 10.0I₂ = 6. Solving: <b>I₁ = {I1:.2f} A</b>, <b>I₂ = {I2:.3f} A</b>, <b>I₃ = {I3:.2f} A</b>. The negative I₂ means the current in the right branch flows <i>down</i>, into the + terminal of the 6 V battery. So the 12 V battery delivers ℰI = (12)({I1:.2f}) = {12 * I1:.1f} W, while the 6 V battery <i>absorbs</i> (6)({-I2:.3f}) = {6 * -I2:.2f} W: it is being charged. Check with energy: the resistors dissipate {I1 ** 2 * R1:.2f} + {I2 ** 2 * R2:.2f} + {I3 ** 2 * R3:.2f} = {I1 ** 2 * R1 + I2 ** 2 * R2 + I3 ** 2 * R3:.1f} W, and {12 * I1:.1f} − {6 * -I2:.2f} = {12 * I1 + 6 * I2:.1f} W. ✓</p></div>
+<p>Substituting I₃ = I₁ + I₂: 8.0I₁ + 6.0I₂ = 12 and 6.0I₁ + 10.0I₂ = 6. Solving: <b>I₁ = {I1:.2f} A</b>, <b>I₂ = −{abs(I2):.3f} A</b>, <b>I₃ = {I3:.2f} A</b>. The negative I₂ means the current in the right branch flows <i>down</i>, into the + terminal of the 6 V battery. So the 12 V battery delivers ℰI = (12)({I1:.2f}) = {12 * I1:.1f} W, while the 6 V battery <i>absorbs</i> (6)({-I2:.3f}) = {6 * -I2:.2f} W: it is being charged. Check with energy: the resistors dissipate {I1 ** 2 * R1:.2f} + {I2 ** 2 * R2:.2f} + {I3 ** 2 * R3:.2f} = {I1 ** 2 * R1 + I2 ** 2 * R2 + I3 ** 2 * R3:.1f} W, and {12 * I1:.1f} − {6 * -I2:.2f} = {12 * I1 + 6 * I2:.1f} W. ✓</p></div>
 <p>A tidy habit: always finish with an energy check like this one. The power delivered by sources must equal the power dissipated in resistors plus the power absorbed by any batteries being charged.</p>
 
 <h4>3. Measuring current and voltage</h4>
