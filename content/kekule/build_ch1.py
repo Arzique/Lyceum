@@ -42,7 +42,7 @@ P = {'C4': (60, 215), 'C3': (110, 185), 'C2': (160, 215), 'C1': (210, 185), 'O':
 for a, b in (('C4', 'C3'), ('C3', 'C2'), ('C2', 'C1'), ('C1', 'O'), ('C3', 'Me')):
     f1 += ln(*P[a], *P[b])
 f1 += '<circle cx="260" cy="215" r="11" fill="var(--p1,#0b1220)"/>' + txt(260, 220, 'OH', 'at')
-for k, (t, dx, dy) in {'C4': ('CH₃', -2, 22), 'C3': ('CH', 0, -12), 'C2': ('CH₂', 0, 24), 'C1': ('CH₂', 0, -12), 'Me': ('CH₃', 0, -10)}.items():
+for k, (t, dx, dy) in {'C4': ('CH₃', -2, 22), 'C3': ('CH', -14, -8), 'C2': ('CH₂', 0, 24), 'C1': ('CH₂', 0, -12), 'Me': ('CH₃', 0, -10)}.items():
     f1 += txt(P[k][0] + dx, P[k][1] + dy, t, 'sm')
 f1 += txt(330, 150, 'Every corner and every line end is a carbon.', '', 'start')
 f1 += txt(330, 176, 'Each carbon gets as many H as it needs to', '', 'start') + txt(330, 194, 'reach four bonds (gray labels). H on C is not drawn.', '', 'start')
@@ -65,7 +65,7 @@ ex, ey = 320, 115
 f2 += dbl(ex - 30, ey, ex + 30, ey) + ln(ex - 30, ey, ex - 62, ey - 42) + ln(ex - 30, ey, ex - 62, ey + 42) + ln(ex + 30, ey, ex + 62, ey - 42) + ln(ex + 30, ey, ex + 62, ey + 42)
 for (x, y) in ((ex - 70, ey - 52), (ex - 70, ey + 54), (ex + 70, ey - 52), (ex + 70, ey + 54)):
     f2 += txt(x, y, 'H')
-f2 += txt(ex - 36, ey - 8, 'C', 'sm', 'end') + txt(ex + 36, ey - 8, 'C', 'sm', 'start')
+f2 += txt(ex - 44, ey + 4, 'C', 'sm', 'end') + txt(ex + 44, ey + 4, 'C', 'sm', 'start')
 f2 += '<path class="ax" d="M %d %d A 20 20 0 0 1 %d %d"/>' % (ex - 44, ey - 18, ex - 44, ey + 18) if False else ''
 f2 += txt(ex, 210, 'sp² · trigonal planar', 'ti') + txt(ex, 228, 'C₂H₄, all six atoms in one plane, ~120°', 'sm')
 # ethyne
@@ -197,7 +197,7 @@ html = f'''<p>Everything that follows in organic chemistry, from naming to react
 
 <h3>8. Carbocations and radicals</h3>
 <p>Both carbocations (six electrons, empty p orbital) and radicals (seven electrons) are electron-poor and are stabilized by electron donation from neighboring groups. Two effects do this: the <b>inductive effect</b> (alkyl groups push electron density through σ bonds) and <b>hyperconjugation</b> (the filled C–H or C–C σ bonds next to the empty orbital overlap with it and share electrons). The more alkyl groups on the charged carbon, the better. The order is <b>methyl &lt; 1° &lt; 2° &lt; 3°</b> (Figure 5). Resonance helps even more: a 1° allylic or benzylic cation is about as stable as a 2° alkyl cation, and a 2° or 3° one is better still.</p>
-<figure class="lf">{f5}<figcaption><b>Figure 5.</b> Relative stability of carbocations. The same order holds for radicals. A carbanion shows the opposite trend (alkyl groups destabilize a negative charge), which will matter for acid–base chemistry.</figcaption></figure>
+<figure class="lf">{f5}<figcaption><b>Figure 5.</b> Relative stability of carbocations. Alkyl radicals follow the same order (methyl &lt; 1° &lt; 2° &lt; 3°), but allyl and benzyl radicals are more stable than 3° ones (Chapter 10). A carbanion shows the opposite trend (alkyl groups destabilize a negative charge), which will matter for acid–base chemistry.</figcaption></figure>
 <p>Stability dictates which intermediate forms in a reaction, and so which product you get. When you see a carbocation in S<sub>N</sub>1, E1 or alkene addition mechanisms, ask: <i>is there a rearrangement that gives a more stable cation?</i> The answer is usually what the problem is testing.</p>
 
 <h3>9. Worked examples</h3>
