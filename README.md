@@ -10,7 +10,7 @@ One app for college math, science and engineering, with a subject for each field
 <a href="https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Mac.dmg"><img src="assets/buttons/download-mac.svg" alt="Download Lyceum for macOS" height="56"></a>
 <a href="https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Linux.AppImage"><img src="assets/buttons/download-linux.svg" alt="Download Lyceum for Linux" height="56"></a>
 
-The buttons always get the newest version (now **v1.1.1**, 12/17/2026). Also available: [Windows .msi](https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Windows.msi) · [Linux .deb](https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Linux.deb) · [Linux .rpm](https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Linux.rpm) · [all releases](https://github.com/Arzique/lyceum/releases)
+The buttons always get the newest version (now **v1.2.0**, 12/18/2026). Also available: [Windows .msi](https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Windows.msi) · [Linux .deb](https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Linux.deb) · [Linux .rpm](https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Linux.rpm) · [all releases](https://github.com/Arzique/lyceum/releases)
 
 ### Installing
 
@@ -28,10 +28,10 @@ Everything is in one window. The tabs at the top switch between **Home** and the
 
 | | Subject | Field | Courses | Coming soon |
 |---|---|---|---|---|
-| <img src="assets/icons/calcmaster.png" width="40"> | **Euler** | Mathematics | Pre-Calculus, Calculus I, Calculus II, Calculus III | Differential Equations, College Algebra, Introductory Statistics, Fundamental Concepts of Math |
+| <img src="assets/icons/calcmaster.png" width="40"> | **Euler** | Mathematics | Pre-Calculus, Calculus I, Calculus II, Calculus III, Differential Equations | College Algebra, Introductory Statistics, Fundamental Concepts of Math |
 | <img src="assets/icons/physicsmaster.png" width="40"> | **Newton** | Physics | Physics 1, Physics 2 | – |
 | <img src="assets/icons/staticsmaster.png" width="40"> | **Varignon** | Engineering Mechanics | Statics, Dynamics | – |
-| <img src="assets/icons/chemmaster.png" width="40"> | **Kekulé** | Chemistry | Organic Chemistry I | General Chemistry, Organic Chemistry II |
+| <img src="assets/icons/chemmaster.png" width="40"> | **Kekulé** | Chemistry | Organic Chemistry I, General Chemistry, Organic Chemistry II, Inorganic Chemistry | – |
 
 - **Home** has a search box that finds any chapter in any subject (Ctrl+F or /), and shows what to study next across every subject: where you left off, tests and assignments that are coming up with how ready you are, flashcards that are due and your weakest topics. Its buttons go straight to the review, practice or test prep.
 - **Each subject** has the same sidebar: Home, Learn, Practice, Test and Tools, with lessons, worked examples, practice problems with diagrams and the equations they use, quizzes, flashcards, exam prep and games.
@@ -57,20 +57,19 @@ Before the Lyceum app (v1.0.0), each subject was its own program (Euler.exe, New
 
 ## Latest changes
 
-### Lyceum v1.1.1 (12/17/2026)
-- A calmer look everywhere: plain sentence-case labels, no colored stripes or badge clutter, the date instead of a greeting, and one main button per screen
-- Subject colors reach the whole subject: pick a color in Settings and its icon, buttons and highlights change with it
-- Flashcard reviews now clear your due cards, with daily review and new-card limits
-- Pick the courses you take in Settings > Courses; Home, Up next and due counts show only those
-- Desktop reminders for due flashcards and upcoming tests
-- Dayline can read your Lyceum progress and open Lyceum straight to a review or test
-- Fixes: correct breadcrumbs in Exam prep and the Library, readable text on bright buttons, clearer light mode, cleaner search snippets
-- More full chapter notes in every subject
+### Lyceum v1.2.0 (12/18/2026)
+- Four new courses: Differential Equations in Euler, and General Chemistry, Organic Chemistry II and Inorganic Chemistry in Kekulé
+- Each one is a full course, not a preview: chapter notes with drawn figures, practice by chapter and topic, a timed practice exam scored by chapter, flashcards on the same review schedule as everything else, a reference sheet and side panel, and its own activities
+- Kekulé now holds four courses side by side, with its own progress, flashcards and practice bank for each; switch from the header at any time
+- Thirteen new typed drills, including balance it, name the compound, molar mass sprint, oxidation numbers, pH sprint, d-electron count and bond order sprint
+- Two new arcade games in Euler: Name that phase portrait and Pick the method
+- Typed answers now accept any sensibly rounded number, show the unit they want, and reveal a readable answer when you get one wrong
 
-### Euler v1.1.1 (12/17/2026)
-- Subject color now changes Euler's icon and accents
-- Flashcards in the Library now count toward your due reviews
-- Calmer labels and the date on Overview
+### Euler v1.2.0 (12/18/2026)
+- New course: Differential Equations, with 12 units and 46 topic pages of notes and figures, 52 randomized problem types, sample and randomized tests plus a final, quizzes, flashcards and a formula sheet
+- Two new arcade games: Name that phase portrait and Pick the method
+- Problems can now show matrices and vector fields
+- Course structure and topic coverage follow Jiří Lebl's open-licensed Notes on Diffy Qs, credited on the course page
 
 ### Newton v1.1.1 (12/17/2026)
 - Subject color now changes Newton's icon and accents
@@ -84,11 +83,12 @@ Before the Lyceum app (v1.0.0), each subject was its own program (Euler.exe, New
 - Calmer Library and Exam prep labels
 - More chapter notes for Statics and Dynamics
 
-### Kekulé v1.1.1 (12/17/2026)
-- Subject color now changes Kekulé's icon and accents
-- Kekulé flashcards use the same review schedule as the other subjects
-- Wider reference tables; clearer chapter labels
-- More chapter notes for Organic Chemistry I
+### Kekulé v1.2.0 (12/18/2026)
+- Three new courses: General Chemistry (19 chapters, about 6,700 questions), Organic Chemistry II (9 chapters, about 2,600 questions) and Inorganic Chemistry (11 chapters, about 2,500 questions)
+- Each course has its own chapter notes, practice bank, practice exam, flashcards, reference sheet and activities, and keeps its own progress; switch courses from the header
+- New typed drills: balance it, name the compound, write the formula, molar mass sprint, electron configurations, oxidation numbers, counting electrons, pH sprint, counting π electrons, carbon count, d-electron count, counting unpaired electrons and a bond order sprint
+- A full periodic-table molar mass calculator, data tables inside practice questions, and synthesis puzzles with drawn reaction schemes
+- Fixes: typed numeric answers in Inorganic were compared as text, so a correctly rounded answer could be marked wrong; General Chemistry revealed unrounded answers such as -332.29999999999995; two question types produced nothing
 
 Each subject's full history is in **Settings > About** in Lyceum, and inside the subject (click the version number).
 
