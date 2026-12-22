@@ -62,7 +62,7 @@ s = txt(20, 26, 'One step or two: reaction energy diagrams', 'ti', 'start')
 s += '<line class="ax" x1="30" y1="230" x2="320" y2="230"/><line class="ax" x1="30" y1="230" x2="30" y2="50"/>' + txt(36, 50, 'energy', 'sm', 'start')
 s += '<path class="b" d="M 40 180 L 70 180 C 120 180, 130 80, 165 80 C 200 80, 210 200, 260 200 L 300 200"/>'
 s += txt(165, 70, 'transition state ‡', 'sm') + txt(60, 172, 'reactants', 'sm') + txt(285, 192, 'products', 'sm')
-s += '<line class="b2" stroke-dasharray="3 3" x1="80" y1="180" x2="150" y2="180"/>' + '<line class="ax" x1="110" y1="178" x2="110" y2="84"/>' + txt(116, 140, 'Ea', 'ti', 'start')
+s += '<line class="b2" stroke-dasharray="3 3" x1="80" y1="180" x2="182" y2="180"/>' + '<line class="ax" x1="165" y1="178" x2="165" y2="84"/>' + txt(171, 146, 'Ea', 'ti', 'start')
 s += txt(175, 250, 'SN2: one step, rate = k[RX][Nu]', 'sm')
 s += '<line class="ax" x1="360" y1="230" x2="690" y2="230"/><line class="ax" x1="360" y1="230" x2="360" y2="50"/>'
 s += '<path class="b" d="M 370 180 L 395 180 C 440 180, 445 64, 475 64 C 505 64, 505 128, 530 128 C 552 128, 556 104, 572 104 C 592 104, 610 206, 650 206 L 685 206"/>'

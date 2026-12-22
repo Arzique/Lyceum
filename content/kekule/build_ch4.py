@@ -70,7 +70,7 @@ s = txt(20, 26, 'Same atom, different stability: resonance spreads the charge', 
 s += acetate(130, 120, 'H')
 s += txt(130, 200, 'acetate: −1 shared by two O', 'sm') + txt(130, 218, 'acetic acid pKa 4.8', 'ti')
 ex = 430
-s += ln(ex - 80, 140, ex - 50, 120) + ln(ex - 50, 120, ex - 20, 140) + ln(ex - 20, 140, ex + 8, 124) + txt(ex + 18, 128, 'O', 'at') + txt(ex + 32, 118, '−', 'ti')
+s += ln(ex - 50, 120, ex - 20, 140) + ln(ex - 20, 140, ex + 8, 124) + txt(ex + 18, 128, 'O', 'at') + txt(ex + 32, 118, '−', 'ti')
 s += txt(ex - 30, 200, 'ethoxide: −1 on one O', 'sm') + txt(ex - 30, 218, 'ethanol pKa 16', 'ti')
 s += txt(320, 246, 'pKa differs by about 11 units: acetic acid is roughly 10¹¹ times stronger.', 'sm')
 f3 = svg(640, 256, 'Acetate ion with its charge spread over two oxygens compared with ethoxide with the charge on one oxygen', s)
@@ -82,8 +82,8 @@ ind = [('CH₃COOH', 4.76), ('ClCH₂COOH', 2.86), ('Cl₂CHCOOH', 1.29), ('Cl�
 for i, (n, p) in enumerate(ind):
     x = 40 + i * 66
     s += '<rect style="fill:#38bdf8" x="%d" y="%.1f" width="44" height="%.1f" rx="3"/>' % (x, 200 - p * 28, p * 28)
-    s += txt(x + 22, 194 - p * 28, '%.2f' % p, 'sm') + txt(x + 22, 216, n, 'sm')
-s += txt(165, 244, 'more Cl pulling: lower pKa (stronger)', 'sm')
+    s += txt(x + 22, 194 - p * 28, '%.2f' % p, 'sm') + txt(x + 22, 216 if i % 2 == 0 else 230, n, 'sm')
+s += txt(165, 250, 'more Cl pulling: lower pKa (stronger)', 'sm')
 s += '<line class="ax" x1="360" y1="200" x2="620" y2="200"/>'
 orb = [('sp³ C–H', 50, 'ethane'), ('sp² C–H', 44, 'ethene'), ('sp C–H', 25, 'ethyne')]
 for i, (n, p, nm) in enumerate(orb):
