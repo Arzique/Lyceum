@@ -1,20 +1,27 @@
 {
   "schema": 1,
-  "commit": "7f041fcd634eb1bfd3bd554fd3c63bda7c531ddb",
+  "commit": "f0d0ea744e2f771df935374f41cfd7553ef40555",
   "title": "Lyceum: STEM Study Suite",
   "repo": "Arzique/Sams-Math-and-Engineering-Programs",
-  "updated": "2026-12-18",
+  "updated": "2026-12-22",
   "programs": [
     {
       "id": "calcmaster",
       "name": "Euler",
       "subject": "Mathematics",
-      "version": "6.200",
+      "version": "6.201",
       "color": "#a78bfa",
       "icon": "assets/icons/calcmaster.png",
       "tagline": "Mathematics from Pre-Calculus through Calculus III (Stewart) and Differential Equations (Lebl). College Algebra, Introductory Statistics and Fundamental Concepts of Math coming soon.",
       "description": "Pick a subject on the start screen: Pre-Calculus, Calculus I, Calculus II, Calculus III or Differential Equations, with College Algebra, Introductory Statistics and Fundamental Concepts of Math coming soon. Differential Equations follows Jiří Lebl’s open-licensed Notes on Diffy Qs: twelve units and 46 topics covering first-order equations and their applications, second-order linear equations, forced oscillations and resonance, power series solutions, the Laplace transform, systems and the matrix exponential, eigenvalue methods and phase portraits, nonlinear systems and stability, Fourier series and boundary value problems, the heat and wave equations, and numerical methods, with 52 randomized problem types, matrix and vector-field rendering, and two arcade games (name that phase portrait, pick the method). Every subject has full course notes that follow Stewart section by section, worked example banks, a Home page with progress by unit, a Course Map with key ideas, formulas, a worked example and common mistakes for every unit, sample and randomized tests plus a final, guided step-by-step practice, timed quizzes, arcade games, spaced-repetition flashcards, formula sheets by test, an equation solver, a 3D lab and Study together.",
       "history": [
+        {
+          "v": "1.2.1",
+          "date": "12/21/2026",
+          "items": [
+            "Pre-Calculus notes are complete: units 8 to 12 now have full topic pages with figures and worked examples"
+          ]
+        },
         {
           "v": "1.2.0",
           "date": "12/18/2026",
@@ -270,12 +277,12 @@
           "ready": false
         }
       ],
-      "label": "1.6.200",
-      "release": "1.2.0",
+      "label": "1.6.201",
+      "release": "1.2.1",
       "windows": {
         "file": "Euler.exe",
-        "tag": "calcmaster-v1.2.0",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/7f041fcd634eb1bfd3bd554fd3c63bda7c531ddb/downloads/calcmaster/Euler.exe",
+        "tag": "calcmaster-v1.2.1",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/f0d0ea744e2f771df935374f41cfd7553ef40555/downloads/calcmaster/Euler.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/calcmaster/Euler.exe",
         "sha256": "eb1c99351f6253268dc4c482939fc09e2a3d1d53056d32850ea45377962d09a2",
         "size": 7227392
@@ -286,12 +293,20 @@
       "id": "physicsmaster",
       "name": "Newton",
       "subject": "Physics",
-      "version": "6.101",
+      "version": "6.201",
       "color": "#2dd4bf",
       "icon": "assets/icons/physicsmaster.png",
       "tagline": "Physics 1 (Shankar) and Physics 2 (University Physics): lessons, chapter notes, practice and flashcards, plus exam prep and a book companion for Physics 1.",
       "description": "Choose your course on the start screen: Physics 1 or Physics 2. Physics 2 covers thermodynamics, electric potential and capacitance, magnetism and induction, DC and AC circuits, optics, relativity, quantum and nuclear physics from University Physics, with 24 modules, 86 randomized problem types and flashcards. Physics 1: Exam prep for standards p01 to p17 with six past exams and new versions of every problem type, timed mock exams, 109 randomized problems modeled on the book's end-of-chapter exercises, lessons including Heat & Thermodynamics, a section-by-section companion to Shankar's Fundamentals of Physics, physics games and Study together.",
       "history": [
+        {
+          "v": "1.2.1",
+          "date": "12/21/2026",
+          "items": [
+            "Physics 1 notes are complete: work, energy, center of mass, collisions, angular momentum, torque, rolling, static equilibrium, gravitation, oscillations, fluids, heat and the free fall lab",
+            "Clearer symbols in the Physics 2 notes and figures"
+          ]
+        },
         {
           "v": "1.1.1",
           "date": "12/17/2026",
@@ -577,12 +592,12 @@
           "ready": true
         }
       ],
-      "label": "1.6.101",
-      "release": "1.1.1",
+      "label": "1.6.201",
+      "release": "1.2.1",
       "windows": {
         "file": "Newton.exe",
-        "tag": "physicsmaster-v1.1.1",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/7f041fcd634eb1bfd3bd554fd3c63bda7c531ddb/downloads/physicsmaster/Newton.exe",
+        "tag": "physicsmaster-v1.2.1",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/f0d0ea744e2f771df935374f41cfd7553ef40555/downloads/physicsmaster/Newton.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/physicsmaster/Newton.exe",
         "sha256": "cce57cf2418b48dcb81206a51a0be267c0cc96f76d7e8a6b630284c4906a3170",
         "size": 4738048
@@ -593,12 +608,21 @@
       "id": "staticsmaster",
       "name": "Varignon",
       "subject": "Engineering Mechanics",
-      "version": "6.101",
+      "version": "6.201",
       "color": "#38bdf8",
       "icon": "assets/icons/staticsmaster.png",
       "tagline": "Engineering Mechanics: Statics and Dynamics (Meriam & Kraige): lessons, chapter notes, practice with diagrams and flashcards, plus exam prep and a book companion for Statics.",
       "description": "Choose your course on the start screen: Statics or Dynamics. Dynamics covers particle kinematics and kinetics, work-energy, impulse-momentum and impact, systems of particles, rigid-body kinematics and kinetics, mass moments of inertia and vibration, with 29 modules, 91 randomized problem types with diagrams, a Dynamics library and flashcards. Statics: A 272-page searchable library, a book companion for every Meriam & Kraige article, exam prep by standard built from five real exams with mock exams, 169 practice types with hints and a challenge level, plus a truss solver, drag-and-drop FBDs, games and Study together.",
       "history": [
+        {
+          "v": "1.2.1",
+          "date": "12/21/2026",
+          "items": [
+            "Statics notes are complete: equilibrium, trusses, joints, sections, frames, centroids, beams, shear and moment, cables, fluids, friction and the machines that use it",
+            "Each chapter overview now has a road map, a guide to choosing a method and a readiness check",
+            "Clearer labels in the Dynamics figures"
+          ]
+        },
         {
           "v": "1.1.1",
           "date": "12/17/2026",
@@ -874,12 +898,12 @@
           "ready": true
         }
       ],
-      "label": "1.6.101",
-      "release": "1.1.1",
+      "label": "1.6.201",
+      "release": "1.2.1",
       "windows": {
         "file": "Varignon.exe",
-        "tag": "staticsmaster-v1.1.1",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/7f041fcd634eb1bfd3bd554fd3c63bda7c531ddb/downloads/staticsmaster/Varignon.exe",
+        "tag": "staticsmaster-v1.2.1",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/f0d0ea744e2f771df935374f41cfd7553ef40555/downloads/staticsmaster/Varignon.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/staticsmaster/Varignon.exe",
         "sha256": "9041f3232a0d870d26c06ee4fe0643cbb3e2b29575563a561e083a6b00708dd5",
         "size": 5066240
@@ -890,12 +914,20 @@
       "id": "chemmaster",
       "name": "Kekulé",
       "subject": "Chemistry",
-      "version": "6.200",
+      "version": "6.201",
       "color": "#fb7185",
       "icon": "assets/icons/chemmaster.png",
       "tagline": "Four chemistry courses in one app: General Chemistry, Organic Chemistry I and II and Inorganic Chemistry, each with chapter notes, drawn-structure practice, a timed practice exam, games, drills and flashcards.",
       "description": "Choose your course on the start screen: General Chemistry, Organic Chemistry I, Organic Chemistry II or Inorganic Chemistry. Each course has its own chapter notes with drawn figures, its own practice bank, flashcards, reference sheet, practice exam and activities, and its own progress, so you can switch between them from the header without losing your place. General Chemistry: 19 chapters from measurement and atomic structure through stoichiometry, gases, thermochemistry, bonding, kinetics, equilibrium, acids and bases, thermodynamics, electrochemistry and nuclear chemistry, with 165 question types, about 6,700 questions and eight typed drills (balance it, name the compound, write the formula, molar mass, electron configurations, oxidation numbers, counting electrons and a pH sprint). Organic Chemistry I: a general chemistry toolbox plus ten chapters (structure and bonding, naming, isomers and stereochemistry, acids and bases, SN1/SN2, E1/E2, alkene and alkyne additions, alcohols and ethers, spectroscopy, radicals) with about 3,800 questions with drawn structures. Organic Chemistry II: nine chapters covering conjugation and the Diels–Alder reaction, aromaticity, electrophilic aromatic substitution, aldehydes and ketones, carboxylic acids and their derivatives, enols and enolates, multistep synthesis and retrosynthesis, and biomolecules, with about 2,600 questions, computed products and synthesis puzzles. Inorganic Chemistry: eleven chapters covering atomic structure and periodic trends, VSEPR and valence bond theory, molecular orbitals, solids and band theory, acids and bases, redox with Latimer and Frost diagrams, symmetry and character tables, coordination compounds, crystal and ligand field theory, terms and Tanabe–Sugano diagrams, and the spectroscopic and instrumental methods, with about 2,500 questions. Every question has a hint and an explanation, every course has a timed practice exam scored by chapter, a review queue for missed questions and Study together.",
       "history": [
+        {
+          "v": "1.2.1",
+          "date": "12/21/2026",
+          "items": [
+            "Organic Chemistry I notes are complete: alcohols, ethers and epoxides, spectroscopy, radicals and the general chemistry toolbox",
+            "Corrections to figures and text in chapters 1 and 3 to 6"
+          ]
+        },
         {
           "v": "1.2.0",
           "date": "12/18/2026",
@@ -1087,12 +1119,12 @@
           "ready": true
         }
       ],
-      "label": "1.6.200",
-      "release": "1.2.0",
+      "label": "1.6.201",
+      "release": "1.2.1",
       "windows": {
         "file": "Kekule.exe",
-        "tag": "chemmaster-v1.2.0",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/7f041fcd634eb1bfd3bd554fd3c63bda7c531ddb/downloads/chemmaster/Kekule.exe",
+        "tag": "chemmaster-v1.2.1",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/f0d0ea744e2f771df935374f41cfd7553ef40555/downloads/chemmaster/Kekule.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/chemmaster/Kekule.exe",
         "sha256": "88f72ae4d3edbed0e44aef04bb0d1153a10fdb3d9ddcb5b7678f7eb084edb8aa",
         "size": 10204160
@@ -1146,19 +1178,31 @@
     ],
     "file": "Lyceum.exe",
     "tag": "launcher-v0.3.1",
-    "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/7f041fcd634eb1bfd3bd554fd3c63bda7c531ddb/downloads/launcher/Lyceum.exe",
+    "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/f0d0ea744e2f771df935374f41cfd7553ef40555/downloads/launcher/Lyceum.exe",
     "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/launcher/Lyceum.exe",
     "sha256": "a3f1591fddde9268dd658c488b2e68a7330e05dd1ff05067197cdfe3c778f2a3",
     "size": 3350016
   },
   "suite": {
     "name": "Lyceum",
-    "version": "1.2.0",
-    "date": "12/18/2026",
+    "version": "1.2.1",
+    "date": "12/21/2026",
     "notes": [
-      "Four new courses: Differential Equations in Euler, and General Chemistry, Organic Chemistry II and Inorganic Chemistry in Kekulé"
+      "Chapter notes are now complete for four courses: Pre-Calculus, Physics 1, Statics and Organic Chemistry I. Every chapter has a full explanation, labelled figures, worked examples, common mistakes and a self-check"
     ],
     "history": [
+      {
+        "v": "1.2.1",
+        "date": "12/21/2026",
+        "items": [
+          "Chapter notes are now complete for four courses: Pre-Calculus, Physics 1, Statics and Organic Chemistry I. Every chapter has a full explanation, labelled figures, worked examples, common mistakes and a self-check",
+          "Euler: Pre-Calculus units 8 to 12 (identities, trig equations, triangles and vectors, and the rest of the course)",
+          "Newton: the 13 remaining Physics 1 chapters, from work and energy to thermodynamics and the free fall lab",
+          "Varignon: 22 more Statics chapters, from three-dimensional resultants to belt friction, plus a road map for each chapter",
+          "Kekulé: Organic Chemistry I chapters on alcohols and ethers, spectroscopy, radicals and the toolbox, with corrections in earlier chapters",
+          "Clearer figure labels in Physics 2 and Dynamics"
+        ]
+      },
       {
         "v": "1.2.0",
         "date": "12/18/2026",
@@ -1261,7 +1305,7 @@
         ]
       }
     ],
-    "page": "https://github.com/Arzique/lyceum/releases/tag/lyceum-v1.2.0",
+    "page": "https://github.com/Arzique/lyceum/releases/tag/lyceum-v1.2.1",
     "files": {
       "windows": "https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Windows-Setup.exe",
       "windowsMsi": "https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Windows.msi",

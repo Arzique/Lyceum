@@ -86,7 +86,7 @@ b += ct(300, 140, 'ℓ', AMB, 'middle', 14, True)
 b += dim(Ax, Ay + 30, Px, Ay + 30, 'x = 4.0 m', SKY, ly=14, anchor='middle')
 b += line(Ax, Ay, Ax, Ay + 36, 'ax', '3 3')
 b += dim(Px + 30, Py, Px + 30, Ay, 'h = 3.0 m', '#94a3b8', lx=6)
-b += carrow(Ax - 60, Ay - 34, Ax - 110, Ay - 34, PINK) + ct(Ax - 112, Ay - 42, 'dx/dt = −0.625 m/s', PINK, 'start', 11)
+b += carrow(Ax - 110, Ay - 34, Ax - 60, Ay - 34, PINK) + ct(Ax - 112, Ay - 42, 'dx/dt = −0.625 m/s', PINK, 'start', 11)
 b += carrow(340, 118, 380, 88, AMB) + ct(334, 112, 'dℓ/dt = −0.5 m/s', AMB, 'end', 11)
 b += t(40, 64, 'ℓ² = x² + h²', 'ti') + t(40, 86, 'ℓ (dℓ/dt) = x (dx/dt)', 'ti') + t(40, 108, 'dx/dt = (ℓ/x) dℓ/dt', 'ti')
 fig4 = fig(4, svg(680, 290, 'A crate on the floor is pulled by a cable that rises to a pulley three metres up and then runs to a winch', b),
