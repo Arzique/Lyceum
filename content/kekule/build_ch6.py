@@ -100,7 +100,7 @@ for name, z, h, x0 in groups:
         s += '<rect style="fill:%s" x="%d" y="%.1f" width="80" height="%.1f" rx="3"/>' % (col, x, 200 - val * 1.65, val * 1.65)
         s += txt(x + 40, 194 - val * 1.65, '~%d%%' % val, 'sm') + txt(x + 40, 216, lab, 'sm')
     s += txt(x0 + 100, 240, name, 'ti')
-s += txt(60, 48, 'blue: trisubstituted C=C (Zaitsev)   green: disubstituted =CH₂ (Hofmann)', 'sm', 'start')
+s += txt(60, 48, 'blue: trisubstituted C=C (Zaitsev);  green: disubstituted =CH₂ (Hofmann)', 'sm', 'start')
 f3 = svg(680, 256, 'Bar charts of approximate product percentages: with ethoxide the more substituted alkene is major, with tert-butoxide the less substituted alkene is major', s)
 
 # ---- Figure 4: trans-diaxial in a chair ----

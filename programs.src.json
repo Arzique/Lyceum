@@ -3,9 +3,21 @@
   "repo": "Arzique/Sams-Math-and-Engineering-Programs",
   "suite": {
     "repo": "Arzique/lyceum",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "name": "Lyceum",
     "history": [
+      {
+        "v": "1.2.1",
+        "date": "12/21/2026",
+        "items": [
+          "Chapter notes are now complete for four courses: Pre-Calculus, Physics 1, Statics and Organic Chemistry I. Every chapter has a full explanation, labelled figures, worked examples, common mistakes and a self-check",
+          "Euler: Pre-Calculus units 8 to 12 (identities, trig equations, triangles and vectors, and the rest of the course)",
+          "Newton: the 13 remaining Physics 1 chapters, from work and energy to thermodynamics and the free fall lab",
+          "Varignon: 22 more Statics chapters, from three-dimensional resultants to belt friction, plus a road map for each chapter",
+          "Kekulé: Organic Chemistry I chapters on alcohols and ethers, spectroscopy, radicals and the toolbox, with corrections in earlier chapters",
+          "Clearer figure labels in Physics 2 and Dynamics"
+        ]
+      },
       {
         "v": "1.2.0",
         "date": "12/18/2026",
@@ -114,7 +126,7 @@
       "id": "calcmaster",
       "name": "Euler",
       "subject": "Mathematics",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "color": "#a78bfa",
       "icon": "assets/icons/calcmaster.png",
       "tagline": "Mathematics from Pre-Calculus through Calculus III (Stewart) and Differential Equations (Lebl). College Algebra, Introductory Statistics and Fundamental Concepts of Math coming soon.",
@@ -122,6 +134,13 @@
       "file": "Euler.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.2.1",
+          "date": "12/21/2026",
+          "items": [
+            "Pre-Calculus notes are complete: units 8 to 12 now have full topic pages with figures and worked examples"
+          ]
+        },
         {
           "v": "1.2.0",
           "date": "12/18/2026",
@@ -382,7 +401,7 @@
       "id": "physicsmaster",
       "name": "Newton",
       "subject": "Physics",
-      "version": "1.1.1",
+      "version": "1.2.1",
       "color": "#2dd4bf",
       "icon": "assets/icons/physicsmaster.png",
       "tagline": "Physics 1 (Shankar) and Physics 2 (University Physics): lessons, chapter notes, practice and flashcards, plus exam prep and a book companion for Physics 1.",
@@ -390,6 +409,14 @@
       "file": "Newton.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.2.1",
+          "date": "12/21/2026",
+          "items": [
+            "Physics 1 notes are complete: work, energy, center of mass, collisions, angular momentum, torque, rolling, static equilibrium, gravitation, oscillations, fluids, heat and the free fall lab",
+            "Clearer symbols in the Physics 2 notes and figures"
+          ]
+        },
         {
           "v": "1.1.1",
           "date": "12/17/2026",
@@ -680,7 +707,7 @@
       "id": "staticsmaster",
       "name": "Varignon",
       "subject": "Engineering Mechanics",
-      "version": "1.1.1",
+      "version": "1.2.1",
       "color": "#38bdf8",
       "icon": "assets/icons/staticsmaster.png",
       "tagline": "Engineering Mechanics: Statics and Dynamics (Meriam & Kraige): lessons, chapter notes, practice with diagrams and flashcards, plus exam prep and a book companion for Statics.",
@@ -688,6 +715,15 @@
       "file": "Varignon.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.2.1",
+          "date": "12/21/2026",
+          "items": [
+            "Statics notes are complete: equilibrium, trusses, joints, sections, frames, centroids, beams, shear and moment, cables, fluids, friction and the machines that use it",
+            "Each chapter overview now has a road map, a guide to choosing a method and a readiness check",
+            "Clearer labels in the Dynamics figures"
+          ]
+        },
         {
           "v": "1.1.1",
           "date": "12/17/2026",
@@ -968,7 +1004,7 @@
       "id": "chemmaster",
       "name": "Kekulé",
       "subject": "Chemistry",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "color": "#fb7185",
       "icon": "assets/icons/chemmaster.png",
       "tagline": "Four chemistry courses in one app: General Chemistry, Organic Chemistry I and II and Inorganic Chemistry, each with chapter notes, drawn-structure practice, a timed practice exam, games, drills and flashcards.",
@@ -976,6 +1012,14 @@
       "file": "Kekule.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.2.1",
+          "date": "12/21/2026",
+          "items": [
+            "Organic Chemistry I notes are complete: alcohols, ethers and epoxides, spectroscopy, radicals and the general chemistry toolbox",
+            "Corrections to figures and text in chapters 1 and 3 to 6"
+          ]
+        },
         {
           "v": "1.2.0",
           "date": "12/18/2026",
