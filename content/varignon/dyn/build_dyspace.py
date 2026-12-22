@@ -57,10 +57,10 @@ Pa = P3(o, R0 * math.cos(a0) * 0.45, R0 * math.sin(a0) * 0.45, pitch * 360 / 360
 b += carrow(Pp[0], Pp[1], Pa[0], Pa[1], PINK) + ct(Pa[0] - 4, Pa[1] - 8, 'a', PINK, 'end', 14, True)
 q1 = P3(o, 0, R0, pitch * 0.25); q2 = P3(o, 0, R0, pitch * 1.25)
 b += line(q1[0] + 40, q1[1], q1[0] + 40, q2[1], 'ax') + line(q1[0] + 34, q1[1], q1[0] + 46, q1[1], 'ax') + line(q1[0] + 34, q2[1], q1[0] + 46, q2[1], 'ax') + t(q1[0] + 50, (q1[1] + q2[1]) / 2 + 4, 'pitch p', 'sm')
-b += t(430, 60, 'Helix: r, θ̇ and ż constant', 'ti') + t(430, 86, 'vᵣ = 0, v_θ = rθ̇, v_z = ż', 'sm') + t(430, 104, 'speed v = √((rθ̇)² + ż²)', 'sm')
-b += t(430, 132, 'aᵣ = −rθ̇² (toward the axis)', 'sm') + t(430, 150, 'a_θ = 0, a_z = 0', 'sm') + t(430, 178, 'The acceleration is horizontal', 'sm') + t(430, 194, 'even though the path climbs.', 'sm')
+b += t(430, 60, 'Helix: r, ω and v_z constant', 'ti') + t(430, 86, 'vᵣ = 0, v_θ = rω, v_z = dz/dt', 'sm') + t(430, 104, 'speed v = √((rω)² + v_z²)', 'sm')
+b += t(430, 132, 'aᵣ = −rω² (toward the axis)', 'sm') + t(430, 150, 'a_θ = 0, a_z = 0', 'sm') + t(430, 178, 'The acceleration is horizontal', 'sm') + t(430, 194, 'even though the path climbs.', 'sm')
 fig2 = fig(2, svg(700, 300, 'A helix around a vertical axis with the velocity tangent to it and the acceleration pointing to the axis', b),
-           'A particle on a helix of radius r with steady θ̇ and ż. The velocity is tangent to the helix, climbing at the pitch angle. The acceleration points horizontally toward the axis, exactly as in circular motion.')
+           'A particle on a helix of radius r with steady θ̇ and ż. The velocity is tangent to the helix, climbing at the pitch angle. The acceleration points horizontally toward the axis, exactly as in circular motion. In the figure ω = θ̇ = dθ/dt.')
 
 # ---------- Figure 3: unrolled cylinder ----------
 ox, oy, w, h = 80, 50, 420, 150
@@ -93,7 +93,7 @@ b += poly(pts, 'c2') + t(pts[10][0] + 8, pts[10][1] + 2, 'φ', 'ti')
 b += circle(Pt[0], Pt[1], 5, 'dt') + t(Pt[0] + 8, Pt[1] - 6, 'P (aircraft)', 'sm')
 b += rect(o[0] - 12, o[1] - 6, 24, 12, 'body', 3) + t(o[0] - 18, o[1] + 4, 'radar at O', 'sm', 'end')
 b += t(470, 60, 'R: straight-line range', 'sm') + t(470, 78, 'θ: azimuth (compass direction)', 'sm') + t(470, 96, 'φ: elevation above horizontal', 'sm')
-b += t(470, 126, 'v_R = Ṙ', 'ti') + t(470, 146, 'v_θ = R θ̇ cos φ', 'ti') + t(470, 166, 'v_φ = R φ̇', 'ti')
+b += t(470, 126, 'v_R = dR/dt', 'ti') + t(470, 146, 'v_θ = R ω cos φ', 'ti') + t(470, 166, 'v_φ = R dφ/dt', 'ti')
 b += t(470, 196, 'cos φ: the horizontal circle the', 'sm') + t(470, 212, 'azimuth sweeps has radius R cos φ.', 'sm')
 fig4 = fig(4, svg(700, 290, 'Spherical coordinates: range R, azimuth theta and elevation phi of an aircraft tracked by radar', b),
            'Spherical coordinates as a tracking radar uses them: range R, azimuth θ measured in the horizontal plane, and elevation φ measured up from it. The azimuth rate acts on a circle of radius R cos φ, which is where the cosine in v_θ comes from.')
@@ -179,15 +179,4 @@ html = '''<h4>What this module is for</h4>
 '''
 
 # subscripts: in html text use <sub>, inside SVG use plain letters
-parts = re.split(r'(<svg.*?</svg>)', html, flags=re.S)
-def fix_svg(s):
-    return s.replace('e_θ', 'eθ').replace('v_θ', 'vθ').replace('a_θ', 'aθ').replace('v_z', 'vz').replace('a_z', 'az').replace('v_R', 'vR').replace('v_φ', 'vφ')
-def fix_txt(s):
-    for a in ('e', 'v', 'a'):
-        s = s.replace(a + '_θ', a + '<sub>θ</sub>')
-    for a, b in (('v_z', 'v<sub>z</sub>'), ('a_z', 'a<sub>z</sub>'), ('v_R', 'v<sub>R</sub>'), ('a_R', 'a<sub>R</sub>'), ('v_φ', 'v<sub>φ</sub>'), ('a_φ', 'a<sub>φ</sub>')):
-        s = s.replace(a, b)
-    return s
-html = ''.join(fix_svg(p) if p.startswith('<svg') else fix_txt(p) for p in parts)
-open('dyspace.html', 'w', encoding='utf-8').write(html)
-print('dyspace.html', len(re.sub(r'<svg.*?</svg>|<[^>]+>', ' ', html, flags=re.S).split()), 'words (rough)')
+finish('dyspace', html)

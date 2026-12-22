@@ -21,7 +21,7 @@ b += col(O[0], O[1], F[0], F[1], PINK, 2) + ct((O[0] + F[0]) / 2 - 8, (O[1] + F[
 b += polygon([(F[0], F[1]), (F[0] + 8 * ux, F[1] + 8 * uy), (F[0] + 8 * ux + 8 * uy, F[1] + 8 * uy - 8 * ux), (F[0] + 8 * uy, F[1] - 8 * ux)], 'fl')
 b += t(500, 90, 'H_O = r × mv', 'ti') + t(500, 114, 'size: H_O = mvd', 'ti')
 b += t(500, 140, 'd = perpendicular distance', 'sm') + t(500, 155, 'from O to the line of v', 'sm')
-b += t(500, 182, 'Plane motion: H_O = m(xv_y − yv_x)', 'sm') + t(500, 198, 'Polar: H_O = mr²θ̇ = mrv_θ', 'sm')
+b += t(500, 182, 'Plane motion: H_O = m(xv_y − yv_x)', 'sm') + t(500, 198, 'Polar: H_O = mr²ω = mrv_θ', 'sm')
 fig1 = fig(1, svg(700, 250, 'A particle at position r from a fixed point O moving with momentum m v; the perpendicular distance d from O to the line of the velocity is marked', b),
            'Angular momentum about O is the moment of the linear momentum, exactly as a moment of force is r × F. Its size is mv times the perpendicular distance d from O to the line along which the particle moves. It is zero for a particle heading straight toward or away from O.')
 

@@ -1,0 +1,59 @@
+<h4>What this topic is for</h4>
+<p>Hold a ruler flat over a gap and press: it bends. Turn it on edge and it hardly moves. The material and the area are the same; what changed is <b>how far the area lies from the bending axis</b>. The area moment of inertia I measures exactly that. You need it for beams, columns, submerged plates and shafts.</p>
+<h4>1. Definition</h4>
+<figure><svg viewBox="0 0 700 220" role="img" aria-label="A flat plank, a square, an upright plank and an I-section with their area moments of inertia compared"><text class="ti" x="20.0" y="26.0">Same area, different resistance to bending</text><rect class="body" x="60.0" y="105.0" width="120.0" height="30.0" rx="0"/><polyline points="46.0,120.0 194.0,120.0" style="fill:none;stroke:#f59e0b;stroke-width:1.4;stroke-dasharray:6 4"/><text class="ti" x="120.0" y="206.0" text-anchor="middle">1×</text><rect class="body" x="240.0" y="90.0" width="60.0" height="60.0" rx="0"/><polyline points="226.0,120.0 314.0,120.0" style="fill:none;stroke:#f59e0b;stroke-width:1.4;stroke-dasharray:6 4"/><text class="ti" x="270.0" y="206.0" text-anchor="middle">4×</text><rect class="body" x="360.0" y="60.0" width="30.0" height="120.0" rx="0"/><polyline points="346.0,120.0 404.0,120.0" style="fill:none;stroke:#f59e0b;stroke-width:1.4;stroke-dasharray:6 4"/><text class="ti" x="375.0" y="206.0" text-anchor="middle">16×</text><rect class="body" x="440.0" y="62.0" width="80.0" height="12.0" rx="0"/><rect class="body" x="440.0" y="166.0" width="80.0" height="12.0" rx="0"/><rect class="body" x="475.0" y="74.0" width="10.0" height="92.0" rx="0"/><polyline points="426.0,120.0 534.0,120.0" style="fill:none;stroke:#f59e0b;stroke-width:1.4;stroke-dasharray:6 4"/><text class="ti" x="480.0" y="206.0" text-anchor="middle">22× (with 79% of the area)</text><text class="ti" x="580.0" y="90.0">I = ∫y² dA</text><text class="sm" x="580.0" y="110.0">area far from the</text><text class="sm" x="580.0" y="126.0">axis counts most</text><text class="ti" x="580.0" y="142.0">2× the distance:</text><text class="ti" x="580.0" y="162.0">4× the effect</text></svg><figcaption><b>Figure 1.</b> A plank on edge is 16 times as stiff as the same plank lying flat, for these proportions.</figcaption></figure>
+<div class="lb-eq">I<sub>x</sub> = ∫y² dA &nbsp;&nbsp;&nbsp; I<sub>y</sub> = ∫x² dA &nbsp;&nbsp;&nbsp; J<sub>O</sub> = ∫r² dA = I<sub>x</sub> + I<sub>y</sub></div>
+
+<ul>
+<li>It comes up whenever a stress grows in proportion to the distance from an axis: force p dA with p = ky, moment y·ky dA.</li>
+<li>It is always positive, and its unit is length to the fourth power (mm⁴, m⁴, in.⁴).</li>
+<li>It depends on the axis. Say which one.</li>
+<li>It is <b>not</b> the mass moment of inertia of dynamics, although the math looks alike.</li>
+</ul>
+
+<h4>2. Basic results</h4>
+<table><tr><th>Shape</th><th>About its centroid</th><th>About its base</th></tr>
+<tr><td>rectangle b × h</td><td>bh³/12</td><td>bh³/3</td></tr>
+<tr><td>triangle</td><td>bh³/36</td><td>bh³/12</td></tr>
+<tr><td>circle, radius r</td><td>πr⁴/4 (J = πr⁴/2)</td><td></td></tr>
+<tr><td>half circle</td><td>0.110r⁴</td><td>πr⁴/8</td></tr>
+</table>
+
+<p>The dimension with the cube is the one <b>perpendicular</b> to the axis. For the integral choose strips <b>parallel</b> to the axis, so that all points of a strip have the same y. With strips across the axis, use the rectangle result: dI = ⅓y³ dx.</p>
+<h4>3. Parallel-axis theorem</h4>
+<figure><svg viewBox="0 0 700 218" role="img" aria-label="An area with an axis through its centroid and a parallel axis at distance d"><text class="ti" x="20.0" y="26.0">The parallel-axis theorem</text><path d="M70,110 Q90,50 170,60 Q250,66 240,112 Q226,152 150,148 Q74,150 70,110 Z" class="body"/><circle class="dt2" cx="158.0" cy="104.0" r="5.0"/><text class="ti" x="166.0" y="98.0">C</text><polyline points="40.0,104.0 290.0,104.0" style="fill:none;stroke:#f59e0b;stroke-width:1.6;stroke-dasharray:6 4"/><text x="296.0" y="108.0" style="fill:#f59e0b;font-size:12px" font-weight="700">x<tspan baseline-shift="sub" font-size="8.5">C</tspan> (through the centroid)</text><line x1="40.0" y1="200.0" x2="290.0" y2="200.0" stroke="#38bdf8" stroke-width="2.0"/><text x="296.0" y="204.0" style="fill:#38bdf8;font-size:12px" font-weight="700">x (parallel)</text><line x1="262.0" y1="104.0" x2="262.0" y2="200.0" stroke="#94a3b8" stroke-width="1.2"/><polygon fill="#94a3b8" points="262.0,200.0 259.4,194.6 264.6,194.6"/><line x1="262.0" y1="200.0" x2="262.0" y2="104.0" stroke="#94a3b8" stroke-width="1.2"/><polygon fill="#94a3b8" points="262.0,104.0 264.6,109.4 259.4,109.4"/><text x="268.0" y="156.0" style="fill:#94a3b8;font-size:11px">d</text><text class="ti" x="490.0" y="90.0">I<tspan baseline-shift="sub" font-size="8.5">x</tspan> = Ī + A d²</text><text class="sm" x="490.0" y="112.0">Ī is about the centroidal axis,</text><text class="sm" x="490.0" y="130.0">and it is the smallest of all</text><text class="sm" x="490.0" y="148.0">parallel axes</text><text class="sm" x="490.0" y="166.0">d = distance between the axes</text></svg><figcaption><b>Figure 2.</b> You can go from the centroid out, or from outside back to the centroid with Ī = I − Ad². Never directly between two outside axes.</figcaption></figure>
+<p>Why: ∫(y + d)² dA = ∫y² dA + 2d∫y dA + d²A, and the middle term is zero because y is measured from the centroid.</p>
+<h4>4. Radius of gyration</h4>
+<div class="lb-eq">k = √(I/A)</div>
+
+<p>All the area placed at the distance k would have the same I. It is used for columns, which buckle about the axis with the smallest k. For parallel axes k² = k̄² + d².</p>
+<h4>5. Composite sections</h4>
+<figure><svg viewBox="0 0 700 226" role="img" aria-label="A T-section with its centroidal axis and the distances from that axis to the centroids of the flange and the web"><text class="ti" x="20.0" y="26.0">T-section: find the centroid, then shift each part</text><rect class="body" x="120.0" y="90.0" width="30.0" height="120.0" rx="0"/><rect class="body" x="60.0" y="60.0" width="150.0" height="30.0" rx="0"/><polyline points="40.0,108.3 290.0,108.3" style="fill:none;stroke:#f59e0b;stroke-width:1.8;stroke-dasharray:6 4"/><text x="296.0" y="112.3" style="fill:#f59e0b;font-size:12px" font-weight="700">Ȳ = 67.8</text><circle class="dt2" cx="135.0" cy="75.0" r="4.0"/><circle class="dt2" cx="135.0" cy="150.0" r="4.0"/><line x1="244.0" y1="108.3" x2="244.0" y2="75.0" stroke="#94a3b8" stroke-width="1.2"/><polygon fill="#94a3b8" points="244.0,75.0 246.6,80.4 241.4,80.4"/><line x1="244.0" y1="75.0" x2="244.0" y2="108.3" stroke="#94a3b8" stroke-width="1.2"/><polygon fill="#94a3b8" points="244.0,108.3 241.4,102.9 246.6,102.9"/><text x="250.0" y="95.7" style="fill:#94a3b8;font-size:11px">22.2</text><line x1="180.0" y1="108.3" x2="180.0" y2="150.0" stroke="#94a3b8" stroke-width="1.2"/><polygon fill="#94a3b8" points="180.0,150.0 177.4,144.6 182.6,144.6"/><line x1="180.0" y1="150.0" x2="180.0" y2="108.3" stroke="#94a3b8" stroke-width="1.2"/><polygon fill="#94a3b8" points="180.0,108.3 182.6,113.7 177.4,113.7"/><text x="186.0" y="133.2" style="fill:#94a3b8;font-size:11px">27.8</text><text class="ti" x="400.0" y="80.0">flange 100 × 20: Ī = 0.067, Ad² = 0.988</text><text class="ti" x="400.0" y="102.0">web 20 × 80: Ī = 0.853, Ad² = 1.235</text><text class="ti" x="400.0" y="124.0">I = 3.14 × 10⁶ mm⁴</text><text class="sm" x="400.0" y="146.0">the flange counts almost only</text><text class="sm" x="400.0" y="164.0">through its distance</text></svg><figcaption><b>Figure 3.</b> All values in millimeters. The terms are in 10⁶ mm⁴.</figcaption></figure>
+<ol><li>Find the centroid, if the axis through it is asked for.</li><li>List Ī, A and d of each part (d from the part’s centroid to the common axis).</li><li>Add Ī + Ad². Holes are negative.</li></ol>
+<h4>6. Worked examples</h4>
+<div class="lb-ex"><b>Example 1 · Rectangle by integration</b>Find I about the base.<p>dA = b dy. I = ∫₀ʰ y² b dy = <b>bh³/3</b>. Shift to the centroid: bh³/3 − bh(h/2)² = <b>bh³/12</b> ✓.</p></div>
+<div class="lb-ex"><b>Example 2 · Plank</b>A 40 × 200 mm plank: compare on edge and flat.<p>On edge: 40(200)³/12 = <b>26.7 × 10⁶ mm⁴</b>. Flat: 200(40)³/12 = <b>1.07 × 10⁶ mm⁴</b>. The ratio is (200/40)² = 25.</p></div>
+<div class="lb-ex"><b>Example 3 · T-section</b>The section of Figure 3 (centroid at 67.8 mm).<p>Flange: 0.067 + 0.988. Web: 0.853 + 1.235. I = <b>3.14 × 10⁶ mm⁴</b>. k = √(3.14 × 10⁶/3600) = <b>29.5 mm</b>.</p></div>
+<div class="lb-ex"><b>Example 4 · Hollow box</b>Outside 100 × 150 mm, wall 10 mm.<p>Both rectangles share the centroid, so subtract: [100(150)³ − 80(130)³]/12 = <b>13.5 × 10⁶ mm⁴</b>.</p></div>
+<div class="lb-ex"><b>Example 5 · Pipe</b>Outer radius 50 mm, inner 45 mm. Find J and I.<p>J = (π/2)(50⁴ − 45⁴) = <b>3.38 × 10⁶ mm⁴</b>. By symmetry I = J/2 = <b>1.69 × 10⁶ mm⁴</b>.</p></div>
+<div class="lb-ex"><b>Example 6 · Between two outside axes</b>An area of 500 mm² has I = 1.00 × 10⁶ mm⁴ about an axis 40 mm from its centroid. Find I about a parallel axis 60 mm from the centroid.<p>Ī = 1.00 × 10⁶ − 500(1600) = 0.20 × 10⁶. Then I = 0.20 × 10⁶ + 500(3600) = <b>2.00 × 10⁶ mm⁴</b>.</p></div>
+<div class="lb-ex"><b>Example 7 · Under a parabola</b>I<sub>x</sub> of the region under y = h(x/a)², from 0 to a.<p>dI = ⅓y³ dx: I = (h³/3a⁶)∫x⁶ dx = <b>ah³/21</b>.</p></div>
+
+<h4>7. Common mistakes</h4>
+<ul>
+<li>Cubing the wrong side of a rectangle.</li>
+<li>Shifting from an axis that is not through the centroid.</li>
+<li>Adding Ī values without the Ad² terms.</li>
+<li>Adding radii of gyration. Add I and A, then take the root.</li>
+<li>Subtracting parts that are not about the same axis.</li>
+</ul>
+
+<h4>8. Check yourself</h4>
+<ul>
+<li>All lengths double. What happens to I? (16 times.)</li>
+<li>Why does an I-beam have flanges? (They put area far from the axis.)</li>
+<li>About which axis is I the smallest among parallel ones? (The one through the centroid.)</li>
+</ul>
+
+<h4>Summary</h4>
+<p>I = ∫(distance)² dA. Know bh³/12, bh³/36 and πr⁴/4. Shift with I = Ī + Ad², always through the centroid, and add the parts of a composite section. J = I<sub>x</sub> + I<sub>y</sub> and k = √(I/A).</p>

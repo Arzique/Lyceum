@@ -207,10 +207,24 @@ html = f'''<h4>What this module is for</h4>
 
 import re as _re
 def _fix(m):
-    return m.group(0).replace('e_θ', 'eθ').replace('v_θ', 'vθ').replace('a_θ', 'aθ')
+    sub = '<tspan baseline-shift="sub" font-size="75%">θ</tspan>'
+    return m.group(0).replace('e_θ', 'e' + sub).replace('v_θ', 'v' + sub).replace('a_θ', 'a' + sub)
 html = _re.sub(r'<svg.*?</svg>', _fix, html, flags=_re.S)
 parts = _re.split(r'(<svg.*?</svg>)', html, flags=_re.S)
 html = ''.join(p if p.startswith('<svg') else p.replace('e_θ', 'e<sub>θ</sub>').replace('v_θ', 'v<sub>θ</sub>').replace('a_θ', 'a<sub>θ</sub>') for p in parts)
+import re as _re
+
+
+def _svgfix(m):
+    g = m.group(0)
+    sub = '<tspan baseline-shift="sub" font-size="75%">θ</tspan>'
+    for v in ('e', 'v', 'a'):
+        g = g.replace(v + '_θ', v + sub)
+    g = g.replace('ṙθ̇', 'ṙω').replace('rθ̇²', 'rω²').replace('rθ̇', 'rω').replace('ṙ &gt; 0 and θ̇ &gt; 0', 'ṙ &gt; 0 and ω = dθ/dt &gt; 0').replace('nor θ̇ is', 'nor ω is').replace('>θ̇<', '>ω<')
+    return g
+
+
+html = _re.sub(r'<svg.*?</svg>', _svgfix, html, flags=_re.S)
 open('dypolar.html', 'w', encoding='utf-8').write(html)
 import re
 print('dypolar.html', len(re.sub(r'<svg.*?</svg>|<[^>]+>', ' ', html, flags=re.S).split()), 'words (rough)')
