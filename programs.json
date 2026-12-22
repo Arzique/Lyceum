@@ -1,20 +1,30 @@
 {
   "schema": 1,
-  "commit": "af9505b",
+  "commit": "7f041fcd634eb1bfd3bd554fd3c63bda7c531ddb",
   "title": "Lyceum: STEM Study Suite",
   "repo": "Arzique/Sams-Math-and-Engineering-Programs",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "programs": [
     {
       "id": "calcmaster",
       "name": "Euler",
       "subject": "Mathematics",
-      "version": "6.101",
+      "version": "6.200",
       "color": "#a78bfa",
       "icon": "assets/icons/calcmaster.png",
-      "tagline": "Mathematics from Pre-Calculus through Calculus III, following Stewart. Differential Equations, College Algebra, Introductory Statistics and Fundamental Concepts of Math coming soon.",
-      "description": "Pick a subject on the start screen: Pre-Calculus, Calculus I, Calculus II or Calculus III, with Differential Equations, College Algebra, Introductory Statistics and Fundamental Concepts of Math coming soon. Every subject has full course notes that follow Stewart section by section, worked example banks, a Home page with progress by unit, a Course Map with key ideas, formulas, a worked example and common mistakes for every unit, sample and randomized tests plus a final, guided step-by-step practice, timed quizzes, arcade games, spaced-repetition flashcards, formula sheets by test, an equation solver, a 3D lab and Study together.",
+      "tagline": "Mathematics from Pre-Calculus through Calculus III (Stewart) and Differential Equations (Lebl). College Algebra, Introductory Statistics and Fundamental Concepts of Math coming soon.",
+      "description": "Pick a subject on the start screen: Pre-Calculus, Calculus I, Calculus II, Calculus III or Differential Equations, with College Algebra, Introductory Statistics and Fundamental Concepts of Math coming soon. Differential Equations follows Jiří Lebl’s open-licensed Notes on Diffy Qs: twelve units and 46 topics covering first-order equations and their applications, second-order linear equations, forced oscillations and resonance, power series solutions, the Laplace transform, systems and the matrix exponential, eigenvalue methods and phase portraits, nonlinear systems and stability, Fourier series and boundary value problems, the heat and wave equations, and numerical methods, with 52 randomized problem types, matrix and vector-field rendering, and two arcade games (name that phase portrait, pick the method). Every subject has full course notes that follow Stewart section by section, worked example banks, a Home page with progress by unit, a Course Map with key ideas, formulas, a worked example and common mistakes for every unit, sample and randomized tests plus a final, guided step-by-step practice, timed quizzes, arcade games, spaced-repetition flashcards, formula sheets by test, an equation solver, a 3D lab and Study together.",
       "history": [
+        {
+          "v": "1.2.0",
+          "date": "12/18/2026",
+          "items": [
+            "New course: Differential Equations, with 12 units and 46 topic pages of notes and figures, 52 randomized problem types, sample and randomized tests plus a final, quizzes, flashcards and a formula sheet",
+            "Two new arcade games: Name that phase portrait and Pick the method",
+            "Problems can now show matrices and vector fields",
+            "Course structure and topic coverage follow Jiří Lebl's open-licensed Notes on Diffy Qs, credited on the course page"
+          ]
+        },
         {
           "v": "1.1.1",
           "date": "12/17/2026",
@@ -217,7 +227,7 @@
           ]
         }
       ],
-      "date": "12/9/2026",
+      "date": "12/18/2026",
       "courses": [
         {
           "id": "pc",
@@ -242,7 +252,7 @@
         {
           "id": "de",
           "name": "Differential Equations",
-          "ready": false
+          "ready": true
         },
         {
           "id": "ca",
@@ -260,12 +270,12 @@
           "ready": false
         }
       ],
-      "label": "1.6.101",
-      "release": "1.1.1",
+      "label": "1.6.200",
+      "release": "1.2.0",
       "windows": {
         "file": "Euler.exe",
-        "tag": "calcmaster-v1.1.1",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/af9505b/downloads/calcmaster/Euler.exe",
+        "tag": "calcmaster-v1.2.0",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/7f041fcd634eb1bfd3bd554fd3c63bda7c531ddb/downloads/calcmaster/Euler.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/calcmaster/Euler.exe",
         "sha256": "eb1c99351f6253268dc4c482939fc09e2a3d1d53056d32850ea45377962d09a2",
         "size": 7227392
@@ -554,7 +564,7 @@
           ]
         }
       ],
-      "date": "12/9/2026",
+      "date": "12/17/2026",
       "courses": [
         {
           "id": "p1",
@@ -572,7 +582,7 @@
       "windows": {
         "file": "Newton.exe",
         "tag": "physicsmaster-v1.1.1",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/af9505b/downloads/physicsmaster/Newton.exe",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/7f041fcd634eb1bfd3bd554fd3c63bda7c531ddb/downloads/physicsmaster/Newton.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/physicsmaster/Newton.exe",
         "sha256": "cce57cf2418b48dcb81206a51a0be267c0cc96f76d7e8a6b630284c4906a3170",
         "size": 4738048
@@ -851,7 +861,7 @@
           ]
         }
       ],
-      "date": "12/9/2026",
+      "date": "12/17/2026",
       "courses": [
         {
           "id": "st",
@@ -869,7 +879,7 @@
       "windows": {
         "file": "Varignon.exe",
         "tag": "staticsmaster-v1.1.1",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/af9505b/downloads/staticsmaster/Varignon.exe",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/7f041fcd634eb1bfd3bd554fd3c63bda7c531ddb/downloads/staticsmaster/Varignon.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/staticsmaster/Varignon.exe",
         "sha256": "9041f3232a0d870d26c06ee4fe0643cbb3e2b29575563a561e083a6b00708dd5",
         "size": 5066240
@@ -880,12 +890,23 @@
       "id": "chemmaster",
       "name": "Kekulé",
       "subject": "Chemistry",
-      "version": "6.101",
+      "version": "6.200",
       "color": "#fb7185",
       "icon": "assets/icons/chemmaster.png",
-      "tagline": "Organic Chemistry I: drawn-structure practice, a timed practice exam, games and drills, notes and flashcards. General Chemistry and Organic Chemistry II coming soon.",
-      "description": "Choose your course on the start screen: Organic Chemistry I now, General Chemistry and Organic Chemistry II coming soon. A general chemistry toolbox plus ten chapters (structure and bonding, naming, isomers and stereochemistry, acids and bases, SN1/SN2, E1/E2, alkene and alkyne additions, alcohols and ethers, spectroscopy, radicals) with about 3,800 questions with drawn structures, hints and explanations, in many formats (multiple choice, tap the atom, select all, put in order, matching, fill in a reaction scheme, typed answers, spectrum reading), including a Challenge level, a timed practice exam scored by chapter, eight activities (daily challenge, Reaction Rush, synthesis puzzles, tap the atoms, name it, a spectra lab, rank it, match-up), a review queue for missed questions, chapter notes, flashcards, reference tables and Study together.",
+      "tagline": "Four chemistry courses in one app: General Chemistry, Organic Chemistry I and II and Inorganic Chemistry, each with chapter notes, drawn-structure practice, a timed practice exam, games, drills and flashcards.",
+      "description": "Choose your course on the start screen: General Chemistry, Organic Chemistry I, Organic Chemistry II or Inorganic Chemistry. Each course has its own chapter notes with drawn figures, its own practice bank, flashcards, reference sheet, practice exam and activities, and its own progress, so you can switch between them from the header without losing your place. General Chemistry: 19 chapters from measurement and atomic structure through stoichiometry, gases, thermochemistry, bonding, kinetics, equilibrium, acids and bases, thermodynamics, electrochemistry and nuclear chemistry, with 165 question types, about 6,700 questions and eight typed drills (balance it, name the compound, write the formula, molar mass, electron configurations, oxidation numbers, counting electrons and a pH sprint). Organic Chemistry I: a general chemistry toolbox plus ten chapters (structure and bonding, naming, isomers and stereochemistry, acids and bases, SN1/SN2, E1/E2, alkene and alkyne additions, alcohols and ethers, spectroscopy, radicals) with about 3,800 questions with drawn structures. Organic Chemistry II: nine chapters covering conjugation and the Diels–Alder reaction, aromaticity, electrophilic aromatic substitution, aldehydes and ketones, carboxylic acids and their derivatives, enols and enolates, multistep synthesis and retrosynthesis, and biomolecules, with about 2,600 questions, computed products and synthesis puzzles. Inorganic Chemistry: eleven chapters covering atomic structure and periodic trends, VSEPR and valence bond theory, molecular orbitals, solids and band theory, acids and bases, redox with Latimer and Frost diagrams, symmetry and character tables, coordination compounds, crystal and ligand field theory, terms and Tanabe–Sugano diagrams, and the spectroscopic and instrumental methods, with about 2,500 questions. Every question has a hint and an explanation, every course has a timed practice exam scored by chapter, a review queue for missed questions and Study together.",
       "history": [
+        {
+          "v": "1.2.0",
+          "date": "12/18/2026",
+          "items": [
+            "Three new courses: General Chemistry (19 chapters, about 6,700 questions), Organic Chemistry II (9 chapters, about 2,600 questions) and Inorganic Chemistry (11 chapters, about 2,500 questions)",
+            "Each course has its own chapter notes, practice bank, practice exam, flashcards, reference sheet and activities, and keeps its own progress; switch courses from the header",
+            "New typed drills: balance it, name the compound, write the formula, molar mass sprint, electron configurations, oxidation numbers, counting electrons, pH sprint, counting π electrons, carbon count, d-electron count, counting unpaired electrons and a bond order sprint",
+            "A full periodic-table molar mass calculator, data tables inside practice questions, and synthesis puzzles with drawn reaction schemes",
+            "Fixes: typed numeric answers in Inorganic were compared as text, so a correctly rounded answer could be marked wrong; General Chemistry revealed unrounded answers such as -332.29999999999995; two question types produced nothing"
+          ]
+        },
         {
           "v": "1.1.1",
           "date": "12/17/2026",
@@ -1043,7 +1064,7 @@
           ]
         }
       ],
-      "date": "12/9/2026",
+      "date": "12/18/2026",
       "courses": [
         {
           "id": "o1",
@@ -1053,20 +1074,25 @@
         {
           "id": "gc",
           "name": "General Chemistry",
-          "ready": false
+          "ready": true
         },
         {
           "id": "o2",
           "name": "Organic Chemistry II",
-          "ready": false
+          "ready": true
+        },
+        {
+          "id": "ic",
+          "name": "Inorganic Chemistry",
+          "ready": true
         }
       ],
-      "label": "1.6.101",
-      "release": "1.1.1",
+      "label": "1.6.200",
+      "release": "1.2.0",
       "windows": {
         "file": "Kekule.exe",
-        "tag": "chemmaster-v1.1.1",
-        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/af9505b/downloads/chemmaster/Kekule.exe",
+        "tag": "chemmaster-v1.2.0",
+        "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/7f041fcd634eb1bfd3bd554fd3c63bda7c531ddb/downloads/chemmaster/Kekule.exe",
         "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/chemmaster/Kekule.exe",
         "sha256": "88f72ae4d3edbed0e44aef04bb0d1153a10fdb3d9ddcb5b7678f7eb084edb8aa",
         "size": 10204160
@@ -1120,19 +1146,31 @@
     ],
     "file": "Lyceum.exe",
     "tag": "launcher-v0.3.1",
-    "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/af9505b/downloads/launcher/Lyceum.exe",
+    "url": "https://raw.githubusercontent.com/Arzique/Sams-Math-and-Engineering-Programs/7f041fcd634eb1bfd3bd554fd3c63bda7c531ddb/downloads/launcher/Lyceum.exe",
     "latest": "https://github.com/Arzique/Sams-Math-and-Engineering-Programs/raw/main/downloads/launcher/Lyceum.exe",
     "sha256": "a3f1591fddde9268dd658c488b2e68a7330e05dd1ff05067197cdfe3c778f2a3",
     "size": 3350016
   },
   "suite": {
     "name": "Lyceum",
-    "version": "1.1.1",
-    "date": "12/17/2026",
+    "version": "1.2.0",
+    "date": "12/18/2026",
     "notes": [
-      "A calmer look everywhere: plain sentence-case labels, no colored stripes or badge clutter, the date instead of a greeting, and one main button per screen"
+      "Four new courses: Differential Equations in Euler, and General Chemistry, Organic Chemistry II and Inorganic Chemistry in Kekulé"
     ],
     "history": [
+      {
+        "v": "1.2.0",
+        "date": "12/18/2026",
+        "items": [
+          "Four new courses: Differential Equations in Euler, and General Chemistry, Organic Chemistry II and Inorganic Chemistry in Kekulé",
+          "Each one is a full course, not a preview: chapter notes with drawn figures, practice by chapter and topic, a timed practice exam scored by chapter, flashcards on the same review schedule as everything else, a reference sheet and side panel, and its own activities",
+          "Kekulé now holds four courses side by side, with its own progress, flashcards and practice bank for each; switch from the header at any time",
+          "Thirteen new typed drills, including balance it, name the compound, molar mass sprint, oxidation numbers, pH sprint, d-electron count and bond order sprint",
+          "Two new arcade games in Euler: Name that phase portrait and Pick the method",
+          "Typed answers now accept any sensibly rounded number, show the unit they want, and reveal a readable answer when you get one wrong"
+        ]
+      },
       {
         "v": "1.1.1",
         "date": "12/17/2026",
@@ -1223,7 +1261,7 @@
         ]
       }
     ],
-    "page": "https://github.com/Arzique/lyceum/releases/tag/lyceum-v1.1.1",
+    "page": "https://github.com/Arzique/lyceum/releases/tag/lyceum-v1.2.0",
     "files": {
       "windows": "https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Windows-Setup.exe",
       "windowsMsi": "https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Windows.msi",
