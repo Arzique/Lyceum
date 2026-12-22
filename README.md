@@ -10,7 +10,7 @@ One app for college math, science and engineering, with a subject for each field
 <a href="https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Mac.dmg"><img src="assets/buttons/download-mac.svg" alt="Download Lyceum for macOS" height="56"></a>
 <a href="https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Linux.AppImage"><img src="assets/buttons/download-linux.svg" alt="Download Lyceum for Linux" height="56"></a>
 
-The buttons always get the newest version (now **v1.2.0**, 12/18/2026). Also available: [Windows .msi](https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Windows.msi) · [Linux .deb](https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Linux.deb) · [Linux .rpm](https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Linux.rpm) · [all releases](https://github.com/Arzique/lyceum/releases)
+The buttons always get the newest version (now **v1.2.1**, 12/21/2026). Also available: [Windows .msi](https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Windows.msi) · [Linux .deb](https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Linux.deb) · [Linux .rpm](https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Linux.rpm) · [all releases](https://github.com/Arzique/lyceum/releases)
 
 ### Installing
 
@@ -57,38 +57,29 @@ Before the Lyceum app (v1.0.0), each subject was its own program (Euler.exe, New
 
 ## Latest changes
 
-### Lyceum v1.2.0 (12/18/2026)
-- Four new courses: Differential Equations in Euler, and General Chemistry, Organic Chemistry II and Inorganic Chemistry in Kekulé
-- Each one is a full course, not a preview: chapter notes with drawn figures, practice by chapter and topic, a timed practice exam scored by chapter, flashcards on the same review schedule as everything else, a reference sheet and side panel, and its own activities
-- Kekulé now holds four courses side by side, with its own progress, flashcards and practice bank for each; switch from the header at any time
-- Thirteen new typed drills, including balance it, name the compound, molar mass sprint, oxidation numbers, pH sprint, d-electron count and bond order sprint
-- Two new arcade games in Euler: Name that phase portrait and Pick the method
-- Typed answers now accept any sensibly rounded number, show the unit they want, and reveal a readable answer when you get one wrong
+### Lyceum v1.2.1 (12/21/2026)
+- Chapter notes are now complete for four courses: Pre-Calculus, Physics 1, Statics and Organic Chemistry I. Every chapter has a full explanation, labelled figures, worked examples, common mistakes and a self-check
+- Euler: Pre-Calculus units 8 to 12 (identities, trig equations, triangles and vectors, and the rest of the course)
+- Newton: the 13 remaining Physics 1 chapters, from work and energy to thermodynamics and the free fall lab
+- Varignon: 22 more Statics chapters, from three-dimensional resultants to belt friction, plus a road map for each chapter
+- Kekulé: Organic Chemistry I chapters on alcohols and ethers, spectroscopy, radicals and the toolbox, with corrections in earlier chapters
+- Clearer figure labels in Physics 2 and Dynamics
 
-### Euler v1.2.0 (12/18/2026)
-- New course: Differential Equations, with 12 units and 46 topic pages of notes and figures, 52 randomized problem types, sample and randomized tests plus a final, quizzes, flashcards and a formula sheet
-- Two new arcade games: Name that phase portrait and Pick the method
-- Problems can now show matrices and vector fields
-- Course structure and topic coverage follow Jiří Lebl's open-licensed Notes on Diffy Qs, credited on the course page
+### Euler v1.2.1 (12/21/2026)
+- Pre-Calculus notes are complete: units 8 to 12 now have full topic pages with figures and worked examples
 
-### Newton v1.1.1 (12/17/2026)
-- Subject color now changes Newton's icon and accents
-- Due flashcards clear as you review; tests remember their course
-- Sentence-case labels in Exam prep, Arcade and Learn; readable light mode values
-- More chapter notes for Physics 1 and Physics 2
+### Newton v1.2.1 (12/21/2026)
+- Physics 1 notes are complete: work, energy, center of mass, collisions, angular momentum, torque, rolling, static equilibrium, gravitation, oscillations, fluids, heat and the free fall lab
+- Clearer symbols in the Physics 2 notes and figures
 
-### Varignon v1.1.1 (12/17/2026)
-- Subject color now changes Varignon's icon and accents
-- Readable text on the blue buttons; correct breadcrumb in the Library and Exam prep
-- Calmer Library and Exam prep labels
-- More chapter notes for Statics and Dynamics
+### Varignon v1.2.1 (12/21/2026)
+- Statics notes are complete: equilibrium, trusses, joints, sections, frames, centroids, beams, shear and moment, cables, fluids, friction and the machines that use it
+- Each chapter overview now has a road map, a guide to choosing a method and a readiness check
+- Clearer labels in the Dynamics figures
 
-### Kekulé v1.2.0 (12/18/2026)
-- Three new courses: General Chemistry (19 chapters, about 6,700 questions), Organic Chemistry II (9 chapters, about 2,600 questions) and Inorganic Chemistry (11 chapters, about 2,500 questions)
-- Each course has its own chapter notes, practice bank, practice exam, flashcards, reference sheet and activities, and keeps its own progress; switch courses from the header
-- New typed drills: balance it, name the compound, write the formula, molar mass sprint, electron configurations, oxidation numbers, counting electrons, pH sprint, counting π electrons, carbon count, d-electron count, counting unpaired electrons and a bond order sprint
-- A full periodic-table molar mass calculator, data tables inside practice questions, and synthesis puzzles with drawn reaction schemes
-- Fixes: typed numeric answers in Inorganic were compared as text, so a correctly rounded answer could be marked wrong; General Chemistry revealed unrounded answers such as -332.29999999999995; two question types produced nothing
+### Kekulé v1.2.1 (12/21/2026)
+- Organic Chemistry I notes are complete: alcohols, ethers and epoxides, spectroscopy, radicals and the general chemistry toolbox
+- Corrections to figures and text in chapters 1 and 3 to 6
 
 Each subject's full history is in **Settings > About** in Lyceum, and inside the subject (click the version number).
 
