@@ -652,6 +652,7 @@ const LYH = window.LYH = (() => {
     // features a news item can open inside a subject
     const FEAT = {   // the subjects' feature modules are script-level consts, so reach them through the frame's eval
         p2: (w) => w.LY_AD.setCourse('p2'), dyn: (w) => w.LY_AD.setCourse('dy'),
+        pc: (w) => w.LY_AD.setCourse('pc'), p1: (w) => w.LY_AD.setCourse('p1'), st: (w) => w.LY_AD.setCourse('st'), o1: (w) => w.LY_AD.setCourse('o1'),
         de: (w) => w.LY_AD.setCourse('de'), gc: (w) => w.LY_AD.setCourse('gc'), o2: (w) => w.LY_AD.setCourse('o2'), ic: (w) => w.LY_AD.setCourse('ic'),
         grapher: (w) => w.eval('GR.show()'), beams: (w) => w.eval('VM.show()'), mech: (w) => { try { w.LY.mode('act'); } catch (e) { } w.eval("openAct('mech')"); }, route: (w) => { try { w.LY.mode('act'); } catch (e) { } w.eval("openAct('route')"); },
         energy: (w) => { try { w.LY.mode('curriculum'); } catch (e) { w.eval("switchMode('curriculum')"); } setTimeout(() => { try { w.eval("setVizMode('energy')"); w.document.getElementById('viz-controls').scrollIntoView({ block: 'center' }); } catch (e) { } }, 250); }
@@ -724,6 +725,10 @@ const LYH = window.LYH = (() => {
         fixes: '<svg viewBox="0 0 120 72" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="36" r="26" fill="currentColor" fill-opacity=".14"/><path d="M47 37l9 9 18-20" stroke-width="4"/></svg>'
     };
     const NEWS = [
+        { v: '1.2.1', id: 'st-notes', p: 'staticsmaster', art: 'dyn', title: 'Statics notes, start to finish', text: 'Every Statics chapter now reads like a short textbook: trusses, frames, centroids, beams, cables, fluids and friction, with figures, worked examples and a road map for each chapter.', run: 'feat:st' },
+        { v: '1.2.1', id: 'p1-notes', p: 'physicsmaster', art: 'p2', title: 'Physics 1 notes are complete', text: 'All 20 topics, from motion in one dimension to thermodynamics, have full chapter notes with labelled figures and worked examples.', run: 'feat:p1' },
+        { v: '1.2.1', id: 'pc-notes', p: 'calcmaster', art: 'grapher', title: 'Pre-Calculus notes are complete', text: 'All 12 units are written out in full, from functions and logarithms to identities, triangles and vectors.', run: 'feat:pc' },
+        { v: '1.2.1', id: 'o1-notes', p: 'chemmaster', art: 'mech', title: 'Organic Chemistry I notes are complete', text: 'New chapters on alcohols and ethers, spectroscopy and radicals, and a toolbox chapter to refresh general chemistry first.', run: 'feat:o1' },
         { v: '1.2.0', id: 'de', p: 'calcmaster', art: 'grapher', title: 'Differential Equations in Euler', text: 'Twelve units from first-order equations to Fourier series and the heat equation: notes with figures, 52 kinds of practice problem, tests, flashcards and two new arcade games.', run: 'feat:de' },
         { v: '1.2.0', id: 'gc', p: 'chemmaster', art: 'route', title: 'General Chemistry in Kekulé', text: 'Nineteen chapters from measurement to nuclear chemistry, about 6,700 questions, and eight typed drills including balancing, naming and a pH sprint.', run: 'feat:gc' },
         { v: '1.2.0', id: 'o2', p: 'chemmaster', art: 'mech', title: 'Organic Chemistry II', text: 'Conjugation and the Diels–Alder reaction, aromatic substitution, carbonyls, enolates, multistep synthesis and biomolecules, with drawn structures throughout.', run: 'feat:o2' },

@@ -152,14 +152,13 @@ html = '''<h4>What this module is for</h4>
 <p>For a moving observer B whose axes translate without rotating, positions, velocities and accelerations add as vectors: r<sub>A</sub> = r<sub>B</sub> + r<sub>A/B</sub>, v<sub>A</sub> = v<sub>B</sub> + v<sub>A/B</sub>, a<sub>A</sub> = a<sub>B</sub> + a<sub>A/B</sub>, and v<sub>A/B</sub> = −v<sub>B/A</sub>. Each 2-D vector equation solves for two unknowns; draw the triangle, then use trigonometry or components. Boats and aircraft: ground velocity = medium velocity + velocity relative to the medium; heading is not track. Two vehicles: subtract, v<sub>A/B</sub> = v<sub>A</sub> − v<sub>B</sub>. Constant-velocity motion of both makes the relative path a straight line, which gives collision course and closest approach directly. With rotating axes extra terms appear; that case comes later.</p>
 '''
 
-# subscripts: in html text use <sub>, inside SVG use plain letters
+# subscripts: <sub> in html text, <tspan> in SVG text, plain letters in SVG attributes
 parts = re.split(r'(<svg.*?</svg>)', html, flags=re.S)
 NAMES = ['A/B', 'B/A', 'B/W', 'water', 'min', 'A', 'B']
 def fix_svg(s):
-    for v in ('r', 'v', 'a', 'd'):
-        for n in NAMES:
-            s = s.replace('%s_%s' % (v, n), '%s%s' % (v, n))
-    return s
+    rx = re.compile(r'\b([rvad])_(%s)' % '|'.join(NAMES))
+    return ''.join(rx.sub(r'\1\2', p) if p.startswith('<') else
+                   rx.sub(r'\1<tspan baseline-shift="sub" font-size="75%">\2</tspan>', p) for p in re.split(r'(<[^>]+>)', s))
 def fix_txt(s):
     for v in ('r', 'v', 'a', 'd'):
         for n in NAMES:
