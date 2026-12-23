@@ -132,7 +132,7 @@ b += t(o[0] - 8, o[1] + 14, 'O', 'ti', 'end')
 b += t(520, 70, 'Plate 0.6 m (x) by 0.4 m (z),', 'sm') + t(520, 86, 'y up, loads downward.', 'sm')
 b += t(520, 116, 'R = −1000j N', 'ti') + t(520, 138, 'M_O = 200i − 240k N·m', 'ti')
 b += t(520, 168, 'r × R = M_O gives', 'sm') + t(520, 188, 'x = 0.240 m,  z = 0.200 m', 'ti')
-fig2 = fig(2, svg(700, 232, 'A rectangular plate with four downward loads of 200, 300, 100 and 400 newtons at its corners and a single 1000 newton resultant placed at x 0.24 metres, z 0.20 metres', b),
+fig2 = fig(2, svg(700, 248, 'A rectangular plate with four downward loads of 200, 300, 100 and 400 newtons at its corners and a single 1000 newton resultant placed at x 0.24 metres, z 0.20 metres', b),
            'For parallel forces the moment sum is always perpendicular to the forces, so the system reduces to one force with no leftover couple. Its location comes from making the moment of R about O equal the moment of the loads: heavier corners pull R toward themselves.')
 
 # ---------- Figure 3: building the wrench ----------

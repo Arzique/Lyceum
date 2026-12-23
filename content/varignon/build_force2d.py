@@ -57,7 +57,7 @@ b2, P2 = panel(470, 190, 50, 160, '', '')
 b += b2 + arcp(470, 190 - 0, 70, 50, 90, 'ax') + t(482, 112, 'α', 'ti')
 b += ct(520, 218, 'Fₓ = F sin α', SKY, 'middle', 12) + ct(368, 100, 'F_y', AMB, 'start', 12) + ct(368, 116, '= F cos α', AMB, 'start', 12)
 b += t(470, 250, 'angle α measured from the y axis', 'sm')
-fig2 = fig(2, svg(660, 270, 'Resolving a force into x and y components when the angle is measured from the x axis or from the y axis', b),
+fig2 = fig(2, svg(680, 270, 'Resolving a force into x and y components when the angle is measured from the x axis or from the y axis', b),
            'Which of sine and cosine goes with which component depends on which axis the angle is measured from. Next to the axis the angle touches, use cosine; across from it, use sine. A quick sketch settles it every time.')
 
 # ---------- Figure 3: slope triangle ----------
