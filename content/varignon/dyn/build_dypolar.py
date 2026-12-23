@@ -88,7 +88,7 @@ Q = pol(O, 270, th)
 b += '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#64748b" stroke-width="7" stroke-linecap="round"/>' % (O[0], O[1], Q[0], Q[1])
 b += arcp(O[0], O[1], 80, 0, th, 'ax') + t(O[0] + 88, O[1] - 20, 'θ', 'ti')
 # rotation arrow around the end of the rod
-b += arcp(O[0], O[1], 285, th + 2, th + 16, 'c2') + ct(O[0] + 285 * math.cos(D(th + 17)) + 4, O[1] - 285 * math.sin(D(th + 17)) - 2, 'θ̇', '#cbd5e1', 'start', 14, True)
+b += arcp(O[0], O[1], 285, th + 2, th + 16, 'c2') + ct(O[0] + 264 * math.cos(D(th + 12)), O[1] - 264 * math.sin(D(th + 12)) + 4, 'θ̇', '#cbd5e1', 'middle', 14, True)
 er = (math.cos(D(th)), -math.sin(D(th))); et = (-math.sin(D(th)), -math.cos(D(th)))
 b += circle(Pc[0], Pc[1], 9, 'dt')
 sc = 1.0

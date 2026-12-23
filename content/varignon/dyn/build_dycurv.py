@@ -15,9 +15,9 @@ car = [(-13, -26), (13, -26), (13, 26), (-13, 26)]
 rot = lambda x, y: (P[0] + x * math.cos(a + math.pi / 2) + y * math.cos(a), P[1] - x * math.sin(a + math.pi / 2) - y * math.sin(a))
 b += polygon([rot(*q) for q in car], 'body')
 tx, ty = -math.sin(a), -math.cos(a)  # tangent (direction of travel, counter-clockwise) on screen
-b += carrow(P[0] + 30 * tx, P[1] + 30 * ty, P[0] + 90 * tx, P[1] + 90 * ty, '#94a3b8', 1.4) + ct(P[0] + 92 * tx - 4, P[1] + 92 * ty, 'v (t)', '#94a3b8', 'end', 11)
+b += carrow(P[0] + 30 * tx, P[1] + 30 * ty, P[0] + 90 * tx, P[1] + 90 * ty, '#94a3b8', 1.4) + ct(P[0] + 60 * tx - 8, P[1] + 60 * ty + 14, 'v (t)', '#94a3b8', 'end', 11)
 nx, ny = (C[0] - P[0]) / R, (C[1] - P[1]) / R
-b += carrow(P[0], P[1], P[0] + 80 * nx, P[1] + 80 * ny, PINK) + ct(P[0] + 60 * nx + 10, P[1] + 60 * ny + 14, 'F_n (friction)', PINK, 'start', 11)
+b += carrow(P[0], P[1], P[0] + 80 * nx, P[1] + 80 * ny, PINK) + ct(P[0] + 60 * nx - 12, P[1] + 60 * ny - 4, 'F_n (friction)', PINK, 'end', 11)
 b += col(C[0], C[1], P[0], P[1], '#64748b', 1, '4 4') + ct((C[0] + P[0]) / 2 - 14, (C[1] + P[1]) / 2 - 4, 'ρ', '#94a3b8', 'end', 13)
 b += t(380, 90, 'Seen from above, the only horizontal', 'sm') + t(380, 105, 'force is friction from the road.', 'sm')
 b += t(380, 135, 'ΣF_n = mv²/ρ:  F = mv²/ρ', 'ti') + t(380, 157, 'ΣF_y = 0:  N = mg', 'ti')
@@ -54,13 +54,13 @@ b += circle(C3[0], C3[1], 3, 'dt2')
 top = (C3[0], C3[1] - r3 + 12); bot = (C3[0], C3[1] + r3 - 12)
 b += rect(top[0] - 14, top[1] - 8, 28, 16, 'body', 3) + rect(bot[0] - 14, bot[1] - 8, 28, 16, 'body', 3)
 b += carrow(top[0] - 6, top[1], top[0] - 6, top[1] + 44, SKY) + ct(top[0] - 12, top[1] + 40, 'mg', SKY, 'end', 11)
-b += carrow(top[0] + 6, top[1] - 8, top[0] + 6, top[1] + 40, TEAL) + ct(top[0] + 12, top[1] + 30, 'N (track pushes down)', TEAL, 'start', 11)
+b += carrow(top[0] + 6, top[1] - 8, top[0] + 6, top[1] + 40, TEAL) + ct(top[0] + 12, top[1] + 30, 'N (track)', TEAL, 'start', 11)
 b += carrow(bot[0] - 6, bot[1], bot[0] - 6, bot[1] + 46, SKY) + ct(bot[0] - 12, bot[1] + 42, 'mg', SKY, 'end', 11)
-b += carrow(bot[0] + 6, bot[1] + 10, bot[0] + 6, bot[1] - 40, TEAL) + ct(bot[0] + 12, bot[1] - 30, 'N (track pushes up)', TEAL, 'start', 11)
+b += carrow(bot[0] + 6, bot[1] + 10, bot[0] + 6, bot[1] - 40, TEAL) + ct(bot[0] + 12, bot[1] - 30, 'N (track)', TEAL, 'start', 11)
 b += t(380, 70, 'Top (n points down):', 'sm') + t(380, 92, 'N + mg = mv²/r', 'ti')
 b += t(380, 116, 'Stays on the track only if N ≥ 0:', 'sm') + t(380, 138, 'v_top ≥ √(gr)', 'ti')
 b += t(380, 176, 'Bottom (n points up):', 'sm') + t(380, 198, 'N − mg = mv²/r', 'ti') + t(380, 220, 'riders feel heavier', 'sm')
-fig3 = fig(3, svg(680, 262, 'A cart on the inside of a vertical circular loop, with the forces at the top and the bottom', b),
+fig3 = fig(3, svg(680, 280, 'A cart on the inside of a vertical circular loop, with the forces at the top and the bottom', b),
            'At the top both the weight and the track force point toward the center; at the bottom the track must push up hard enough to overcome the weight and still supply mv²/r. The slowest speed at the top is the one at which the track force just drops to zero and gravity alone does the turning.')
 
 # ---------- Figure 4: collar on a rotating rod (polar) ----------
