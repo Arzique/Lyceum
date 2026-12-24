@@ -21,8 +21,8 @@ b += t(cx, cy + 128, 'rotates counter-clockwise at ω', 'sm', 'middle')
 ox, oy, w = 320, 150, 360
 b += line(ox, oy, ox + w, oy, 'ax') + line(ox, oy - 100, ox, oy + 100, 'ax') + t(ox + w, oy + 16, 't', 'sm', 'end') + t(ox - 6, oy - 92, 'i', 'ti', 'end')
 b += curve(lambda u: math.cos(u), 0, 4 * math.pi, lambda u: ox + u / (4 * math.pi) * w, lambda v: oy - v * R, 160, 'c2')
-b += line(ox, oy - R, ox + w, oy - R, 'gr', '4 4') + t(ox + w - 4, oy - R - 4, 'peak I', 'sm', 'end')
-b += line(ox, oy - R / math.sqrt(2), ox + w, oy - R / math.sqrt(2), 'gr', '2 3') + t(ox + w - 4, oy - R / math.sqrt(2) - 4, 'I_rms = I/√2', 'sm', 'end')
+b += line(ox, oy - R, ox + w, oy - R, 'gr', '4 4') + t(ox + w * .75, oy - R - 5, 'peak I', 'sm', 'middle')
+b += line(ox, oy - R / math.sqrt(2), ox + w, oy - R / math.sqrt(2), 'gr', '2 3') + t(ox + w * .75, oy - R / math.sqrt(2) - 5, 'I_rms = I/√2', 'sm', 'middle')
 fig1 = fig(1, svg(760, 290, 'A phasor arrow rotating in a circle, with its horizontal projection traced as a cosine curve against time', b),
            'A sinusoidal current i = I cos ωt is the horizontal shadow of an arrow of length I spinning counter-clockwise at angular speed ω. Several such arrows, all spinning together, keep fixed angles between them, which is what makes phasors useful for adding voltages that are out of step.')
 fig1 = S(fig1, 'I_rms', 'rms')
