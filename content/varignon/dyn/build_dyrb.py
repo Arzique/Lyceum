@@ -167,7 +167,7 @@ html = f'''<h4>What this module is for</h4>
 <h4>4. Tipping or sliding</h4>
 <p>Many translation problems ask for the largest acceleration a body can take before something gives. Two limits compete (Figure 3):</p>
 <ul>
-<li><b>Sliding</b> starts when the friction force needed reaches μ_sN.</li>
+<li><b>Sliding</b> starts when the friction force needed reaches μ_s N.</li>
 <li><b>Tipping</b> starts when a normal force falls to zero: the resultant contact force has reached the edge of the base and cannot move further.</li>
 </ul>
 <p>Assume one, solve, and check the other. The one that needs the smaller acceleration (or force) happens first. Tall, narrow bodies tend to tip; short, wide ones tend to slide.</p>
