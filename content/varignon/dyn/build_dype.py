@@ -55,7 +55,7 @@ ox, oy, w, hh = 70, 50, 460, 190
 b += axes(ox, oy, w, hh, 'distance fallen y (m)', 'energy (J)')
 ymax = h3 + x3
 Xy = lambda y: ox + y / 0.75 * w
-Ye = lambda e: oy + hh - (e + 2) / 32 * hh
+Ye = lambda e: oy + hh - (e + 2) / 38 * hh
 b += line(ox, Ye(0), ox + w, Ye(0), 'gr')
 Etot = m3 * g * ymax
 loss = lambda y: m3 * g * y                     # V_g decrease (energy released by gravity)
@@ -117,7 +117,7 @@ html = f'''<h4>What this module is for</h4>
 <div class="lb-eq">V_g = mgh</div>
 <p>The datum is arbitrary because only <b>changes</b> in V matter: choosing a different datum adds the same constant to V₁ and V₂. What is not arbitrary is the sign: h is positive above the datum and negative below it. The work done by gravity is then U = −ΔV_g.</p>
 <p>For large changes in altitude g is not constant. The exact expression from the law of gravitation, with r measured from the Earth’s center and the zero at infinity, is</p>
-<div class="lb-eq">V_g = −Gm_em/r = −mgR²/r</div>
+<div class="lb-eq">V_g = −Gm_e m/r = −mgR²/r</div>
 <p>Close to the surface (r = R + h with h ≪ R) it differs from mgh only by a constant, so the two give the same answers for everyday heights (Figure 1).</p>
 ''' + fig2 + f'''
 
@@ -136,7 +136,7 @@ html = f'''<h4>What this module is for</h4>
 ''' + fig3 + f'''
 
 <h4>4. Conservative forces</h4>
-<p>A force is <b>conservative</b> when its work between two points does not depend on the path, which is the same as saying it does no net work around any closed path. Gravity, spring forces and the electric force are conservative; they have potential energies. Kinetic friction, drag and the push of a motor are <b>non-conservative</b>: their work depends on the path, and friction always removes mechanical energy (turning it into heat). Those forces belong in U′.</p>
+<p>A force is <b>conservative</b> when its work between two points does not depend on the path, which is the same as saying it does no net work around any closed path. Gravity, spring forces and the electric force are conservative; they have potential energies. Kinetic friction, drag and the push of a motor are <b>non-conservative</b>: their work depends on the path, and sliding friction against a fixed surface always removes mechanical energy (turning it into heat). Those forces belong in U′.</p>
 <p>For a conservative force the force is minus the slope (gradient) of the potential energy:</p>
 <div class="lb-eq">F = −∇V &nbsp;&nbsp; (one dimension: F_x = −dV/dx)</div>
 <p>So a graph of V tells you the force everywhere. Where V has a minimum, F = 0 and any small displacement produces a restoring force: a point of <b>stable equilibrium</b>. A maximum is <b>unstable</b>. This is the energy view of the stability ideas met in statics.</p>
