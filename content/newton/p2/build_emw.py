@@ -7,7 +7,7 @@ eps0 = 8.854e-12; mu0 = 4 * math.pi * 1e-7
 
 # ---------- Figure 1: spectrum ----------
 b = t(20, 26, 'The electromagnetic spectrum', 'ti')
-bands = [('radio', 0, 170), ('microwave', 170, 260), ('infrared', 260, 360), ('', 360, 384), ('ultraviolet', 384, 470), ('X-rays', 470, 560), ('gamma rays', 560, 680)]
+bands = [('radio', 0, 100), ('microwave', 100, 200), ('infrared', 200, 305.2), ('', 305.2, 313.3), ('UV', 313.3, 366.7), ('X-rays', 366.7, 466.7), ('gamma rays', 466.7, 680)]
 for i, (lab, x0, x1) in enumerate(bands):
     b += rect(30 + x0, 60, x1 - x0, 40, 'fl' if i % 2 == 0 else 'fl2', 0)
     if lab:
@@ -15,13 +15,13 @@ for i, (lab, x0, x1) in enumerate(bands):
 # visible rainbow
 cols = ['#ef4444', '#f97316', '#eab308', '#22c55e', '#3b82f6', '#6366f1', '#a855f7']
 for i, col in enumerate(cols):
-    b += '<rect x="%.1f" y="60" width="3.43" height="40" style="fill:%s"/>' % (390 + i * 3.43, col)
-b += line(402, 104, 402, 128, 'ax') + line(300, 128, 560, 128, 'ax') + line(300, 128, 300, 138, 'ax') + line(560, 128, 560, 138, 'ax')
+    b += '<rect x="%.1f" y="60" width="1.16" height="40" style="fill:%s"/>' % (335.2 + i * 1.157, col)
+b += line(339.2, 104, 339.2, 128, 'ax') + line(300, 128, 560, 128, 'ax') + line(300, 128, 300, 138, 'ax') + line(560, 128, 560, 138, 'ax')
 for i, col in enumerate(cols):
     b += '<rect x="%.1f" y="140" width="37.1" height="26" style="fill:%s"/>' % (300 + i * 37.14, col)
 b += t(300, 182, '700 nm', 'sm') + t(560, 182, '400 nm', 'sm', 'end') + t(430, 198, 'visible light', 'sm', 'middle')
 # wavelength scale
-ticks = [(30, '10³ m'), (130, '1 m'), (230, '1 mm'), (330, '1 μm'), (430, '1 nm'), (530, '1 pm'), (630, '10⁻¹⁴ m')]
+ticks = [(30, '10³ m'), (130, '1 m'), (230, '1 mm'), (330, '1 μm'), (430, '1 nm'), (530, '1 pm'), (630, '10⁻¹⁵ m')]
 b += line(30, 236, 710, 236, 'ax')
 for x, lab in ticks:
     b += line(x, 232, x, 240, 'ax') + t(x, 254, lab, 'sm', 'middle')
@@ -76,7 +76,7 @@ b += rect(120, 70, 8, 70, 'body', 1) + rect(120, 150, 8, 70, 'body', 1) + acsrc(
 b += t(100, 90, '+', 'ti', 'middle') + t(100, 210, '−', 'ti', 'middle')
 for k, r in enumerate((60, 110, 160, 210, 260)):
     op = 1 - k * 0.15
-    b += '<path class="%s" d="M %.1f %.1f A %.1f %.1f 0 0 1 %.1f %.1f" style="opacity:%.2f"/>' % ('c2' if k % 2 == 0 else 'c1', 124 + r * 0.5, 145 - r * 0.866, r, r, 124 + r * 0.5, 145 + r * 0.866, op)
+    b += '<path class="%s" d="M %.1f %.1f A %.1f %.1f 0 0 1 %.1f %.1f" style="opacity:%.2f"/>' % ('c2' if k % 2 == 0 else 'c1', 124 + math.sqrt(r * r - min(r * 0.866, 104) ** 2), 145 - min(r * 0.866, 104), r, r, 124 + math.sqrt(r * r - min(r * 0.866, 104) ** 2), 145 + min(r * 0.866, 104), op)
 b += arrow(430, 145, 520, 145, 'arr', 'arrh', 8) + t(530, 149, 'energy flows outward', 'sm')
 b += t(440, 70, 'Accelerated charges radiate.', 'sm') + t(440, 86, 'A charge oscillating at f sends out', 'sm') + t(440, 102, 'waves of the same frequency.', 'sm')
 b += t(440, 196, 'Far away, the curved fronts are', 'sm') + t(440, 212, 'nearly flat: a plane wave.', 'sm')
@@ -131,7 +131,7 @@ html = f'''<h4>What this chapter is for</h4>
 <p>All the waves in Figure 4 obey the same equations. Their wavelengths range from kilometres (long-wave radio) to less than the size of a nucleus (gamma rays). The relation c = fλ means that once you know one of f or λ, you know the other.</p>
 ''' + fig1 + f'''
 <div class="lb-ex"><b>Example 2 · Radio and microwaves</b>Find the wavelength of an FM station at {f2 / 1e6:.1f} MHz and of a microwave oven’s {f2b / 1e9:.2f} GHz radiation.
-<p>λ = c/f = (3.00 × 10<sup>8</sup>)/({f2:.3e}) = <b>{lam2:.2f} m</b>, roughly the size of a car’s antenna (which is often a quarter wavelength). For the oven, λ = <b>{lam2b * 100:.1f} cm</b>: the hot and cold spots in an oven without a turntable are about half that apart.</p></div>
+<p>λ = c/f = (3.00 × 10<sup>8</sup>)/({f2:.3e}) = <b>{lam2:.2f} m</b>, about the length of a small car. A car’s rod antenna is often a quarter of this, near 0.75 m. For the oven, λ = <b>{lam2b * 100:.1f} cm</b>: the hot and cold spots in an oven without a turntable are about half that apart.</p></div>
 <div class="lb-ex"><b>Example 3 · Field amplitudes</b>A wave has electric field amplitude {E3:.0f} V/m. Find the magnetic field amplitude.
 <p>B<sub>max</sub> = E<sub>max</sub>/c = {E3:.0f}/(3.00 × 10<sup>8</sup>) = <b>{B3 * 1e6:.2f} μT</b>, a few per cent of the Earth’s field even though this electric field is large.</p></div>
 <div class="lb-ex"><b>Example 4 · Writing the wave</b>Green light of wavelength {lam4 * 1e9:.0f} nm travels in the −z direction in vacuum, with E along x and amplitude 0.050 V/m. Find k, f and ω, write E and B, and give the direction of B.
