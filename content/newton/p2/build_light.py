@@ -54,7 +54,10 @@ for k, ang in enumerate((20, deg(tc), 55)):
 # light pipe
 b += t(530, 60, 'Optical fibre', 'ti')
 b += '<path class="body" d="M 520 120 Q 620 80 720 140 L 720 170 Q 620 110 520 150 Z"/>'
-pts = [(520, 135), (548, 123), (580, 134), (612, 110), (646, 128), (680, 128), (720, 155)]
+def wall(u, y0):
+    # point at parameter u on a core wall (y0 = 0 top, 30 bottom)
+    return (520 * (1 - u) ** 2 + 2 * 620 * u * (1 - u) + 720 * u * u, y0 + 120 * (1 - u) ** 2 + 2 * 80 * u * (1 - u) + 140 * u * u)
+pts = [(520, 135)] + [wall(u, y0) for u, y0 in ((.12, 1.5), (.34, 28.5), (.56, 1.5), (.78, 28.5))] + [(720, 146)]
 b += poly(pts, 'c2')
 b += t(530, 200, 'Light bounces along a thin glass', 'sm') + t(530, 216, 'core by total internal reflection,', 'sm') + t(530, 232, 'losing almost nothing.', 'sm')
 fig2 = fig(2, svg(760, 290, 'Three rays leaving glass for air at increasing angles: one refracts out, one grazes the surface at the critical angle, one is totally reflected; and an optical fibre', b),
@@ -70,8 +73,8 @@ cols = ['#ef4444', '#f97316', '#eab308', '#22c55e', '#3b82f6', '#a855f7']
 for i, col in enumerate(cols):
     y2 = 166 + i * 7
     b += '<polyline points="208,150 %.1f,%.1f" style="stroke:%s;stroke-width:1.6;fill:none"/>' % (316, y2 - 10, col)
-    b += '<polyline points="%.1f,%.1f %.1f,%.1f" style="stroke:%s;stroke-width:2.2;fill:none"/>' % (316, y2 - 10, 560, 170 + i * 20 + (i * i) * 1.5, col)
-b += t(570, 176, 'red: smallest n, bent least', 'sm') + t(570, 280, 'violet: largest n, bent most', 'sm')
+    b += '<polyline points="%.1f,%.1f %.1f,%.1f" style="stroke:%s;stroke-width:2.2;fill:none"/>' % (316, y2 - 10, 560, 170 + i * 18 + (i * i) * 0.6, col)
+b += t(570, 176, 'red: smallest n, bent least', 'sm') + t(570, 279, 'violet: largest n, bent most', 'sm')
 b += t(40, 268, 'Crown glass: n = 1.513 (red, 700 nm) to 1.532 (violet, 400 nm)', 'sm')
 fig3 = fig(3, svg(760, 292, 'White light entering a glass prism and leaving as a fan of colours, red bent least and violet most', b),
            'The index of refraction of glass is slightly larger for short wavelengths, so violet light is bent more than red at each surface and white light spreads into a spectrum. Rainbows form the same way, inside raindrops, with one internal reflection added.')
