@@ -25,6 +25,8 @@ def body(m):
     # Python e-notation (2.3e+17) in the notes -> 2.3 × 10<sup>17</sup>
     h = re.sub(r'(?<![\w.])(-?)(\d+\.\d+)e([+-])(\d+)\b',
                lambda m: ('−' if m.group(1) else '') + m.group(2) + ' × 10<sup>' + ('−' if m.group(3) == '-' else '') + str(int(m.group(4))) + '</sup>', h)
+    # a hyphen in front of a number in the text (never inside a tag) -> a real minus sign
+    h = re.sub(r'(<[^>]+>)|(?<![\w.–-])-(?=\.?\d)', lambda m: m.group(1) or '−', h)
     bodies.append(tid)
     return 'body: `' + h + '`'
 topics = re.sub(r"body: BODY\('(\w+)'\)", body, topics)
