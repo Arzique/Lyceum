@@ -23,6 +23,8 @@ def body(m):
         return 'body: null'
     h = open(p, encoding='utf-8').read().strip()
     assert '`' not in h and '${' not in h, tid + '.html has a backtick or ${'
+    # a hyphen in front of a number in the text (never inside a tag) -> a real minus sign
+    h = re.sub(r'(<[^>]+>)|(?<![\w.–-])-(?=\.?\d)', lambda m: m.group(1) or '−', h)
     bodies.append(tid)
     return 'body: `' + h + '`'
 topics = re.sub(r"body: BODY\('(\w+)'\)", body, topics)

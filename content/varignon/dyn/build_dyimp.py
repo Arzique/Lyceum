@@ -44,14 +44,14 @@ b += t(400, 110, 'Ball arrives at 40 m/s; leaves at', 'sm') + t(400, 125, '50 m/
 b += t(400, 152, 'Impulse = %.2f N·s at %.1f° above' % (Imag, Iang), 'sm') + t(400, 167, 'the return direction.', 'sm')
 b += t(400, 194, 'Contact 1.2 ms → F_avg = %.1f kN' % (Imag / dt / 1000), 'ti')
 fig2 = fig(2, svg(700, 240, 'Vector triangle: initial momentum plus impulse equals final momentum, for a ball struck back up at 30 degrees', b),
-           'Momentum and impulse are vectors and add head to tail. The impulse the bat gives is the vector that closes the triangle from mv₁ to mv₂, so it is larger than either momentum and points between the two directions.')
+           'Momentum and impulse are vectors and add head to tail. The impulse the bat gives is the vector that closes the triangle from mv₁ to mv₂, so here it is larger than either momentum. It points between mv₂ and the direction opposite to mv₁.')
 
 # ---------- Figure 3: bullet and block system ----------
 b = t(20, 26, 'Choose the system so the large forces are internal', 'ti')
 b += ground(40, 640, 170)
 b += '<rect x="40" y="60" width="300" height="120" rx="10" fill="none" stroke="#a78bfa" stroke-dasharray="6 4" stroke-width="1.5"/>' + ct(48, 76, 'system: bullet + block', VIO, 'start', 11)
 b += rect(76, 132, 14, 6, 'body', 2) + carrow(94, 135, 140, 135, AMB) + ct(70, 122, '10 g at 600 m/s', AMB, 'start', 11)
-b += block(220, 110, 70, 60, '2.0 kg')
+b += block(220, 110, 70, 60, '') + t(262, 160, '2.0 kg', 'ti', 'middle')
 b += carrow(205, 140, 220, 140, PINK, 2, 6) + carrow(240, 140, 225, 140, PINK, 2, 6)
 b += ct(232, 102, 'equal and opposite', PINK, 'middle', 10)
 b += t(360, 90, 'During the brief impact:', 'sm')
@@ -77,7 +77,7 @@ b += line(X(0), Y(0), X(8), Y(400), 'c2') + t(X(6.2) - 6, Y(310) - 6, 'P = 50t',
 fr = [(X(0), Y(0)), (X(ts), Y(mus * mc * g)), (X(ts), Y(Fk)), (X(8), Y(Fk))]
 b += poly(fr, 'c3') + t(X(8) + 4, Y(Fk) + 4, 'friction', 'sm')
 b += line(X(ts), oy, X(ts), oy + hh, 'ax', '3 3') + t(X(ts) + 4, oy + 12, 'slips at t = %.2f s' % ts, 'sm')
-b += t(X(1.8), Y(70), 'static: friction = P', 'sm', 'middle')
+b += t(X(2.0), Y(60), 'static: friction = P', 'sm')
 b += t(X(6.4), Y(205), 'net impulse', 'sm', 'middle')
 for tt in (2, 4, 6):
     b += t(X(tt), oy + hh + 16, str(tt), 'sm', 'middle')

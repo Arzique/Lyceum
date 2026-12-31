@@ -155,9 +155,9 @@ html = f'''<h4>What this module is for</h4>
 <p>Two cases, two different sets of conditions:</p>
 <ul>
 <li><b>No slip</b>: ā = rα, and F is unknown with F ≤ μₛN.</li>
-<li><b>Slip</b>: ā and α are independent, and F = μ_kN, directed against the slipping of the contact point.</li>
+<li><b>Slip</b>: ā and α are independent, and F = μ_k N, directed against the slipping of the contact point.</li>
 </ul>
-<p>The method: assume no slip, solve for F, and compare with μₛN. If F ≤ μₛN, the assumption holds. If not, redo the problem with F = μ_kN and no kinematic link. A body launched sliding (a bowling ball, a car with locked wheels released) starts in the slip case and changes to rolling when its contact point stops slipping (Figure 3).</p>
+<p>The method: assume no slip, solve for F, and compare with μₛN. If F ≤ μₛN, the assumption holds. If not, redo the problem with F = μ_k N and no kinematic link. A body launched sliding (a bowling ball, a car with locked wheels released) starts in the slip case and changes to rolling when its contact point stops slipping (Figure 3).</p>
 ''' + fig3 + f'''
 
 <h4>4. Cords, spools and yo-yos</h4>
@@ -196,6 +196,6 @@ html = f'''<h4>What this module is for</h4>
 </ul>
 
 <h4>Summary</h4>
-<p>General plane motion uses all three equations, ΣF = m ā and ΣM_G = Īα (or ΣM_P = Īα + m ā d), plus a kinematic link between ā and α. Rolling without slipping: ā = rα and F ≤ μₛN, with ΣM_C = I_C α as a shortcut for round bodies with G at the center; down an incline ā = g sin θ/(1 + k²/r²). Slipping: F = μ_kN and ā, α independent. Assume no slip, find F, and check it. A cord leaving a drum acts as a rolling surface for the drum, so ā = r₀α for a yo-yo.</p>
+<p>General plane motion uses all three equations, ΣF = m ā and ΣM_G = Īα (or ΣM_P = Īα + m ā d), plus a kinematic link between ā and α. Rolling without slipping: ā = rα and F ≤ μₛN, with ΣM_C = I_C α as a shortcut for round bodies with G at the center; down an incline ā = g sin θ/(1 + k²/r²). Slipping: F = μ_k N and ā, α independent. Assume no slip, find F, and check it. A cord leaving a drum acts as a rolling surface for the drum, so ā = r₀α for a yo-yo.</p>
 '''
 finish('dygpm', html)
