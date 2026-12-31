@@ -82,7 +82,7 @@ tf = math.sqrt(2 * h / g)
 pts += [(X(tt + tf * i / 30), Y(h - 0.5 * g * (tf * i / 30) ** 2)) for i in range(31)]
 tt += tf; vb = g * tf
 peaks = []
-for k in range(6):
+for k in range(5):
     vb *= e3; tfl = 2 * vb / g
     pts += [(X(tt + tfl * i / 40), Y(vb * (tfl * i / 40) - 0.5 * g * (tfl * i / 40) ** 2)) for i in range(41)]
     peaks.append((tt + tfl / 2, vb ** 2 / (2 * g))); tt += tfl
@@ -107,7 +107,7 @@ for mr, cls, lab in ((1.0, 'c1', 'm_B = m_A'), (3.0, 'c2', 'm_B = 3m_A'), (0.25,
     # A moving, B at rest: loss fraction = (1 - e^2) * mB/(mA+mB)
     f = lambda e, mr=mr: (1 - e * e) * mr / (1 + mr)
     b += curve(f, 0, 1, X, Y, 60, cls)
-    b += t(X(0.02) + 4, Y(f(0)) - 6, lab, 'sm')
+    b += t(X(0.02) + 4, Y(f(0)) - 10, lab, 'sm')
 for e_ in (0, 0.5):
     b += t(X(e_), oy + hh + 16, str(e_), 'sm', 'middle')
 for f_ in (0.5, 1):

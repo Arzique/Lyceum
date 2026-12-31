@@ -19,7 +19,7 @@ def dot(x, y, cls='dt', r=4):
 
 
 def hole(x, y, color=TEAL):
-    return '<circle cx="%.1f" cy="%.1f" r="4.5" style="fill:#0b0a14;stroke:%s;stroke-width:2"/>' % (x, y, color)
+    return '<circle cx="%.1f" cy="%.1f" r="4.5" style="fill:var(--s950,#0b0a14);stroke:%s;stroke-width:2"/>' % (x, y, color)
 
 
 def arr(x1, y1, x2, y2, color, w=2.4, h=9):

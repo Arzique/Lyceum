@@ -33,9 +33,9 @@ b += '<circle cx="%d" cy="%d" r="62" fill="none" stroke="#f472b6" stroke-width="
 b += circle(O2[0], O2[1], 6, 'body') + t(O2[0] - 10, O2[1] + 20, 'hole O', 'sm', 'end')
 P1 = (O2[0] + 100, O2[1]); P2 = (O2[0], O2[1] - 62)
 b += line(O2[0], O2[1], P1[0], P1[1], 'ax') + circle(P1[0], P1[1], 7, 'body') + carrow(P1[0], P1[1] - 8, P1[0], P1[1] - 58, SKY) + ct(P1[0] + 8, P1[1] - 44, 'v₁ = 2.0 m/s', SKY, 'start', 11)
-b += t(O2[0] + 60, O2[1] - 6, 'r₁ = 0.80 m', 'sm', 'middle')
-b += line(O2[0], O2[1], P2[0], P2[1], 'ax') + circle(P2[0], P2[1], 7, 'body') + carrow(P2[0] - 8, P2[1], P2[0] - 88, P2[1], PINK) + ct(P2[0] - 40, P2[1] - 12, 'v₂ = 3.2 m/s', PINK, 'end', 11)
-b += t(O2[0] + 6, O2[1] - 34, 'r₂ = 0.50 m', 'sm')
+b += t(O2[0] + 78, O2[1] - 6, 'r₁', 'sm', 'middle')
+b += line(O2[0], O2[1], P2[0], P2[1], 'ax') + circle(P2[0], P2[1], 7, 'body') + carrow(P2[0] - 8, P2[1], P2[0] - 88, P2[1], PINK) + ct(P2[0] - 94, P2[1] + 4, 'v₂ = 3.2 m/s', PINK, 'end', 11)
+b += t(O2[0] + 6, O2[1] - 28, 'r₂', 'sm') + t(400, 56, 'r₁ = 0.80 m,  r₂ = 0.50 m', 'sm')
 b += t(400, 80, 'Tension always points at O:', 'sm') + t(400, 96, 'ΣM_O = 0, so H_O is constant.', 'sm')
 b += t(400, 124, 'mr₁v₁ = mr₂v₂', 'ti') + t(400, 146, 'v₂ = (0.80/0.50)(2.0) = 3.2 m/s', 'ti')
 b += t(400, 176, 'Kinetic energy is NOT conserved:', 'sm') + t(400, 192, 'the hand pulling the string', 'sm') + t(400, 208, 'does positive work.', 'sm')
@@ -68,7 +68,14 @@ def sector(th0, th1, cls):
         pts.append((Fx + r * S * math.cos(th), Fy - r * S * math.sin(th)))
     return polygon(pts, cls)
 b += sector(-0.45, 0.45, 'fl2')
-b += sector(math.pi - 0.2, math.pi + 0.2, 'fl2')
+def swept(c, h, n=400):
+    # twice the area swept between angles c - h and c + h
+    return sum((a_ * (1 - e_ * e_) / (1 + e_ * math.cos(c - h + 2 * h * (i + .5) / n))) ** 2 for i in range(n)) * 2 * h / n
+lo, hi = 0.05, 0.45
+for _ in range(50):
+    mid = (lo + hi) / 2
+    lo, hi = (mid, hi) if swept(math.pi, mid) < swept(0, 0.45) else (lo, mid)
+b += sector(math.pi - lo, math.pi + lo, 'fl2')
 b += t(560, 90, 'equal areas in equal times', 'sm') + t(560, 116, 'r_p v_p = r_a v_a', 'ti') + t(560, 140, 'perigee %.0f km up' % ((rp - R) / 1000), 'sm') + t(560, 156, 'apogee %.0f km up' % ((ra - R) / 1000), 'sm')
 fig3 = fig(4, svg(700, 290, 'An elliptical satellite orbit around Earth with speed arrows at perigee and apogee and two shaded sectors of equal area', b),
            'Gravity always points at Earth’s center, so the satellite’s angular momentum about it is constant. At perigee (closest) and apogee (farthest) the velocity is perpendicular to the radius, so r<sub>p</sub>v<sub>p</sub> = r<sub>a</sub>v<sub>a</sub>. The shaded sectors are swept in equal times: Kepler’s second law is conservation of angular momentum.')
@@ -80,7 +87,7 @@ b += '<circle cx="%d" cy="%d" r="%d" fill="none" stroke="#64748b" stroke-dasharr
 an = math.radians(35); E4 = (O4[0] + L4 * math.cos(an), O4[1] - L4 * math.sin(an))
 b += line(O4[0], O4[1], E4[0], E4[1], 'c2') + circle(O4[0], O4[1], 6, 'body') + circle(E4[0], E4[1], 10, 'body') + t(E4[0] + 14, E4[1] - 8, '3.0 kg', 'sm')
 b += '<path d="M%.1f,%.1f A30,30 0 1 0 %.1f,%.1f" fill="none" stroke="#f472b6" stroke-width="2"/>' % (O4[0] + 30, O4[1], O4[0], O4[1] + 30)
-b += carrow(O4[0] + 4, O4[1] + 30, O4[0] - 4, O4[1] + 30, PINK, 2, 7) + ct(O4[0] - 34, O4[1] + 30, 'M = 4t', PINK, 'end', 11, True)
+b += carrow(O4[0] - 3, O4[1] + 30, O4[0] + 6, O4[1] + 29, PINK, 2, 7) + ct(O4[0] - 34, O4[1] + 30, 'M = 4t', PINK, 'end', 11, True)
 tx_, ty_ = -math.sin(an), -math.cos(an)
 b += carrow(E4[0], E4[1], E4[0] + 60 * tx_, E4[1] + 60 * ty_, AMB) + ct(E4[0] + 64 * tx_ - 4, E4[1] + 64 * ty_, 'v', AMB, 'end', 13, True)
 b += t(O4[0] + 40, O4[1] + 14, 'L = 0.60 m', 'sm')
@@ -146,7 +153,7 @@ html = f'''<h4>What this module is for</h4>
 
 <h4>7. Worked examples</h4>
 <div class="lb-ex"><b>Example 1 · Computing H_O</b>A 2.0 kg particle is at (3, 4) m moving with v = 5i − 2j m/s. Find its angular momentum about the origin.
-<p>H_O = m(xv_y − yv_x) = 2.0[(3)(−2) − (4)(5)] = <b>{H1} kg·m²/s</b>, i.e. {abs(H1)} kg·m²/s clockwise (along −k).</p></div>
+<p>H_O = m(xv_y − yv_x) = 2.0[(3)(−2) − (4)(5)] = <b>−{abs(H1)} kg·m²/s</b>, i.e. {abs(H1)} kg·m²/s clockwise (along −k).</p></div>
 <div class="lb-ex"><b>Example 2 · Puck and hole</b>A 0.50 kg puck circles a hole at r = 0.80 m with v = 2.0 m/s. The string is pulled until r = 0.50 m. Find the new speed, the tension before and after, and the work done by the pull.
 <p>The tension passes through the hole, so 0.80(2.0) = 0.50v₂ and v₂ = <b>3.20 m/s</b>. Circular motion needs T = mv²/r: before {T1:.1f} N, after <b>{T2:.2f} N</b>. Work done by the hand = ΔT = ½(0.50)(3.20² − 2.0²) = <b>{dT:.2f} J</b>.</p></div>
 <div class="lb-ex"><b>Example 3 · Satellite</b>A satellite’s orbit has perigee 500 km and apogee 3000 km above the surface (R = 6371 km). At perigee it moves at {vp / 1000:.2f} km/s. Find its speed at apogee.

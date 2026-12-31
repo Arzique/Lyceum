@@ -7,7 +7,7 @@ p = Plot(50, 20, 560, 220, (0, 4), (-1, 9), True, [0, 1, 2, 3, 4], [0, 2, 4, 6, 
 for C, cls in [(0.25, 'gh'), (0.5, 'c1'), (1, 'c1'), (2, 'c2'), (-0.25, 'gh')]:
     p.curve(lambda t: C * math.exp(0.6 * t), 0, 4, 120, cls)
 p.pt(0, 1, 'dt2')
-p.txt(p.X(3.95), p.Y(1 * math.exp(2.37)) - 6, 'C = 1', 'sm', 'end').txt(p.X(2.7), p.Y(2 * math.exp(1.62)) - 6, 'C = 2', 'sm', 'end')
+p.txt(p.X(3.42), p.Y(8), 'C = 1', 'sm', 'end').txt(p.X(2.22), p.Y(8), 'C = 2', 'sm', 'end')
 p.txt(p.X(0.08), p.Y(1) - 8, '(0, 1)', 'sm', 'start').txt(p.X(3.9), p.Y(-0.7), 'C < 0', 'sm', 'end')
 F1 = fig(p.s, 640, 270, 'Several exponential curves y = C e to the 0.6 t, one passing through the point (0, 1)',
          '<b>Figure 1.</b> The general solution of dx/dt = 0.6x is the family x = Ce<sup>0.6t</sup>, one curve for each constant C. The initial condition x(0) = 1 picks out exactly one member (C = 1, through the dot).')

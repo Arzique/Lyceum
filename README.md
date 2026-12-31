@@ -10,7 +10,7 @@ One app for college math, science and engineering, with a subject for each field
 <a href="https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Mac.dmg"><img src="assets/buttons/download-mac.svg" alt="Download Lyceum for macOS" height="56"></a>
 <a href="https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Linux.AppImage"><img src="assets/buttons/download-linux.svg" alt="Download Lyceum for Linux" height="56"></a>
 
-The buttons always get the newest version (now **v1.2.1**, 12/21/2026). Also available: [Windows .msi](https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Windows.msi) · [Linux .deb](https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Linux.deb) · [Linux .rpm](https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Linux.rpm) · [all releases](https://github.com/Arzique/lyceum/releases)
+The buttons always get the newest version (now **v1.2.2**, 12/31/2026). Also available: [Windows .msi](https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Windows.msi) · [Linux .deb](https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Linux.deb) · [Linux .rpm](https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Linux.rpm) · [all releases](https://github.com/Arzique/lyceum/releases)
 
 ### Installing
 
@@ -57,25 +57,27 @@ Before the Lyceum app (v1.0.0), each subject was its own program (Euler.exe, New
 
 ## Latest changes
 
-### Lyceum v1.2.1 (12/21/2026)
-- Chapter notes are now complete for four courses: Pre-Calculus, Physics 1, Statics and Organic Chemistry I. Every chapter has a full explanation, labelled figures, worked examples, common mistakes and a self-check
-- Euler: Pre-Calculus units 8 to 12 (identities, trig equations, triangles and vectors, and the rest of the course)
-- Newton: the 13 remaining Physics 1 chapters, from work and energy to thermodynamics and the free fall lab
-- Varignon: 22 more Statics chapters, from three-dimensional resultants to belt friction, plus a road map for each chapter
-- Kekulé: Organic Chemistry I chapters on alcohols and ethers, spectroscopy, radicals and the toolbox, with corrections in earlier chapters
-- Clearer figure labels in Physics 2 and Dynamics
+### Lyceum v1.2.2 (12/31/2026)
+- Euler: Calculus I notes are complete. All 12 units, from limits to integrals and their applications, now have full explanations, worked examples and more than 100 labelled figures
+- Euler: figure titles are easy to read in light mode, and a figure of the twelve basic functions shows all twelve again
+- Euler: Library lines with absolute values and the Calculus III formula sheets no longer break into stray table cells
+- Newton: clearer figures in six Physics 2 chapters, including a corrected light spectrum
+- Varignon: figure text that was cut off in Statics is whole again, and several Dynamics figures are corrected
 
-### Euler v1.2.1 (12/21/2026)
-- Pre-Calculus notes are complete: units 8 to 12 now have full topic pages with figures and worked examples
+### Euler v1.2.2 (12/31/2026)
+- Calculus I notes are complete: 12 units and 57 topic pages with figures, worked examples and a self-check for each unit
+- Figure titles and labels are readable in light mode
+- Fixed Library lines with absolute values and Calculus III formula sheets that showed as broken tables
+- Restored the missing row in the twelve basic functions figure, and corrected the description of one Calculus I graph
 
-### Newton v1.2.1 (12/21/2026)
-- Physics 1 notes are complete: work, energy, center of mass, collisions, angular momentum, torque, rolling, static equilibrium, gravitation, oscillations, fluids, heat and the free fall lab
-- Clearer symbols in the Physics 2 notes and figures
+### Newton v1.2.2 (12/31/2026)
+- Physics 2 figures: corrected the light spectrum, and clearer rays and labels in light, optics, circuits and motors
+- Minus signs in the Physics 2 notes are now true minus signs
 
-### Varignon v1.2.1 (12/21/2026)
-- Statics notes are complete: equilibrium, trusses, joints, sections, frames, centroids, beams, shear and moment, cables, fluids, friction and the machines that use it
-- Each chapter overview now has a road map, a guide to choosing a method and a readiness check
-- Clearer labels in the Dynamics figures
+### Varignon v1.2.2 (12/31/2026)
+- Fixed figure text that was cut off in the Statics notes
+- Dynamics figures: corrected the direction of the moment in the angular momentum figure, and clearer labels in work, energy and impact
+- Minus signs in the Dynamics notes are now true minus signs
 
 ### Kekulé v1.2.1 (12/21/2026)
 - Organic Chemistry I notes are complete: alcohols, ethers and epoxides, spectroscopy, radicals and the general chemistry toolbox

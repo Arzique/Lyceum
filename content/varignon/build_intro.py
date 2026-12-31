@@ -8,7 +8,7 @@ def arrow(x1, y1, x2, y2, cls='arr', head=9):
     return '<line class="%s" x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/><polygon class="arrh" points="%.1f,%.1f %.1f,%.1f %.1f,%.1f"/>' % (cls, x1, y1, x2 - 3 * math.cos(a), y2 - 3 * math.sin(a), x2, y2, hx1, hy1, hx2, hy2)
 
 # Fig 1: a force is a vector: magnitude, direction, sense, line of action
-f1 = '<svg viewBox="0 0 640 250" role="img" aria-label="A force drawn as an arrow on a block with its line of action dashed">'
+f1 = '<svg viewBox="0 0 700 250" role="img" aria-label="A force drawn as an arrow on a block with its line of action dashed">'
 f1 += '<line class="gr" x1="40" y1="200" x2="400" y2="200"/>'
 f1 += '<rect class="body" x="150" y="130" width="110" height="70" rx="4"/>'
 f1 += '<line class="ax" x1="70" y1="215" x2="360" y2="30" stroke-dasharray="6 4"/>'
@@ -26,7 +26,7 @@ f1 += '<text x="430" y="160">4. point of application (where it acts)</text>'
 f1 += '<text class="sm" x="430" y="188">For a rigid body (Ch 2) the point can slide along the</text><text class="sm" x="430" y="203">line of action without changing the outside effect.</text></svg>'
 
 # Fig 2: Newton's third law on a book on a table
-f2 = '<svg viewBox="0 0 640 290" role="img" aria-label="A book on a table and the free-body diagram of the book">'
+f2 = '<svg viewBox="0 0 715 290" role="img" aria-label="A book on a table and the free-body diagram of the book">'
 f2 += '<text class="ti" x="20" y="28">The situation</text>'
 f2 += '<rect class="body" x="40" y="150" width="230" height="22"/><text class="sm" x="48" y="188">table</text>'
 f2 += '<rect class="body" x="100" y="86" width="110" height="64" rx="3"/><text x="130" y="124">book</text>'

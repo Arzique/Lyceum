@@ -102,7 +102,7 @@ b += t(430, 80, 'r_AB = r_B − r_A = 2i + 3j − 6k m', 'ti') + t(430, 104, '|r
 b += t(430, 128, 'n_AB = (2i + 3j − 6k)/7', 'ti')
 b += t(430, 156, 'T = 5 n_AB', 'sm') + t(430, 176, '= %.3fi + %.3fj − %.3fk kN' % (T2v[0], T2v[1], -T2v[2]), 'ti')
 b += t(430, 206, 'start minus end reverses the force:', 'sm') + t(430, 222, 'always end point minus start point', 'sm')
-fig3 = fig(2, svg(700, 246, 'A vertical mast from the origin to A at height 6 meters, with a guy cable from A down to an anchor B at 2, 3, 0 meters, carrying a tension of 5 kilonewtons', b),
+fig3 = fig(2, svg(700, 266, 'A vertical mast from the origin to A at height 6 meters, with a guy cable from A down to an anchor B at 2, 3, 0 meters, carrying a tension of 5 kilonewtons', b),
            'A cable pulls the body it is attached to toward the other end. The tension on the mast at A points from A to B, so its unit vector is (r_B − r_A)/|r_B − r_A|. Choosing points with whole-number distances, as here (2, 3, 6, with length 7), keeps the arithmetic exact.')
 
 # ---------- Figure 4: projection by the dot product ----------

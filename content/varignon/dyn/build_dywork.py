@@ -15,7 +15,7 @@ b += carrow(P[0], P[1], P[0] + 60 * tx, P[1] + 60 * ty, '#94a3b8', 1.6) + ct(P[0
 Fv = (70, -100)
 b += carrow(P[0], P[1], P[0] + Fv[0], P[1] + Fv[1], AMB) + ct(P[0] + Fv[0] + 4, P[1] + Fv[1] - 4, 'F', AMB, 'start', 13, True)
 Ft = Fv[0] * tx + Fv[1] * ty
-b += carrow(P[0], P[1], P[0] + Ft * tx, P[1] + Ft * ty, PINK) + ct(P[0] + Ft * tx + 6, P[1] + Ft * ty + 14, 'F_t', PINK, 'start', 12, True)
+b += carrow(P[0], P[1], P[0] + Ft * tx, P[1] + Ft * ty, PINK) + ct(P[0] + Ft * tx + 9, P[1] + Ft * ty - 2, 'F_t', PINK, 'start', 12, True)
 b += col(P[0] + Fv[0], P[1] + Fv[1], P[0] + Ft * tx, P[1] + Ft * ty, '#64748b', 1, '3 3')
 a1 = math.degrees(math.atan2(-ty, tx)); a2 = math.degrees(math.atan2(-Fv[1], Fv[0]))
 b += arcp(P[0], P[1], 26, a1, a2) + ct(P[0] + 30, P[1] - 30, 'α', '#94a3b8', 'start', 12)
@@ -113,7 +113,7 @@ html = f'''<h4>What this module is for</h4>
 <li><b>Constant force</b> in a fixed direction: U = F d cos α, where d is the straight-line displacement. The path does not matter.</li>
 <li><b>Weight</b> near Earth: U = −mg(h₂ − h₁) = −mgΔh. Only the change in height counts; a block lifted by any route has the same work done on it by gravity.</li>
 <li><b>Linear spring</b> (Figure 2): U = −½k(x₂² − x₁²), with x measured from the unstretched length.</li>
-<li><b>Kinetic friction</b>: U = −μ_kN × (distance slid), always negative, and it does depend on the path length.</li>
+<li><b>Kinetic friction</b>: U = −μ_k N × (distance slid), always negative, and it does depend on the path length.</li>
 <li><b>Forces that do no work</b>: the normal force from a fixed surface, the force of a fixed pin, the tension in a pendulum string, and the friction at the contact of a wheel that rolls without slipping (the contact point is momentarily at rest).</li>
 </ul>
 ''' + fig2 + f'''
@@ -180,6 +180,6 @@ html = f'''<h4>What this module is for</h4>
 </ul>
 
 <h4>Summary</h4>
-<p>Work U₁₋₂ = ∫F·dr counts only the force component along the motion: constant force F d cos α; weight −mgΔh; spring −½k(x₂² − x₁²); kinetic friction −μ_kN × distance; normal forces on fixed surfaces do none. Kinetic energy T = ½mv², and T₁ + U₁₋₂ = T₂ relates speeds and positions directly, for single particles and for ideally connected systems. Power P = dU/dt = F·v; efficiency e = P_out/P_in &lt; 1, multiplied through a chain of machines.</p>
+<p>Work U₁₋₂ = ∫F·dr counts only the force component along the motion: constant force F d cos α; weight −mgΔh; spring −½k(x₂² − x₁²); kinetic friction −μ_k N × distance; normal forces on fixed surfaces do none. Kinetic energy T = ½mv², and T₁ + U₁₋₂ = T₂ relates speeds and positions directly, for single particles and for ideally connected systems. Power P = dU/dt = F·v; efficiency e = P_out/P_in &lt; 1, multiplied through a chain of machines.</p>
 '''
 finish('dywork', html)

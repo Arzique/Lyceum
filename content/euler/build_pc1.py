@@ -69,7 +69,7 @@ for i, (name, f, x0, x1, cls) in enumerate(cells):
         p.curve(f, x0, x1, 100, cls)
     p.txt(p.ox + p.w / 2, p.oy + p.h + 16, name, 'ti')
     s += p.s
-f1 = fig(s, 640, 270, 'Graphs of the twelve basic functions', '<b>Figure 1.</b> The twelve parents on a common window. Teal: polynomial, root, reciprocal and absolute value. Amber: exponential and logarithm. Pink: sine, cosine, the logistic curve and the greatest integer step function.')
+f1 = fig(s, 640, 388, 'Graphs of the twelve basic functions', '<b>Figure 1.</b> The twelve parents on a common window. Teal: polynomial, root, reciprocal and absolute value. Amber: exponential and logarithm. Pink: sine, cosine, the logistic curve and the greatest integer step function.')
 
 p1 = Plot(40, 24, 250, 190, (-4, 6), (-2, 10), xt=[-4, -2, 0, 2, 4, 6], yt=[0, 2, 4, 6, 8, 10])
 p1.curve(lambda x: x * x, -3.2, 3.2, 100, 'gh').curve(lambda x: (x - 2) ** 2 + 1, -1.2, 5.2, 100, 'c1').pt(2, 1, 'dt2')
