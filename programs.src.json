@@ -3,9 +3,20 @@
   "repo": "Arzique/Sams-Math-and-Engineering-Programs",
   "suite": {
     "repo": "Arzique/lyceum",
-    "version": "1.2.1",
+    "version": "1.2.2",
     "name": "Lyceum",
     "history": [
+      {
+        "v": "1.2.2",
+        "date": "12/31/2026",
+        "items": [
+          "Euler: Calculus I notes are complete. All 12 units, from limits to integrals and their applications, now have full explanations, worked examples and more than 100 labelled figures",
+          "Euler: figure titles are easy to read in light mode, and a figure of the twelve basic functions shows all twelve again",
+          "Euler: Library lines with absolute values and the Calculus III formula sheets no longer break into stray table cells",
+          "Newton: clearer figures in six Physics 2 chapters, including a corrected light spectrum",
+          "Varignon: figure text that was cut off in Statics is whole again, and several Dynamics figures are corrected"
+        ]
+      },
       {
         "v": "1.2.1",
         "date": "12/21/2026",
@@ -126,7 +137,7 @@
       "id": "calcmaster",
       "name": "Euler",
       "subject": "Mathematics",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "color": "#a78bfa",
       "icon": "assets/icons/calcmaster.png",
       "tagline": "Mathematics from Pre-Calculus through Calculus III (Stewart) and Differential Equations (Lebl). College Algebra, Introductory Statistics and Fundamental Concepts of Math coming soon.",
@@ -134,6 +145,16 @@
       "file": "Euler.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.2.2",
+          "date": "12/31/2026",
+          "items": [
+            "Calculus I notes are complete: 12 units and 57 topic pages with figures, worked examples and a self-check for each unit",
+            "Figure titles and labels are readable in light mode",
+            "Fixed Library lines with absolute values and Calculus III formula sheets that showed as broken tables",
+            "Restored the missing row in the twelve basic functions figure, and corrected the description of one Calculus I graph"
+          ]
+        },
         {
           "v": "1.2.1",
           "date": "12/21/2026",
@@ -401,7 +422,7 @@
       "id": "physicsmaster",
       "name": "Newton",
       "subject": "Physics",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "color": "#2dd4bf",
       "icon": "assets/icons/physicsmaster.png",
       "tagline": "Physics 1 (Shankar) and Physics 2 (University Physics): lessons, chapter notes, practice and flashcards, plus exam prep and a book companion for Physics 1.",
@@ -409,6 +430,14 @@
       "file": "Newton.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.2.2",
+          "date": "12/31/2026",
+          "items": [
+            "Physics 2 figures: corrected the light spectrum, and clearer rays and labels in light, optics, circuits and motors",
+            "Minus signs in the Physics 2 notes are now true minus signs"
+          ]
+        },
         {
           "v": "1.2.1",
           "date": "12/21/2026",
@@ -707,7 +736,7 @@
       "id": "staticsmaster",
       "name": "Varignon",
       "subject": "Engineering Mechanics",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "color": "#38bdf8",
       "icon": "assets/icons/staticsmaster.png",
       "tagline": "Engineering Mechanics: Statics and Dynamics (Meriam & Kraige): lessons, chapter notes, practice with diagrams and flashcards, plus exam prep and a book companion for Statics.",
@@ -715,6 +744,15 @@
       "file": "Varignon.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.2.2",
+          "date": "12/31/2026",
+          "items": [
+            "Fixed figure text that was cut off in the Statics notes",
+            "Dynamics figures: corrected the direction of the moment in the angular momentum figure, and clearer labels in work, energy and impact",
+            "Minus signs in the Dynamics notes are now true minus signs"
+          ]
+        },
         {
           "v": "1.2.1",
           "date": "12/21/2026",
