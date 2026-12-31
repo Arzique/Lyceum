@@ -79,7 +79,13 @@ def raysys(x0, f, s, h, mirror=False, W=720, label_img=True, lens_h=90, xmin=20,
     if abs(hi) > 2:
         out += arrow(xi, Y(0), xi, Y(hi), 'c3' if not real else 'c2', '#f472b6' if not real else '#f59e0b', 8)
         if label_img:
-            out += t(xi, Y(hi) + 18 if hi < 0 else Y(hi) - 8, 'image (%s)' % ('real' if real else 'virtual'), 'sm', 'middle')
+            lab = 'image (%s)' % ('real' if real else 'virtual')
+            if hi < 0:      # below the tip, on the side the rays do not use
+                out += t(xi + 8, Y(hi) + 17, lab, 'sm') if mirror else t(xi - 8, Y(hi) + 17, lab, 'sm', 'end')
+            elif hi < 40:   # small virtual image: under the axis
+                out += t(xi - 16, Y(0) + 16, lab, 'sm')
+            else:
+                out += t(xi, Y(hi) - 8, lab, 'sm', 'middle')
     return out
 
 # ---------- Figure 1: plane mirror ----------
