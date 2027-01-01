@@ -69,3 +69,17 @@
 html.ly-still .lb-card,html.ly-still .lb-note,html.ly-still .lb-tasks svg{transition:none}
 .lb-set{margin-top:8px}
 .lb-acts{display:flex;flex-wrap:wrap;gap:6px}
+/* the structure drawing pad */
+.pad{position:relative;display:flex;flex-direction:column;min-height:0;height:100%;background:var(--ly-panel)}
+.pad-t{display:flex;flex-wrap:wrap;gap:4px;padding:8px;border-bottom:1px solid var(--ly-line);align-items:center}
+.pad-t button{min-width:30px;height:30px;padding:0 6px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--ly-ink);font:600 13px var(--ly-body);cursor:pointer;display:grid;place-items:center}
+.pad-t button:hover{background:var(--ly-soft)}.pad-t button.on{background:var(--ly-soft);border-color:var(--ly-acc)}.pad-t button:disabled{opacity:.35;cursor:default}
+.pad-t svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.pad-t hr{width:1px;height:20px;border:0;margin:0 3px;background:var(--ly-line)}
+.pad-c{position:relative;flex:1;min-height:0}.pad-c canvas{position:absolute;inset:0;width:100%;height:100%;outline:none;touch-action:none}
+.pad-e{position:absolute;left:0;right:0;bottom:10px;text-align:center;pointer-events:none;font-size:12.5px;color:var(--ly-mut)}
+.lb-two{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.lb-two>*{min-width:0;min-height:0}
+.lb-pane{border-left:1px solid var(--ly-line);padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;background:var(--ly-panel)}
+.lb-pane .big{font:600 18px/1.35 var(--ly-head);color:var(--ly-ink)}.lb-pane .lb-acts{margin:2px 0}
+.lb-mols{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}.lb-mols>div{border:1px solid var(--ly-line);border-radius:var(--ly-r2);background:var(--ly-bg);color:var(--ly-ink);height:86px;display:grid;place-items:center;overflow:hidden;padding:4px}.lb-mols svg{max-width:100%;max-height:100%}.lb-mols>div.miss{border-style:dashed;color:var(--ly-mut)}
+.lb-say{padding:10px 12px;border-radius:var(--ly-r2);background:var(--ly-soft);font-size:13.5px;color:var(--ly-ink)!important;border-left:3px solid var(--ly-mut)}.lb-say.ok{border-color:var(--ly-ok,#34d399)}.lb-say.no{border-color:var(--ly-bad,#f87171)}
+.lb-half #lb-dom{right:44%;border-right:1px solid var(--ly-line)}.lb-low #lb-dom{top:52%;border-top:1px solid var(--ly-line)}
