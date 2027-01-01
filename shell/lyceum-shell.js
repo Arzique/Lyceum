@@ -287,6 +287,7 @@
     function groupOf(id) { const m = MODES.find(x => x.id === id); return m ? m.group : null; }
     function refreshModes() {
         MODES = (call(AD.modes) || []).map(m => Object.assign({}, m, { group: (CFG.testModes || []).includes(m.id) ? 'test' : (m.group || 'tools') })).filter(m => !(CFG.hideModes || []).includes(m.id));
+        if (window.LABS && LABS.list().length) { const i = MODES.findIndex(m => m.group === 'tools'); MODES.splice(i < 0 ? MODES.length : i, 0, { id: '@labs', label: 'Labs', overlay: true, group: 'tools', desc: 'Simulations you can drag, change and measure.' }); }
         const cl = $('ly-coursel'); if (cl) cl.textContent = call(AD.course) || CFG.course || '';
         // a group with nothing in it for this course (Dynamics has no Tools pages) leaves the sidebar
         document.querySelectorAll('#ly-side .ly-nav[data-g]').forEach(b => { const g = b.dataset.g; b.classList.toggle('ly-hidden', g !== 'home' && g !== 'test' && !MODES.some(m => m.group === g)); });
@@ -447,8 +448,8 @@
         soon();
     }
     /* full-window panels of the programs: id, how to close it, the sidebar section it belongs to */
-    const OVERLAYS = [['bk', 'BK.hide', 'learn'], ['mbk', 'MBK.hide', 'learn'], ['slib', 'SLIB.hide', 'learn'], ['px', 'PX.close', 'test'], ['pg', 'PG.close', 'practice'], ['gr', 'GR.close', 'tools'], ['vm', 'VM.close', 'practice'], ['co', 'CO.hide', null]];
-    const OVNAME = { bk: 'Book', mbk: 'Book', slib: 'Library', px: 'Exam prep', pg: 'Arcade', gr: 'Grapher', vm: 'Beam diagrams' }, GROUPNAME = { learn: 'Learn', practice: 'Practice', test: 'Test', tools: 'Tools' };
+    const OVERLAYS = [['bk', 'BK.hide', 'learn'], ['mbk', 'MBK.hide', 'learn'], ['slib', 'SLIB.hide', 'learn'], ['px', 'PX.close', 'test'], ['pg', 'PG.close', 'practice'], ['gr', 'GR.close', 'tools'], ['vm', 'VM.close', 'practice'], ['labs', 'LABS.close', 'tools'], ['co', 'CO.hide', null]];
+    const OVNAME = { bk: 'Book', mbk: 'Book', slib: 'Library', px: 'Exam prep', pg: 'Arcade', gr: 'Grapher', vm: 'Beam diagrams', labs: 'Labs' }, GROUPNAME = { learn: 'Learn', practice: 'Practice', test: 'Test', tools: 'Tools' };
     const shown = (el) => !!el && getComputedStyle(el).display !== 'none' && getComputedStyle(el).visibility !== 'hidden';
     function openOverlays() { return OVERLAYS.filter(([id]) => shown($(id))); }
     function closeOverlays() {
@@ -473,6 +474,7 @@
         const hook = () => { let n = 0; OVERLAYS.forEach(([id]) => { const el = $(id); if (el && !el.dataset.lyw) { el.dataset.lyw = 1; n++; mo.observe(el, { attributes: true, attributeFilter: ['class', 'style', 'hidden'] }); } }); if (n) overlaySync(); };
         hook(); new MutationObserver(hook).observe(document.body, { childList: true }); setInterval(hook, 3000);
     }
+    function openLab(id) { closeOverlays(); LABS.open(id); }
     /* Exit: close any full-window panel and go back to Home */
     function exitSection() { closeOverlays(); document.body.classList.remove('ly-sideopen'); openToday(); }
     function courseMenu() {
@@ -539,6 +541,7 @@
     let navigating = false;
     function openMode(id) {
         const g = groupOf(id) || 'tools', m = MODES.find(x => x.id === id);
+        if (id === '@labs') { closeOverlays(); ST.last[g] = id; save(); LABS.open(); return; }
         if (m && m.overlay) { call(AD.go, id); return; }
         cur = { group: g, mode: id, page: 'mode' }; ST.last[g] = id; ST.lastMode = id; save();
         markNav(g); tabs(groupTabs(g), id); crumb([GROUPS.find(x => x[0] === g)[1], m ? m.label : id]);
@@ -650,6 +653,7 @@
         refreshModes();
         const out = [{ l: 'Today', s: 'Home', run: openToday }, { l: 'Tests and assignments', s: 'Test', run: openTestPage }, { l: 'Add a test or assignment', s: 'Action', run: addItem }];
         MODES.forEach(m => out.push({ l: m.label, s: (GROUPS.find(g => g[0] === m.group) || [, ''])[1], run: () => openMode(m.id) }));
+        if (window.LABS) LABS.here().forEach(d => out.push({ l: d.title, s: 'Lab', run: () => openLab(d.id) }));
         topics().forEach(t => out.push({ l: `Practice: ${t.label}`, s: 'Topic', run: () => call(AD.practice, t.id) }));
         if (AD.notes) topics().forEach(t => out.push({ l: `Notes: ${t.label}`, s: 'Topic', run: () => call(AD.notes, t.id) }));
         out.push({ l: 'Settings', s: 'Action', run: settings }, { l: 'Switch light and dark mode', s: 'Action', run: () => setAp({ mode: isDark(appearance()) ? 'light' : 'dark' }) }, { l: 'Focus mode', s: 'Action', run: () => focusMode(true) }, { l: 'Back up progress', s: 'Action', run: backup }, { l: 'Restore progress from a backup', s: 'Action', run: restore }, { l: "What's new", s: 'Action', run: () => whatsNew(true) });
@@ -1164,7 +1168,7 @@
         palette, settings, close, addItem, delItem, prepare, welcome, backup, restore, toast, refresh,
         practice: (id) => call(AD.practice, id), review: reviewIn, quiz: () => call(AD.quiz), mode: openMode, testPage: openTestPage, today: openToday, exit: exitSection, overlays: () => openOverlays().map(o => o[0]),
         toggleAll: () => { showAll = !showAll; openToday(true); }, syncShared, oldSettings: () => call(AD.oldSettings), focus: focusMode, summary, applyTheme, _st: () => ST,
-        index: () => call(AD.index) || [], openHit, markHit,
+        index: () => call(AD.index) || [], lab: openLab, openHit, markHit,
         panel: () => spCustomize(), panelRefresh: () => { refreshModes(); if (SPX) { spRail(); spSelect(spTool, true); } }, tools: (t) => spShow(t ? true : !spOpen, t || null, true)
     };
     // reveal the new layout (the build hides the page behind a loading screen until now)

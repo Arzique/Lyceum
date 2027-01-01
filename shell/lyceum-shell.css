@@ -166,9 +166,9 @@ html.ly-light [class~="bg-teal-500"].text-white,html.ly-light [class~="bg-teal-6
 html.ly-light canvas{border-radius:inherit}
 
 /* ---- full-window panels (book, exam prep, library, arcade, Study together) sit beside the sidebar ---- */
-body.ly-shell :is(#bk,#px,#mbk,#slib,#pg,#co,#gr,#vm){left:var(--ly-side)!important;width:auto!important;transition:left var(--ly-dur) var(--ly-ease)}
+body.ly-shell :is(#bk,#px,#mbk,#slib,#pg,#co,#gr,#vm,#labs){left:var(--ly-side)!important;width:auto!important;transition:left var(--ly-dur) var(--ly-ease)}
 /* full-window panels open under the top bar, so Exit, search and the sidebar stay in reach */
-body.ly-shell :is(#bk,#px,#mbk,#slib,#pg,#gr,#vm){top:var(--ly-toph,0px)!important;height:auto!important;bottom:0!important;transition:left var(--ly-dur) var(--ly-ease),top var(--ly-dur) var(--ly-ease)}
+body.ly-shell :is(#bk,#px,#mbk,#slib,#pg,#gr,#vm,#labs){top:var(--ly-toph,0px)!important;height:auto!important;bottom:0!important;transition:left var(--ly-dur) var(--ly-ease),top var(--ly-dur) var(--ly-ease)}
 body.ly-shell.ly-ovopen #ly-side{box-shadow:1px 0 0 var(--ly-line)}
 #ly-together.on{background:var(--ly-soft);font-weight:600;box-shadow:inset 3px 0 0 var(--ly-acc)}
 /* ---- Exit ---- */
@@ -255,7 +255,7 @@ body.ly-spv.lysp-open{--ly-pw:calc(var(--lysp-rail) + var(--lysp-dw))}
 #ly-sp{display:none}
 body.ly-spv #ly-sp{display:block;position:fixed;top:0;right:0;bottom:0;width:var(--lysp-rail);z-index:66;font-family:var(--ly-body);color:var(--ly-ink)}
 body.ly-spv #ly-main{margin-right:var(--ly-pw);transition:margin var(--ly-dur) var(--ly-ease)}
-body.ly-shell.ly-spv :is(#bk,#px,#mbk,#slib,#pg,#co,#gr,#vm){right:var(--ly-pw)!important;transition:left var(--ly-dur) var(--ly-ease),right var(--ly-dur) var(--ly-ease)}
+body.ly-shell.ly-spv :is(#bk,#px,#mbk,#slib,#pg,#co,#gr,#vm,#labs){right:var(--ly-pw)!important;transition:left var(--ly-dur) var(--ly-ease),right var(--ly-dur) var(--ly-ease)}
 html.ly-spm #reference-sidebar,html.ly-spm #tools-rail,html.ly-spm #side{display:none!important}
 html.ly-spm #primary-viewport,html.ly-spm .gutter>main{grid-column:1/-1!important}
 html.ly-spm .shell{grid-template-columns:minmax(0,1fr)!important}

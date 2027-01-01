@@ -21,6 +21,7 @@ APPS = {
     'staticsmaster': dict(adapter='hub', subject='Engineering Mechanics', course='Statics', accent='#38bdf8', accentLight='#0a63a0', testModes=['quiz'], homeMode='hub'),
     'chemmaster': dict(adapter='kekule', subject='Chemistry', course='Organic Chemistry I', accent='#fb7185', accentLight='#b4234a', testModes=['exam'], homeMode='home', mirror='chm_', fonts=True, client=True),
 }
+LAB = {'calcmaster': 'euler', 'physicsmaster': 'newton', 'staticsmaster': 'varignon', 'chemmaster': 'kekule'}
 SLATE = {'50': '#f8fafc', '100': '#f1f5f9', '200': '#e2e8f0', '300': '#cbd5e1', '400': '#94a3b8', '500': '#64748b', '600': '#475569', '700': '#334155', '800': '#1e293b', '900': '#0f172a', '950': '#020617'}
 TRIP = {k: ' '.join(str(int(v[i:i + 2], 16)) for i in (1, 3, 5)) for k, v in SLATE.items()}
 # Tailwind 700 / 100 / 300 shades, used to make light-mode versions of the dark-theme accent classes
@@ -88,6 +89,11 @@ def page(pid):
     cfg = dict(id=pid, name=p['name'], subject=a['subject'], course=a['course'], accent=a['accent'], accentLight=a['accentLight'], version=p['version'], tagline=p['tagline'],
                history=p['history'][:5], testModes=a['testModes'], homeMode=a['homeMode'], mirror=a.get('mirror'), icon=icon, iconSvg=read(R('assets', 'icons', pid + '.svg')), bootDelay=200)
     tail = f'<script>window.LY_CFG={json.dumps(cfg, ensure_ascii=False)};</script><script>{read(R("shell", "adapters", a["adapter"] + ".js"))}</script><script>{read(R("shell", "lyceum-shell.js"))}</script>'
+    # the labs: the shared lab screen plus this subject's labs (labs/lib/<subject>/*.js are bundled open-source libraries)
+    labs = [R('labs', 'core.js')] + [R('labs', f) for f in sorted(os.listdir(R('labs'))) if re.fullmatch(LAB[pid] + r'(-\w+)?\.js', f)]
+    for f in labs: assert '</script' not in read(f).lower(), f + ' has a </script> in it'
+    head += f'<style id="labs-css">{read(R("labs", "core.css"))}</style>'
+    tail = ''.join(f'<script>{read(f)}</script>' for f in labs) + tail
     assert h.count('</head>') >= 1 and h.rfind('</body>') > 0
     # loading screen: the program's own layout stays hidden until the shell has built the new one
     head += ('<style id="ly-pre">html:not(.ly-ready) body>*:not(#ly-splash){visibility:hidden!important}'
