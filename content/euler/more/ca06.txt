@@ -1,0 +1,153 @@
+# Rational Functions and Variation | Asymptotes and holes, graphs, rational inequalities, direct and inverse variation
+over: A rational function is one polynomial divided by another. Division brings something polynomials never have: places where the graph breaks. This unit finds those breaks, describes the graph far away, and ends with variation, the simplest use of these functions.
+thru: **Factor first, always.** Factors that cancel make holes. Factors that stay on the bottom make vertical asymptotes. Factors that stay on top make x-intercepts.
+
+**Far away, compare degrees.** The leading terms alone decide the horizontal asymptote.
+
+**Variation is proportion with a name.** Find the constant from one set of facts, then use it for the next.
+guide: For each graph write five things in order: domain, holes, vertical asymptotes, horizontal or slant asymptote, intercepts. Then put one test point in each piece.
+fc: What is the difference between a hole and a vertical asymptote? || Both come from zeros of the bottom. If the factor **cancels** completely, the graph has a **hole** there, one missing point. If it **stays** on the bottom, the graph shoots up or down along a **vertical asymptote**.
+f: y = a/b, equal degrees with leading coefficients a and b | horizontal asymptote | graphs-of-rational-functions
+f: y = 0, when the top has the smaller degree | horizontal asymptote is the x axis | graphs-of-rational-functions
+f: y = quotient, when the top degree is one more | slant asymptote from division | graphs-of-rational-functions
+f: y = kx | y varies directly with x | variation
+f: y = k/x | y varies inversely with x | variation
+f: y = kxz | y varies jointly with x and z | variation
+g: Rational function | A polynomial divided by a polynomial. | graphs-of-rational-functions
+g: Vertical asymptote | A vertical line x = c that the graph runs along, with outputs growing without bound. | graphs-of-rational-functions
+g: Horizontal asymptote | A horizontal line that the graph approaches far to the left or right. | graphs-of-rational-functions
+g: Slant asymptote | A sloped line that the graph approaches, found by division. | graphs-of-rational-functions
+g: Hole | A single missing point, where a factor of the bottom cancels. | graphs-of-rational-functions
+g: Constant of variation | The fixed number k in a variation equation. | variation
+c: Can a graph cross its horizontal asymptote? || **Yes.** A horizontal asymptote describes only the far ends. A graph can never cross a vertical asymptote, because the function has no value there. | graphs-of-rational-functions
+@ Graphs of Rational Functions | Domain, holes, vertical, horizontal and slant asymptotes, sketching | Asymptotes, Holes
+## Near a zero of the bottom
+Look at 1/x. At x = 0.1 it is 10, at 0.001 it is 1000. Dividing by something tiny gives something huge. So near a zero of the bottom that does not cancel, the graph runs off up or down. That line, x = c, is a **vertical asymptote**.
+
+If the factor does cancel, nothing wild happens. (x² − 4)/(x − 2) is x + 2 everywhere except at x = 2, so its graph is a straight line with one point missing: a **hole** at (2, 4). Find its height from the simplified form.
+
+**So factor top and bottom before doing anything else.**
+
+## Far from the origin
+For large |x| only the leading terms count. Compare the degrees:
+
+- **Top smaller:** the fraction goes to 0. Horizontal asymptote y = 0.
+- **Equal:** it goes to the ratio of the leading coefficients. (3x² + 1)/(2x² − 5) approaches y = 3/2.
+- **Top one larger:** no horizontal asymptote, but a **slant** one. Divide, and ignore the remainder. (x² + 1)/(x − 1) = x + 1 + 2/(x − 1), so the line is y = x + 1.
+
+## Putting it together
+For f(x) = (x² − x − 6)/(x² − 1) = (x − 3)(x + 2)/[(x − 1)(x + 1)]:
+
+- Domain: x ≠ ±1. Nothing cancels, so there are no holes.
+- Vertical asymptotes: x = 1 and x = −1.
+- Horizontal asymptote: y = 1.
+- x-intercepts: 3 and −2. y-intercept: f(0) = 6.
+
+Which way does it go beside each asymptote? Test a point close by, or use a sign chart.
+
+[fig rational]
+
+## In real problems
+An average cost is often rational. If a print run costs $500 to set up and $2 a copy, the average cost per copy is (500 + 2x)/x. The asymptote y = 2 says that for big runs the setup cost hardly matters.
+ex: Find the asymptotes and holes of f(x) = (x − 2)/(x² − 5x + 6).
+= bottom is (x − 2)(x − 3); x − 2 cancels, leaving 1/(x − 3)
+= **hole at (2, −1), vertical x = 3, horizontal y = 0**
+ex: Find the horizontal asymptote of (4x³ − x)/(2x³ + 9).
+= equal degrees: 4/2
+= **y = 2**
+ex: Find the slant asymptote of (2x² + 3x − 1)/(x + 2).
+= synthetic with −2: 2, −1, 1
+= **y = 2x − 1**
+more: Find the intercepts of (x² − 9)/(x + 1).
+= top zero at ±3, and f(0) = −9
+= **(3, 0), (−3, 0), (0, −9)**
+more: Write a rational function with vertical asymptote x = 4, horizontal asymptote y = 3 and zero at x = −1.
+= **f(x) = 3(x + 1)/(x − 4)**
+more: Where does (x² − x − 6)/(x² − 1) cross its horizontal asymptote y = 1?
+= x² − x − 6 = x² − 1, so x = −5
+= **(−5, 1)**
+! near((25+5-6)/(25-1), 1, 1e-9)
+bad: Calling every zero of the bottom a vertical asymptote. Cancel first; some are holes.
+bad: Reading x-intercepts from the bottom. A fraction is zero only when its top is.
+bad: Giving a horizontal asymptote when the top has the larger degree.
+bad: Writing an asymptote as a number. It is a line: x = 3, not 3.
+fc: How do you find the horizontal asymptote of a rational function? || Compare degrees. Top **smaller**: y = 0. **Equal**: the ratio of leading coefficients. Top **larger**: none, but if it is larger by exactly one there is a slant asymptote.
+@ Rational Inequalities | Sign charts with zeros and asymptotes, when endpoints are included | Solving Rational Inequalities
+## Why you cannot multiply across
+To solve (x + 3)/(x − 1) ≥ 2, it is tempting to multiply both sides by x − 1. But x − 1 may be negative, and then the sign would flip. You would need two cases. The sign chart avoids all of that.
+
+1) **Get zero on one side and a single fraction on the other.** (x + 3)/(x − 1) − 2 = (x + 3 − 2x + 2)/(x − 1) = (5 − x)/(x − 1) ≥ 0.
+2) **Mark the boundary points:** zeros of the top, 5, and zeros of the bottom, 1.
+3) **Test one number in each piece.** At 0: 5/(−1) < 0. At 2: 3/1 > 0. At 6: −1/5 < 0.
+4) **Decide the ends.** For ≥ or ≤, zeros of the top are included. Zeros of the bottom never are.
+
+The answer is (1, 5].
+
+## Shortcuts for signs
+Each factor changes sign only at its own zero. So if a factor appears an odd number of times, the sign flips as you pass it, and if an even number of times, it stays the same. Once you have tested one piece, you can walk along the line flipping as you go.
+
+## Checking with a graph
+The solution of f(x) ≥ 0 is where the graph of f is on or above the x axis. A quick look at the [[graphs-of-rational-functions|graph]] confirms the chart, and the chart gives the exact numbers the graph cannot.
+ex: Solve (x − 4)/(x + 2) < 0.
+= boundary points 4 and −2; negative between them
+= **(−2, 4)**
+ex: Solve 3/(x − 2) ≤ 1.
+= 3/(x − 2) − 1 = (5 − x)/(x − 2) ≤ 0
+= signs −, +, − across 2 and 5
+= **(−∞, 2) ∪ [5, ∞)**
+ex: Solve (x² − 1)/(x − 3) ≥ 0.
+= boundary points −1, 1, 3; signs −, +, −, +
+= **[−1, 1] ∪ (3, ∞)**
+more: Solve x/(x² − 9) > 0.
+= boundary points −3, 0, 3; signs −, +, −, +
+= **(−3, 0) ∪ (3, ∞)**
+more: Solve (x − 1)²/(x + 4) ≥ 0.
+= the square is never negative, so we need x + 4 > 0
+= **(−4, ∞)**
+more: Average cost is (500 + 2x)/x dollars. How many copies bring it to $3 or less?
+= (500 + 2x)/x ≤ 3, and x > 0, so 500 + 2x ≤ 3x
+= **at least 500 copies**
+bad: Multiplying both sides by a denominator with x in it. Its sign is unknown.
+bad: Including a zero of the bottom because the sign was ≤ or ≥.
+bad: Testing only one piece and guessing the others when a factor is squared.
+fc: Why not solve a rational inequality by multiplying both sides by the denominator? || Because the denominator may be **negative**, which would flip the inequality. Move everything to one side, make one fraction, and use a **sign chart**.
+@ Variation | Direct, inverse, joint and combined variation | Direct Variation, Inverse Variation
+## Direct and inverse
+"y **varies directly** with x" means y = kx. Double x and y doubles. "y **varies inversely** with x" means y = k/x. Double x and y is halved. The fixed number k is the **constant of variation**.
+
+Powers are allowed: the distance a dropped object falls varies directly with the **square** of the time, d = kt², so in twice the time it falls four times as far.
+
+"**Jointly**" means directly with two or more things at once: y = kxz. These combine. The force of gravity between two masses varies jointly with the masses and inversely with the square of the distance: F = k·m₁m₂/d².
+
+## The method
+1) Translate the sentence into an equation with k.
+2) Use the complete set of facts to find k.
+3) Rewrite the equation with that k.
+4) Answer the question.
+
+The time to paint a fence varies inversely with the number of painters. If 3 painters take 8 hours, 8 = k/3 and k = 24. With 4 painters it takes 24/4 = 6 hours.
+
+## Scaling without k
+Sometimes you only need a ratio. Brightness varies inversely with the square of the distance. If you move from 2 m to 6 m, the distance is 3 times as large, so the brightness is 1/9 of what it was. No constant is needed.
+ex: y varies directly with x, and y = 15 when x = 6. Find y when x = 10.
+= k = 15/6 = 2.5
+= **y = 25**
+ex: The pressure of a gas varies inversely with its volume. It is 30 psi at 4 L. Find it at 10 L.
+= k = 120
+= **12 psi**
+ex: z varies jointly with x and the square of y, and z = 36 when x = 2 and y = 3. Find z when x = 5 and y = 2.
+= 36 = k·2·9, k = 2
+= z = 2·5·4 = **40**
+more: The stopping distance of a car varies with the square of its speed. It is 90 ft at 45 mph. Find it at 60 mph.
+= (60/45)² = 16/9, times 90
+= **160 ft**
+more: The load a beam can hold varies jointly with its width and the square of its depth and inversely with its length. What happens if the depth doubles and the length doubles?
+= 2²/2 = 2
+= **it holds twice as much**
+more: Sound intensity varies inversely with the square of distance. How far must you go from 10 m to cut it to 1/25?
+= the distance must grow 5 times
+= **50 m**
+bad: Writing direct variation as y = x + k. It is multiplication: y = kx.
+bad: Forgetting to square when the sentence says "the square of".
+bad: Using the new facts to find k. Only the complete first set gives k.
+fc: How do you set up "y varies jointly with x and z and inversely with the square of w"? || **y = kxz/w²**. Use one complete set of values to find k, then use the equation for the question.

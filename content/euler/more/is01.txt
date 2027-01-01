@@ -1,0 +1,162 @@
+# Data and Sampling | Kinds of data, populations and samples, ways to sample, bias, experiments
+over: Before any calculation comes the question of where the numbers came from. A careful formula cannot rescue badly collected data. This unit covers the words of the subject and the two ways to get data: by watching and by experimenting.
+thru: **A sample stands in for a population.** We measure the small group to learn about the large one, so the small group must be chosen by chance.
+
+**Bias does not go away with size.** A million answers from the wrong people are still wrong. Randomness fixes bias, and size fixes luck.
+
+**Only an experiment shows cause.** Random assignment makes the groups alike in every way except the treatment.
+guide: For every study you read about, ask four things. Who was measured? How were they chosen? Was anything done to them? What else could explain the result?
+fc: What is the difference between a parameter and a statistic? || A **parameter** describes a whole **population** and is usually unknown, such as μ. A **statistic** is computed from a **sample**, such as x̄, and is used to estimate the parameter.
+f: P → parameter, S → statistic | population goes with parameter, sample with statistic | populations-samples-and-variables
+f: parameter μ, σ, p; statistic x̄, s, p̂ | symbols for mean, standard deviation, proportion | populations-samples-and-variables
+g: Population | Everyone or everything you want to know about. | populations-samples-and-variables
+g: Sample | The part of the population that is actually measured. | populations-samples-and-variables
+g: Parameter | A number that describes a population. | populations-samples-and-variables
+g: Statistic | A number computed from a sample. | populations-samples-and-variables
+g: Categorical variable | A variable that puts each case into a group, such as blood type. | populations-samples-and-variables
+g: Quantitative variable | A variable that is a number you can sensibly average, such as height. | populations-samples-and-variables
+g: Simple random sample | A sample chosen so that every group of that size is equally likely. | sampling-methods-and-bias
+g: Stratified sample | Split the population into similar groups and take a random sample from each. | sampling-methods-and-bias
+g: Cluster sample | Split the population into groups, pick some groups at random, and measure everyone in them. | sampling-methods-and-bias
+g: Bias | A tendency of a method to miss in one direction. | sampling-methods-and-bias
+g: Confounding variable | Something else that differs between the groups and could explain the result. | observational-studies-and-experiments
+g: Control group | The group that gets no treatment or a fake one, for comparison. | observational-studies-and-experiments
+g: Placebo | A fake treatment that looks real. | observational-studies-and-experiments
+g: Double-blind | Neither the subjects nor the people who measure them know who got the real treatment. | observational-studies-and-experiments
+c: What is the difference between a stratified and a cluster sample? || **Stratified:** some people from **every** group. **Cluster:** every person from **some** groups. | sampling-methods-and-bias
+@ Populations, Samples and Variables | Population and sample, parameter and statistic, types of variables, levels of measurement | Parameter, Statistic, Types of Data
+## Whole and part
+The **population** is everyone you want to know about. The **sample** is the part you measure. A number for the population is a **parameter**, and a number from the sample is a **statistic**. Matching first letters help: p with p, s with s.
+
+A school wants the average sleep of its 2,400 students and asks 80 of them. The population is the 2,400 students, the sample is the 80, the parameter is the unknown average of all 2,400, and the statistic is the average of the 80, say 6.8 hours.
+
+Using a statistic to say something about a parameter is called **inference**. Just summing up what you have is called **description**.
+
+## Kinds of variables
+A **variable** is whatever you record about each case.
+
+- **Categorical** (or qualitative): puts a case in a group. Eye color, zip code, yes or no.
+- **Quantitative**: a number that measures or counts.
+- **Discrete** quantities are counted: 0, 1, 2 children.
+- **Continuous** quantities are measured and can take any value between: 61.3 kg.
+
+Digits do not make a variable quantitative. Zip codes are numbers, but their average means nothing. Ask: *would the average make sense?*
+
+## Levels of measurement
+Some books sort data more finely:
+
+- **Nominal**: names only (blood type)
+- **Ordinal**: names with an order (small, medium, large)
+- **Interval**: equal steps but no true zero (temperature in °C; 20° is not twice as hot as 10°)
+- **Ratio**: equal steps and a true zero (weight; 20 kg is twice 10 kg)
+
+The type decides which graph and which method fit, so it is always the first thing to settle.
+ex: A poll of 1,012 voters finds 47% support a law. Name the population, sample and statistic.
+= population: all voters
+= sample: the 1,012 asked
+= **statistic: p̂ = 0.47**; the parameter p is unknown
+ex: Classify: number of pets, shoe brand, time to run a mile.
+= **discrete, categorical, continuous**
+ex: Give the level of measurement: star ratings, body weight, country of birth.
+= **ordinal, ratio, nominal**
+more: A factory tests 50 light bulbs from a day's 12,000. What is the parameter of interest if it records hours of life?
+= **μ, the mean life of all 12,000 bulbs**
+more: Is a jersey number quantitative?
+= its average means nothing
+= **no, it is categorical**
+more: A census counts every person. Does it give statistics or parameters?
+= it measures the whole population
+= **parameters**
+bad: Calling the sample the population. The population is who you want to know about, not who answered.
+bad: Calling every variable written in digits quantitative.
+bad: Saying a sample "proves" something about a population. It gives an estimate with some uncertainty.
+fc: How do you decide whether a variable is categorical or quantitative? || Ask whether an **average** would make sense. Heights, yes: quantitative. Zip codes, no: categorical, even though they are digits.
+@ Sampling Methods and Bias | Simple random, stratified, cluster and systematic samples, kinds of bias | Random Sampling, Bias
+## Why chance
+If you choose people yourself, you choose the ones who are easy to find. Chance has no favorites. In a **simple random sample** (SRS) every possible group of n people is equally likely, like drawing names from a well-shaken hat. In practice you number everyone and let a computer pick.
+
+Other random methods save money or make sure of coverage:
+
+- **Stratified:** split into groups that are alike inside (freshmen, sophomores, …) and take a random sample from **every** group.
+- **Cluster:** split into groups that are each like the whole (homerooms), pick **some groups** at random, and take **everyone** in them.
+- **Systematic:** pick a random start, then every kth person.
+
+[fig samples]
+
+Two methods are not random and cannot be trusted:
+
+- **Convenience:** whoever is near.
+- **Voluntary response:** whoever decides to answer, usually those with strong feelings.
+
+## Bias
+**Bias** is missing in the same direction again and again.
+
+- **Undercoverage:** some people can never be picked, such as those with no phone.
+- **Nonresponse:** people who are picked do not answer, and they may differ from those who do.
+- **Response bias:** the answers are not true, because of a leading question, embarrassment, or the person asking.
+
+In 1936 a magazine predicted the US election from 2.4 million returned cards, and got it badly wrong. Its lists came from car and telephone owners, who were richer than most voters, and only about a quarter answered. A much smaller random poll got it right. **Size does not cure bias.**
+
+Random samples still differ from one another by luck. That is **sampling variability**. It can be calculated, and it shrinks as the sample grows. Bias cannot be calculated from the data at all.
+ex: A dean picks 5 classes at random and surveys every student in them. Name the method.
+= whole groups picked at random
+= **cluster sample**
+ex: A radio show asks listeners to call in. What is wrong?
+= **voluntary response: people with strong opinions call, so the result is biased**
+ex: A company has 600 office and 200 field workers. How would a stratified sample of 40 keep the same shares?
+= 40·600/800 = 30
+= **30 office, 10 field**
+more: Every 20th car at a toll booth is checked, starting with a random one of the first 20. Name the method.
+= **systematic sample**
+more: "Do you agree that the wasteful new tax should go?" What bias is this?
+= **response bias from a leading question**
+more: Of 3,000 surveys mailed out, 240 come back. Name the problem.
+= only 8% answered
+= **nonresponse bias**
+bad: Mixing up stratified and cluster. Some from every group, or everyone from some groups.
+bad: Believing that a huge sample must be right.
+bad: Calling a haphazard choice random. Random means a chance device chose.
+fc: Why is a random sample of 1,000 better than 100,000 volunteers? || Volunteers choose themselves, so their answers are **biased**, and more of them gives the same bias. A random sample misses only by **luck**, which is small for 1,000 and can be calculated.
+@ Observational Studies and Experiments | Confounding, treatments, control, randomization, blinding, blocking | Experimental Design, Confounding
+## Watching or doing
+In an **observational study** you record what is already happening. In an **experiment** you do something to people or things, the **treatment**, and compare.
+
+The difference decides what you may conclude. Suppose people who eat breakfast have better grades. Does breakfast help? Perhaps students with calmer homes eat breakfast *and* study more. The calm home is a **confounding variable**: it goes with both, and it could explain everything. An observational study can only show that two things go together.
+
+## What makes a good experiment
+1) **Compare.** Include a **control group** that gets nothing new or a **placebo**, because people often feel better just from being treated.
+2) **Randomize.** Let chance decide who gets which treatment. Then the groups are alike in everything, including things you never thought of.
+3) **Repeat.** Use enough subjects that luck evens out.
+
+With random assignment, a clear difference at the end must come from the treatment. That is the only way to show **cause**.
+
+Where possible keep it **blind**: subjects do not know which group they are in. In a **double-blind** experiment those who measure the results do not know either.
+
+## Sharper designs
+- **Blocking:** if you know that something matters, such as age, first split into age groups and randomize inside each. "Block what you can, randomize what you cannot."
+- **Matched pairs:** compare two very similar subjects, or the same person before and after. This removes the differences between people.
+
+## Two kinds of random
+They do different jobs.
+
+- **Random sampling** lets you speak about the **population**.
+- **Random assignment** lets you speak about **cause**.
+
+Many medical trials use volunteers, assigned at random. They show cause, but strictly only for people like the volunteers.
+ex: Researchers compare the hearts of smokers and non-smokers. Which type of study, and can it prove cause by itself?
+= no one was told to smoke
+= **observational; no, other differences could explain it**
+ex: Design an experiment to test a new fertilizer on 40 tomato plants.
+= **choose 20 at random to get it, treat all 40 alike otherwise, compare the mean yields**
+ex: In a drug trial the nurses know who has the placebo. What is the risk?
+= **they may measure or treat the groups differently; make it double-blind**
+more: Ice cream sales and drownings rise together. What explains it?
+= **hot weather, a confounding variable**
+more: Each of 15 runners tries both shoes, in random order. Name the design.
+= **matched pairs**
+more: 200 volunteers are randomly split between two diets, and diet A wins clearly. What may be concluded?
+= **diet A caused the difference, for people like these volunteers**
+bad: Concluding cause from an observational study, however large.
+bad: Mixing up random sampling and random assignment.
+bad: Leaving out the control group. "80% got better" means little if 80% get better anyway.
+fc: What can a randomized experiment show that an observational study cannot? || **Cause.** Random assignment makes the groups alike except for the treatment, so confounding variables are balanced out.

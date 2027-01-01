@@ -183,7 +183,7 @@
             seenBoard.add(el);
             for (let a = el.parentElement, i = 0; a && a !== document.body && i < 4; a = a.parentElement, i++) {
                 const bg = getComputedStyle(a).backgroundColor;
-                if (bg && bg !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(bg)) { const q = a.getBoundingClientRect(); if (q.width * q.height <= 3.2 * r.width * r.height && !a.closest('#ly-side,#ly-top')) a.classList.add('ly-board'); break; }
+                if (bg && bg !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(bg)) { const q = a.getBoundingClientRect(); if (q.width * q.height <= 3.2 * r.width * r.height && !a.closest('#ly-side,#ly-top,#labs')) a.classList.add('ly-board'); break; }
             }
         });
     }
@@ -230,6 +230,7 @@
         try { const d = await lyDir(); if (d) await Neutralino.filesystem.writeFile(d + '\\appearance.json', JSON.stringify(ap, null, 1)); } catch (e) { }
     }
     function setAp(patch) {
+        if ('math' in patch) setTimeout(() => window.LY_MATH && LY_MATH.apply(), 0);
         const ap = Object.assign(appearance(), patch);
         if (ST.own) { ST.ap = ap; save(); } else { ST.ap = ap; save(); writeShared(ap); }
         applyTheme();
@@ -287,6 +288,7 @@
     function groupOf(id) { const m = MODES.find(x => x.id === id); return m ? m.group : null; }
     function refreshModes() {
         MODES = (call(AD.modes) || []).map(m => Object.assign({}, m, { group: (CFG.testModes || []).includes(m.id) ? 'test' : (m.group || 'tools') })).filter(m => !(CFG.hideModes || []).includes(m.id));
+        if (window.LABS && LABS.list().length) { const i = MODES.findIndex(m => m.group === 'tools'); MODES.splice(i < 0 ? MODES.length : i, 0, { id: '@labs', label: 'Labs', overlay: true, group: 'tools', desc: 'Simulations you can drag, change and measure.' }, { id: '@draw', label: 'Diagram maker', overlay: true, group: 'tools', desc: 'Draw free bodies, circuits, beams, graphs and lab setups, and save them as pictures.' }); }
         const cl = $('ly-coursel'); if (cl) cl.textContent = call(AD.course) || CFG.course || '';
         // a group with nothing in it for this course (Dynamics has no Tools pages) leaves the sidebar
         document.querySelectorAll('#ly-side .ly-nav[data-g]').forEach(b => { const g = b.dataset.g; b.classList.toggle('ly-hidden', g !== 'home' && g !== 'test' && !MODES.some(m => m.group === g)); });
@@ -447,8 +449,8 @@
         soon();
     }
     /* full-window panels of the programs: id, how to close it, the sidebar section it belongs to */
-    const OVERLAYS = [['bk', 'BK.hide', 'learn'], ['mbk', 'MBK.hide', 'learn'], ['slib', 'SLIB.hide', 'learn'], ['px', 'PX.close', 'test'], ['pg', 'PG.close', 'practice'], ['gr', 'GR.close', 'tools'], ['vm', 'VM.close', 'practice'], ['co', 'CO.hide', null]];
-    const OVNAME = { bk: 'Book', mbk: 'Book', slib: 'Library', px: 'Exam prep', pg: 'Arcade', gr: 'Grapher', vm: 'Beam diagrams' }, GROUPNAME = { learn: 'Learn', practice: 'Practice', test: 'Test', tools: 'Tools' };
+    const OVERLAYS = [['bk', 'BK.hide', 'learn'], ['mbk', 'MBK.hide', 'learn'], ['slib', 'SLIB.hide', 'learn'], ['px', 'PX.close', 'test'], ['pg', 'PG.close', 'practice'], ['gr', 'GR.close', 'tools'], ['vm', 'VM.close', 'practice'], ['labs', 'LABS.close', 'tools'], ['co', 'CO.hide', null]];
+    const OVNAME = { bk: 'Book', mbk: 'Book', slib: 'Library', px: 'Exam prep', pg: 'Arcade', gr: 'Grapher', vm: 'Beam diagrams', labs: 'Labs' }, GROUPNAME = { learn: 'Learn', practice: 'Practice', test: 'Test', tools: 'Tools' };
     const shown = (el) => !!el && getComputedStyle(el).display !== 'none' && getComputedStyle(el).visibility !== 'hidden';
     function openOverlays() { return OVERLAYS.filter(([id]) => shown($(id))); }
     function closeOverlays() {
@@ -464,7 +466,7 @@
         document.body.classList.toggle('ly-ovopen', !!open.length);
         if ($('ly-together')) $('ly-together').classList.toggle('on', co);
         markNav(co ? null : o ? o[2] : cur.group);
-        if ($('ly-crumb')) drawCrumb(o && OVNAME[o[0]] ? [GROUPNAME[o[2]] || '', OVNAME[o[0]]].filter(Boolean) : crumbParts);
+        if ($('ly-crumb')) drawCrumb(o && OVNAME[o[0]] ? [GROUPNAME[o[2]] || '', o[0] === 'labs' && (LABS.cur() || { def: {} }).def.id === 'diagram' ? 'Diagram maker' : OVNAME[o[0]]].filter(Boolean) : crumbParts);
         const x = $('ly-exit'); if (x && o) x.classList.remove('ly-hidden');
         spAuto();
     }
@@ -473,6 +475,7 @@
         const hook = () => { let n = 0; OVERLAYS.forEach(([id]) => { const el = $(id); if (el && !el.dataset.lyw) { el.dataset.lyw = 1; n++; mo.observe(el, { attributes: true, attributeFilter: ['class', 'style', 'hidden'] }); } }); if (n) overlaySync(); };
         hook(); new MutationObserver(hook).observe(document.body, { childList: true }); setInterval(hook, 3000);
     }
+    function openLab(id) { closeOverlays(); LABS.open(id); }
     /* Exit: close any full-window panel and go back to Home */
     function exitSection() { closeOverlays(); document.body.classList.remove('ly-sideopen'); openToday(); }
     function courseMenu() {
@@ -539,6 +542,8 @@
     let navigating = false;
     function openMode(id) {
         const g = groupOf(id) || 'tools', m = MODES.find(x => x.id === id);
+        if (id === '@labs') { closeOverlays(); ST.last[g] = id; save(); LABS.open(); return; }
+        if (id === '@draw') { closeOverlays(); ST.last[g] = id; save(); LABS.open('diagram'); return; }
         if (m && m.overlay) { call(AD.go, id); return; }
         cur = { group: g, mode: id, page: 'mode' }; ST.last[g] = id; ST.lastMode = id; save();
         markNav(g); tabs(groupTabs(g), id); crumb([GROUPS.find(x => x[0] === g)[1], m ? m.label : id]);
@@ -650,28 +655,53 @@
         refreshModes();
         const out = [{ l: 'Today', s: 'Home', run: openToday }, { l: 'Tests and assignments', s: 'Test', run: openTestPage }, { l: 'Add a test or assignment', s: 'Action', run: addItem }];
         MODES.forEach(m => out.push({ l: m.label, s: (GROUPS.find(g => g[0] === m.group) || [, ''])[1], run: () => openMode(m.id) }));
+        if (window.LABS) LABS.here().forEach(d => out.push({ l: d.title, s: 'Lab', run: () => openLab(d.id) }));
         topics().forEach(t => out.push({ l: `Practice: ${t.label}`, s: 'Topic', run: () => call(AD.practice, t.id) }));
         if (AD.notes) topics().forEach(t => out.push({ l: `Notes: ${t.label}`, s: 'Topic', run: () => call(AD.notes, t.id) }));
         out.push({ l: 'Settings', s: 'Action', run: settings }, { l: 'Switch light and dark mode', s: 'Action', run: () => setAp({ mode: isDark(appearance()) ? 'light' : 'dark' }) }, { l: 'Focus mode', s: 'Action', run: () => focusMode(true) }, { l: 'Back up progress', s: 'Action', run: backup }, { l: 'Restore progress from a backup', s: 'Action', run: restore }, { l: "What's new", s: 'Action', run: () => whatsNew(true) });
         if (call(AD.hasCourses)) out.push({ l: 'Switch course', s: 'Action', run: () => call(AD.pickCourse) });
         return out;
     }
-    function palette() {
-        const items = palItems(); let idx = 0, hits = items;
-        const box = modal(`<input id="ly-palin" placeholder="Search sections, topics and actions…" autocomplete="off" aria-label="Search"><ul id="ly-pallist" role="listbox"></ul><div class="ly-palhint">↑↓ choose · Enter open · Esc close${AD.search ? ' · searching notes too' : ''}</div>`, 'ly-pal');
+    /* full-text search of this subject's notes, for the palette: the same pages Lyceum Home indexes, but with the whole text */
+    let noteIx = null, noteKey = '';
+    function noteHits(q, max) {
+        if (!AD.index) return [];
+        const key = String(call(AD.courseId) || ''); if (!noteIx || noteKey !== key) { noteKey = key; LY_TXT.full = true; try { noteIx = (call(AD.index) || []).map(e => ({ e, t: e.t.toLowerCase(), h: [e.a].concat(e.h || []).join(' · ').toLowerCase(), x: (e.x || '').toLowerCase() })); } finally { LY_TXT.full = false; } }
+        const words = q.toLowerCase().split(/\s+/).filter(Boolean), out = [];
+        for (const n of noteIx) {
+            let s = 0;
+            for (const w of words) { const c = (n.t.includes(w) ? 30 : 0) + (n.h.includes(w) ? 12 : 0) + Math.min(n.x.split(w).length - 1, 12); if (!c) { s = 0; break; } s += c; }
+            if (!s) continue; if (n.x.includes(q.toLowerCase())) s += 15; if (n.e.cid === key) s += 6; out.push([s, n]);
+        }
+        out.sort((a, b) => b[0] - a[0]);
+        return out.slice(0, max).map(([, n]) => {
+            const at = Math.max(0, n.x.indexOf(words.find(w => n.x.includes(w)) || words[0])), x = n.e.x || '', from = at > 50 ? x.indexOf(' ', at - 50) + 1 : 0;
+            return { l: n.e.t, s: [n.e.c !== (call(AD.course) || '') && n.e.c, n.e.l].filter(Boolean).join(' · ') || 'Notes', d: (from ? '…' : '') + x.slice(from, from + 130) + '…', words, run: () => openHit(n.e, 'notes', q) };
+        });
+    }
+    const markWords = (t, words) => { let h = esc(t); words.forEach(w => { if (w.length > 1) h = h.replace(new RegExp('(?![^<&]*[>;])' + esc(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), m => `<mark>${m}</mark>`); }); return h; };
+    function palette(start) {
+        const items = palItems(); let idx = 0, hits = items, allNotes = false;
+        const box = modal(`<input id="ly-palin" placeholder="Search sections, topics and actions…" autocomplete="off" aria-label="Search"><ul id="ly-pallist" role="listbox"></ul><div class="ly-palhint">↑↓ choose · Enter open · Esc close${AD.search ? ' · searches every page of the notes' : ''}</div>`, 'ly-pal');
         const inp = $('ly-palin'), ul = $('ly-pallist');
         const render = () => {
             const q = inp.value.trim().toLowerCase();
             hits = q ? items.filter(i => i.l.toLowerCase().includes(q)).sort((a, b) => a.l.toLowerCase().indexOf(q) - b.l.toLowerCase().indexOf(q)).slice(0, 40) : items.slice(0, 14);
-            if (q && AD.search) hits = hits.concat([{ l: `Search the notes for “${inp.value.trim()}”`, s: 'Notes', run: () => call(AD.search, inp.value.trim()) }]);
+            if (q.length > 1) {
+                const raw = inp.value.trim(), nh = noteHits(raw, allNotes ? 60 : 9), more = !allNotes && nh.length > 8;
+                hits = (allNotes ? [] : hits.slice(0, nh.length ? 8 : 40)).concat(allNotes ? nh : nh.slice(0, 8));
+                if (more) hits.push({ l: `All notes pages with “${raw}”`, s: 'Notes', stay: () => { allNotes = true; idx = 0; render(); } });
+                if (AD.search) hits.push({ l: `Problem types, formulas and flashcards with “${raw}”`, s: 'Search', run: () => call(AD.search, raw) });
+            }
             idx = Math.min(idx, Math.max(0, hits.length - 1));
-            ul.innerHTML = hits.map((h, i) => `<li role="option" class="${i === idx ? 'on' : ''}" data-i="${i}">${esc(h.l)}<small>${esc(h.s)}</small></li>`).join('') || '<li>No matches</li>';
+            ul.innerHTML = hits.map((h, i) => `<li role="option" class="${i === idx ? 'on' : ''}" data-i="${i}"><span class="ly-pl">${h.words ? markWords(h.l, h.words) : esc(h.l)}${h.d ? `<em>${markWords(h.d, h.words)}</em>` : ''}</span><small>${esc(h.s)}</small></li>`).join('') || '<li>No matches</li>';
             ul.querySelectorAll('li[data-i]').forEach(li => li.onclick = () => go(+li.dataset.i));
             const on = ul.querySelector('li.on'); if (on) on.scrollIntoView({ block: 'nearest' });
         };
-        const go = (i) => { const h = hits[i]; close(); if (h) setTimeout(() => call(h.run), 0); };
-        inp.addEventListener('input', () => { idx = 0; render(); });
+        const go = (i) => { const h = hits[i]; if (h && h.stay) { h.stay(); inp.focus(); return; } close(); if (h) setTimeout(() => call(h.run), 0); };
+        inp.addEventListener('input', () => { idx = 0; allNotes = false; render(); });
         inp.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') { idx = (idx + 1) % Math.max(1, hits.length); render(); e.preventDefault(); } else if (e.key === 'ArrowUp') { idx = (idx - 1 + hits.length) % Math.max(1, hits.length); render(); e.preventDefault(); } else if (e.key === 'Enter') { go(idx); e.preventDefault(); } });
+        if (typeof start === 'string') inp.value = start;
         render(); inp.focus(); return box;
     }
 
@@ -686,14 +716,14 @@
                 <h4>Look</h4><div class="ly-looks">${L.map(([k, l]) => { const p = isDark(ap) ? l.dark : l.light; return `<button class="ly-look ${ap.look === k ? 'on' : ''}" data-look="${k}" style="font-family:${l.head || 'inherit'}"><i style="background:${p[0]};--a:${p[2]}"></i>${esc(l.name)}</button>`; }).join('')}</div>
                 <h4>Mode</h4><div class="ly-seg" id="ly-modes">${[['dark', 'Dark'], ['light', 'Light'], ['system', 'Match ' + SYS_NAME]].map(([k, l]) => `<button data-mode="${k}" class="${ap.mode === k ? 'on' : ''}">${l}</button>`).join('')}</div>
                 <h4>${esc(CFG.subject || CFG.name)} color</h4><div class="ly-swatches"><button class="ly-sw ${!cacc ? 'on' : ''}" data-acc="" title="Default" style="background:${CFG.accent}"></button>${SWATCHES.filter(c => c !== CFG.accent).map(c => `<button class="ly-sw ${cacc === c ? 'on' : ''}" data-acc="${c}" title="${c}" style="background:${c}"></button>`).join('')}</div>
-                <h4>Comfort</h4><label class="ly-tog">Larger text<input type="checkbox" id="ly-big" ${ap.big ? 'checked' : ''}></label><label class="ly-tog">Reduce motion (no animations)<input type="checkbox" id="ly-still" ${ap.still ? 'checked' : ''}></label>
+                <h4>Comfort</h4><label class="ly-tog">Larger text<input type="checkbox" id="ly-big" ${ap.big ? 'checked' : ''}></label><label class="ly-tog">Reduce motion (no animations)<input type="checkbox" id="ly-still" ${ap.still ? 'checked' : ''}></label><label class="ly-tog">Type answers as real math (fractions, roots, powers)<input type="checkbox" id="ly-math" ${ap.math !== false ? 'checked' : ''}></label>
                 <label class="ly-tog">Use these settings in every Lyceum program<input type="checkbox" id="ly-sync" ${!ST.own ? 'checked' : ''}></label>
                 ${SPX ? `<h4>Side panel</h4><p class="ly-mut" style="margin:0 0 8px">Pick its tools, their order, the calculator size and where it shows. It always follows this look.</p><div class="ly-acts" style="justify-content:flex-start;margin-top:0"><button class="ly-btn sm" onclick="LY.panel()">Customize the side panel…</button></div>` : ''}
                 ${AD.oldSettings ? `<div class="ly-acts" style="justify-content:flex-start"><button class="ly-btn sm" onclick="LY.close();LY.oldSettings()">More ${esc(CFG.name)} settings</button></div>` : ''}`,
             data: `<h4>Back up and restore</h4><p class="ly-mut">A backup is one file with all of your ${esc(CFG.name)} progress: answers, flashcards, tests and settings. Restore it on another computer, or after reinstalling.</p>
                 <div class="ly-acts" style="justify-content:flex-start"><button class="ly-btn pri" onclick="LY.backup()">Back up progress…</button><button class="ly-btn" onclick="LY.restore()">Restore from a backup…</button></div>
                 ${ST.lastBackup ? `<p class="ly-mut">Last backup: ${new Date(ST.lastBackup).toLocaleString()}</p>` : ''}
-                <h4>Welcome tour</h4><div class="ly-acts" style="justify-content:flex-start"><button class="ly-btn sm" onclick="LY.close();LY.welcome()">Show the welcome again</button></div>`,
+                <h4>Getting started</h4><div class="ly-acts" style="justify-content:flex-start"><button class="ly-btn sm" onclick="LY.tour()">Take the tour</button><button class="ly-btn sm" onclick="LY.close();LY.welcome()">Show the welcome again</button></div>`,
             keys: `<h4>Keyboard shortcuts</h4>${[['Ctrl K  or  /', 'Search sections, topics and actions'], ['1 to 5', 'Home, Learn, Practice, Test, Tools (Alt 1 to 5 also works while typing)'], ['N', 'New problem in Practice'], ['F  or  Ctrl Shift F', 'Focus mode on or off'], ['Ctrl ,', 'Settings'], ['?', 'This list'], ['Esc', 'Close a window or leave focus mode']].concat(inSuite() ? [['Ctrl 1 to 5', 'Lyceum Home, then each subject'], ['Ctrl Tab', 'Next subject (Ctrl Shift Tab: previous)']] : []).map(([k, d]) => `<div class="ly-row"><div><b>${d}</b></div><span class="ly-kbd">${k}</span></div>`).join('')}${CFG.moreKeys ? `<p class="ly-mut">${esc(CFG.moreKeys)}</p>` : ''}`,
             about: `<p><b>${esc(CFG.name)} v${esc(CFG.version)}</b> · ${esc(CFG.subject || '')}</p><p class="ly-mut">Part of Lyceum, the STEM study suite. Updates come with the Lyceum app.</p>${(CFG.history || []).slice(0, 3).map(h => `<h4>v${esc(h.v)} <span class="ly-mut" style="font-weight:400">${esc(h.date || '')}</span></h4><ul>${(h.items || []).map(i => `<li>${esc(i)}</li>`).join('')}</ul>`).join('')}`
         };
@@ -704,7 +734,7 @@
         box.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { setAp({ mode: b.dataset.mode }); settings(); });
         box.querySelectorAll('[data-acc]').forEach(b => b.onclick = () => { const a = Object.assign({}, appearance().accents); if (b.dataset.acc) a[CFG.id] = b.dataset.acc; else delete a[CFG.id]; setAp({ accents: a }); settings(); });
         const bind = (id, k) => { const e = $(id); if (e) e.onchange = () => setAp({ [k]: e.checked }); };
-        bind('ly-big', 'big'); bind('ly-still', 'still');
+        bind('ly-big', 'big'); bind('ly-still', 'still'); bind('ly-math', 'math');
         box.querySelectorAll('[data-classic="1"]').forEach(b => b.onclick = () => setLayout(true));
         const sy = $('ly-sync'); if (sy) sy.onchange = () => { const ap2 = appearance(); ST.own = !sy.checked; ST.ap = ap2; save(); if (sy.checked) writeShared(ap2); applyTheme(); };
     }
@@ -769,21 +799,41 @@
 
     /* ---------------- welcome and what's new ---------------- */
     function welcome() {
-        let step = 0;
+        let step = 0, toured = false; try { toured = tourStore().getItem('lyceum:tour') === '1'; } catch (e) { }
         const steps = () => [
             `<h3>Welcome to ${esc(CFG.name)}</h3><p class="ly-mut">${esc(CFG.tagline || '')}</p><p style="font-size:14px;line-height:1.6">Everything is in five places on the left:</p><ul><li><b>Home</b>: your next step, flashcards due, upcoming tests and how each topic is going.</li><li><b>Learn</b>: notes, worked examples and formulas.</li><li><b>Practice</b>: problems, quizzes, flashcards and games.</li><li><b>Test</b>: your tests and assignments, readiness and practice tests.</li><li><b>Tools</b>: solvers, labs and references.</li></ul><p class="ly-mut">Press Ctrl K anywhere to search.</p>`,
-            `<h3>Pick a look</h3><p class="ly-mut">You can change this any time in Settings. It applies to every Lyceum program.</p><div class="ly-looks">${Object.entries(LOOKS).map(([k, l]) => { const p = isDark(appearance()) ? l.dark : l.light; return `<button class="ly-look ${appearance().look === k ? 'on' : ''}" data-look="${k}" style="font-family:${l.head || 'inherit'}"><i style="background:${p[0]};--a:${p[2]}"></i>${esc(l.name)}</button>`; }).join('')}</div><h4>Mode</h4><div class="ly-seg">${[['dark', 'Dark'], ['light', 'Light'], ['system', 'Match ' + SYS_NAME]].map(([k, l]) => `<button data-mode="${k}" class="${appearance().mode === k ? 'on' : ''}">${l}</button>`).join('')}</div>`,
+            `<h3>${toured ? 'Pick a look' : `Welcome to ${esc(CFG.name)}`}</h3><p class="ly-mut">${toured ? '' : 'Pick a look first. '}You can change this any time in Settings. It applies to every Lyceum program.</p><div class="ly-looks">${Object.entries(LOOKS).map(([k, l]) => { const p = isDark(appearance()) ? l.dark : l.light; return `<button class="ly-look ${appearance().look === k ? 'on' : ''}" data-look="${k}" style="font-family:${l.head || 'inherit'}"><i style="background:${p[0]};--a:${p[2]}"></i>${esc(l.name)}</button>`; }).join('')}</div><h4>Mode</h4><div class="ly-seg">${[['dark', 'Dark'], ['light', 'Light'], ['system', 'Match ' + SYS_NAME]].map(([k, l]) => `<button data-mode="${k}" class="${appearance().mode === k ? 'on' : ''}">${l}</button>`).join('')}</div>`,
             `<h3>Your tests and assignments</h3><p class="ly-mut">Add the dates you know. ${esc(CFG.name)} shows a countdown and how ready you are, and Lyceum Home lists them across all of your subjects.</p><div class="ly-acts" style="justify-content:flex-start"><button class="ly-btn" onclick="LY.close();LY.addItem()">Add one now</button></div>${AD.pickCourse ? `<h4>Course</h4><p class="ly-mut">You are on ${esc(call(AD.course) || '')}. Switch any time from the box under the ${esc(CFG.name)} name.</p>` : ''}`
         ];
         const draw = () => {
-            const s = steps(), box = modal(`<div class="ly-steps">${s.map((x, i) => `<i class="${i <= step ? 'on' : ''}"></i>`).join('')}</div>${s[step]}<div class="ly-acts"><button class="ly-btn ghost" id="ly-wskip">${step < s.length - 1 ? 'Skip' : 'Close'}</button>${step ? '<button class="ly-btn" id="ly-wback">Back</button>' : ''}<button class="ly-btn pri" id="ly-wnext">${step < s.length - 1 ? 'Next' : 'Start studying'}</button></div>`);
+            const s = toured ? steps() : steps().slice(1), box = modal(`<div class="ly-steps">${s.map((x, i) => `<i class="${i <= step ? 'on' : ''}"></i>`).join('')}</div>${s[step]}<div class="ly-acts"><button class="ly-btn ghost" id="ly-wskip">${step < s.length - 1 ? 'Skip' : 'Close'}</button>${toured && step === s.length - 1 ? '<button class="ly-btn" id="ly-wtour">Take the tour</button>' : ''}${step ? '<button class="ly-btn" id="ly-wback">Back</button>' : ''}<button class="ly-btn pri" id="ly-wnext">${step < s.length - 1 ? 'Next' : toured ? 'Start studying' : 'Show me around'}</button></div>`);
             box.querySelectorAll('[data-look]').forEach(b => b.onclick = () => { setAp({ look: b.dataset.look }); draw(); });
             box.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { setAp({ mode: b.dataset.mode }); draw(); });
             $('ly-wskip').onclick = () => { close(); };
             if ($('ly-wback')) $('ly-wback').onclick = () => { step--; draw(); };
-            $('ly-wnext').onclick = () => { if (step < s.length - 1) { step++; draw(); } else close(); };
+            $('ly-wnext').onclick = () => { if (step < s.length - 1) { step++; draw(); } else { close(); if (!toured) tour(); } };
+            if ($('ly-wtour')) $('ly-wtour').onclick = () => { close(); tour(); };
         };
         ST.welcomed = true; ST.seen = CFG.version; save(); draw();
+    }
+    // taking the tour in one subject counts for all four
+    const tourStore = () => { try { return inSuite() ? window.parent.localStorage : localStorage; } catch (e) { return localStorage; } };
+    /* the guided tour: the same walk in every subject, with this subject's own names */
+    function tour() {
+        if (!window.LyTour) return; close(); closeOverlays(); if (document.body.classList.contains('ly-focus')) focusMode(false);
+        const has = g => MODES.filter(m => m.group === g).map(m => m.label), list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1], nav = g => `#ly-side .ly-nav[data-g="${g}"]`, narrow = innerWidth <= 640;
+        const open = g => () => { if (narrow) document.body.classList.add('ly-sideopen'); closeOverlays(); openGroup(g); };
+        LyTour([
+            { title: `A short look around ${CFG.name}`, text: 'A few stops, under a minute. Use the arrow keys or the buttons, and leave any time with <b>Esc</b>.', go: open('home') },
+            { at: nav('home'), go: open('home'), title: 'Home', text: 'Start here each day. It shows your <b>next step</b>, the flashcards that are due, and how each topic is going.' },
+            { at: '#ly-course', go: open('home'), title: 'Course', text: `You are on <b>${esc(call(AD.course) || CFG.course || '')}</b>. ${call(AD.hasCourses) ? 'Click here to switch course. Each one keeps its own progress.' : ''}` },
+            { at: nav('learn'), go: open('learn'), title: 'Learn', text: `Notes with figures and worked examples${has('learn').length > 1 ? `. The tabs at the top hold ${esc(list(has('learn')))}` : ''}.` },
+            { at: nav('practice'), go: open('practice'), title: 'Practice', text: 'Problems with new numbers every time. Each one has hints and a full solution, and your results decide what Home suggests next.' },
+            { at: nav('test'), go: open('test'), title: 'Test', text: 'Add your test dates to see a countdown and how ready you are, or take a practice test.' },
+            { at: nav('tools'), go: open('tools'), title: 'Tools', text: '<b>Labs</b> you can play with, plus solvers and references.' },
+            { at: '#lysp-rail', go: open('practice'), title: 'Side panel', text: 'A calculator and formula sheets that stay next to your work. Click an icon to open one. You can choose and reorder them in Settings.' },
+            { at: '#ly-searchbtn', go: open('home'), title: 'Search', text: 'Press <b>Ctrl K</b> anywhere to jump to a topic, a lab or a setting. That’s everything.', done: 'Start studying' }
+        ], () => { try { tourStore().setItem('lyceum:tour', '1'); } catch (e) { } document.body.classList.remove('ly-sideopen'); openGroup('home'); });
     }
     function whatsNew(force) {
         const h = (CFG.history || [])[0]; if (!h) return;
@@ -805,7 +855,7 @@
         .replace(/&#(\d+);/g, (m, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (m, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&(\w+);/g, (m, n) => ENT[n] || ' ')
         .replace(/\\\(|\\\)|\\\[|\\\]/g, ' ').replace(/(\s*\.\s*){2,}/g, '. ').replace(/\s+/g, ' ').trim();
     window.LY_TXT = {
-        plain: (v, max = 6000) => { const t = untag(flat(v)).replace(/^[.\s]+/, ''); return t.length > max ? t.slice(0, max) : t; },
+        plain: (v, max = 6000) => { const t = untag(flat(v)).replace(/^[.\s]+/, ''); return t.length > max && !LY_TXT.full ? t.slice(0, max) : t; },
         title: (h) => untag(h || ''),
         heads: (h) => [...String(h || '').matchAll(/<h[1-6][^>]*>([\s\S]*?)<\/h[1-6]>/gi)].map(m => untag(m[1]).replace(/[.\s]+$/, '')).filter(Boolean).slice(0, 30)
     };
@@ -831,7 +881,10 @@
         }
         if (tries > 0) setTimeout(() => markHit(q, tries - 1), 250);
     }
+    /* every lab, for the search on Lyceum Home */
+    const labIndex = () => !window.LABS ? [] : LABS.list().filter(d => d.id !== 'diagram').map(d => ({ i: d.id, t: d.title, c: CFG.name + ' labs', cid: 'labs', l: d.cat, k: 'Lab', o: 'lab', a: (d.keys || '') + ' lab simulation', h: [], x: d.desc }));
     async function openHit(e, what, q) {
+        if (e.o === 'lab') { const d = LABS.list().find(x => x.id === e.i); if (call(AD.startScreen) && AD.setCourse) { const c = (d && d.course || [])[0] || ((call(AD.courses) || []).find(x => x.ready) || {}).id; if (c) { call(AD.setCourse, c); await sleep(500); } } openLab(e.i); return 'lab'; }
         if (!AD.openHit) return;
         const r = await AD.openHit(e, what);
         if (what !== 'practice' && q) setTimeout(() => markHit(q), 350);
@@ -876,7 +929,7 @@
 
     /* ---------------- keys ---------------- */
     function keys(e) {
-        const k = e.key.toLowerCase(), typing = /^(input|textarea|select)$/i.test((e.target || {}).tagName || '') || (e.target && e.target.isContentEditable);
+        const k = e.key.toLowerCase(), typing = /^(input|textarea|select|math-field)$/i.test((e.target || {}).tagName || '') || (e.target && e.target.isContentEditable);
         if ((e.ctrlKey || e.metaKey) && k === 'k') { e.preventDefault(); e.stopImmediatePropagation(); palette(); return; }
         if ((e.ctrlKey || e.metaKey) && e.shiftKey && k === 'f') { e.preventDefault(); e.stopImmediatePropagation(); focusMode(!document.body.classList.contains('ly-focus')); return; }
         if ((e.ctrlKey || e.metaKey) && k === ',') { e.preventDefault(); settings(); return; }
@@ -1137,10 +1190,10 @@
     }
     async function syncShared() { if (ST.own) return; const n = await readShared(); if (n && n.classic) { location.reload(); return; } if (JSON.stringify(n) !== JSON.stringify(shared)) { shared = n; applyTheme(); } }
     window.LY = {
-        palette, settings, close, addItem, delItem, prepare, welcome, backup, restore, toast, refresh,
+        palette, settings, close, addItem, delItem, prepare, welcome, tour, backup, restore, toast, refresh,
         practice: (id) => call(AD.practice, id), review: reviewIn, quiz: () => call(AD.quiz), mode: openMode, testPage: openTestPage, today: openToday, exit: exitSection, overlays: () => openOverlays().map(o => o[0]),
-        toggleAll: () => { showAll = !showAll; openToday(true); }, syncShared, oldSettings: () => call(AD.oldSettings), focus: focusMode, summary, applyTheme, _st: () => ST,
-        index: () => call(AD.index) || [], openHit, markHit,
+        toggleAll: () => { showAll = !showAll; openToday(true); }, syncShared, oldSettings: () => call(AD.oldSettings), focus: focusMode, summary, applyTheme, ap: appearance, _st: () => ST,
+        index: () => (call(AD.index) || []).concat(labIndex()), lab: openLab, openHit, markHit,
         panel: () => spCustomize(), panelRefresh: () => { refreshModes(); if (SPX) { spRail(); spSelect(spTool, true); } }, tools: (t) => spShow(t ? true : !spOpen, t || null, true)
     };
     // reveal the new layout (the build hides the page behind a loading screen until now)

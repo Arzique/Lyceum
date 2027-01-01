@@ -1,0 +1,216 @@
+# Algebra Review | Exponents and radicals, polynomials and factoring, rational expressions
+over: Everything later in the course is built from the moves in this unit: combining powers, multiplying out, factoring back, and handling fractions that contain letters. If these are quick and automatic, the rest of the course is about ideas instead of arithmetic.
+thru: **Expanding and factoring are the same road in two directions.** Expanding turns a product into a sum, which is good for combining. Factoring turns a sum into a product, which is good for solving, because a product is zero only when one of its factors is zero.
+
+**Every exponent rule comes from counting.** x^{3}·x^{2} is five x's multiplied together. Zero, negative and fractional exponents are defined so that the same counting rules keep working.
+
+**Fractions with letters follow the rules of ordinary fractions.** Factor first, cancel whole factors only, and find a common denominator before adding.
+guide: Do the practice set until you can factor a quadratic with leading coefficient 1 in a few seconds. That one skill is used in almost every later unit.
+fc: Why does factoring help you solve an equation when expanding does not? || Because of the **zero product rule**: if A·B = 0, then A = 0 or B = 0. A factored equation splits into simpler ones. A sum equal to zero tells you nothing about its separate terms.
+f: x^{m}·x^{n} = x^{m+n} | multiplying powers of the same base | exponents-and-radicals
+f: x^{−n} = 1/x^{n} and x^{0} = 1 | negative and zero exponents, x not zero | exponents-and-radicals
+f: x^{m/n} = (ⁿ√x)^{m} | a fractional exponent is a root | exponents-and-radicals
+f: a² − b² = (a − b)(a + b) | difference of squares | polynomials-and-factoring
+f: a² ± 2ab + b² = (a ± b)² | perfect square trinomials | polynomials-and-factoring
+f: a³ ± b³ = (a ± b)(a² ∓ ab + b²) | sum and difference of cubes | polynomials-and-factoring
+f: A/B + C/D = (AD + BC)/(BD) | adding rational expressions | rational-expressions
+g: Base and exponent | In xⁿ, x is the base and n is the exponent, the number of times the base is multiplied. | exponents-and-radicals
+g: Radical | A root such as √x or ³√x; the number under the sign is the radicand. | exponents-and-radicals
+g: Rationalizing | Rewriting a fraction so that no root is left in the denominator. | exponents-and-radicals
+g: Polynomial | A sum of terms, each a number times a whole-number power of the variable. | polynomials-and-factoring
+g: Degree | The highest power of the variable in a polynomial. | polynomials-and-factoring
+g: Leading coefficient | The number in front of the highest power. | polynomials-and-factoring
+g: Greatest common factor | The largest factor shared by every term, always taken out first. | polynomials-and-factoring
+g: Rational expression | A fraction whose top and bottom are polynomials. | rational-expressions
+g: Excluded value | A value of the variable that makes a denominator zero, so the expression has no value there. | rational-expressions
+c: Is (a + b)² equal to a² + b²? || No. (a + b)² = a² + 2ab + b². Try a = b = 1: the left side is 4 and the right side is 2. | polynomials-and-factoring
+@ Exponents and Radicals | The exponent rules, zero and negative exponents, roots as fractional exponents, rationalizing | Exponent Rules, Radicals
+## The rules come from counting
+x^{3} means x·x·x. So x^{3}·x^{2} is (x·x·x)(x·x), five x's in all: x^{5}. Dividing removes x's, and a power of a power repeats the group. That gives the whole list:
+
+- **Product:** x^{m}·x^{n} = x^{m+n}
+- **Quotient:** x^{m}/x^{n} = x^{m−n}
+- **Power of a power:** (x^{m})^{n} = x^{mn}
+- **Power of a product or quotient:** (xy)^{n} = x^{n}y^{n} and (x/y)^{n} = x^{n}/y^{n}
+
+All of these need the **same base** or the **same exponent**. There is no rule for x^{3} + x^{2}, or for 2^{3}·5^{2}.
+
+## Zero and negative exponents
+What should x^{0} be? The quotient rule says x^{3}/x^{3} = x^{0}, and anything over itself is 1. So **x^{0} = 1** for every x except 0. In the same way x^{2}/x^{5} = x^{−3}, and cancelling gives 1/x^{3}. So **x^{−n} = 1/x^{n}**: a negative exponent means "on the other side of the fraction bar". It has nothing to do with negative numbers: 2^{−3} = 1/8, which is positive.
+
+In practice, move every factor with a negative exponent across the bar and drop the minus sign: 3x^{−2}/y^{−4} = 3y^{4}/x^{2}. The 3 stays, because the exponent belongs only to x.
+
+## Roots are fractional exponents
+The square root of x is the number whose square is x. If √x = x^{r}, then (x^{r})^{2} = x^{1}, so 2r = 1 and r = 1/2. In general
+
+**x^{1/n} = ⁿ√x, and x^{m/n} = (ⁿ√x)^{m}.**
+
+The bottom of the exponent is the root and the top is the power. Take the root first when the numbers are friendly: 27^{2/3} = (³√27)² = 3² = 9.
+
+## Simplifying radicals
+Since √(ab) = √a·√b for a, b ≥ 0, pull out the largest perfect square: √72 = √36·√2 = 6√2. Like radicals add like like terms: 5√2 + 6√2 = 11√2. Unlike ones do not: √2 + √3 stays as it is.
+
+With a variable, √(x²) is **|x|**, not x, because the square root sign always means the root that is not negative. For x = −5, √(x²) = √25 = 5.
+
+## Rationalizing
+To clear a root from a denominator, multiply top and bottom by something that turns it into a whole number. For one root, use the root itself: 6/√3 = 6√3/3 = 2√3. For a sum, use the **conjugate**, the same two terms with the other sign, since (a − b)(a + b) = a² − b² has no root left.
+ex: Simplify (2x³y^{−1})² · x^{−4}.
+= 2²·x^{6}·y^{−2}·x^{−4}
+= 4x²y^{−2}
+= **4x²/y²**
+ex: Evaluate 16^{−3/4}.
+= 16^{1/4} = 2, then 2³ = 8
+= the minus sign means one over: **1/8**
+! near(16**-.75, 1/8, 1e-9)
+ex: Simplify √50 + √18.
+= 5√2 + 3√2
+= **8√2**
+ex: Rationalize 4/(3 − √5).
+= multiply by (3 + √5)/(3 + √5)
+= 4(3 + √5)/(9 − 5) = 4(3 + √5)/4
+= **3 + √5**
+! near(4/(3-sqrt(5)), 3+sqrt(5), 1e-9)
+more: Simplify (x^{5}y²)/(x²y^{6}).
+= x^{5−2}·y^{2−6} = x³y^{−4}
+= **x³/y⁴**
+more: Write ³√(x²)·√x as one power of x.
+= x^{2/3}·x^{1/2} = x^{4/6 + 3/6}
+= **x^{7/6}**
+more: Evaluate (8/27)^{2/3}.
+= cube root first: 2/3
+= square it: **4/9**
+more: Simplify √(48x³) for x ≥ 0.
+= √(16x²·3x)
+= **4x√(3x)**
+bad: Spreading a power over a sum: (x + 3)² is not x² + 9, and √(x² + 9) is not x + 3. Powers and roots spread over products only.
+bad: Reading −3² as 9. The exponent acts before the minus sign, so −3² = −9 while (−3)² = 9.
+bad: Multiplying exponents when multiplying powers. x³·x² is x⁵; it is (x³)² that gives x⁶.
+bad: Letting a negative exponent make the number negative. 5^{−1} is 1/5.
+fc: What does x^{m/n} mean? || Take the n-th root of x, then raise it to the power m: x^{m/n} = (ⁿ√x)^{m}. For example 8^{2/3} = (³√8)² = 4.
+@ Polynomials and Factoring | Multiplying out, common factors, trinomials, special patterns, grouping | Factoring, FOIL
+## Words first
+A **polynomial** is a sum of terms like 5x³, each a number times a whole-number power of the variable. Its **degree** is the highest power, and the number in front of that power is the **leading coefficient**. 2x³ − 5x + 1 has degree 3 and leading coefficient 2.
+
+To add or subtract polynomials, combine like terms, and take care to change every sign when you subtract. To multiply, every term of one meets every term of the other:
+
+(2x − 3)(x² + 4x − 1) = 2x³ + 8x² − 2x − 3x² − 12x + 3 = 2x³ + 5x² − 14x + 3.
+
+For two binomials, this is often remembered as FOIL: first, outer, inner, last.
+
+## Factoring, in order
+Factoring runs that backwards. Ask these questions in this order every time.
+
+1) **Is there a common factor?** Take it out first. 6x³ − 15x² = 3x²(2x − 5).
+2) **Two terms?** Look for a difference of squares, a² − b² = (a − b)(a + b), or cubes. A sum of squares such as x² + 9 does not factor with real numbers.
+3) **Three terms?** Look for a perfect square or use the product and sum method below.
+4) **Four terms?** Try grouping in pairs.
+5) **Can any factor be factored again?** x⁴ − 16 = (x² − 4)(x² + 4) = (x − 2)(x + 2)(x² + 4).
+
+Check by multiplying out. It takes seconds and it is always right.
+
+## Trinomials
+**When the leading coefficient is 1**, x² + bx + c = (x + p)(x + q), where p and q multiply to c and add to b. For x² − 5x − 24, we need a product of −24 and a sum of −5: that is −8 and 3. So the answer is (x − 8)(x + 3).
+
+**When it is not 1**, use the ac method. For 6x² + 7x − 3, multiply a·c = −18 and find two numbers with product −18 and sum 7: they are 9 and −2. Split the middle term and group:
+
+6x² + 9x − 2x − 3 = 3x(2x + 3) − 1(2x + 3) = (3x − 1)(2x + 3).
+
+If no pair of whole numbers works, the trinomial does not factor over the whole numbers. A quick test is the discriminant b² − 4ac: it must be a perfect square.
+
+[fig area]
+
+## Patterns worth knowing by sight
+- a² − b² = (a − b)(a + b)
+- a² + 2ab + b² = (a + b)²
+- a³ − b³ = (a − b)(a² + ab + b²)
+- a³ + b³ = (a + b)(a² − ab + b²)
+
+In the cube patterns, the signs go **same, opposite, always positive**: the first sign matches the original, the second is the opposite, and the last is a plus.
+
+## Factoring by substitution
+x⁴ − 5x² + 4 looks new, but with u = x² it is u² − 5u + 4 = (u − 1)(u − 4). Put x² back and finish: (x² − 1)(x² − 4) = (x − 1)(x + 1)(x − 2)(x + 2).
+ex: Factor 2x³ − 18x.
+= common factor: 2x(x² − 9)
+= difference of squares: **2x(x − 3)(x + 3)**
+ex: Factor x² + 2x − 35.
+= product −35, sum 2: 7 and −5
+= **(x + 7)(x − 5)**
+ex: Factor 8x³ + 27.
+= (2x)³ + 3³
+= **(2x + 3)(4x² − 6x + 9)**
+ex: Factor x³ + 2x² − 9x − 18.
+= x²(x + 2) − 9(x + 2)
+= (x + 2)(x² − 9)
+= **(x + 2)(x − 3)(x + 3)**
+more: Multiply (3x − 2)².
+= (3x)² − 2(3x)(2) + 2²
+= **9x² − 12x + 4**
+more: Factor 2x² − 7x + 3.
+= ac = 6, sum −7: −6 and −1
+= 2x² − 6x − x + 3 = 2x(x − 3) − 1(x − 3)
+= **(2x − 1)(x − 3)**
+more: Factor x⁴ − 13x² + 36.
+= let u = x²: (u − 4)(u − 9)
+= **(x − 2)(x + 2)(x − 3)(x + 3)**
+more: Factor 5x² + 20.
+= 5(x² + 4)
+= a sum of squares does not factor further: **5(x² + 4)**
+bad: Forgetting the common factor. 4x² − 16 is 4(x − 2)(x + 2); starting with (2x − 4)(2x + 4) leaves factors that still have a 2 in them.
+bad: Factoring x² + 9 as (x + 3)². That product is x² + 6x + 9.
+bad: Losing a sign when subtracting: −(x² − 4x + 1) is −x² + 4x − 1, with every sign changed.
+fc: What is the product and sum method for factoring x² + bx + c? || Find two numbers that **multiply to c** and **add to b**. If they are p and q, then x² + bx + c = (x + p)(x + q).
+@ Rational Expressions | Excluded values, simplifying, multiplying, adding, complex fractions | Algebraic Fractions
+## Fractions with letters
+A **rational expression** is one polynomial over another, such as (x² − 4)/(x² + x − 6). Division by zero has no meaning, so any x that makes the bottom zero is an **excluded value**. Here x² + x − 6 = (x + 3)(x − 2), so x cannot be −3 or 2.
+
+## Simplifying
+Factor the top and bottom completely, then cancel factors that match:
+
+(x² − 4)/(x² + x − 6) = (x − 2)(x + 2)/[(x + 3)(x − 2)] = (x + 2)/(x + 3), x ≠ 2.
+
+Only **factors** cancel, never terms. In (x + 2)/(x + 3) the x's are part of sums, so nothing more can go. To convince yourself, put in x = 1: 3/4 is not 2/3.
+
+The note x ≠ 2 matters. The original has no value at 2, while the simplified form does. They agree everywhere else. In Unit 6 this turns into a **hole** in a graph.
+
+One trick is worth remembering: a − b and b − a are opposites, so (a − b)/(b − a) = −1.
+
+## Multiplying and dividing
+Multiply straight across, but factor and cancel **before** multiplying. To divide, flip the second fraction and multiply.
+
+## Adding and subtracting
+You need a common denominator, and the best one is the **least common denominator**: every different factor, each to the highest power that appears. For
+
+3/(x² − 1) + 2/(x + 1)
+
+the bottoms are (x − 1)(x + 1) and (x + 1), so the LCD is (x − 1)(x + 1):
+
+3/[(x − 1)(x + 1)] + 2(x − 1)/[(x − 1)(x + 1)] = (2x + 1)/[(x − 1)(x + 1)].
+
+When you subtract, put the whole second top in brackets so the minus sign reaches every term.
+
+## Complex fractions
+A fraction inside a fraction clears in one step: multiply the top and the bottom by the LCD of all the small fractions. For (1/x + 1/2)/(1/x − 1/2), the LCD is 2x, and the whole thing becomes (2 + x)/(2 − x).
+ex: Simplify (x² − 9)/(x² − 6x + 9) and give the excluded value.
+= (x − 3)(x + 3)/(x − 3)²
+= **(x + 3)/(x − 3), x ≠ 3**
+ex: Divide: (x² + 5x + 6)/(x − 1) ÷ (x + 2)/(x² − 1).
+= (x + 2)(x + 3)/(x − 1) · (x − 1)(x + 1)/(x + 2)
+= **(x + 3)(x + 1)**
+ex: Subtract: 5/(x − 2) − 3/x.
+= LCD x(x − 2): [5x − 3(x − 2)]/[x(x − 2)]
+= **(2x + 6)/[x(x − 2)]**
+! near(5/(5-2)-3/5, 16/15, 1e-9)
+more: Simplify (4 − x)/(x² − 16).
+= −(x − 4)/[(x − 4)(x + 4)]
+= **−1/(x + 4), x ≠ 4**
+more: Add 1/(x + 1) + 1/(x − 1).
+= (x − 1 + x + 1)/(x² − 1)
+= **2x/(x² − 1)**
+more: Simplify (1 − 1/x²)/(1 + 1/x).
+= multiply by x²: (x² − 1)/(x² + x)
+= (x − 1)(x + 1)/[x(x + 1)]
+= **(x − 1)/x**
+bad: Cancelling terms: (x + 6)/6 is not x. The 6 on top is added, not multiplied.
+bad: Subtracting only the first term of the second top: 1 − (x − 4)/x has top x − x + 4, not x − x − 4.
+bad: Dropping the excluded values after cancelling. The simplified form is equal to the original only where the original exists.
+fc: When may you cancel something in a fraction? || Only when it is a **factor of the whole top and the whole bottom**. Terms joined by + or − cannot be cancelled, so factor first.

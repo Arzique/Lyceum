@@ -1,0 +1,180 @@
+# Exponential Models | Interest, growth and decay, half-life, cooling and logistic growth
+over: Money, populations, medicine, radioactive material and cooling coffee all follow exponential models. This unit uses the tools of Unit 7 on them. The mathematics is the same each time: find the constants from the facts, then answer the question.
+thru: **Percent change means multiply.** A rise of r per period multiplies by 1 + r, a fall by 1 − r, and repeating it makes an exponential.
+
+**Two facts find two constants.** The starting value is usually one of them. The other fact gives the rate, and that step needs a logarithm.
+
+**No growth lasts forever.** The logistic model starts exponential and then levels off at a limit.
+guide: In every problem, write down the model, the known values with units, and what is asked before you touch a calculator. Keep four or more decimals in k; rounding it early ruins the answer.
+fc: How do you find a rate k from a doubling time or half-life T? || **k = (ln 2)/T** for doubling and **k = −(ln 2)/T** for half-life, because e^{kT} must equal 2 or 1/2.
+f: A = P(1 + r/n)^{nt} | compound interest, n times a year | interest
+f: A = Pe^{rt} | continuous compounding | interest
+f: P = A(1 + r/n)^{−nt} | present value | interest
+f: N = N₀e^{kt} | growth if k > 0, decay if k < 0 | growth-and-decay
+f: T = (ln 2)/|k| | doubling time or half-life | growth-and-decay
+f: T = Tₛ + (T₀ − Tₛ)e^{−kt} | Newton's law of cooling | cooling-and-logistic-models
+f: N = c/(1 + ae^{−bt}) | logistic growth with limit c | cooling-and-logistic-models
+g: Principal | The amount of money first invested or borrowed. | interest
+g: Compound interest | Interest paid on the principal and on earlier interest. | interest
+g: Effective yield | The yearly percent gain after compounding is counted. | interest
+g: Half-life | The time it takes for half of a decaying amount to be left. | growth-and-decay
+g: Doubling time | The time it takes for a growing amount to double. | growth-and-decay
+g: Carrying capacity | The level at which logistic growth stops, c in the formula. | cooling-and-logistic-models
+c: Roughly how long does money take to double at r percent a year? || About **72/r** years. At 6% that is about 12 years. The exact time is ln 2/ln 1.06 = {{log(2)/log(1.06)|1}}. | interest
+@ Interest | Simple and compound interest, continuous compounding, present value, effective yield | Compound Interest
+## Interest on interest
+Put P dollars in an account that pays 6% a year. After one year you have 1.06P. In the second year you earn interest on that whole amount, so you have 1.06²P. After t years it is P(1.06)^{t}.
+
+Banks usually pay more often than once a year. If the yearly rate r is split into n payments, each one adds r/n, and there are nt of them:
+
+**A = P(1 + r/n)^{nt}.**
+
+Use n = 1 for yearly, 4 for quarterly, 12 for monthly and 365 for daily. Write r as a decimal.
+
+## Does more often help?
+$1000 at 6% for 10 years:
+
+- yearly: ${{1000*1.06**10|2}}
+- monthly: ${{1000*(1+.06/12)**120|2}}
+- daily: ${{1000*(1+.06/365)**3650|2}}
+- without pause: ${{1000*exp(.6)|2}}
+
+Each step helps less, and the amounts approach a limit. That limit is **continuous compounding**:
+
+**A = Pe^{rt}.**
+
+It is the number e again, from (1 + 1/n)^{n}.
+
+To compare accounts fairly, find the **effective yield**, the real gain after one year: (1 + r/n)^{n} − 1. At 6% monthly it is {{((1+.005)**12-1)*100|2}}%.
+
+## Working backwards
+**How much now?** Solve for P. To have $20,000 in 8 years at 5% compounded monthly you need 20000(1 + 0.05/12)^{−96} = ${{20000*(1+.05/12)**-96|2}}. That is the **present value**.
+
+**How long?** Take logs. To double at 6% yearly: 1.06^{t} = 2, so t = ln 2/ln 1.06 ≈ {{log(2)/log(1.06)|1}} years.
+
+Loans use the same formula. A credit card at 24%, compounded monthly and left unpaid, multiplies a debt by {{1.02**36|2}} in three years.
+ex: $2500 is invested at 4.8% compounded quarterly for 6 years. Find the amount.
+= 2500(1 + 0.012)^{24}
+= **${{2500*1.012**24|2}}**
+ex: Find the amount for the same account with continuous compounding.
+= 2500e^{0.048·6} = 2500e^{0.288}
+= **${{2500*exp(.288)|2}}**
+ex: How long until $4000 grows to $7000 at 5% compounded monthly?
+= (1 + 0.05/12)^{12t} = 1.75
+= t = ln 1.75/(12 ln 1.0041667)
+= **about {{log(1.75)/(12*log(1+.05/12))|1}} years**
+more: What rate, compounded continuously, doubles money in 9 years?
+= e^{9r} = 2, r = ln 2/9
+= **{{log(2)/9*100|2}}%**
+more: Which is better: 5.1% yearly or 5% daily?
+= daily yield: (1 + 0.05/365)^{365} − 1 = {{((1+.05/365)**365-1)*100|3}}%
+= **5% daily, by a little**
+more: How much must be invested now at 6% compounded continuously to have $10,000 in 5 years?
+= 10000e^{−0.3}
+= **${{10000*exp(-.3)|2}}**
+bad: Using 6 instead of 0.06 for 6%.
+bad: Mixing periods: with monthly compounding the exponent is 12t, not t.
+bad: Rounding r/n before raising it to a large power. Keep it exact in the calculator.
+fc: What is the formula for compound interest, and what is each letter? || **A = P(1 + r/n)^{nt}**: P is the amount invested, r the yearly rate as a decimal, n the number of payments a year, t the years. Without pause it becomes A = Pe^{rt}.
+@ Growth and Decay | The model N₀e^{kt}, doubling time, half-life, carbon dating | Half-Life, Doubling Time
+## One model for both
+When a quantity changes at a rate proportional to its size, it follows
+
+**N(t) = N₀e^{kt}.**
+
+N₀ is the amount at t = 0. If k > 0 it grows, and if k < 0 it decays. This is the same as N₀b^{t} with b = e^{k}; using e just makes the rate easy to see.
+
+## Finding k
+You need one more fact. A town grows from 8000 to 10,000 in 5 years: 10000 = 8000e^{5k}, so e^{5k} = 1.25 and k = ln 1.25/5 ≈ {{log(1.25)/5|5}}. In 2 more years the population will be 8000e^{7k} ≈ {{8000*1.25**1.4|0}}.
+
+## Doubling time and half-life
+If something doubles in time T, then e^{kT} = 2, so k = ln 2/T. If half is left after time T, then k = −ln 2/T. It is worth seeing that T does not depend on how much you start with. Half of a pound and half of a ton take equally long.
+
+If you know the half-life, you can skip k:
+
+**N = N₀(1/2)^{t/T}.**
+
+After 3 half-lives, 1/8 is left.
+
+[fig halflife]
+
+## Carbon dating
+Living things contain a fixed share of carbon-14, which has a half-life of about 5730 years. After death it is not replaced. If a bone has 30% of the usual amount, then (1/2)^{t/5730} = 0.30 and
+
+t = 5730·ln 0.30/ln 0.5 ≈ {{5730*log(.3)/log(.5)|0}} years.
+ex: Bacteria grow from 500 to 2000 in 6 hours. Find k and the number after 10 hours.
+= e^{6k} = 4, k = ln 4/6 ≈ {{log(4)/6|4}}
+= 500e^{10k} ≈ **{{500*4**(10/6)|0}}**
+ex: Iodine-131 has a half-life of 8 days. How much of 40 mg is left after 30 days?
+= 40(1/2)^{30/8}
+= **about {{40*.5**3.75|2}} mg**
+ex: A substance loses 12% a year. Find its half-life.
+= 0.88^{t} = 0.5
+= t = ln 0.5/ln 0.88
+= **about {{log(.5)/log(.88)|1}} years**
+more: A population doubles every 25 years. What is its yearly growth in percent?
+= 2^{1/25} = {{2**(1/25)|4}}
+= **about {{(2**(1/25)-1)*100|1}}%**
+more: A wooden tool has 65% of the usual carbon-14. How old is it?
+= 5730·ln 0.65/ln 0.5
+= **about {{5730*log(.65)/log(.5)|0}} years**
+more: A drug is 80% gone after 12 hours. Find its half-life.
+= 0.2 = (1/2)^{12/T}, 12/T = ln 0.2/ln 0.5 = {{log(.2)/log(.5)|3}}
+= **about {{12*log(.5)/log(.2)|1}} hours**
+bad: Using the percent lost instead of the percent left. "80% gone" means 0.20 remains.
+bad: Thinking that after two half-lives nothing is left. A quarter is.
+bad: Rounding k to one digit. Keep at least four decimals, or use the exact form.
+fc: A sample has half-life T. How much is left after time t? || **N₀(1/2)^{t/T}**. After one half-life 1/2 is left, after two 1/4, after three 1/8.
+@ Cooling and Logistic Models | Newton's law of cooling, logistic growth, choosing a model | Logistic Growth, Newton's Law of Cooling
+## Cooling toward room temperature
+A hot drink does not cool to zero. It cools to the temperature of the room, Tₛ. What decays is the **difference** between the two:
+
+**T(t) = Tₛ + (T₀ − Tₛ)e^{−kt}.**
+
+Coffee at 180 °F sits in a 70 °F room and is 150 °F after 5 minutes. The difference goes from 110 to 80, so e^{−5k} = 80/110 and k = ln(110/80)/5 ≈ {{log(110/80)/5|4}}. When is it 100 °F, cool enough to drink fast? We need 30 = 110e^{−kt}, so t = ln(110/30)/k ≈ {{log(110/30)/(log(110/80)/5)|1}} minutes.
+
+The same formula warms cold things. Then T₀ − Tₛ is negative.
+
+## Growth with a limit
+A rumor in a school of 1200 cannot reach 5000 people. At first it spreads exponentially, because each person who knows tells others. Later most people already know, and it slows down. The **logistic** model has this S shape:
+
+**N(t) = c/(1 + ae^{−bt}).**
+
+- c is the **carrying capacity**, the limit it approaches.
+- At t = 0, N = c/(1 + a), which gives a = (c − N₀)/N₀.
+- It grows fastest when it is **half full**, N = c/2.
+
+[fig logistic]
+
+## Which model?
+- Equal differences in equal steps: **linear**.
+- One highest or lowest point: **quadratic**.
+- Equal ratios in equal steps: **exponential**.
+- Fast at first, then slower and slower with no limit: **logarithmic**.
+- An S shape that levels off: **logistic**.
+
+Ask also what must be true in the long run. That often rules out a model that fits the data you have.
+ex: A 40 °F drink is put in a 75 °F room and is 50 °F after 10 minutes. Find its temperature after 30 minutes.
+= differences: −35, then −25, so e^{−10k} = 25/35
+= after 30 minutes the difference is −35(25/35)³ = {{-35*(25/35)**3|2}}
+= **about {{75-35*(25/35)**3|1}} °F**
+ex: A flu spreads by N = 800/(1 + 79e^{−0.9t}), t in days. How many at the start, and in the long run?
+= N(0) = 800/80 = 10
+= **10 at the start, 800 in the long run**
+ex: In the same model, when have 400 caught it?
+= 1 + 79e^{−0.9t} = 2, e^{−0.9t} = 1/79
+= t = ln 79/0.9
+= **about {{log(79)/.9|1}} days**
+more: A cake at 350 °F cools in a 70 °F room with k = 0.03 per minute. Find its temperature after 20 minutes.
+= 70 + 280e^{−0.6}
+= **about {{70+280*exp(-.6)|0}} °F**
+more: A lake can hold 5000 fish and starts with 200. Find a in the logistic model.
+= (5000 − 200)/200
+= **a = 24**
+more: Which model fits 100, 80, 64, 51.2?
+= every ratio is 0.8
+= **exponential: 100(0.8)^{x}**
+bad: Letting the temperature itself decay to zero. Only the difference from the room does.
+bad: Using an exponential for long-range predictions where space, food or people run out.
+bad: Reading a in the logistic formula as the starting value. The start is c/(1 + a).
+fc: What does each part of N = c/(1 + ae^{−bt}) mean? || **c** is the limit, **a** fixes the start through N(0) = c/(1 + a), and **b** is how fast it grows. Growth is fastest at N = c/2.

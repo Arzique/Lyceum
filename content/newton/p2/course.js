@@ -16,7 +16,7 @@ const NEWTON_COURSE = (() => {
     const isP2 = () => cur === 'p2';
     const TEXT = {
         p1: { map: 'Course map, in Shankar chapter order', sub: 'Each module: key ideas, governing equations, a compact reference-sheet example, and common mistakes.' },
-        p2: { map: 'Course map, in University Physics chapter order', sub: 'Thermodynamics, electricity and magnetism, optics and modern physics. Each module: key ideas, equations, an example and common mistakes; full chapter notes below when ready.' }
+        p2: { map: 'Course map, in University Physics chapter order', sub: 'Thermodynamics, electricity and magnetism, optics and modern physics. Each module: key ideas, equations, an example and common mistakes; full chapter notes below.' }
     };
     function chrome() {
         const p2 = isP2();
