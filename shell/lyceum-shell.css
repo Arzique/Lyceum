@@ -112,6 +112,10 @@ html.ly-on #ly-content .sticky-head{top:0}
 .ly-pal ul{list-style:none;margin:0;padding:6px;max-height:52vh;overflow:auto}
 .ly-pal li{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;cursor:pointer;font-size:14px}
 .ly-pal li small{margin-left:auto;color:var(--ly-mut);font-size:12px}
+.ly-pal li .ly-pl{min-width:0;display:block}
+.ly-pal li em{display:block;font-style:normal;font-size:12px;color:var(--ly-mut);margin-top:2px;line-height:1.4}
+.ly-pal li small{max-width:38%;text-align:right;flex:none}
+.ly-pal mark,.cm-hit mark{background:color-mix(in srgb,var(--ly-acc) 28%,transparent);color:inherit;border-radius:3px}
 .ly-pal li.on{background:var(--ly-soft);box-shadow:inset 3px 0 0 var(--ly-acc)}
 .ly-pal .ly-palhint{padding:8px 16px;border-top:1px solid var(--ly-line);font-size:12px;color:var(--ly-mut)}
 .ly-looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}

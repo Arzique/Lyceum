@@ -656,22 +656,46 @@
         if (call(AD.hasCourses)) out.push({ l: 'Switch course', s: 'Action', run: () => call(AD.pickCourse) });
         return out;
     }
-    function palette() {
-        const items = palItems(); let idx = 0, hits = items;
-        const box = modal(`<input id="ly-palin" placeholder="Search sections, topics and actions…" autocomplete="off" aria-label="Search"><ul id="ly-pallist" role="listbox"></ul><div class="ly-palhint">↑↓ choose · Enter open · Esc close${AD.search ? ' · searching notes too' : ''}</div>`, 'ly-pal');
+    /* full-text search of this subject's notes, for the palette: the same pages Lyceum Home indexes, but with the whole text */
+    let noteIx = null, noteKey = '';
+    function noteHits(q, max) {
+        if (!AD.index) return [];
+        const key = String(call(AD.courseId) || ''); if (!noteIx || noteKey !== key) { noteKey = key; LY_TXT.full = true; try { noteIx = (call(AD.index) || []).map(e => ({ e, t: e.t.toLowerCase(), h: [e.a].concat(e.h || []).join(' · ').toLowerCase(), x: (e.x || '').toLowerCase() })); } finally { LY_TXT.full = false; } }
+        const words = q.toLowerCase().split(/\s+/).filter(Boolean), out = [];
+        for (const n of noteIx) {
+            let s = 0;
+            for (const w of words) { const c = (n.t.includes(w) ? 30 : 0) + (n.h.includes(w) ? 12 : 0) + Math.min(n.x.split(w).length - 1, 12); if (!c) { s = 0; break; } s += c; }
+            if (!s) continue; if (n.x.includes(q.toLowerCase())) s += 15; if (n.e.cid === key) s += 6; out.push([s, n]);
+        }
+        out.sort((a, b) => b[0] - a[0]);
+        return out.slice(0, max).map(([, n]) => {
+            const at = Math.max(0, n.x.indexOf(words.find(w => n.x.includes(w)) || words[0])), x = n.e.x || '', from = at > 50 ? x.indexOf(' ', at - 50) + 1 : 0;
+            return { l: n.e.t, s: [n.e.c !== (call(AD.course) || '') && n.e.c, n.e.l].filter(Boolean).join(' · ') || 'Notes', d: (from ? '…' : '') + x.slice(from, from + 130) + '…', words, run: () => openHit(n.e, 'notes', q) };
+        });
+    }
+    const markWords = (t, words) => { let h = esc(t); words.forEach(w => { if (w.length > 1) h = h.replace(new RegExp('(?![^<&]*[>;])' + esc(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), m => `<mark>${m}</mark>`); }); return h; };
+    function palette(start) {
+        const items = palItems(); let idx = 0, hits = items, allNotes = false;
+        const box = modal(`<input id="ly-palin" placeholder="Search sections, topics and actions…" autocomplete="off" aria-label="Search"><ul id="ly-pallist" role="listbox"></ul><div class="ly-palhint">↑↓ choose · Enter open · Esc close${AD.search ? ' · searches every page of the notes' : ''}</div>`, 'ly-pal');
         const inp = $('ly-palin'), ul = $('ly-pallist');
         const render = () => {
             const q = inp.value.trim().toLowerCase();
             hits = q ? items.filter(i => i.l.toLowerCase().includes(q)).sort((a, b) => a.l.toLowerCase().indexOf(q) - b.l.toLowerCase().indexOf(q)).slice(0, 40) : items.slice(0, 14);
-            if (q && AD.search) hits = hits.concat([{ l: `Search the notes for “${inp.value.trim()}”`, s: 'Notes', run: () => call(AD.search, inp.value.trim()) }]);
+            if (q.length > 1) {
+                const raw = inp.value.trim(), nh = noteHits(raw, allNotes ? 60 : 9), more = !allNotes && nh.length > 8;
+                hits = (allNotes ? [] : hits.slice(0, nh.length ? 8 : 40)).concat(allNotes ? nh : nh.slice(0, 8));
+                if (more) hits.push({ l: `All notes pages with “${raw}”`, s: 'Notes', stay: () => { allNotes = true; idx = 0; render(); } });
+                if (AD.search) hits.push({ l: `Problem types, formulas and flashcards with “${raw}”`, s: 'Search', run: () => call(AD.search, raw) });
+            }
             idx = Math.min(idx, Math.max(0, hits.length - 1));
-            ul.innerHTML = hits.map((h, i) => `<li role="option" class="${i === idx ? 'on' : ''}" data-i="${i}">${esc(h.l)}<small>${esc(h.s)}</small></li>`).join('') || '<li>No matches</li>';
+            ul.innerHTML = hits.map((h, i) => `<li role="option" class="${i === idx ? 'on' : ''}" data-i="${i}"><span class="ly-pl">${h.words ? markWords(h.l, h.words) : esc(h.l)}${h.d ? `<em>${markWords(h.d, h.words)}</em>` : ''}</span><small>${esc(h.s)}</small></li>`).join('') || '<li>No matches</li>';
             ul.querySelectorAll('li[data-i]').forEach(li => li.onclick = () => go(+li.dataset.i));
             const on = ul.querySelector('li.on'); if (on) on.scrollIntoView({ block: 'nearest' });
         };
-        const go = (i) => { const h = hits[i]; close(); if (h) setTimeout(() => call(h.run), 0); };
-        inp.addEventListener('input', () => { idx = 0; render(); });
+        const go = (i) => { const h = hits[i]; if (h && h.stay) { h.stay(); inp.focus(); return; } close(); if (h) setTimeout(() => call(h.run), 0); };
+        inp.addEventListener('input', () => { idx = 0; allNotes = false; render(); });
         inp.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') { idx = (idx + 1) % Math.max(1, hits.length); render(); e.preventDefault(); } else if (e.key === 'ArrowUp') { idx = (idx - 1 + hits.length) % Math.max(1, hits.length); render(); e.preventDefault(); } else if (e.key === 'Enter') { go(idx); e.preventDefault(); } });
+        if (typeof start === 'string') inp.value = start;
         render(); inp.focus(); return box;
     }
 
@@ -805,7 +829,7 @@
         .replace(/&#(\d+);/g, (m, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (m, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&(\w+);/g, (m, n) => ENT[n] || ' ')
         .replace(/\\\(|\\\)|\\\[|\\\]/g, ' ').replace(/(\s*\.\s*){2,}/g, '. ').replace(/\s+/g, ' ').trim();
     window.LY_TXT = {
-        plain: (v, max = 6000) => { const t = untag(flat(v)).replace(/^[.\s]+/, ''); return t.length > max ? t.slice(0, max) : t; },
+        plain: (v, max = 6000) => { const t = untag(flat(v)).replace(/^[.\s]+/, ''); return t.length > max && !LY_TXT.full ? t.slice(0, max) : t; },
         title: (h) => untag(h || ''),
         heads: (h) => [...String(h || '').matchAll(/<h[1-6][^>]*>([\s\S]*?)<\/h[1-6]>/gi)].map(m => untag(m[1]).replace(/[.\s]+$/, '')).filter(Boolean).slice(0, 30)
     };
