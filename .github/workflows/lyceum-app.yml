@@ -9,10 +9,10 @@ name: Build the Lyceum app
 # - Every build opens the app once and attaches a screenshot (screenshot-<system>) to the run.
 on:
   pull_request:
-    paths: ['apps/**', 'shell/**', 'suite/**', 'src-tauri/**', 'tools/build_*.py', 'tools/make_release.py', 'launcher/fonts.css', 'programs.src.json', 'package.json', 'package-lock.json', '.github/workflows/lyceum-app.yml']
+    paths: ['apps/**', 'shell/**', 'labs/**', 'suite/**', 'src-tauri/**', 'tools/build_*.py', 'tools/make_release.py', 'launcher/fonts.css', 'programs.src.json', 'package.json', 'package-lock.json', '.github/workflows/lyceum-app.yml']
   push:
     branches: [main]
-    paths: ['apps/**', 'shell/**', 'suite/**', 'src-tauri/**', 'tools/build_*.py', 'tools/make_release.py', 'launcher/fonts.css', 'programs.src.json', 'package.json', 'package-lock.json', '.github/workflows/lyceum-app.yml']
+    paths: ['apps/**', 'shell/**', 'labs/**', 'suite/**', 'src-tauri/**', 'tools/build_*.py', 'tools/make_release.py', 'launcher/fonts.css', 'programs.src.json', 'package.json', 'package-lock.json', '.github/workflows/lyceum-app.yml']
   workflow_dispatch:
 
 permissions:

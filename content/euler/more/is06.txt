@@ -1,0 +1,131 @@
+# The Normal Distribution | Density curves, the standard normal, finding areas and values, normal approximation
+over: Heights, measuring errors and averages of almost anything follow the same bell curve. This unit turns questions about a normal variable into areas under one standard curve.
+thru: **Area is probability.** For a continuous variable, chance is the area under a curve, and the whole area is 1.
+
+**One curve is enough.** Changing x to a z-score turns every normal curve into the standard one.
+
+**Two directions.** From a value to an area, or from an area back to a value. Decide which before you start.
+guide: Always sketch the bell, mark the mean, and shade what is asked. Estimate with 68–95–99.7 first, and then compute. A sketch catches almost every mistake in this unit.
+fc: How do you find a probability for a normal variable? || Find the z-score **z = (x − μ)/σ**, then the area under the standard normal curve. For "above", subtract the left area from 1. For "between", subtract two left areas.
+f: z = (x − μ)/σ | standardizing | areas-under-the-normal-curve
+f: x = μ + zσ | from a z-score back to a value | areas-under-the-normal-curve
+f: P(X > x) = 1 − P(X < x) | area on the right | areas-under-the-normal-curve
+f: P(−1.96 < Z < 1.96) = 0.95 | the middle 95% | areas-under-the-normal-curve
+f: μ = np, σ = √[np(1 − p)], if np and n(1 − p) are at least 10 | normal approximation to the binomial | density-curves-and-the-normal-model
+g: Density curve | A curve above the axis with total area 1; areas under it are probabilities. | density-curves-and-the-normal-model
+g: Normal distribution | The bell-shaped distribution fixed by its mean μ and standard deviation σ. | density-curves-and-the-normal-model
+g: Standard normal | The normal distribution with mean 0 and standard deviation 1. | areas-under-the-normal-curve
+g: Normal probability plot | A plot that is close to a straight line when data is close to normal. | density-curves-and-the-normal-model
+c: For a continuous variable, what is P(X = 5) exactly? || **Zero.** A single point has no area. So P(X < 5) and P(X ≤ 5) are equal. | density-curves-and-the-normal-model
+@ Density Curves and the Normal Model | Area as probability, the uniform, the bell curve, checking normality, approximating the binomial | Normal Curve, Uniform Distribution
+## Chance as area
+A continuous variable can take any value in a range, so we cannot list them all. Instead a **density curve** sits above the axis with total area 1, and the chance of landing between a and b is the **area** under it from a to b.
+
+The simplest is the **uniform**: flat. If a bus comes at a random moment in the next 20 minutes, the height is 1/20, and P(wait less than 5) = 5/20 = 0.25.
+
+A single point has no area, so its probability is 0. It makes no difference whether you write < or ≤.
+
+## The bell
+The **normal** curve is symmetric with one hump at the mean μ. Its width is set by σ: the curve changes from bending down to bending up exactly one σ on each side. A bigger σ gives a wider, lower curve, because the area must stay 1. We write N(μ, σ).
+
+[fig bells]
+
+It fits heights, measuring errors, and many test scores, whenever a result is the sum of many small independent effects. It does not fit incomes, waiting times or anything strongly skewed.
+
+## Is my data normal?
+Look at a histogram. Check that about 68% is within one standard deviation. Or draw a **normal probability plot**: points close to a straight line mean close to normal, and a clear curve means skewed.
+
+## Standing in for the binomial
+With many tries the binomial looks like a bell. If np ≥ 10 and n(1 − p) ≥ 10, use the normal curve with
+
+**μ = np and σ = √[np(1 − p)].**
+
+Since bars have width 1, go half a unit past the bar (the **continuity correction**): "at most 45" becomes "below 45.5".
+
+For 100 fair coins, P(at most 45) is about P(Z < (45.5 − 50)/5) = P(Z < −0.9) ≈ {{Phi(-.9)|3}}. The exact value is {{binomc(45,100,.5)|3}}.
+ex: X is uniform from 2 to 12. Find P(4 < X < 9).
+= 5/10
+= **0.5**
+ex: Heights of men are N(70, 3) inches. Use 68–95–99.7 to find the share above 76.
+= 76 is 2σ above, half of 5%
+= **2.5%**
+ex: 30% of 200 people prefer tea. Estimate P(more than 70 do).
+= μ = 60, σ = √42 ≈ 6.48
+= P(Z > (70.5 − 60)/6.48) = P(Z > 1.62)
+= **≈ {{1-Phi(10.5/sqrt(42))|3}}**
+more: Which curve is taller, N(0, 1) or N(0, 2)?
+= the area is 1 for both, and the second is wider
+= **N(0, 1)**
+more: May you use the normal approximation for n = 50, p = 0.05?
+= np = 2.5
+= **no**
+more: Where does the curve N(100, 15) change its bend?
+= one σ from the mean
+= **at 85 and 115**
+bad: Assuming that everything is normal. Look at the data.
+bad: Reading the height of a density curve as a probability. Only areas are.
+bad: Using the approximation when np or n(1 − p) is small.
+fc: What do μ and σ do to a normal curve? || **μ** slides it left or right. **σ** sets its width: larger σ makes it wider and lower. The area stays 1.
+@ Areas Under the Normal Curve | z-scores, areas below, above and between, finding a value from an area | Z-Table, Inverse Normal
+## From a value to an area
+Every normal question goes through the **standard normal** Z, with mean 0 and σ = 1:
+
+**z = (x − μ)/σ.**
+
+Tables and software give the area to the **left** of z. Then:
+
+- below: the left area
+- above: 1 − left area
+- between: larger left area − smaller left area
+
+A table gives areas to four decimals. The Distributions lab or a calculator (normalcdf) gives them directly.
+
+**Example.** Battery life is N(40, 6) hours. Find P(35 < X < 50).
+
+z₁ = (35 − 40)/6 = −0.83 and z₂ = (50 − 40)/6 = 1.67. The left areas are {{Phi(-5/6)|4}} and {{Phi(10/6)|4}}, and the difference is {{Phi(10/6)-Phi(-5/6)|4}}.
+
+[fig between]
+
+## From an area to a value
+"What score puts you in the top 10%?" gives the area and asks for x.
+
+1) Turn the area into a **left** area: 0.90.
+2) Find the z with that left area: z = {{zq(.9)|3}}.
+3) Go back: **x = μ + zσ**.
+
+With N(500, 100) that is 500 + 1.282·100 ≈ 628.
+
+For the middle 95%, each tail holds 2.5%, so the left areas are 0.025 and 0.975, and z = ±1.96. You will see that number all through the second half of the course. The others to know are 1.645 for 90% and 2.576 for 99%.
+! near(zq(.975),1.96,.001) and near(zq(.95),1.645,.001) and near(zq(.995),2.576,.001)
+
+## Does the answer make sense?
+A left area above 0.5 needs a positive z. An area can never be above 1. If the picture and the number disagree, trust the picture.
+ex: Find P(Z < 1.25) and P(Z > −0.5).
+= **{{Phi(1.25)|4}} and {{1-Phi(-.5)|4}}**
+ex: Cereal boxes are N(510, 4) grams. What share holds less than 500 g?
+= z = −2.5
+= **{{Phi(-2.5)|4}}**, about 0.6%
+ex: Pregnancies last N(266, 16) days. Find the length that only 5% go beyond.
+= left area 0.95, z = 1.645
+= 266 + 26.3
+= **about {{266+16*zq(.95)|0}} days**
+ex: Between which two values does the middle 80% of N(50, 10) lie?
+= tails of 10%, z = ±1.282
+= **{{50-10*zq(.9)|1}} and {{50+10*zq(.9)|1}}**
+more: Times are N(25, 5) minutes. Find P(20 < X < 32).
+= z = −1 and 1.4
+= **{{Phi(1.4)-Phi(-1)|4}}**
+more: A machine fills with σ = 3 mL. Where should the mean be set so that only 1% of bottles are below 500 mL?
+= z = −2.326: 500 = μ − 6.98
+= **about {{500+3*zq(.99)|0}} mL**
+more: 16% of N(μ, 8) is above 90. Find μ.
+= z ≈ 1
+= **about 82**
+more: Find the quartiles of N(100, 15).
+= z = ±0.674
+= **{{100+15*zq(.25)|1}} and {{100+15*zq(.75)|1}}**
+bad: Giving the left area when the question says "above".
+bad: Using z for the top 10% from a left area of 0.10. It must be 0.90.
+bad: Subtracting z-scores instead of areas for "between".
+bad: Dividing by σ² because the distribution was given with its variance. Check which one you have.
+fc: How do you find the value that cuts off the top 10% of a normal distribution? || Left area **0.90** gives z ≈ 1.282. Then **x = μ + 1.282σ**.

@@ -1,0 +1,246 @@
+# Describing Data | Graphs, center, spread, position, boxplots
+over: A list of 500 numbers says nothing until you picture it and sum it up. This unit covers the graphs for each kind of data and the numbers that describe the center, the spread and the position of a value.
+thru: **Picture first.** A graph shows the shape, gaps and odd values that no single number can.
+
+**Center and spread go together.** Two classes can both average 75, one with everyone near 75 and the other split between 50 and 100.
+
+**Pick measures that fit the shape.** The mean and standard deviation suit symmetric data. The median and IQR suit skewed data, because a few extreme values hardly move them.
+guide: When you are asked to describe a distribution, always cover four things: **shape, center, spread, and anything unusual**, in the words of the problem.
+fc: When should you use the median instead of the mean? || When the data is **skewed or has outliers**. Extreme values pull the mean toward them, but hardly move the median. House prices and incomes are the usual examples.
+f: x̄ = Σx/n | sample mean | measures-of-center
+f: s = √[Σ(x − x̄)²/(n − 1)] | sample standard deviation | measures-of-spread
+f: IQR = Q₃ − Q₁ | interquartile range, the width of the middle half | measures-of-spread
+f: outlier if x < Q₁ − 1.5·IQR or x > Q₃ + 1.5·IQR | the fence rule | position-and-boxplots
+f: z = (x − x̄)/s | z-score: how many standard deviations from the mean | position-and-boxplots
+f: relative frequency = count/n | share of the data in a class | graphs-for-data
+g: Frequency table | A list of values or classes with how often each occurs. | graphs-for-data
+g: Histogram | A bar graph of a quantitative variable with touching bars, one for each class. | graphs-for-data
+g: Skewed right | A distribution with a long tail toward large values. | graphs-for-data
+g: Mean | The sum of the values divided by how many there are; the balance point. | measures-of-center
+g: Median | The middle value when the data is in order. | measures-of-center
+g: Mode | The value that occurs most often. | measures-of-center
+g: Range | Largest value minus smallest value. | measures-of-spread
+g: Variance | The square of the standard deviation. | measures-of-spread
+g: Standard deviation | The typical distance of the values from their mean. | measures-of-spread
+g: Quartiles | The three values that cut ordered data into four equal parts. | measures-of-spread
+g: Percentile | The pth percentile has p percent of the data at or below it. | position-and-boxplots
+g: Five-number summary | Minimum, Q₁, median, Q₃, maximum. | position-and-boxplots
+g: Outlier | A value far from the rest of the data. | position-and-boxplots
+c: Why divide by n − 1 in the sample standard deviation? || Because the sample values sit closer to their own mean x̄ than to the true mean μ. Dividing by n would give a result that is too small on average, and n − 1 corrects it. | measures-of-spread
+@ Graphs for Data | Frequency tables, bar charts, histograms, dot and stem plots, shape | Histogram, Frequency Table
+## Start with a table
+Count how often each value or group occurs. That is the **frequency**. Divided by n it is the **relative frequency**, which lets you compare groups of different sizes. Adding as you go down gives the **cumulative** frequency.
+
+## Categorical data
+Use a **bar chart**. The order of the bars is yours to choose, and the gaps between them show that the groups are separate. A pie chart works only when the parts make one whole, and small differences are hard to see in it.
+
+## Quantitative data
+- **Dot plot:** one dot for each value. Good for small sets.
+- **Stem-and-leaf plot:** the last digit is the leaf. Keeps every value. 3 | 2 5 5 means 32, 35, 35.
+- **Histogram:** group the values into classes of equal width and draw touching bars. Best for large sets.
+
+For a histogram, 5 to 15 classes usually work. Too few hide the shape and too many make it ragged. Every value must fall in exactly one class, so decide that 20 goes in 20–30 and not in 10–20.
+
+## Describing shape
+- **Symmetric:** the two sides are mirror images.
+- **Skewed right:** a long tail to the right, such as incomes.
+- **Skewed left:** a long tail to the left, such as scores on an easy test.
+- **Uniform:** about the same height all across.
+- **Bimodal:** two humps, which often means two different groups are mixed.
+
+[fig shapes]
+
+The skew is named for the **tail**, not for the hump.
+
+## Graphs that mislead
+Look at the vertical axis first. A bar chart that starts at 95 instead of 0 makes 98 look many times bigger than 96. Pictures scaled in both directions do the same: doubling height and width makes four times the area.
+ex: 40 students named a favorite sport: soccer 18, basketball 12, other 10. Give the relative frequencies.
+= 18/40, 12/40, 10/40
+= **0.45, 0.30, 0.25**
+ex: Describe the shape you expect for the ages at which people retire.
+= most near 65, a few much earlier
+= **skewed left**
+ex: In classes 0–10, 10–20, 20–30, 30–40 the counts are 4, 9, 5, 2. What share is below 20?
+= 13/20
+= **65%**
+more: Data: 12, 15, 21, 24, 24, 38. Make a stem-and-leaf plot.
+= **1 | 2 5,  2 | 1 4 4,  3 | 8**
+more: A histogram of adult heights has two humps. Why?
+= **men and women are mixed; each group has its own center**
+more: Which graph for "number of texts sent yesterday" from 300 people?
+= quantitative, many values
+= **histogram**
+bad: Using a bar chart with gaps for quantitative data, or a histogram for categories.
+bad: Naming the skew by the side with the hump. Use the side with the tail.
+bad: Comparing raw counts from groups of different sizes. Use relative frequency.
+fc: What four things describe a distribution? || **Shape, center, spread, and unusual features** such as gaps and outliers, always in the context of the data.
+@ Measures of Center | Mean, median, mode, weighted mean, effect of outliers | Mean, Median, Mode
+## Three centers
+The **mean** is the total shared out equally:
+
+**x̄ = Σx/n.**
+
+Use μ for a population. It is the balance point of a dot plot.
+
+The **median** is the middle value of the **ordered** list. With an even count, average the two in the middle. Half of the data is on each side.
+
+The **mode** is the value that occurs most. It is the only one of the three that works for categories.
+
+For 3, 5, 5, 6, 8, 9, 20: the mean is 56/7 = 8, the median is 6 and the mode is 5.
+
+## Outliers pull the mean
+Change the 20 to 200. The mean jumps to {{(3+5+5+6+8+9+200)/7|1}}, but the median is still 6. We say the median is **resistant**.
+
+So the shape shows in the two numbers:
+
+- skewed right: mean > median
+- symmetric: about equal
+- skewed left: mean < median
+
+This is why news reports give the *median* income. A few billionaires lift the mean far above what most people earn.
+
+## Weighted mean
+When values count differently, multiply each by its weight, add, and divide by the total weight:
+
+**x̄ = Σ(w·x)/Σw.**
+
+A grade that is 20% homework, 30% midterm and 50% final, with scores 90, 80 and 70, is 0.2(90) + 0.3(80) + 0.5(70) = 77.
+
+The same formula gives the mean from a frequency table: the frequencies are the weights. For grouped data use the middle of each class, which gives an estimate.
+ex: Find the mean and median of 4, 7, 1, 9, 4, 11.
+= mean 36/6
+= ordered: 1, 4, 4, 7, 9, 11, so (4 + 7)/2
+= **6 and 5.5**
+ex: The value 0 occurs 5 times, 1 occurs 8 times, 2 occurs 4 times, 3 occurs 3 times. Find the mean.
+= (0 + 8 + 8 + 9)/20
+= **1.25**
+ex: Five tests average 82. What must the sixth be for an average of 85?
+= 6·85 − 5·82 = 510 − 410
+= **100**
+more: Homes sold for 180, 195, 210, 220 and 950 thousand dollars. Which center describes them better?
+= mean 351, median 210
+= **the median, $210,000**
+! (180+195+210+220+950)/5 == 351
+more: Class A (20 students) averages 78 and class B (30) averages 88. Find the overall average.
+= (20·78 + 30·88)/50
+= **84**
+more: Mean 60, median 72. What shape is likely?
+= the mean is pulled down
+= **skewed left**
+bad: Finding the median without putting the data in order.
+bad: Averaging two averages without weighting by group size.
+bad: Dividing by the number of rows of a frequency table. Divide by the total frequency.
+fc: How does the mean compare with the median in skewed data? || The mean is pulled toward the **tail**. Skewed right: mean > median. Skewed left: mean < median.
+@ Measures of Spread | Range, variance, standard deviation, quartiles, IQR, empirical rule | Standard Deviation, Variance, IQR
+## Why spread matters
+Two machines both fill bottles with 500 mL on average. One is always within 2 mL. The other is often off by 30. The mean cannot tell them apart.
+
+The **range**, largest minus smallest, is simple but uses only two values, and one outlier ruins it.
+
+## Standard deviation
+Ask how far each value is from the mean. The distances x − x̄ always add to zero, so square them first.
+
+1) Find the mean.
+2) Subtract it from each value.
+3) Square and add.
+4) Divide by n − 1. This is the **variance** s².
+5) Take the square root. This is the **standard deviation** s.
+
+**s = √[Σ(x − x̄)²/(n − 1)]**
+
+For 2, 4, 4, 6, 9: the mean is 5, the differences are −3, −1, −1, 1, 4, the squares add to 28, s² = 28/4 = 7 and s ≈ 2.65.
+
+Think of s as the **typical distance from the mean**. It has the same unit as the data. It is zero only if all values are equal, and it is never negative. For a whole population divide by N and write σ.
+
+Adding 10 to every value moves the mean but leaves s alone. Multiplying every value by 3 multiplies both by 3.
+
+## Quartiles and the IQR
+For skewed data, use the quartiles. The median cuts the ordered data into halves. **Q₁** is the median of the lower half and **Q₃** of the upper half. When n is odd, leave the median itself out of both halves. Then
+
+**IQR = Q₃ − Q₁**,
+
+the width of the middle 50%. Like the median, it is resistant. (Some software uses a slightly different rule for quartiles, so its answers can differ a little.)
+
+## The 68–95–99.7 rule
+For bell-shaped data, about **68%** is within 1 standard deviation of the mean, **95%** within 2, and **99.7%** within 3.
+
+[fig empirical]
+
+For any shape at all, Chebyshev's theorem promises at least 1 − 1/k² within k standard deviations: at least 75% within 2.
+ex: Find s for 1, 3, 5, 7.
+= mean 4; squares 9, 1, 1, 9 add to 20
+= s² = 20/3
+= **s ≈ {{sd([1,3,5,7])|2}}**
+ex: Find the quartiles and IQR of 3, 7, 8, 12, 13, 14, 18, 21.
+= Q₁ = (7 + 8)/2 = 7.5, Q₃ = (14 + 18)/2 = 16
+= **IQR = 8.5**
+! quart([3,7,8,12,13,14,18,21]) == (7.5, 12.5, 16)
+ex: IQ scores are bell-shaped with mean 100 and standard deviation 15. What share is between 70 and 130?
+= within 2 standard deviations
+= **about 95%**
+ex: In the same group, what share is above 115?
+= 32% is outside 1 standard deviation, half of it above
+= **about 16%**
+more: Every salary goes up by $1000. What happens to the mean and the standard deviation?
+= **the mean rises by $1000, the standard deviation stays the same**
+more: Without calculating, which has the larger s: 10, 10, 10, 20 or 10, 20, 30, 40?
+= **the second; its values are farther apart**
+! sd([10,20,30,40]) > sd([10,10,10,20])
+more: At least what share of any data is within 3 standard deviations of the mean?
+= 1 − 1/9
+= **about 89%**
+bad: Stopping at the variance. The standard deviation is its square root.
+bad: Dividing by n for a sample. Use n − 1.
+bad: Using the 68–95–99.7 rule on data that is not bell-shaped.
+fc: What does a standard deviation of 4 minutes mean? || The values are **typically about 4 minutes from the mean**. For bell-shaped data about 68% lie within 4 minutes of it and 95% within 8.
+@ Position and Boxplots | z-scores, percentiles, five-number summary, outliers, comparing groups | Z-Score, Percentile, Boxplot
+## z-scores
+Is 84 a good score? It depends on the class. A **z-score** counts standard deviations from the mean:
+
+**z = (x − x̄)/s.**
+
+With mean 72 and s = 8, 84 has z = 1.5: one and a half standard deviations above average. Since z has no unit, it compares things measured on different scales. A 650 on a test with mean 500 and s 100 (z = 1.5) is as good as that 84. Values with |z| above 2 are unusual, and above 3 they are rare.
+
+To go back, use x = x̄ + z·s.
+
+## Percentiles
+The **pth percentile** has p percent of the data at or below it. Being at the 90th percentile for height means being at least as tall as 90% of people. It does not mean 90% of anything else. The quartiles are the 25th, 50th and 75th percentiles.
+
+## The five-number summary and boxplots
+**Minimum, Q₁, median, Q₃, maximum.** A **boxplot** draws it: a box from Q₁ to Q₃, a line at the median, and whiskers reaching out to the most extreme values that are not outliers.
+
+[fig box]
+
+Each of the four parts holds about a quarter of the data. A long part means the values are spread out there, **not** that there are more of them.
+
+## The fence rule for outliers
+Values beyond these fences are marked as possible outliers:
+
+**Q₁ − 1.5·IQR and Q₃ + 1.5·IQR.**
+
+With Q₁ = 20 and Q₃ = 32, IQR = 12 and the fences are 2 and 50. A value of 55 is flagged. Do not simply delete an outlier. Check it. It may be a typing error, or it may be the most interesting point in the data.
+
+Boxplots drawn on the same scale are the quickest way to compare groups: compare the medians, then the widths of the boxes, then the outliers.
+ex: Scores have mean 68 and s = 12. Find the z-score of 50 and the score with z = 2.5.
+= (50 − 68)/12 = −1.5
+= 68 + 30 = 98
+= **−1.5 and 98**
+ex: Ann got 80 (mean 70, s 5). Ben got 90 (mean 82, s 8). Who did better for their class?
+= z: 2.0 and 1.0
+= **Ann**
+ex: Give the five-number summary of 5, 8, 9, 12, 14, 15, 40 and test for outliers.
+= 5, 8, 12, 15, 40 and IQR = 7
+= fences −2.5 and 25.5
+= **40 is an outlier**
+! quart([5,8,9,12,14,15,40]) == (8,12,15)
+more: In a list of 200 ordered values, 150 are below yours. What is your percentile?
+= 150/200
+= **the 75th**
+more: A boxplot has its median close to Q₁ and a long right whisker. What is the shape?
+= **skewed right**
+more: A value has z = 0. What is it?
+= **equal to the mean**
+bad: Reading a long box section as more data. Each section holds a quarter.
+bad: Mixing up percentile and percent correct.
+bad: Deleting outliers without a reason.
+fc: How do you check for outliers with quartiles? || Find IQR = Q₃ − Q₁. Values below **Q₁ − 1.5·IQR** or above **Q₃ + 1.5·IQR** are flagged as possible outliers.

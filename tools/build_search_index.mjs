@@ -56,7 +56,7 @@ for (const id of IDS) {
         await take(); seen.add(c);
     }
     await page.close();
-    const list = [...all.values()];
+    const list = [...all.values()].filter(e => e.cid); // without a course picked yet, chapters come up once more with no course
     out.s[id] = list; out.src[id] = srcHash(id);
     const by = {}; list.forEach(e => { by[e.k] = (by[e.k] || 0) + 1; });
     console.log(`${id.padEnd(14)} ${String(list.length).padStart(4)} entries  ${Object.entries(by).map(([k, n]) => `${n} ${k}`).join(', ')}`);

@@ -319,6 +319,7 @@ html.still .view{transition:none}
 </div>
 <div class="modal" id="modal" onclick="if(event.target===this)LYH.close()"><div class="mbox" id="mbox" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status"></div>
+<script>/*TOUR*/</script>
 <script>
 /* =====================================================================
  * Lyceum: one app for the whole STEM Study Suite.
@@ -559,6 +560,7 @@ const LYH = window.LYH = (() => {
         requestAnimationFrame(() => requestAnimationFrame(() => inv('ready').catch(() => { })));
         try { report = JSON.parse(await inv('migration_report') || 'null'); } catch (e) { report = null; }
         if (report && (report.imported || []).length && !PREF.migrationSeen) { setPref({ migrationSeen: true }); migrationNote(); }
+        else if (!PREF.tour && !Object.keys(SUM).length) setTimeout(() => { if (view === 'home' && !$('modal').classList.contains('on')) tour(); }, 900);
         windowControls();
         document.addEventListener('keydown', (e) => {
             if (key(e)) { e.preventDefault(); e.stopPropagation(); return; }
@@ -651,6 +653,7 @@ const LYH = window.LYH = (() => {
     }
     // features a news item can open inside a subject
     const FEAT = {   // the subjects' feature modules are script-level consts, so reach them through the frame's eval
+        labs: (w) => { if (!w.LY_AD.courseId()) w.LY_AD.setCourse('p1'); setTimeout(() => w.LY.lab(), 60); }, drawit: (w) => { if (!w.LY_AD.courseId()) w.LY_AD.setCourse('o1'); setTimeout(() => w.LY.lab('drawit'), 60); }, ca: (w) => w.LY_AD.setCourse('ca'),
         p2: (w) => w.LY_AD.setCourse('p2'), dyn: (w) => w.LY_AD.setCourse('dy'),
         c1: (w) => w.LY_AD.setCourse('c1'), pc: (w) => w.LY_AD.setCourse('pc'), p1: (w) => w.LY_AD.setCourse('p1'), st: (w) => w.LY_AD.setCourse('st'), o1: (w) => w.LY_AD.setCourse('o1'),
         de: (w) => w.LY_AD.setCourse('de'), gc: (w) => w.LY_AD.setCourse('gc'), o2: (w) => w.LY_AD.setCourse('o2'), ic: (w) => w.LY_AD.setCourse('ic'),
@@ -708,6 +711,7 @@ const LYH = window.LYH = (() => {
     }
     /* What's new board: newest first. `run` opens the feature (see FEAT); one entry per thing worth trying. */
     const ART = {
+        labs: '<svg viewBox="0 0 120 72" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 8H70M54 8V28L36 58Q34 65 42 65H78Q86 65 84 58L66 28V8"/><path d="M45 44H75L82 58Q84 64 78 64H42Q36 64 38 58Z" fill="currentColor" fill-opacity=".22" stroke="none"/><circle cx="54" cy="54" r="3" fill="currentColor" stroke="none"/><circle cx="66" cy="49" r="2.2" fill="currentColor" stroke="none"/><path d="M10 62V26M10 62H28M12 52q6-18 14-14" opacity=".45"/><path d="M94 20h16M94 32h16M94 44h10" opacity=".45"/></svg>',
         grapher: '<svg viewBox="0 0 120 72" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 62H114M18 68V6" opacity=".35"/><path d="M30 60V40Q44 18 60 20T88 44V60Z" fill="currentColor" opacity=".18" stroke="none"/><path d="M14 58Q44 2 64 22T112 50"/><path d="M24 48L92 6" stroke-dasharray="5 5" opacity=".8"/><circle cx="52" cy="23" r="4" fill="currentColor"/></svg>',
         beams: '<svg viewBox="0 0 120 72" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12H110" stroke-width="4"/><path d="M10 12l-6 9h12zM110 12l-6 9h12z" fill="currentColor" stroke="none" opacity=".6"/><path d="M52 2v8M68 2v8" opacity=".7"/><path d="M10 30H110M10 54H110" opacity=".3"/><path d="M10 30V24H60V36H110V30" /><path d="M10 54Q35 40 60 42T110 54" fill="currentColor" fill-opacity=".18"/></svg>',
         mech: '<svg viewBox="0 0 120 72" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="24" cy="46" r="12" opacity=".5"/><circle cx="92" cy="46" r="12" opacity=".5"/><path d="M36 46H80" opacity=".35"/><path d="M28 30Q56 -2 88 28"/><path d="M80 22l9 7-11 2" fill="currentColor"/><circle cx="20" cy="30" r="2.6" fill="currentColor" stroke="none"/><circle cx="28" cy="30" r="2.6" fill="currentColor" stroke="none"/></svg>',
@@ -725,6 +729,9 @@ const LYH = window.LYH = (() => {
         fixes: '<svg viewBox="0 0 120 72" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="36" r="26" fill="currentColor" fill-opacity=".14"/><path d="M47 37l9 9 18-20" stroke-width="4"/></svg>'
     };
     const NEWS = [
+        { v: '1.3.0', id: 'labs', p: 'physicsmaster', art: 'labs', title: 'Labs in every subject', text: 'Nearly a hundred experiments to set up, drag and play: circuits, bridges, orbits, titrations, 3D surfaces and more. Find them under Tools, in the lessons they go with, or from the search bar.', run: 'feat:labs' },
+        { v: '1.3.0', id: 'e-courses', p: 'calcmaster', art: 'grapher', title: 'Three new math courses', text: 'College Algebra, Introductory Statistics and Fundamental Concepts of Math are here in full: 96 topics of notes, 128 problem types, tests, flashcards and arcade games.', run: 'feat:ca' },
+        { v: '1.3.0', id: 'draw', p: 'chemmaster', art: 'mech', title: 'Draw it and get graded', text: 'Draw a structure and Kekulé checks it, hunt for every isomer, or work out a molecule from its spectra.', run: 'feat:drawit' },
         { v: '1.2.2', id: 'c1-notes', p: 'calcmaster', art: 'grapher', title: 'Calculus I notes are complete', text: 'All 12 units, from limits and derivatives to integrals and volumes, are written out in full with worked examples and more than 100 figures.', run: 'feat:c1' },
         { v: '1.2.2', id: 'p2-figs', p: 'physicsmaster', art: 'p2', title: 'Clearer Physics 2 figures', text: 'A corrected light spectrum, and cleaner rays and labels in light, optics, circuits and motors.', run: 'feat:p2' },
         { v: '1.2.2', id: 'dy-figs', p: 'staticsmaster', art: 'dyn', title: 'Clearer Statics and Dynamics figures', text: 'Cut-off figure text in Statics is whole again, and the work, energy, momentum and impact figures in Dynamics are easier to read.', run: 'feat:dyn' },
@@ -893,7 +900,7 @@ const LYH = window.LYH = (() => {
             h += `<div style="display:flex;flex-direction:column;gap:8px"><b>Look</b><span class="mut">Fonts, corners and colors for Lyceum and every subject.</span><div class="looks">${Object.entries(LOOKS).map(([k, L2]) => { const [bg, panel, ink] = d ? L2.dark : L2.light; return `<button class="look${AP.look === k ? ' on' : ''}" onclick="LYH.ap({look:'${k}'})" style="font-family:${esc(L2.head || 'inherit')}"><span class="pv" style="background:${bg}"><i style="top:9px;width:42%;background:${ink}"></i><i style="top:23px;width:68%;background:${mix(panel, ink, .35)}"></i><i style="top:37px;width:30%;background:var(--acc)"></i></span>${esc(L2.name)}</button>`; }).join('')}</div></div>
               <div class="hrow"><b>Mode</b><div class="seg">${[['dark', 'Dark'], ['light', 'Light'], ['system', 'Match ' + sysName()]].map(([k, l]) => `<button class="${AP.mode === k ? 'on' : ''}" onclick="LYH.ap({mode:'${k}'})">${l}</button>`).join('')}</div></div>
               <div class="grid2"><div class="card"><b>Subject colors</b>${PROGRAMS.map(p => { const cur = (AP.accents || {})[p.id]; return `<div style="${cvars(p)};padding:8px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px"><div style="display:flex;align-items:center;gap:10px"><img src="${icon(p)}" alt="" style="width:24px;height:24px;border-radius:6px"><b style="font-size:13px">${esc(p.subject)} · ${esc(p.name)}</b></div><div class="sw">${SWATCHES.map(c => `<button title="${c}" style="background:${c}" class="${(cur || p.color) === c ? 'on' : ''}" onclick="LYH.accent('${p.id}','${c}')"></button>`).join('')}${cur ? `<button class="link" style="width:auto;height:auto;box-shadow:none;border:0;background:none" onclick="LYH.accent('${p.id}',null)">Reset</button>` : ''}</div></div>`; }).join('')}</div>
-              <div class="card"><b>Comfort</b><label class="tog">Larger text<input type="checkbox" ${AP.big ? 'checked' : ''} onchange="LYH.ap({big:this.checked})"></label><label class="tog">Reduce motion (no animations)<input type="checkbox" ${AP.still ? 'checked' : ''} onchange="LYH.ap({still:this.checked})"></label><label class="tog">Classic layout in the subjects (their original screens, no sidebar)<input type="checkbox" ${AP.classic ? 'checked' : ''} onchange="LYH.ap({classic:this.checked})"></label>
+              <div class="card"><b>Comfort</b><label class="tog">Larger text<input type="checkbox" ${AP.big ? 'checked' : ''} onchange="LYH.ap({big:this.checked})"></label><label class="tog">Reduce motion (no animations)<input type="checkbox" ${AP.still ? 'checked' : ''} onchange="LYH.ap({still:this.checked})"></label><label class="tog">Type answers as real math (fractions, roots, powers)<input type="checkbox" ${AP.math !== false ? 'checked' : ''} onchange="LYH.ap({math:this.checked})"></label><label class="tog">Classic layout in the subjects (their original screens, no sidebar)<input type="checkbox" ${AP.classic ? 'checked' : ''} onchange="LYH.ap({classic:this.checked})"></label>
                 <span class="mut">Every subject follows these settings. A subject can keep its own look instead: turn off "Use these settings in every Lyceum program" in that subject's Settings.</span></div></div>`;
         } else if (setTab === 'courses') {
             h += `<div class="card"><b>Courses you're taking</b><span class="mut">Home, Up next, the daily challenge and the flashcard counts show only these. ${MY ? 'Saved' : 'Until you pick, every course counts'}. With sync on (Your data), your other computers and Dayline get the same list.</span></div>`;
@@ -929,7 +936,7 @@ const LYH = window.LYH = (() => {
                 ${row('Close a panel, menu or focus mode', K('Esc'))}</div>
               <div class="card"><b>Practice</b>
                 ${row('Similar problem (Newton, Varignon)', K('S'))}${row('Calculator: save to history', K('Enter'))}${row('Calculator: send to the answer box', K(C, 'Enter'))}</div>
-            </div><span class="mut">Single-letter keys work when you are not typing in a box.</span>`;
+            </div><span class="mut">Single-letter keys work when you are not typing in a box.</span><div class="card"><b>New here?</b><span class="mut">A short walk around Lyceum Home. Each subject has its own tour in its Settings.</span><div><button class="btn sm" onclick="LYH.tour()">Take the tour</button></div></div>`;
         } else {
             const hv = SUITE.history || [];
             h += `<div class="card"><div style="display:flex;gap:14px;align-items:center"><img src="${ICONS.launcher}" alt="" style="width:52px;height:52px;border-radius:12px"><div style="flex:1"><b style="font-size:16px">Lyceum v${esc(INFO.version || VERSION)}</b><div class="mut">The STEM Study Suite: Euler (mathematics), Newton (physics), Varignon (engineering mechanics) and Kekulé (chemistry), in one app.</div></div></div>
@@ -1054,6 +1061,18 @@ const LYH = window.LYH = (() => {
         const imp = report.imported.map(x => P(x.subject)).filter(Boolean);
         modal(`<span class="eb" style="color:var(--acc)">Welcome to the Lyceum app</span><h3>All four subjects are in one app now</h3><p class="mut">Use the tabs at the top to switch between Home, ${esc(andList(PROGRAMS.map(p => p.name)))}. Each subject keeps your place while you switch.</p><p class="mut">Your progress from ${esc(andList(imp.map(p => p.name)))} was copied in from the separate programs. They are not needed any more; you can remove them once you have checked that everything is here.</p><div class="acts"><button class="btn" onclick="LYH.close();LYH.settings('data')">Details</button><button class="btn pri" onclick="LYH.close()">Got it</button></div>`);
     }
+    /* first start: a short walk around Lyceum Home (each subject has its own, in shell/lyceum-shell.js) */
+    function tour() {
+        close(); if (view !== 'home') go('home'); setPref({ tour: 1 });
+        LyTour([
+            { title: 'Welcome to Lyceum', text: `Four study programs in one app: ${esc(andList(PROGRAMS.map(p => p.subject.toLowerCase())))}. Here is a quick look around. Leave any time with <b>Esc</b>.` },
+            { at: '#tabs', title: 'Your subjects', text: 'Every subject has a tab here, and each keeps your place while you switch. Home is the first tab.' },
+            { at: '#hs-slot', title: 'Search everything', text: 'Type a topic such as <b>torque</b> or <b>chain rule</b> and open the right page in any subject.' },
+            { at: '.mypick', title: 'Choose your courses', text: 'Pick the ones you are taking, and Home shows only those.' },
+            { at: '.subs', title: 'Progress at a glance', text: 'Each card shows how far you are and what is due. Click one to open the subject.' },
+            { at: '#tb-set', title: 'Settings', text: 'Colors, light or dark, backups, sync between computers and reminders. You can replay this tour from there.', done: 'Start' }
+        ]);
+    }
     async function scan() { found = await inv('migrate_scan').catch(() => []); render(false); }
     async function pick() { const r = await inv('migrate_pick').catch(() => null); if (r) { found = r; render(false); } }
     async function importFound(i) {
@@ -1113,7 +1132,7 @@ const LYH = window.LYH = (() => {
     // suite/search-index.json is made at build time (tools/build_search_index.mjs); a subject that is open
     // replaces its own part with what it holds right now, so new chapter text is found as soon as it is there
     const HS = { ix: null, loading: null, live: {}, q: '', hits: [], sel: 0, el: null, vocab: null };
-    const KINDW = { 'Chapter': 1, 'Library page': 1, 'Unit overview': .95, 'Book section': .85, 'Reference': .7, 'Symbol': .6 };
+    const KINDW = { 'Chapter': 1, 'Library page': 1, 'Unit overview': .95, 'Book section': .85, 'Lab': .92, 'Reference': .7, 'Symbol': .6 };
     const SYN = { fbd: 'free body diagram', ke: 'kinetic energy', pe: 'potential energy', com: 'center of mass', shm: 'simple harmonic motion', cg: 'center of gravity', emf: 'electromotive', ivt: 'intermediate value', mvt: 'mean value', ftc: 'fundamental theorem', lhopital: 'hopital', ode: 'differential equation', iupac: 'nomenclature', imf: 'intermolecular', nmr: 'nmr spectroscopy', ir: 'infrared', mo: 'molecular orbital', vsepr: 'vsepr shape', sn1: 'sn1', sn2: 'sn2', e1: 'e1 elimination', e2: 'e2 elimination', trig: 'trigonometric', deriv: 'derivative', integ: 'integral', eq: 'equilibrium' };
     const SUBD = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9', '²': '2', '³': '3', 'ₓ': 'x', 'ᵧ': 'y' };
     const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[₀-₉²³ₓᵧ]/g, c => SUBD[c]).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9α-ωΑ-Ω]+/g, ' ').trim();
@@ -1133,7 +1152,7 @@ const LYH = window.LYH = (() => {
             const f = frames[p.id]; let w = null; try { w = f && f.contentWindow; } catch (e) { }
             if (!w || !w.LY || !w.LY.index || !w.document.documentElement.classList.contains('ly-ready')) continue;
             const L = HS.live[p.id]; if (L && Date.now() - L.t < 60000) continue;
-            let list = []; try { list = w.LY.index() || []; } catch (e) { continue; }
+            let list = []; try { list = (w.LY.index() || []).filter(e => e.cid); } catch (e) { continue; }
             HS.live[p.id] = { t: Date.now() }; if (!list.length) continue;
             const cids = new Set(list.map(e => e.cid)), keep = HS.ix[p.id].filter(e => !cids.has(e.cid));
             HS.ix[p.id] = keep.concat(list.map(e => hsPrep(JSON.parse(JSON.stringify(e)), p.id))); HS.vocab = null;
@@ -1223,7 +1242,7 @@ const LYH = window.LYH = (() => {
             r.hits.filter(e => e.sid === sid).forEach(e => {
                 const i = HS.hits.push({ kind: 'hit', e }) - 1, canP = !!(e.p || e.pu);
                 const meta = [e.c, e.l, e.k].filter(Boolean).map(esc).join(' · ');
-                h += `<div class="hsr" data-i="${i}" style="${cvars(p)}" role="option"><div class="t"><b>${hsMarkup(e.t, r.words)}</b><span class="m">${meta}</span><span class="s">${hsSnippet(e, r.words)}</span></div><div class="a"><button class="btn sm pri" data-act="read" data-i="${i}">Read</button>${canP ? `<button class="btn sm" data-act="practice" data-i="${i}">Practice</button>` : ''}</div></div>`;
+                h += `<div class="hsr" data-i="${i}" style="${cvars(p)}" role="option"><div class="t"><b>${hsMarkup(e.t, r.words)}</b><span class="m">${meta}</span><span class="s">${hsSnippet(e, r.words)}</span></div><div class="a"><button class="btn sm pri" data-act="read" data-i="${i}">${e.o === 'lab' ? 'Open' : 'Read'}</button>${canP ? `<button class="btn sm" data-act="practice" data-i="${i}">Practice</button>` : ''}</div></div>`;
             });
         });
         if (r.prac.length) {
@@ -1232,7 +1251,7 @@ const LYH = window.LYH = (() => {
         }
         if (!HS.hits.length) {
             const sug = hsSuggest(r.base);
-            h += `<div class="hsh">No chapters match “${esc(q)}”.${sug ? ` <button class="chip" data-q="${esc(sug)}">Try “${esc(sug)}”</button>` : ''}</div><div class="hsh"><span>Search inside the notes of</span>${PROGRAMS.map(p => `<button class="chip" style="${cvars(p)}" data-notes="${p.id}">${esc(p.name)}</button>`).join('')}</div>`;
+            h += `<div class="hsh">Nothing matches “${esc(q)}”.${sug ? ` <button class="chip" data-q="${esc(sug)}">Try “${esc(sug)}”</button>` : ''}</div><div class="hsh"><span>Search inside the notes of</span>${PROGRAMS.map(p => `<button class="chip" style="${cvars(p)}" data-notes="${p.id}">${esc(p.name)}</button>`).join('')}</div>`;
         } else h += `<div class="hsf"><kbd>↑</kbd><kbd>↓</kbd> choose · <kbd>Enter</kbd> read · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> practice · <kbd>Esc</kbd> close</div>`;
         return { html: h };
     }
@@ -1255,13 +1274,13 @@ const LYH = window.LYH = (() => {
         const e = x.e, f = frame(e.sid); show(e.sid); setPref({ last: e.sid });
         const w = await whenReady(f); if (!w) return;
         try { const clean = Object.assign({}, e); ['nt', 'na', 'nh', 'nl', 'nx', 'sid'].forEach(k => delete clean[k]); await w.LY.openHit(clean, what === 'practice' ? 'practice' : 'read', q); w.focus(); } catch (err) { console.warn(err); }
-        if (e.cid && SUM[e.sid] && e.c && SUM[e.sid].course && e.c !== SUM[e.sid].course) toast(`${P(e.sid).name} switched to ${e.c}`);
+        if (e.cid && e.o !== 'lab' && SUM[e.sid] && e.c && SUM[e.sid].course && e.c !== SUM[e.sid].course) toast(`${P(e.sid).name} switched to ${e.c}`);
     }
     async function hsNotes(id) { const q = HS.q.trim(); hsOpenPanel(false); const f = frame(id); show(id); const w = await whenReady(f); if (w && w.LY_AD && w.LY_AD.search) try { w.LY_AD.search(q); } catch (e) { } }
     let hsT = null;
     function hsBuild() {
         const el = document.createElement('div'); el.id = 'hs';
-        el.innerHTML = `<div class="hsbox">${SEARCH_SVG}<input type="text" enterkeyhint="search" placeholder="Search every chapter: torque, chain rule, SN2…" autocomplete="off" spellcheck="false" aria-label="Search chapters in every subject" role="combobox" aria-expanded="false"><button class="hsx" title="Clear" aria-label="Clear">✕</button><span class="hsk">${INFO.platform === 'macos' ? '⌘ F' : 'Ctrl F'}</span></div><div class="hsp" role="listbox"></div>`;
+        el.innerHTML = `<div class="hsbox">${SEARCH_SVG}<input type="text" enterkeyhint="search" placeholder="Search chapters and labs: torque, chain rule, SN2…" autocomplete="off" spellcheck="false" aria-label="Search chapters in every subject" role="combobox" aria-expanded="false"><button class="hsx" title="Clear" aria-label="Clear">✕</button><span class="hsk">${INFO.platform === 'macos' ? '⌘ F' : 'Ctrl F'}</span></div><div class="hsp" role="listbox"></div>`;
         const inp = el.querySelector('input'), pane = el.querySelector('.hsp');
         const run = () => { HS.q = inp.value; HS.sel = 0; hsLive(); hsPaint(); };
         inp.addEventListener('focus', async () => { hsOpenPanel(true); inp.setAttribute('aria-expanded', 'true'); if (!HS.ix) { pane.innerHTML = '<div class="hsh">Loading the chapter index…</div>'; await hsLoad(); } run(); });
@@ -1300,7 +1319,7 @@ const LYH = window.LYH = (() => {
     let toastT = null;
     function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2600); }
     return {
-        init, go, open, key, win, toast, close, quit: () => win('close'), checkUpdates, installUpdate, backupAll, restoreAll, scan, pick, importFound,
+        init, go, open, tour, key, win, toast, close, quit: () => win('close'), checkUpdates, installUpdate, backupAll, restoreAll, scan, pick, importFound,
         syncNow: () => syncNow('manual'), syncPick, syncSet, _sync: () => SYNC,
         settings: (tab) => { if (tab) setTab = tab; go('settings'); }, takeCourse, openAt,
         fcLimit: async (p) => { setPref({ fc: Object.assign({ cap: 0, fresh: 10 }, PREF.fc || {}, p) }); for (const id of Object.keys(frames)) { try { const w = frames[id].contentWindow; if (w.LY && w.LY.summary) await inv('fs_write_text', { path: sumPath(id), data: JSON.stringify(w.LY.summary()) }); } catch (e) { } } await readSummaries(); render(false); },

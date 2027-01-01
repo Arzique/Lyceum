@@ -416,7 +416,7 @@ select.tl-in { font-family: inherit; font-size: 13px; }
 .tl-btn:hover { border-color: var(--tl-acc); color: #fff; }
 .tl-btn.on { background: var(--tl-acc); color: #0b1020; border-color: var(--tl-acc); }
 .tl-sm { padding: 3px 9px; font-size: 12px; }
-.tl-tools { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 2px; }
+.tl-tools { display: flex; flex-wrap: wrap; gap: 5px; padding-bottom: 2px; }
 .tl-tool { flex: none; font-size: 12.5px; font-weight: 600; padding: 6px 11px; border-radius: 8px; border: 1px solid #263248; background: #0f1a2e; color: #cbd5e1; cursor: pointer; white-space: nowrap; }
 .tl-tool:hover { color: #fff; border-color: #475569; }
 .tl-tool.on { background: var(--tl-acc); color: #0b1020; border-color: var(--tl-acc); }
@@ -8124,7 +8124,7 @@ const bkRng = (a) => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a
 const BK_SEEDS = [101, 202];
 function bkSetItems(v) {
     const ids = v === 'ALL' ? STATICS_TOPICS.map(t => t.id) : v === 'MIX' ? STATICS_TOPICS.filter(t => GENS.some(g => g.topics.includes(t.id) && pracMixHas(g))).map(t => t.id) : bkScopeTopics(v), seen = new Set(), out = [];
-    ids.forEach(id => { const t = STATICS_TOPICS.find(x => x.id === id); const gs = GENS.filter(g => g.topics[0] === id || (ids.length === 1 && g.topics.includes(id))); BK_SEEDS.forEach((sd, k) => gs.forEach(g => { const key = GENS.indexOf(g) + ':' + sd; if (seen.has(key)) return; seen.add(key); out.push({ gen: g, seed: sd * 7919 + GENS.indexOf(g), label: (t ? t.arts.replace(/^Arts?\. /, '') : id), title: g.bookTitle }); })); });
+    ids.forEach(id => { const t = STATICS_TOPICS.find(x => x.id === id); const gs = GENS.filter(g => g.topics[0] === id || (ids.length === 1 && g.topics.includes(id))); BK_SEEDS.forEach((sd, k) => gs.forEach(g => { const key = GENS.indexOf(g) + ':' + sd; if (seen.has(key)) return; seen.add(key); out.push({ gen: g, seed: sd * 7919 + GENS.indexOf(g), label: (t ? t.arts.replace(/^Arts?\. /, '') : id), title: g.bookTitle || g.title }); })); });
     return out;
 }
 const BK = { mode: 'rand', idx: -1, scope: null, jump: false };
@@ -8378,24 +8378,93 @@ function renderOptions(opts, ans, cls = 'grid grid-cols-1 gap-2', btnCls = 'p-3 
     const order = shuffle(opts.map((o, i) => i));
     return `<div class="${cls}">${order.map(i => `<button onclick="answerMinigame(${i}, ${ans})" class="${btnCls}">${opts[i]}</button>`).join('')}</div>`;
 }
+/* Newly made rounds for the quick drills, mixed with the fixed ones, so a drill does not repeat. */
+const MG_MAKE = (() => {
+    const pk = a => a[Math.floor(Math.random() * a.length)], ni = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), g3 = v => String(+v.toPrecision(4));
+    const SW = ['#38bdf8', '#34d399', '#f59e0b'];
+    function zfm() {
+        const L = shuffle('ABCDEFGHJKLMN'.split('')).slice(0, 5), J = L[0], rot = pk([0, 90, 180, 270]) + pk([0, 0, 30, -25]), F = ni(2, 30) * 50;
+        const KIND = pk(['tee', 'tee', 'teeLoad', 'corner', 'cornerLoad', 'cornerAlong', 'three', 'cross']);
+        const M = { tee: [0, 180, pk([70, 90, 115])], teeLoad: [0, 180, 90], corner: [20, 110], cornerLoad: [20, 110], cornerAlong: [0, 110], three: [10, 130, 250], cross: [0, 180, 75, 255] }[KIND];
+        const R = Math.PI / 180, pt = (a, r) => [130 + r * Math.cos((a + rot) * R), 75 - r * Math.sin((a + rot) * R) * .9];
+        let s = `<svg viewBox="0 0 260 150" style="display:block;width:100%;max-width:300px;margin:0 auto 8px">`;
+        M.forEach((a, i) => { const [x, y] = pt(a, 52), [tx, ty] = pt(a, 66); s += `<line x1="130" y1="75" x2="${x}" y2="${y}" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/><text x="${tx}" y="${ty + 4}" text-anchor="middle" font-size="12" fill="#cbd5e1">${L[i + 1]}</text>`; });
+        const load = /Load|Along/.test(KIND);
+        if (load) { const a = KIND === 'teeLoad' ? 270 : KIND === 'cornerAlong' ? 180 : 245, [x1, y1] = pt(a, 10), [x2, y2] = pt(a, 48), th = Math.atan2(y2 - y1, x2 - x1), h = d => `${x2 + 9 * Math.cos(th + d)},${y2 + 9 * Math.sin(th + d)}`; s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#f59e0b" stroke-width="2.5"/><polygon points="${h(0)} ${h(2.3)} ${h(-2.3)}" fill="#f59e0b"/><text x="${130 + (pt(a, 64)[0] - 130) * 1.25}" y="${pt(a, 64)[1] + 4}" text-anchor="middle" font-size="11" fill="#f59e0b">${F} N</text>`; }
+        const used = [...M, ...(load ? [KIND === 'teeLoad' ? 270 : KIND === 'cornerAlong' ? 180 : 245] : [])].map(a => a + rot), gap = x => Math.min(...used.map(u => { const d = Math.abs(((x - u) % 360 + 540) % 360 - 180); return d; }));
+        const free = Array.from({ length: 24 }, (_, i) => i * 15).sort((x, y) => gap(y) - gap(x))[0];
+        s += `<circle cx="130" cy="75" r="6" fill="#0f172a" stroke="#e2e8f0" stroke-width="2"/><text x="${130 + 17 * Math.cos(free * R)}" y="${79 - 17 * Math.sin(free * R)}" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">${J}</text></svg>`;
+        const m = i => J + L[i + 1], none = 'No member can be called zero by inspection';
+        const T = {
+            tee: [`${m(0)} and ${m(1)} are in line, and nothing else acts at joint ${J}.`, [`${m(2)} is a zero-force member`, `${m(0)} is a zero-force member`, none], `Unloaded joint with two members in line: the third one, ${m(2)}, has nothing to balance it, so it is zero.`],
+            teeLoad: [`${m(0)} and ${m(1)} are in line, and a ${F} N load acts at joint ${J} along ${m(2)}.`, [`${m(2)} carries ${F} N`, `${m(2)} is a zero-force member`, `${m(0)} is a zero-force member`], `The load must be balanced across the line of ${m(0)} and ${m(1)}, and only ${m(2)} can do it.`],
+            corner: [`Only ${m(0)} and ${m(1)} meet at joint ${J}, and nothing else acts there.`, [`${m(0)} and ${m(1)} are both zero`, `Only ${m(1)} is zero`, none], 'Two members that are not in line cannot balance each other, so both are zero.'],
+            cornerLoad: [`Only ${m(0)} and ${m(1)} meet at joint ${J}, and a ${F} N load acts there, in line with neither.`, [`Neither member is zero`, `Both members are zero`, `Only ${m(0)} is zero`], 'The load has a component along each member, so both must carry force.'],
+            cornerAlong: [`Only ${m(0)} and ${m(1)} meet at joint ${J}. A ${F} N load acts there, in line with ${m(0)}.`, [`${m(1)} is zero and ${m(0)} carries ${F} N`, 'Both members are zero', 'Both members carry force'], `Sum forces across the line of ${m(0)}: only ${m(1)} has a component there, so it is zero.`],
+            three: [`${m(0)}, ${m(1)} and ${m(2)} meet at joint ${J}. No two are in line, and no load acts there.`, [none, 'All three are zero', `${m(2)} is a zero-force member`], 'Neither rule fits. Three members in different directions can balance each other.'],
+            cross: [`At joint ${J}, ${m(0)} is in line with ${m(1)}, and ${m(2)} is in line with ${m(3)}. No load acts there.`, [`Each in-line pair carries equal forces`, 'All four are zero', `${m(2)} and ${m(3)} are zero`], 'Each in-line pair balances on its own, so the forces are equal in pairs but need not be zero.']
+        }[KIND];
+        return { desc: T[0], opts: T[1], ans: 0, exp: T[2], svg: s };
+    }
+    const tc = () => {
+        if (Math.random() < .6) return pk([
+            { q: 'Rope in a tug of war', ans: 0, exp: 'Both teams pull outward on it.' }, { q: 'Leg of a table with books on top', ans: 1, exp: 'The floor pushes up and the top pushes down.' }, { q: 'Spokes of a loaded bicycle wheel, before loading', ans: 0, exp: 'Spokes are tightened when the wheel is built, so they start in tension.' },
+            { q: 'Main cable of a suspension bridge', ans: 0, exp: 'A hanging cable can only pull.' }, { q: 'Tower of a suspension bridge', ans: 1, exp: 'The cables pull down on its top from both sides.' }, { q: 'Hydraulic cylinder lifting a dump-truck bed', ans: 1, exp: 'The rod pushes the bed up, and the bed pushes back.' },
+            { q: 'Web member at a joint with two in-line chords and no load', ans: 2, exp: 'The classic zero-force rule.' }, { q: 'Top chord of a simple bridge truss under deck loads', ans: 1, exp: 'The truss sags like a beam, so the top is squeezed.' }, { q: 'Top chord of a cantilever truss with a load at its tip', ans: 0, exp: 'A cantilever bends down at the tip, so the top is stretched.' },
+            { q: 'Bottom chord of a cantilever truss with a load at its tip', ans: 1, exp: 'The bottom is squeezed toward the wall.' }, { q: 'Chain holding a hanging sign', ans: 0, exp: 'The sign hangs from it.' }, { q: 'Strut propping up a shelf from below', ans: 1, exp: 'The shelf pushes down on it.' }, { q: 'Guy wire on the upwind side of a tower in strong wind', ans: 0, exp: 'The tower leans away from it and stretches it.' }, { q: 'Unloaded counter brace (cable) in the panel that would be squeezed', ans: 2, exp: 'A cable cannot take compression, so it goes slack.' }]);
+        const P = ni(2, 20), th = pk([30, 35, 40, 45, 50, 55, 60]), s = Math.sin(th * Math.PI / 180), t = Math.tan(th * Math.PI / 180), w = pk([0, 1]);
+        return w ? { q: `A ${P} kN weight hangs from pin C. Cable AC slopes up to the wall at ${th}° and bar BC is level. Bar BC is in…`, ans: 1, exp: `ΣFy gives T = ${g3(P / s)} kN in the cable; its level part pulls C toward the wall, so BC pushes back with ${g3(P / t)} kN.` }
+                 : { q: `A ${P} kN weight hangs from pin C. Cable AC slopes up to the wall at ${th}° and bar BC is level. Cable AC is in…`, ans: 0, exp: `Only AC can lift, so it pulls up with T = ${P}/sin ${th}° = ${g3(P / s)} kN.` };
+    };
+    const vm = () => {
+        const P = ni(2, 20) * 2, L = ni(3, 10) * 2, a = ni(1, L - 1), b = L - a, w = ni(1, 8) * 2, k = ni(0, 5), u = ' kN·m';
+        const o = (r, ws, un) => { const all = [r, ...ws].map(g3); return [...new Set(all)].slice(0, 3).map(x => x + un); };
+        if (k === 0) return { q: `Simple beam, span ${L} m, with a ${P} kN load ${a} m from the left support. Maximum moment?`, opts: o(P * a * b / L, [P * L / 4 === P * a * b / L ? P * L / 8 : P * L / 4, P * a, P * L], u), ans: 0, exp: `M = Pab/L = ${P}(${a})(${b})/${L} = ${g3(P * a * b / L)} kN·m, right under the load.` };
+        if (k === 1) return { q: `Simple beam, span ${L} m, uniform load ${w} kN/m. Maximum moment?`, opts: o(w * L * L / 8, [w * L * L / 2, w * L * L / 4, w * L / 8], u), ans: 0, exp: `M = wL²/8 = ${w}(${L})²/8 = ${g3(w * L * L / 8)} kN·m at midspan.` };
+        if (k === 2) return { q: `Cantilever ${L} m long with a uniform load of ${w} kN/m. Size of the moment at the wall?`, opts: o(w * L * L / 2, [w * L * L / 8, w * L, w * L * L], u), ans: 0, exp: `The load wL acts at L/2 from the wall: wL²/2 = ${g3(w * L * L / 2)} kN·m.` };
+        if (k === 3) return { q: `Simple beam, span ${L} m, with a ${P} kN load ${a} m from the left support. Shear just right of the left support?`, opts: o(P * b / L, [P * a / L === P * b / L ? P : P * a / L, P, P / 4], ' kN'), ans: 0, exp: `V there equals the left reaction, Pb/L = ${P}(${b})/${L} = ${g3(P * b / L)} kN.` };
+        if (k === 4) { const V = ni(3, 12) * 2; return { q: `V falls in a straight line from +${V} kN to zero over ${a} m. How much does M change?`, opts: o(V * a / 2, [V * a, V / a, V * a / 3], u).map((x, i) => i ? x : '+' + x), ans: 0, exp: `The change in M is the area under V: ½(${a})(${V}) = ${g3(V * a / 2)} kN·m.` }; }
+        const C = ni(2, 20) * 2; return { q: `A ${C} kN·m couple is the only load on a simple beam ${L} m long. What is the size of each reaction?`, opts: o(C / L, [C / 2, C, C * L], ' kN'), ans: 0, exp: `The reactions form a couple that balances it: R = C/L = ${g3(C / L)} kN.` };
+    };
+    const units = () => {
+        const n = ni(2, 90), k = ni(0, 7), r = (q, v, w1, w2, u, e) => ({ q, opts: [v, w1, w2].map(x => `${g3(x)} ${u}`), ans: 0, exp: e });
+        if (k === 0) return r(`A ${n * 10} lb load in newtons?`, n * 44.5, n * 10 / 4.45, n * 98.1, 'N', `${n * 10} × 4.45 = ${g3(n * 44.5)} N.`);
+        if (k === 1) return r(`A ${n * 50} N load in pounds?`, n * 50 / 4.45, n * 50 * 4.45, n * 50 / 9.81, 'lb', `${n * 50} / 4.45 = ${g3(n * 50 / 4.45)} lb.`);
+        if (k === 2) return r(`Weight of a ${n} kg crate?`, n * 9.81, n, n * 4.45, 'N', `W = mg = ${n}(9.81) = ${g3(n * 9.81)} N.`);
+        if (k === 3) return r(`Mass in slugs of a ${n * 20} lb beam?`, n * 20 / 32.2, n * 20, n * 20 * 32.2, 'slug', `m = W/g = ${n * 20}/32.2 = ${g3(n * 20 / 32.2)} slug.`);
+        if (k === 4) return r(`Convert ${n} kN/m to N/mm.`, n, n * 1000, n / 1000, 'N/mm', '10³ N over 10³ mm: the two factors cancel.');
+        if (k === 5) return r(`Convert ${n * 10} lb·in to lb·ft.`, n * 10 / 12, n * 120, n * 10 / 144, 'lb·ft', 'Divide by 12 in per ft.');
+        if (k === 6) return r(`Convert ${n * 1000} mm² to m².`, n * 1e-3, n, n * 1e-6 * 10, 'm²', '1 m² = 10⁶ mm², since the factor of 1000 is squared.');
+        return r(`Convert ${n} lb/ft to lb/in.`, n / 12, n * 12, n / 144, 'lb/in', 'The same load spread over 12 in: divide by 12.');
+    };
+    return { zfm, tc, vm, units };
+})();
+function mgFresh(k, fixed) {
+    let r, n = 0;
+    do { r = Math.random() < .8 ? MG_MAKE[k]() : pickRand(fixed); } while (n++ < 20 && ((r.opts && new Set(r.opts).size < r.opts.length) || (currentMGRound && (r.q || r.desc) === (currentMGRound.q || currentMGRound.desc))));
+    return r;
+}
 function nextMinigameRound() {
     const stage = $('mg-stage'); $('mg-feedback').classList.add('hidden'); mgAnswered = false;
     if (currentMinigame === 'zfm') {
         $('mg-title').textContent = 'Zero-force blitz'; $('mg-instructions').textContent = 'Inspect the joint and pick the correct conclusion (Art. 4/3).';
-        currentMGRound = pickRand([
+        currentMGRound = mgFresh('zfm', [
             { desc: 'Bottom joint D of a Pratt truss: chords AD and DC are collinear, vertical web BD meets them, and no load or support acts at D.', opts: ['BD is a zero-force member', 'AD is a zero-force member', 'No member at D is zero'], ans: 0, exp: 'Unloaded joint, two collinear members, so the third (BD) carries zero by ΣFy = 0.' },
             { desc: 'Overhanging corner joint E: only members DE and CE meet there, they are not collinear, and nothing external acts at E.', opts: ['DE and CE are both zero', 'Only DE is zero', 'Both carry equal compression'], ans: 0, exp: 'Two non-collinear members at an unloaded joint must both be zero.' },
             { desc: 'Joint B: chords AB and BC are collinear, web BE meets them, and a 500 N load acts downward at B.', opts: ['BE is not zero, because B is loaded', 'BE is still zero', 'AB is zero'], ans: 0, exp: 'The rules apply only at unloaded joints. BE must balance the 500 N load.' },
             { desc: 'Joint F has three members, no two collinear, and no external load.', opts: ['Cannot conclude any member is zero by inspection', 'All three are zero', 'The shortest member is zero'], ans: 0, exp: 'Neither inspection rule applies; solve the joint equations.' }
         ]);
-        stage.innerHTML = `<div class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-200">${currentMGRound.desc}</div>` + renderOptions(currentMGRound.opts, currentMGRound.ans);
+        stage.innerHTML = `<div class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-200">${currentMGRound.svg || ''}${currentMGRound.desc}</div>` + renderOptions(currentMGRound.opts, currentMGRound.ans);
     } else if (currentMinigame === 'sliptip') {
         $('mg-title').textContent = 'Slip, tip or stay'; $('mg-instructions').innerHTML = 'Compare P with P<sub>slip</sub> = μ<sub>s</sub> W and P<sub>tip</sub> = W(b/2)/h (Art. 6/4).';
-        const W = 400, b = pickRand([0.8, 1.0, 1.2]), h = pickRand([0.8, 1.0, 1.5]), mu = pickRand([0.3, 0.5, 0.7]), P = pickRand([90, 150, 220, 260]);
-        const Ps = mu * W, Pt = W * (b / 2) / h; let ans = 0;
+        let W, b, h, mu, P, Ps, Pt;
+        // both thresholds, and P, must be clearly apart so that only one answer is right
+        do { W = pickRand([200, 300, 400, 500, 800]); b = pickRand([0.6, 0.8, 1.0, 1.2]); h = pickRand([0.8, 1.0, 1.5, 2.0]); mu = pickRand([0.2, 0.3, 0.4, 0.5, 0.7]); P = Math.round(W * pickRand([0.15, 0.22, 0.34, 0.45, 0.55, 0.65]) / 10) * 10; Ps = mu * W; Pt = W * (b / 2) / h; }
+        while (Math.abs(Ps - Pt) < 0.06 * W || Math.abs(P - Math.min(Ps, Pt)) < 0.03 * W);
+        let ans = 0;
         if (P >= Math.min(Ps, Pt)) ans = Ps < Pt ? 1 : 2;
         const verdict = ['P is below both thresholds, so it stays put', `P reaches P_slip first, so it slips`, `P reaches P_tip first, so it tips`][ans];
-        currentMGRound = { exp: `P_slip = ${mu}(400) = ${f(Ps, 0)} N; P_tip = 400(${b / 2})/${h} = ${f(Pt, 0)} N. With P = ${P} N, ${verdict}.` };
+        currentMGRound = { exp: `P_slip = ${mu}(${W}) = ${f(Ps, 0)} N; P_tip = ${W}(${b / 2})/${h} = ${f(Pt, 0)} N. With P = ${P} N, ${verdict}.` };
         stage.innerHTML = `<div class="p-4 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs sm:text-sm text-slate-200 space-y-1">
             <div>W = <b class="text-white">${W} N</b> · b = <b class="text-sky-400">${b} m</b> · h = <b class="text-sky-400">${h} m</b></div>
             <div>μs = <b class="text-emerald-400">${mu}</b> · P = <b class="text-amber-400">${P} N</b></div></div>
@@ -8405,7 +8474,7 @@ function nextMinigameRound() {
             <button onclick="answerMinigame(2, ${ans})" class="p-3.5 rounded-xl bg-rose-950/30 hover:bg-rose-900/40 border border-rose-500/40 text-xs font-bold text-rose-300">Tips first</button></div>`;
     } else if (currentMinigame === 'tc') {
         $('mg-title').textContent = 'Tension, compression or zero'; $('mg-instructions').textContent = 'Classify the member by physical reasoning.';
-        currentMGRound = pickRand([
+        currentMGRound = mgFresh('tc', [
             { q: 'Bottom chord of a simple bridge truss under downward deck loads', ans: 0, exp: 'The truss sags like a beam; the bottom chord is stretched.' },
             { q: 'Top rafters of a pitched roof truss under snow at the peak', ans: 1, exp: 'The end reactions push up into the inclined rafters.' },
             { q: 'Vertical hanger rod carrying a roadway deck below an arch', ans: 0, exp: 'The deck hangs from it.' },
@@ -8420,7 +8489,7 @@ function nextMinigameRound() {
             <button onclick="answerMinigame(2, ${currentMGRound.ans})" class="p-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300">Zero or slack</button></div>`;
     } else if (currentMinigame === 'vm') {
         $('mg-title').textContent = 'Shear and moment sense'; $('mg-instructions').textContent = 'Use dV/dx = −w and dM/dx = V (Art. 5/7).';
-        currentMGRound = pickRand([
+        currentMGRound = mgFresh('vm', [
             { q: 'Simply supported beam, uniform load over the whole span. Where is M largest?', opts: ['At midspan, where V = 0', 'At the supports', 'At the quarter points'], ans: 0, exp: 'V falls linearly from +wL/2 to −wL/2 and crosses zero at the middle; M peaks there at wL²/8.' },
             { q: 'Cantilever with a tip load P. Where is |M| largest?', opts: ['At the wall', 'At the tip', 'At midspan'], ans: 0, exp: 'V = P everywhere, so M grows linearly from 0 at the tip to PL at the wall.' },
             { q: 'A downward point load acts at x = a. What happens to the diagrams there?', opts: ['V drops by P; M has a kink', 'M jumps by P; V is smooth', 'Both jump'], ans: 0, exp: 'A concentrated force is a jump in shear and a change of slope in moment.' },
@@ -8433,7 +8502,7 @@ function nextMinigameRound() {
         stage.innerHTML = `<div class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white font-medium">${currentMGRound.q}</div>` + renderOptions(currentMGRound.opts, currentMGRound.ans, 'grid grid-cols-1 sm:grid-cols-3 gap-2.5');
     } else {
         $('mg-title').textContent = 'Units dash'; $('mg-instructions').textContent = 'Pick the correct conversion. Course factor: 1 lb = 4.45 N.';
-        currentMGRound = pickRand([
+        currentMGRound = mgFresh('units', [
             { q: 'Convert a stress of 250 MPa to N/mm².', opts: ['250 N/mm²', '0.25 N/mm²', '250 000 N/mm²'], ans: 0, exp: '1 MPa = 10⁶ N / 10⁶ mm² = 1 N/mm².' },
             { q: 'Convert 12 kN·m to N·mm.', opts: ['12 × 10⁶ N·mm', '12 × 10³ N·mm', '12 N·mm'], ans: 0, exp: '10³ for kN and 10³ for m → mm.' },
             { q: 'Mass in slugs of a 322 lb beam?', opts: ['10.0 slug', '322 slug', '10 368 slug'], ans: 0, exp: 'm = 322 / 32.2 = 10.0 slug.' },
@@ -8557,7 +8626,7 @@ window.addEventListener('load', function () {
     psInit();
     switchMode('curriculum');
     window.addEventListener('keydown', (e) => {
-        if (appState.mode === 'flashcards' && !['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+        if (appState.mode === 'flashcards' && !['INPUT', 'SELECT', 'TEXTAREA', 'MATH-FIELD'].includes(document.activeElement.tagName)) {
             if (e.code === 'Space') { e.preventDefault(); flipFlashcard(); }
             if (e.code === 'ArrowRight') nextFlashcard();
             if (e.code === 'ArrowLeft') prevFlashcard();
@@ -10103,7 +10172,7 @@ const TrussLab = (() => {
         svg.addEventListener('wheel', (e) => { e.preventDefault(); const [px, py] = pt(e), [wx, wy] = toW(px, py), k = Math.exp(-e.deltaY * 0.0015); view.s = Math.max(4, Math.min(2000, view.s * k)); view.ox = px - wx * view.s; view.oy = py + wy * view.s; drawSVG(); }, { passive: false });
         svg.addEventListener('contextmenu', (e) => { if (chain) { e.preventDefault(); chain = null; drawSVG(); } });
         document.addEventListener('keydown', (e) => {
-            if (!root.offsetParent || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+            if (!root.offsetParent || /INPUT|SELECT|TEXTAREA|MATH-FIELD/.test(document.activeElement.tagName)) return;
             if (!root.contains(document.activeElement) && document.activeElement !== document.body) return;
             if (e.key === 'Escape') { chain = null; sel = null; drawSVG(); }
             if ((e.key === 'Delete' || e.key === 'Backspace') && sel) { e.preventDefault(); pushHist(); if (sel.k === 'j') delJoint(sel.id); if (sel.k === 'm') delMember(sel.id); if (sel.k === 'l') M.loads = M.loads.filter(l => l.id !== sel.id); if (sel.k === 'w') M.mloads = M.mloads.filter(l => l.id !== sel.id); sel = null; after(true); }
@@ -10803,6 +10872,7 @@ const PhysPad = (() => {
     }
     function insert(t) {
         const el = cur; if (!el || !document.body.contains(el)) return;
+        if (el._mf) { el._mf._key(t); preview(); return; }
         const s = el.value, a = el.selectionStart ?? s.length, b = el.selectionEnd ?? a;
         if (t === '@left') { el.selectionStart = el.selectionEnd = Math.max(0, a - 1); return; }
         if (t === '@right') { let p = b; if (s[p] === ')') { p++; const m = /^(\/\(|\^\(|\)\/\()/.exec(s.slice(p)); if (m) p += m[0].length; } else p = Math.min(s.length, p + 1); el.selectionStart = el.selectionEnd = p; return; }
@@ -10844,7 +10914,7 @@ const PhysPad = (() => {
     function refresh(el) {
         const w = el.parentNode; if (!w || !w.classList || !w.classList.contains('pp-wrap')) return;
         const ov = w.querySelector('.pp-ov'), v = el.value.trim();
-        if (document.activeElement === el || !v || isPlain(v)) { ov.classList.add('hidden'); el.classList.remove('pp-on'); ov.dataset.v = ''; return; }
+        if (document.activeElement === el || el._mf || !v || isPlain(v)) { ov.classList.add('hidden'); el.classList.remove('pp-on'); ov.dataset.v = ''; return; }
         if (ov.dataset.v === v && !ov.classList.contains('hidden')) return;
         const h = htmlOf(v), n = PCalc.num(v); if (!h) { ov.classList.add('hidden'); el.classList.remove('pp-on'); return; }
         const cs = getComputedStyle(el);
@@ -10856,7 +10926,7 @@ const PhysPad = (() => {
     }
     function init() {
         document.addEventListener('focusin', (e) => { const el = e.target; if (eligible(el)) { if (overlayOK(el) && !el.dataset.pp) { wrap(el); el.focus(); } refresh(el); show(el); } });
-        document.addEventListener('focusout', (e) => { const el = e.target; if (eligible(el)) setTimeout(() => { refresh(el); if (!eligible(document.activeElement)) hide(); }, 0); });
+        document.addEventListener('focusout', (e) => { const el = e.target; if (eligible(el)) setTimeout(() => { refresh(el); if (!eligible(document.activeElement) && !(document.activeElement || {})._in) hide(); }, 0); });
         document.addEventListener('input', (e) => { if (e.target === cur) preview(); });
         const scan = (root) => { if (root.querySelectorAll) root.querySelectorAll('input.pp-in').forEach(wrap); };
         new MutationObserver((ms) => { for (const m of ms) m.addedNodes.forEach(n => { if (n.nodeType === 1) { if (eligible(n)) wrap(n); else scan(n); } }); }).observe(document.body, { childList: true, subtree: true });
@@ -11178,7 +11248,7 @@ const Hub = (() => {
     function closePrint() { document.body.classList.remove('hb-printing'); const b = $('hb-print'); if (b) b.innerHTML = ''; }
     /* ---------- keys ---------- */
     function keys(e) {
-        const tag = (document.activeElement || {}).tagName, typing = /INPUT|TEXTAREA|SELECT/.test(tag) || (document.activeElement && document.activeElement.isContentEditable);
+        const tag = (document.activeElement || {}).tagName, typing = /INPUT|TEXTAREA|SELECT|MATH-FIELD/.test(tag) || (document.activeElement && document.activeElement.isContentEditable);
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); palette(); return; }
         if (e.key === 'Escape') { closePal(); const h = $('hb-help'); if (h) h.classList.add('hidden'); if (document.body.classList.contains('hb-printing')) closePrint(); return; }
         if (typing) return;
@@ -11431,7 +11501,7 @@ const Hub2 = (() => {
         if (isCalc()) { if (typeof openSection === 'function') { const _o = openSection; window.openSection = function (id) { const r = _o.apply(this, arguments); try { moduleIndex(id); } catch (e) { } return r; }; } }
         else if (typeof selectCurriculumTopic === 'function') { const _s = selectCurriculumTopic; window.selectCurriculumTopic = function (id) { const r = _s.apply(this, arguments); try { moduleIndex(id); } catch (e) { } return r; }; const cur = typeof appState !== 'undefined' && (appState.activeTopicId || appState.currentTopic || appState.topic); if (cur) try { moduleIndex(cur); } catch (e) { } }
     }
-    function keys(e) { if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; if (e.key === 's' || e.key === 'S') { const v = $('view-practice'); if (v && !v.classList.contains('hidden')) { e.preventDefault(); similar(); } } }
+    function keys(e) { if (e.target && /INPUT|TEXTAREA|SELECT|MATH-FIELD/.test(e.target.tagName)) return; if (e.key === 's' || e.key === 'S') { const v = $('view-practice'); if (v && !v.classList.contains('hidden')) { e.preventDefault(); similar(); } } }
     /* ---------- useful equations panel (physics and statics practice) ---------- */
     let usefulOn = true; try { usefulOn = localStorage.getItem('hb2useful') !== '0'; } catch (e) { }
     function topicList() { return typeof STATICS_TOPICS !== 'undefined' ? STATICS_TOPICS : (typeof TOPICS !== 'undefined' ? TOPICS : []); }
@@ -16130,7 +16200,7 @@ const DYN_GENS = (() => {
     const sp = (cls, s) => `<span class="t-${cls}">${s}</span>`;
     const SHORT = {}; DYN_TOPICS.forEach(t => { SHORT[t.id] = t.short; });
     // P(topics, dim, title, fn): fn() returns the problem fields; badge and dimLabel are filled in here
-    const P = (topics, dim, title, fn) => L.push({ topics, dim, make() { const o = fn(); return Object.assign({ badge: SHORT[topics[0]] + (o.tag ? ' · ' + o.tag : ''), dimLabel: o.dimLabel || (dim === 'both' ? '1D' : dim), title }, o); } });
+    const P = (topics, dim, title, fn) => L.push({ topics, dim, title, make() { const o = fn(); return Object.assign({ badge: SHORT[topics[0]] + (o.tag ? ' · ' + o.tag : ''), dimLabel: o.dimLabel || (dim === 'both' ? '1D' : dim), title }, o); } });
     const inp = (id, label, unit, ans, hint) => ({ id, label, unit, ans, hint: hint || '' });
     // ---- drawing helpers (740 × 370 canvas, dark theme) ----
     const CL = { ink: '#e2e8f0', mute: '#94a3b8', dim: '#475569', teal: '#2dd4bf', amb: '#f59e0b', rose: '#fb7185', sky: '#38bdf8', vio: '#c084fc', grn: '#34d399', pink: '#f472b6' };
@@ -17471,7 +17541,7 @@ const VAR_COURSE = (() => {
     const HIDE_MODE = ['dragdrop', 'truss', 'solver'];
     const TEXT = {
         st: { map: 'Course map, in Meriam chapter order', sub: 'Pick a module for its key ideas, governing equations, a worked example and the exam pitfalls.' },
-        dy: { map: 'Course map, in Meriam Dynamics chapter order', sub: 'Particles first (kinematics, F = ma, work-energy, impulse-momentum), then rigid bodies. Each module: key ideas, equations, an example and common mistakes; full chapter notes below when ready.' }
+        dy: { map: 'Course map, in Meriam Dynamics chapter order', sub: 'Particles first (kinematics, F = ma, work-energy, impulse-momentum), then rigid bodies. Each module: key ideas, equations, an example and common mistakes, with full chapter notes below.' }
     };
     function chrome() {
         const dy = isDy();
@@ -17745,7 +17815,7 @@ const VM = (() => {
                 <div id="vm-sol"></div>
             </div></div>`;
         document.body.appendChild(ov);
-        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ov.classList.contains('open') && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) close(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ov.classList.contains('open') && !/INPUT|SELECT|TEXTAREA|MATH-FIELD/.test(document.activeElement.tagName)) close(); });
     }
     function show() { build(); ov.classList.add('open'); if (!B) next(); else render(); }
     function close() { if (ov) ov.classList.remove('open'); }
