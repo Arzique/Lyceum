@@ -1,0 +1,188 @@
+# Everyday Mathematics | Units of measure, money and loans, voting and fairness
+over: This last unit puts the course to work on things everybody meets: converting units, the cost of borrowing, and the surprising fact that different fair-looking voting methods can pick different winners.
+thru: **Units are part of the number.** Carry them through the calculation, and they tell you whether you are doing it right.
+
+**Interest on interest works for savers and against borrowers.** A small difference in the rate or the time makes a large difference in the end.
+
+**There is no perfect vote.** Every method breaks at least one reasonable rule, so the choice of method matters.
+guide: Use your own numbers: your height in centimeters, a loan you might really take, an election in your club.
+fc: How do you convert units without guessing whether to multiply or divide? || Multiply by a fraction equal to 1, arranged so that the **old unit cancels**: 5 mi × (1.609 km / 1 mi) = 8.05 km.
+f: new amount = old amount × (new unit / old unit) | converting units | measurement-and-units
+f: A = lw, ½bh, πr²; V = lwh, πr²h | area of rectangle, triangle, circle; volume of box, cylinder | measurement-and-units
+f: I = Prt | simple interest | money-and-interest
+f: A = P(1 + r/n)^{nt} | compound interest | money-and-interest
+f: R = P·i/[1 − (1 + i)^{−n}] | payment on a loan, i the rate per period, n payments | money-and-interest
+f: standard quota = state population/(total population/seats) | apportionment | voting-and-apportionment
+g: Unit fraction | A fraction equal to 1 that changes units, such as 12 in / 1 ft. | measurement-and-units
+g: Principal | The amount borrowed or invested. | money-and-interest
+g: Simple interest | Interest paid only on the original amount. | money-and-interest
+g: Compound interest | Interest paid on the original amount and on earlier interest. | money-and-interest
+g: Plurality method | The choice with the most first-place votes wins. | voting-and-apportionment
+g: Borda count | Points for each place on every ballot; the most points wins. | voting-and-apportionment
+g: Condorcet winner | A choice that beats every other one head to head. | voting-and-apportionment
+g: Apportionment | Dividing a fixed number of seats among groups by size. | voting-and-apportionment
+c: If you double every length of a shape, what happens to its area and its volume? || Area becomes **4 times** and volume **8 times** as large (2² and 2³). | measurement-and-units
+@ Measurement and Units | Metric and US units, converting, area and volume, scale, precision | Unit Conversion, Metric System, Dimensional Analysis
+## Metric
+The metric system uses one unit for each kind of measure, with prefixes for powers of ten: **kilo** = 1000, **centi** = 1/100, **milli** = 1/1000. So 3.2 km = 3200 m = 320,000 cm. Converting only moves the decimal point.
+
+It is also tied together: 1 liter is 1000 cm³, and a liter of water has a mass of about 1 kg.
+
+## Converting
+Multiply by a fraction that equals 1, with the unit you want to lose on the opposite side:
+
+60 mi/h × (5280 ft / 1 mi) × (1 h / 3600 s) = 88 ft/s.
+
+If the units do not cancel, a fraction is upside down. Useful links: 1 in = 2.54 cm exactly, 1 mi ≈ 1.609 km, 1 kg ≈ 2.205 lb, 1 gal ≈ 3.785 L.
+
+**Area and volume need the link squared or cubed.** 1 yard is 3 feet, so 1 square yard is 9 square feet and 1 cubic yard is 27 cubic feet.
+
+Temperature is not only a factor: F = (9/5)C + 32.
+
+## Area and volume
+- rectangle lw, triangle ½bh, circle πr²
+- box lwh, cylinder πr²h, sphere (4/3)πr³
+
+**Scaling.** Multiply every length by k, and areas grow by k² and volumes by k³. A 16 inch pizza has four times the area of an 8 inch one, not twice. This is also why there are no giant ants: weight grows with k³ but the strength of a leg only with k².
+
+[fig scale]
+
+## How exact?
+A measurement is never perfect. 8.3 cm means between 8.25 and 8.35. An answer worked out from it is not more exact than the measurement, so do not copy ten digits from the calculator.
+ex: Convert 72 km/h to m/s.
+= 72·1000/3600
+= **20 m/s**
+ex: A room is 12 ft by 15 ft. How many square yards of carpet?
+= 180/9
+= **20**
+ex: Convert 5 ft 8 in to centimeters.
+= 68 in × 2.54
+= **about 173 cm**
+ex: Which is the better deal, one 14 inch pizza for $14 or two 10 inch ones for $14?
+= 49π ≈ 154 in² against 2·25π ≈ 157 in²
+= **nearly the same; the two small ones by a little**
+! near(49*pi,153.9,.1) and near(50*pi,157.1,.1)
+more: A car uses 7.5 L per 100 km. How much for 260 km?
+= 7.5·2.6
+= **19.5 L**
+more: How many cubic yards of concrete for a slab 18 ft by 9 ft by 4 in?
+= 18·9·(1/3) = 54 ft³, divided by 27
+= **2**
+more: A model car is 1 : 20. The real car holds 50 L. How much would the model's tank hold?
+= 50/8000 L
+= **about 6 mL**
+bad: Using 3 for square yards. 1 yd² = 9 ft².
+bad: Mixing units in one formula, such as feet with inches.
+bad: Doubling the area when the lengths double. It is four times.
+fc: 1 yard = 3 feet. How many square feet are in a square yard and cubic feet in a cubic yard? || **9** and **27**: square or cube the factor.
+@ Money and Interest | Simple and compound interest, loans and payments, credit cards, taxes and tips | Loan Payment, Credit Card Interest
+## Simple and compound
+**Simple** interest is paid only on the original amount: I = Prt. $800 at 5% for 3 years earns 800·0.05·3 = $120.
+
+**Compound** interest is paid on the interest as well. After each period the amount is multiplied by 1 + r/n:
+
+**A = P(1 + r/n)^{nt}.**
+
+$800 at 5% compounded monthly for 3 years is ${{800*(1+.05/12)**36|2}}. The difference is small at first and large later. $1,000 at 7% for 40 years is $3,800 with simple interest and ${{1000*1.07**40|0}} with yearly compounding.
+
+The **rule of 72** is quick: at r percent, money doubles in about 72/r years.
+
+## Loans
+Borrow P and pay it back in n equal payments. With i the rate per period,
+
+**R = P·i/[1 − (1 + i)^{−n}].**
+
+A $20,000 car loan at 6% for 5 years: i = 0.005, n = 60, and R = ${{20000*.005/(1-1.005**-60)|2}} a month. In all you pay ${{60*20000*.005/(1-1.005**-60)|0}}, so the loan costs about ${{60*20000*.005/(1-1.005**-60)-20000|0}}.
+
+Each payment first covers the interest on what you still owe, and the rest lowers the debt. So at the start of a 30-year house loan, most of every payment is interest.
+
+[fig loan]
+
+**Ask for the total cost,** not only for the monthly payment. A longer loan has smaller payments and costs more.
+
+## Credit cards
+At 24% a year, a card charges 2% a month on what you owe. On $3,000 that is $60 in the first month. If you pay $75, only $15 comes off the debt. It would take about {{log(75/(75-60))/log(1.02)|0}} months, or nearly 7 years, to pay it off.
+! near(log(5)/log(1.02), 81.3, .1)
+
+## Everyday percents
+A 15% tip: take 10% and half of that. Sales tax of 7% means multiplying by 1.07. Discounts come off before tax is added, although the order makes no difference to the total, because multiplication can be done in any order.
+ex: Find the simple interest on $2,500 at 4% for 18 months.
+= 2500·0.04·1.5
+= **$150**
+ex: Find the value of $5,000 at 3% compounded yearly after 10 years.
+= 5000·1.03¹⁰
+= **${{5000*1.03**10|2}}**
+ex: Find the monthly payment on $150,000 at 6% for 30 years.
+= i = 0.005, n = 360
+= **${{150000*.005/(1-1.005**-360)|2}}**
+ex: How much interest does that loan cost in all?
+= 360·{{150000*.005/(1-1.005**-360)|2}} − 150000
+= **about ${{360*150000*.005/(1-1.005**-360)-150000|0}}**, more than the house
+more: A $64 jacket is 25% off, and tax is 8%. What do you pay?
+= 64·0.75·1.08
+= **$51.84**
+more: About how long does money take to double at 4%?
+= 72/4
+= **18 years**
+more: Which is better on a $300 TV: 20% off and then 10% more, or 30% off?
+= 0.8·0.9 = 0.72 against 0.70
+= **30% off**
+bad: Using the yearly rate with monthly payments.
+bad: Comparing loans by the monthly payment alone.
+bad: Adding two discounts. 20% and then 10% is 28% off, not 30%.
+fc: Why does a longer loan cost more although each payment is smaller? || You owe money for **longer**, so interest is charged more times. Compare the **total** of all payments.
+@ Voting and Apportionment | Plurality, runoff, Borda count, head to head, Arrow's theorem, dividing seats | Voting Methods, Borda Count, Apportionment
+## One election, several winners
+55 people rank three places for a trip, A, B and C:
+
+- 24 people: A, then B, then C
+- 18 people: B, then C, then A
+- 13 people: C, then B, then A
+
+**Plurality:** count only first places. A wins with 24. But 31 of the 55 put A last!
+
+**Runoff (ranked choice):** if nobody has more than half, drop the lowest. C is out, and its 13 votes go to B. B wins 31 to 24.
+
+**Borda count:** 2 points for first, 1 for second, 0 for last. A: 48. B: 24 + 36 + 13 = 73. C: 18 + 26 = 44. B wins.
+
+**Head to head:** compare two at a time. B against A: 31 to 24. B against C: 42 to 13. B beats everyone, so B is the **Condorcet winner**.
+
+[fig votes]
+! 24+18+13==55 and 24*1+18*2+13*1==73 and 18*1+13*2==44
+
+## When nobody wins
+With three voters who rank A B C, B C A and C A B, A beats B, B beats C, and C beats A. Head to head goes in a circle, like rock, paper, scissors.
+
+## No perfect method
+We might ask that a method never let one person decide everything, that a choice everybody prefers should win, and that the order of two choices should not depend on a third. In 1951 Kenneth Arrow proved that with three or more choices, **no ranking method can always satisfy all of these**. So it is worth asking who chose the method.
+
+## Sharing seats
+Dividing 10 seats among three districts with 5,200, 3,300 and 1,500 people: each seat stands for 1,000 people, so the exact shares are 5.2, 3.3 and 1.5. Seats cannot be cut. **Hamilton's method** gives each the whole part, 5 + 3 + 1 = 9, and the last seat to the largest leftover, 0.5. The result is 5, 3, 2.
+
+It sounds fair, but it has an odd fault: adding one more seat in total can take a seat *away* from a district. This happened to Alabama in the 1880 figures. The US now uses a divisor method, which avoids this.
+ex: 40 voters: 16 rank X Y Z, 14 rank Y Z X, 10 rank Z Y X. Who wins by plurality?
+= first places 16, 14, 10
+= **X**
+ex: Who wins that election in a runoff?
+= Z drops out and its 10 votes go to Y: 24 to 16
+= **Y**
+ex: Who wins by Borda count with 2, 1, 0 points?
+= X: 32. Y: 16 + 28 + 10 = 54. Z: 14 + 20 = 34
+= **Y**
+ex: Share 8 seats among groups of 430, 290 and 80 by Hamilton's method.
+= 800/8 = 100: 4.3, 2.9, 0.8
+= 4 + 2 + 0 = 6, and the two left go to 0.9 and 0.8
+= **4, 3, 1**
+more: How many head-to-head contests are there among 5 candidates?
+= 5·4/2
+= **10**
+more: In a Borda count with 4 candidates and 20 voters, points 3, 2, 1, 0, how many points are given out in all?
+= 20·6
+= **120**
+more: Can a plurality winner lose every head-to-head contest?
+= yes, as A does in the trip example
+= **yes**
+bad: Thinking that the plurality winner has a majority. Plurality only means the most.
+bad: Forgetting to pass on votes when a candidate drops out.
+bad: Rounding every share to the nearest whole number. The total may come out wrong.
+fc: What does Arrow's theorem say? || With three or more choices, **no ranked voting method** can satisfy a short list of reasonable fairness rules in every case. Every method can give an odd result sometimes.

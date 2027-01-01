@@ -102,10 +102,10 @@ REF = {
     'cards': [
         {'t': 'Constants', 'h': CONST},
         {'t': 'Quantum numbers and nodes', 'h': QN},
-        {'t': 'Slater’s rules for Z_{eff}', 'h': SLATER},
+        {'t': 'Slater’s rules for Z<sub>eff</sub>', 'h': SLATER},
         {'t': 'Diatomic MO configurations', 'h': MO, 'w': 2},
         {'t': 'Assigning a point group', 'h': PG},
-        {'t': 'Character tables: C_{2v} and C_{3v}', 'h': C2V + C3V + inline(SYMRULES), 'w': 2},
+        {'t': 'Character tables: C<sub>2v</sub> and C<sub>3v</sub>', 'h': C2V + C3V + inline(SYMRULES), 'w': 2},
         {'t': 'Common ligands', 'h': LIG},
         {'t': 'Spectrochemical series', 'h': inline(SPECTRO)},
         {'t': 'd-electron configurations and LFSE', 'h': LFSE, 'w': 2},

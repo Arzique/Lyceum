@@ -13,7 +13,7 @@ const dePoly = (co, v = 'r') => lin(co.map((c, i) => [c, i === co.length - 1 ? '
 const deL = (co, v = 'y') => lin(co.map((c, i) => [c, v + "'".repeat(co.length - 1 - i)])); // c0 y'' + c1 y' + c2 y
 const deTidy = (t) => typeof t !== 'string' ? t : t
     .replace(/\+\s*-\s*/g, '- ').replace(/-\s*-\s*(?=[\d\\])/g, '+ ')
-    .replace(/\^\{1\}/g, '').replace(/\^\{1([a-zA-Z(])/g, '^{$1').replace(/\^\{-1([a-zA-Z(])/g, '^{-$1')
+    .replace(/(?<!_(?:\{[^{}]*\}|\\?\w+))\^\{1\}/g, '').replace(/\^\{1([a-zA-Z(])/g, '^{$1').replace(/\^\{-1([a-zA-Z(])/g, '^{-$1')
     .replace(/(^|[\s(=$+\-,])1(?=[a-zA-Z(]|\\(?:sin|cos|tan|sinh|cosh|ln|left|theta|omega|lambda|pi|sqrt|mathcal))/g, '$1');
 const deTypes = ['Saddle', 'Nodal sink (stable node)', 'Nodal source (unstable node)', 'Spiral sink', 'Spiral source', 'Center'];
 const deClassOf = (T, D) => { if (D < 0) return 0; const disc = T * T - 4 * D; if (T === 0) return 5; if (disc > 0) return T < 0 ? 1 : 2; return T < 0 ? 3 : 4; };

@@ -1,0 +1,112 @@
+# Sampling Distributions | How sample means and sample proportions vary, and the central limit theorem
+over: Take another sample and you get another average. This unit describes how much averages jump around from sample to sample. It is the bridge from probability to inference, and the most important idea in the course.
+thru: **A statistic is itself a random variable.** It has a distribution, with a mean and a standard deviation of its own.
+
+**Averages vary less than individuals.** The spread shrinks with the square root of the sample size, so four times the data gives half the spread.
+
+**Averages become normal.** The central limit theorem says so whatever shape the data has, once the sample is large enough.
+guide: Spend ten minutes with the Sampling lab in Tools, Labs. Start from a badly skewed population and watch the averages turn into a bell as n grows. After that, the formulas are only labels for what you saw.
+fc: What does the central limit theorem say? || For large random samples the **sample mean is approximately normal**, with mean μ and standard deviation σ/√n, **whatever the shape of the population**. A usual rule is n ≥ 30.
+f: mean of x̄ = μ, SD of x̄ = σ/√n | sampling distribution of the mean | the-sample-mean-and-the-central-limit-theorem
+f: z = (x̄ − μ)/(σ/√n) | z-score of a sample mean | the-sample-mean-and-the-central-limit-theorem
+f: mean of p̂ = p, SD of p̂ = √[p(1 − p)/n] | sampling distribution of a proportion | the-sample-proportion
+f: np ≥ 10 and n(1 − p) ≥ 10 | when p̂ is close to normal | the-sample-proportion
+g: Sampling distribution | The distribution of a statistic over all possible samples of the same size. | the-sample-mean-and-the-central-limit-theorem
+g: Central limit theorem | For large n the sample mean is approximately normal, whatever the population looks like. | the-sample-mean-and-the-central-limit-theorem
+g: Standard error | The standard deviation of a statistic, usually estimated from the data. | the-sample-mean-and-the-central-limit-theorem
+g: Unbiased estimator | A statistic whose average over all samples equals the parameter. | the-sample-proportion
+c: How must n change to cut the spread of x̄ in half? || n must be **four times** as large, because the spread is σ/√n. | the-sample-mean-and-the-central-limit-theorem
+@ The Sample Mean and the Central Limit Theorem | Mean and spread of x̄, shape, probabilities for averages, standard error | Central Limit Theorem, Standard Error
+## The thought experiment
+Imagine taking every possible sample of size n and writing down each mean. The list of all those means has a distribution of its own, the **sampling distribution of x̄**. We take only one sample in real life, but knowing this distribution tells us how far off that one is likely to be.
+
+## Center and spread
+- Its center is the true mean: **mean of x̄ = μ**. Sample means are not too high or too low on the whole.
+- Its spread is smaller than that of the data: **SD of x̄ = σ/√n**.
+
+Why does it shrink? A sample usually has some high values and some low ones, and they partly cancel. The square root means slow progress: 4 times the data for half the spread, 100 times for a tenth.
+
+## Shape: the central limit theorem
+If the population is normal, x̄ is exactly normal for any n. If it is not, then **x̄ becomes approximately normal as n grows**. For mild shapes n = 15 is plenty. For strong skew use n ≥ 30 or more.
+
+[fig clt]
+
+Note what does *not* become normal: the data itself. A bigger sample of incomes is still skewed. Only the averages follow the bell.
+
+## Using it
+Weights of passengers have μ = 180 and σ = 32 pounds. An elevator holds 16 people or 3,040 pounds. That is an average of 190.
+
+z = (190 − 180)/(32/√16) = 10/8 = 1.25, so P(overloaded) ≈ {{1-Phi(1.25)|3}}.
+
+For one person, P(X > 190) uses σ alone: z = 10/32 = 0.31, giving {{1-Phi(10/32)|3}}. **Ask first: one value or an average?**
+
+When σ is unknown we use s, and s/√n is called the **standard error** of the mean.
+ex: Scores have μ = 70 and σ = 12. Find the mean and SD of x̄ for n = 36.
+= 12/6
+= **70 and 2**
+ex: In that case find P(x̄ > 73).
+= z = 1.5
+= **{{1-Phi(1.5)|4}}**
+ex: Waiting times are strongly skewed with μ = 8, σ = 6 minutes. May you use the normal curve for the mean of 50 customers?
+= **yes, n = 50 is large enough for the averages**
+ex: And for the waiting time of one customer?
+= **no, single times are skewed**
+more: How large must n be so that the SD of x̄ is 0.5, if σ = 8?
+= √n = 16
+= **256**
+more: Bags average 500 g with σ = 10. Find P(the mean of 25 bags is below 497).
+= z = −3/2 = −1.5
+= **{{Phi(-1.5)|4}}**
+more: Between which values does x̄ fall 95% of the time if μ = 100, σ = 15, n = 9?
+= 100 ± 1.96·5
+= **90.2 and 109.8**
+bad: Using σ where σ/√n is needed. Ask whether the question is about one value or a mean.
+bad: Saying that a large sample makes the data normal.
+bad: Dividing by n instead of √n.
+fc: Why is the average of 25 people less variable than one person? || High and low values **partly cancel**. The spread of the mean is σ/√25 = σ/5.
+@ The Sample Proportion | Mean and spread of p̂, conditions, probabilities | Proportion, Sampling Distribution of a Proportion
+## Proportions are means too
+Ask n people a yes or no question. The **sample proportion** p̂ = (number of yes)/n. Score each yes as 1 and each no as 0, and p̂ is simply the mean. So the same things are true:
+
+- **Mean of p̂ = p**. It is unbiased.
+- **SD of p̂ = √[p(1 − p)/n]**
+- It is approximately normal if **np ≥ 10 and n(1 − p) ≥ 10**.
+
+Also, the sample should be random and at most 10% of the population.
+
+The spread is greatest at p = 0.5 and smaller near 0 or 1, where nearly everyone agrees.
+
+## Using it
+Suppose 52% of all voters favor a measure. What is the chance that a poll of 400 shows less than half?
+
+SD = √(0.52·0.48/400) ≈ {{sqrt(.52*.48/400)|4}}, and z = (0.50 − 0.52)/0.025 ≈ −0.80.
+
+P(p̂ < 0.50) ≈ {{Phi(-.02/sqrt(.52*.48/400))|3}}. One poll in five points the wrong way, and nobody did anything wrong. With 2,500 people, z = −2 and the chance drops to about 2%.
+
+Notice that the size of the **population** does not appear. A poll of 1,000 is as good for a country as for a city.
+
+## Turning it around
+In real life we know p̂ and want p. But if p̂ is usually within two SDs of p, then p is usually within two SDs of p̂. That one sentence is the whole idea of the next unit.
+ex: p = 0.3 and n = 210. Find the mean and SD of p̂.
+= √(0.3·0.7/210) = √0.001
+= **0.30 and {{sqrt(.001)|4}}**
+ex: 10% of parts are bad. Find P(more than 13% of 200 are bad).
+= SD = √(0.09/200) = {{sqrt(.09/200)|4}}
+= z = 0.03/0.0212 = {{.03/sqrt(.09/200)|2}}
+= **{{1-Phi(.03/sqrt(.09/200))|3}}**
+ex: Check the conditions for p = 0.02, n = 300.
+= np = 6
+= **fails, do not use the normal curve**
+more: For which p is the SD of p̂ largest, and what is it for n = 1000?
+= p = 0.5: √(0.25/1000)
+= **{{sqrt(.25/1000)|4}}**
+more: How does the SD change if n goes from 100 to 900?
+= √9 = 3
+= **it becomes one third**
+more: 80% of users like an app. Find P(between 76% and 84% of 400 do).
+= SD = 0.02, z = ±2
+= **about {{Phi(2)-Phi(-2)|3}}**
+bad: Using the count where the proportion is needed. 78 of 200 is p̂ = 0.39.
+bad: Thinking that a large country needs a much larger sample.
+bad: Skipping the check that np and n(1 − p) are at least 10.
+fc: What are the mean and standard deviation of p̂? || Mean **p** and standard deviation **√[p(1 − p)/n]**. It is close to normal when np and n(1 − p) are both at least 10.

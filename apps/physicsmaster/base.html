@@ -414,7 +414,7 @@ select.tl-in { font-family: inherit; font-size: 13px; }
 .tl-btn:hover { border-color: var(--tl-acc); color: #fff; }
 .tl-btn.on { background: var(--tl-acc); color: #0b1020; border-color: var(--tl-acc); }
 .tl-sm { padding: 3px 9px; font-size: 12px; }
-.tl-tools { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 2px; }
+.tl-tools { display: flex; flex-wrap: wrap; gap: 5px; padding-bottom: 2px; }
 .tl-tool { flex: none; font-size: 12.5px; font-weight: 600; padding: 6px 11px; border-radius: 8px; border: 1px solid #263248; background: #0f1a2e; color: #cbd5e1; cursor: pointer; white-space: nowrap; }
 .tl-tool:hover { color: #fff; border-color: #475569; }
 .tl-tool.on { background: var(--tl-acc); color: #0b1020; border-color: var(--tl-acc); }
@@ -5149,6 +5149,72 @@ const GAME_ROUNDS = {
         ['Rolling ball reaches the bottom of a ramp; find v.', ['mgh = ½mv² + ½Iω² with v = ωR', 'mgh = ½mv²', 'τ = Iα only', 'p conserved'], 'Rolling splits the energy between translation and spin.'],
         ['Water speeds up in a narrowing pipe; find the pressure drop.', ['A₁v₁ = A₂v₂, then Bernoulli', 'P = ρgh', 'F_B = ρVg', 'ΣF = ma'], 'Continuity gives the speeds, Bernoulli turns the speed change into a pressure change.']] }
 };
+/* Fresh rounds for the drills above. Each list is a getter: the fixed questions plus newly made ones, so a drill does not repeat. */
+(() => {
+    const pk = a => a[Math.floor(Math.random() * a.length)], f3 = v => String(+v.toPrecision(3)), n2 = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    const op = (right, wrong) => [right, ...shuffle([...new Set(wrong.filter(w => w !== right))]).slice(0, 3)];
+    const many = (n, fn) => Array.from({ length: n }, fn).filter(Boolean);
+    const sg = (n, x) => n > 0 ? `${x} > 0` : n < 0 ? `${x} < 0` : `${x} = 0`;
+    const VA = ['v > 0, a > 0', 'v > 0, a < 0', 'v < 0, a > 0', 'v < 0, a < 0', 'v > 0, a = 0', 'v < 0, a = 0'];
+    const MK = {
+        signs: () => {
+            const k = n2(0, 3);
+            if (k === 0) { const d = pk([1, -1]), up = pk([1, -1, 0]), th = pk(['A train', 'A cyclist', 'A runner', 'An elevator', 'A delivery truck']), el = th === 'An elevator', dir = el ? (d > 0 ? 'upward' : 'downward') : d > 0 ? 'in the +x direction' : 'in the −x direction';
+                return [`${th} moves ${dir} ${up > 0 ? 'and speeds up' : up < 0 ? 'and slows down' : 'at a steady speed'}${el ? ' (up +)' : ''}.`, op(`${sg(d, 'v')}, ${sg(d * up, 'a')}`, VA), up > 0 ? 'Speeding up: a has the same sign as v.' : up < 0 ? 'Slowing down: a has the opposite sign to v.' : 'The velocity does not change, so a = 0.']; }
+            if (k === 1) { const a = pk([-6, -4, -3, -2, 2, 3, 4, 5]), v0 = pk([-12, -9, -6, 6, 8, 10, 12]), t = n2(1, 5), v = v0 + a * t; if (!v) return null;
+                return [`An object has v₀ = ${v0} m/s and constant a = ${a} m/s². What are the signs at t = ${t} s?`, op(`${sg(v, 'v')}, ${sg(a, 'a')}`, VA), `v = ${v0} + (${a})(${t}) = ${v} m/s, and a never changes.`]; }
+            if (k === 2) { const c1 = pk([-8, -6, -4, 4, 6, 8, 10]), c2 = pk([-3, -2, -1, 1, 2, 3]), t = n2(1, 4), v = c1 + 2 * c2 * t; if (!v) return null;
+                return [`x(t) = ${c1}t ${c2 < 0 ? '−' : '+'} ${Math.abs(c2) === 1 ? '' : Math.abs(c2)}t² (SI units). What are the signs at t = ${t} s?`, op(`${sg(v, 'v')}, ${sg(c2, 'a')}`, VA), `v = ${c1} ${c2 < 0 ? '−' : '+'} ${2 * Math.abs(c2)}t = ${v} m/s and a = ${2 * c2} m/s².`]; }
+            const sl = pk([1, -1]), cv = pk([1, -1]); return [`A position-time graph ${sl > 0 ? 'rises' : 'falls'} and is curved ${cv > 0 ? 'upward (like a cup)' : 'downward (like a hill)'} at some instant.`, op(`${sg(sl, 'v')}, ${sg(cv, 'a')}`, VA), 'The slope of x(t) is v, and the way it bends gives the sign of a.'];
+        },
+        first: () => {
+            const k = n2(0, 3);
+            if (k === 0) { const v1 = n2(8, 30), v2 = n2(8, 30), a1 = pk([20, 25, 30, 35, 40, 50, 60, 70]), a2 = pk([20, 30, 40, 45, 55, 65, 75]), y1 = v1 * Math.sin(a1 * Math.PI / 180), y2 = v2 * Math.sin(a2 * Math.PI / 180); if (Math.abs(y1 - y2) < 1) return null;
+                return [`From level ground, ball A is launched at ${v1} m/s and ${a1}°, ball B at ${v2} m/s and ${a2}°, at the same instant.`, [`${y1 < y2 ? 'A' : 'B'} lands first`, `${y1 < y2 ? 'B' : 'A'} lands first`, 'They land together', 'Not enough information'], `Only v₀y matters: A has ${f3(y1)} m/s, B has ${f3(y2)} m/s. The smaller one comes down sooner.`]; }
+            if (k === 1) { const h1 = n2(2, 40), h2 = n2(2, 40), v1 = n2(3, 30), v2 = n2(3, 30); if (h1 === h2) return null;
+                return [`Ball A rolls off a ${h1} m ledge at ${v1} m/s, ball B off a ${h2} m ledge at ${v2} m/s, both horizontally at the same instant.`, [`${h1 < h2 ? 'A' : 'B'} lands first`, `${h1 < h2 ? 'B' : 'A'} lands first`, 'They land together', 'The faster one lands first'], `t = √(2h/g): ${f3(Math.sqrt(2 * h1 / 9.8))} s for A and ${f3(Math.sqrt(2 * h2 / 9.8))} s for B. The horizontal speed does not matter.`]; }
+            if (k === 2) { const h = n2(5, 60), v = n2(2, 15), way = pk([['straight down', 1], ['straight up', -1]]);
+                return [`From a ${h} m cliff, ball A is dropped and ball B is thrown ${way[0]} at ${v} m/s at the same instant.`, [way[1] > 0 ? 'B lands first' : 'A lands first', way[1] > 0 ? 'A lands first' : 'B lands first', 'They land together', 'Depends on mass'], way[1] > 0 ? 'B starts with a head start in downward speed and keeps it all the way.' : 'B has to go up and come back before it even starts to fall past the edge.']; }
+            const v = n2(10, 40), a = pk([15, 20, 25, 30, 35, 40]);
+            return [`Two balls leave level ground at ${v} m/s, one at ${a}° and one at ${90 - a}°. Which goes farther?`, ['They land at the same spot', `The ${a}° ball`, `The ${90 - a}° ball`, 'Depends on mass'], `Range = v₀² sin 2θ / g, and sin ${2 * a}° = sin ${180 - 2 * a}°. Complementary angles share a range (the steeper one just takes longer).`];
+        },
+        conserved: () => {
+            const k = n2(0, 2), A = ['Momentum only', 'Momentum and kinetic energy', 'Kinetic energy only', 'Neither'];
+            if (k === 0) { const m1 = n2(1, 5), m2 = n2(1, 5), v1 = n2(2, 8), kind = pk(['e', 'i', 'p']), P = m1 * v1; let a, b;
+                if (kind === 'e') { a = (m1 - m2) * v1 / (m1 + m2); b = 2 * m1 * v1 / (m1 + m2); } else if (kind === 'p') a = b = P / (m1 + m2); else { const e = 0.5; a = (P - m2 * e * v1) / (m1 + m2); b = (P + m1 * e * v1) / (m1 + m2); }
+                const r = x => f3(Math.abs(x) < 1e-9 ? 0 : x), K0 = .5 * m1 * v1 * v1, K1 = .5 * m1 * a * a + .5 * m2 * b * b;
+                return [`A ${m1} kg cart at ${v1} m/s hits a ${m2} kg cart at rest on a frictionless track. After: ${r(a)} m/s and ${r(b)} m/s. What was conserved?`, op(kind === 'e' ? A[1] : A[0], A), `p: ${P} kg·m/s before and after. K: ${f3(K0)} J before, ${f3(K1)} J after${kind === 'e' ? ', so it is elastic' : ''}.`]; }
+            if (k === 1) { const th = pk([['A pendulum swings with no air drag', 'Mechanical energy', 'The tension is perpendicular to the motion, so it does no work.'], ['A block slides down a frictionless hill', 'Mechanical energy', 'The normal force does no work; only gravity does.'], ['A planet moves along its elliptical orbit', 'Mechanical energy and angular momentum', 'Gravity is conservative and points at the Sun, so it gives no torque about it.'], ['A mass bounces on an ideal spring', 'Mechanical energy', 'The spring force is conservative.'], ['A diver tucks in midair, no drag (about the center of mass)', 'Angular momentum', 'Gravity acts at the center of mass, so it gives no torque about it. Muscles do work, so K changes.'], ['A rocket in deep space fires its engine (rocket and exhaust together)', 'Linear momentum', 'No outside force acts on the whole system.'], ['A parachutist falls at terminal speed', 'Nothing but the mass', 'Speed is steady, so momentum of the parachutist stays the same, but drag turns potential energy into heat.']].slice(0, 6));
+                return [`${th[0]}. What stays constant?`, op(th[1], ['Mechanical energy', 'Linear momentum', 'Angular momentum', 'Mechanical energy and angular momentum', 'Nothing']), th[2]]; }
+            const I1 = pk([2, 3, 4, 6]), q = pk([2, 3]), w = n2(1, 6);
+            return [`A skater with I = ${I1} kg·m² spins at ${w} rad/s, then pulls in to I = ${f3(I1 / q)} kg·m². What happens to the kinetic energy?`, op(`It grows ${q} times`, [`It grows ${q} times`, `It grows ${q * q} times`, 'It stays the same', `It drops to 1/${q}`]), `L = Iω stays put, and K = L²/2I, so dividing I by ${q} multiplies K by ${q}.`];
+        },
+        units: () => {
+            const k = n2(0, 5);
+            const q3 = (v, u, w) => op(`${f3(v)} ${u}`, w.map(x => `${f3(x)} ${u}`));
+            if (k === 0) { const v = n2(5, 60) * 3.6; return [`Convert ${f3(v)} km/h to m/s.`, q3(v / 3.6, 'm/s', [v * 3.6, v / 36, v / 1.6, v / 60]), 'Divide by 3.6.']; }
+            if (k === 1) { const r = pk([30, 45, 90, 120, 180, 300, 450, 600, 1200, 1800, 3000]); return [`Convert ${r} rpm to rad/s.`, q3(r * Math.PI / 30, 'rad/s', [r / 60, r * 2 * Math.PI, r * 6, r * 9.55]), 'Multiply by 2π rad/rev and divide by 60 s/min.']; }
+            if (k === 2) { const g = n2(2, 95) * 10; return [`What does a ${g} g mass weigh?`, q3(g / 1000 * 9.8, 'N', [g * 9.8, g / 1000, g / 9.8, g / 100 * 9.8]), 'Turn grams into kilograms, then multiply by g = 9.8 m/s².']; }
+            if (k === 3) { const a = n2(2, 90); return [`Convert ${a} cm² to m².`, op(`${f3(a * 1e-4)} m²`, [`${f3(a * 1e-2)} m²`, `${f3(a * 1e2)} m²`, `${f3(a * 1e-3)} m²`, `${f3(a * 1e-4)} m²`]), 'The factor of 100 is squared: 1 m² = 10⁴ cm².']; }
+            if (k === 4) { const d = n2(3, 35) / 2; return [`Convert ${d} g/cm³ to kg/m³.`, q3(d * 1000, 'kg/m³', [d, d * 100, d / 1000, d * 10]), '1 g/cm³ = 1000 kg/m³ (water).']; }
+            const u = pk([['power', 'W = J/s', 'Energy per time.'], ['linear momentum', 'kg·m/s', 'p = mv.'], ['angular acceleration', 'rad/s²', 'Change of ω per second.'], ['torque', 'N·m', 'τ = rF sin θ.'], ['density', 'kg/m³', 'Mass per volume.'], ['frequency', 'Hz = 1/s', 'Cycles per second.'], ['a damping constant b (F = −bv)', 'kg/s', 'N ÷ (m/s) = kg/s.'], ['gravitational field', 'N/kg = m/s²', 'Force per mass.'], ['volume flow rate', 'm³/s', 'Area times speed.'], ['wave intensity', 'W/m²', 'Power per area.'], ['the coefficient of friction', 'no unit', 'A ratio of two forces.']]);
+            return [`Units of ${u[0]}?`, op(u[1], ['W = J/s', 'kg·m/s', 'rad/s²', 'N·m', 'kg/m³', 'Hz = 1/s', 'kg/s', 'm³/s', 'W/m²', 'no unit']), u[2]];
+        },
+        formula: () => {
+            const B = [
+                ['a car on a flat curve; find its top speed without skidding', 'μ<sub>s</sub>mg = mv²/r', 'Static friction is the only inward force.'], ['a pendulum of length L; find its period for small swings', 'T = 2π√(L/g)', 'Neither the mass nor a small amplitude matters.'],
+                ['a block fully under water; find the upward push on it', 'F<sub>B</sub> = ρ<sub>fluid</sub>Vg', 'Archimedes: the weight of the water pushed aside.'], ['a spring pushed in by x launches a block; find its speed', '½kx² = ½mv²', 'Spring energy turns into kinetic energy.'],
+                ['a wheel with a known net torque; find how fast its spin grows', 'Στ = Iα', 'The rotational form of Newton’s second law.'], ['a string fixed at both ends; find its fundamental frequency', 'f = v/2L', 'The fundamental fits half a wavelength on the string.'],
+                ['a force that acts for a known short time on a ball; find its change of velocity', 'F Δt = m Δv', 'Impulse equals the change in momentum.'], ['a car braking with constant deceleration over a known distance; no time given', 'v² = v₀² + 2aΔx', 'This is the one that leaves out time.'],
+                ['a rocket leaving a planet for good; find the smallest launch speed', '½mv² = GMm/R', 'Total energy zero at the edge of escaping.'], ['a crate pulled at a steady speed across a rough floor; find the pull', 'F = μ<sub>k</sub>N', 'Steady speed means zero net force.'],
+                ['water leaves a small hole a depth h below the surface; find its speed', 'v = √(2gh)', 'Torricelli’s law, which is Bernoulli with equal pressures.'], ['an ambulance drives toward you; find the pitch you hear', 'f′ = f v/(v − v<sub>s</sub>)', 'The Doppler shift for a moving source.'],
+                ['a seesaw in balance; find where the second child sits', 'm₁d₁ = m₂d₂', 'Balance of torques about the pivot; g cancels.'], ['a motor lifts a load at constant speed; find its power', 'P = Fv', 'Force times speed, with F equal to the weight.']];
+            const x = pk(B);
+            return [`${x[0][0].toUpperCase()}${x[0].slice(1)}.`, op(x[1], shuffle(B).slice(0, 5).map(b => b[1])), x[2]];
+        }
+    };
+    Object.keys(MK).forEach(k => { const fixed = GAME_ROUNDS[k].items, neg = it => k === 'signs' || k === 'units' ? [it[0].replace(/-(?=\d)/g, '−'), it[1], it[2].replace(/-(?=\d)/g, '−')] : it; Object.defineProperty(GAME_ROUNDS[k], 'items', { get: () => [pk(fixed), ...many(5, MK[k]).map(neg)] }); });
+})();
 function switchMinigame(g) { currentMinigame = g; ['signs', 'first', 'conserved', 'units', 'formula'].forEach(k => { $(`game-tab-${k}`).className = k === g ? 'p-3 rounded-xl border border-teal-400 bg-teal-600/20 text-left transition' : 'p-3 rounded-xl border border-slate-800 bg-slate-900/90 hover:bg-slate-800 text-left transition'; }); nextMinigameRound(); }
 function nextMinigameRound() {
     const G2 = GAME_ROUNDS[currentMinigame]; $('mg-title').textContent = G2.title; $('mg-instructions').textContent = G2.ins; $('mg-feedback').classList.add('hidden'); mgAnswered = false;
@@ -5238,7 +5304,7 @@ window.addEventListener('load', function () {
     loadSavedState(); initCurriculum(); initFBDPalette(); loadFBDScenario('incline'); resetMasses(); renderCollisionControls(); resetCollisionAnim();
     generatePracticeProblem(); switchMinigame('signs'); filterFlashcards(); renderFormulaSheet(); compute3DHelper(); renderVecAdder(); presetSUVAT('throw'); loadLabSample();
     switchMode('curriculum');
-    window.addEventListener('keydown', e => { if (appState.mode === 'flashcards' && !['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) { if (e.code === 'Space') { e.preventDefault(); flipFlashcard(); } if (e.code === 'ArrowRight') nextFlashcard(); if (e.code === 'ArrowLeft') prevFlashcard(); } });
+    window.addEventListener('keydown', e => { if (appState.mode === 'flashcards' && !['INPUT', 'SELECT', 'TEXTAREA', 'MATH-FIELD'].includes(document.activeElement.tagName)) { if (e.code === 'Space') { e.preventDefault(); flipFlashcard(); } if (e.code === 'ArrowRight') nextFlashcard(); if (e.code === 'ArrowLeft') prevFlashcard(); } });
 });
 </script>
 
@@ -7630,6 +7696,7 @@ const PhysPad = (() => {
     }
     function insert(t) {
         const el = cur; if (!el || !document.body.contains(el)) return;
+        if (el._mf) { el._mf._key(t); preview(); return; }
         const s = el.value, a = el.selectionStart ?? s.length, b = el.selectionEnd ?? a;
         if (t === '@left') { el.selectionStart = el.selectionEnd = Math.max(0, a - 1); return; }
         if (t === '@right') { let p = b; if (s[p] === ')') { p++; const m = /^(\/\(|\^\(|\)\/\()/.exec(s.slice(p)); if (m) p += m[0].length; } else p = Math.min(s.length, p + 1); el.selectionStart = el.selectionEnd = p; return; }
@@ -7671,7 +7738,7 @@ const PhysPad = (() => {
     function refresh(el) {
         const w = el.parentNode; if (!w || !w.classList || !w.classList.contains('pp-wrap')) return;
         const ov = w.querySelector('.pp-ov'), v = el.value.trim();
-        if (document.activeElement === el || !v || isPlain(v)) { ov.classList.add('hidden'); el.classList.remove('pp-on'); ov.dataset.v = ''; return; }
+        if (document.activeElement === el || el._mf || !v || isPlain(v)) { ov.classList.add('hidden'); el.classList.remove('pp-on'); ov.dataset.v = ''; return; }
         if (ov.dataset.v === v && !ov.classList.contains('hidden')) return;
         const h = htmlOf(v), n = PCalc.num(v); if (!h) { ov.classList.add('hidden'); el.classList.remove('pp-on'); return; }
         const cs = getComputedStyle(el);
@@ -7683,7 +7750,7 @@ const PhysPad = (() => {
     }
     function init() {
         document.addEventListener('focusin', (e) => { const el = e.target; if (eligible(el)) { if (overlayOK(el) && !el.dataset.pp) { wrap(el); el.focus(); } refresh(el); show(el); } });
-        document.addEventListener('focusout', (e) => { const el = e.target; if (eligible(el)) setTimeout(() => { refresh(el); if (!eligible(document.activeElement)) hide(); }, 0); });
+        document.addEventListener('focusout', (e) => { const el = e.target; if (eligible(el)) setTimeout(() => { refresh(el); if (!eligible(document.activeElement) && !(document.activeElement || {})._in) hide(); }, 0); });
         document.addEventListener('input', (e) => { if (e.target === cur) preview(); });
         const scan = (root) => { if (root.querySelectorAll) root.querySelectorAll('input.pp-in').forEach(wrap); };
         new MutationObserver((ms) => { for (const m of ms) m.addedNodes.forEach(n => { if (n.nodeType === 1) { if (eligible(n)) wrap(n); else scan(n); } }); }).observe(document.body, { childList: true, subtree: true });
@@ -8012,7 +8079,7 @@ const Hub = (() => {
     function closePrint() { document.body.classList.remove('hb-printing'); const b = $('hb-print'); if (b) b.innerHTML = ''; }
     /* ---------- keys ---------- */
     function keys(e) {
-        const tag = (document.activeElement || {}).tagName, typing = /INPUT|TEXTAREA|SELECT/.test(tag) || (document.activeElement && document.activeElement.isContentEditable);
+        const tag = (document.activeElement || {}).tagName, typing = /INPUT|TEXTAREA|SELECT|MATH-FIELD/.test(tag) || (document.activeElement && document.activeElement.isContentEditable);
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); palette(); return; }
         if (e.key === 'Escape') { closePal(); const h = $('hb-help'); if (h) h.classList.add('hidden'); if (document.body.classList.contains('hb-printing')) closePrint(); return; }
         if (typing) return;
@@ -8265,7 +8332,7 @@ const Hub2 = (() => {
         if (isCalc()) { if (typeof openSection === 'function') { const _o = openSection; window.openSection = function (id) { const r = _o.apply(this, arguments); try { moduleIndex(id); } catch (e) { } return r; }; } }
         else if (typeof selectCurriculumTopic === 'function') { const _s = selectCurriculumTopic; window.selectCurriculumTopic = function (id) { const r = _s.apply(this, arguments); try { moduleIndex(id); } catch (e) { } return r; }; const cur = typeof appState !== 'undefined' && (appState.activeTopicId || appState.currentTopic || appState.topic); if (cur) try { moduleIndex(cur); } catch (e) { } }
     }
-    function keys(e) { if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; if (e.key === 's' || e.key === 'S') { const v = $('view-practice'); if (v && !v.classList.contains('hidden')) { e.preventDefault(); similar(); } } }
+    function keys(e) { if (e.target && /INPUT|TEXTAREA|SELECT|MATH-FIELD/.test(e.target.tagName)) return; if (e.key === 's' || e.key === 'S') { const v = $('view-practice'); if (v && !v.classList.contains('hidden')) { e.preventDefault(); similar(); } } }
     /* ---------- useful equations panel (physics and statics practice) ---------- */
     let usefulOn = true; try { usefulOn = localStorage.getItem('hb2useful') !== '0'; } catch (e) { }
     function topicList() { return typeof STATICS_TOPICS !== 'undefined' ? STATICS_TOPICS : (typeof TOPICS !== 'undefined' ? TOPICS : []); }
@@ -14096,13 +14163,13 @@ const P2_GENS = (() => {
     });
 
     /* ================= Ch 41 · atomic structure ================= */
-    add(['atom'], () => { const n = pr([2, 3, 4, 5, 6, 7]), l = Math.floor(Math.random() * n), Lm = sq(l * (l + 1)) * hb, nml = 2 * l + 1, tot = 2 * n * n;
+    add(['atom'], () => { const n = pr([2, 3, 4, 5, 6, 7]), l = Math.floor(Math.random() * n), rh = Math.min(60, 300 / n), Lm = sq(l * (l + 1)) * hb, nml = 2 * l + 1, tot = 2 * n * n;
         return { badge: 'Ch 41 · quantum numbers', title: `States of the n = ${n} shell`, statement: `For a hydrogen electron with ${sp('teal', `n = ${n}`)} and ${sp('amb', `l = ${l}`)}, find the size of the orbital angular momentum, the number of possible m_l values, and the total number of electron states (including spin) in the whole n = ${n} shell.`,
             givens: [`n = ${n}, l = ${l}`, 'ħ = 1.055 × 10⁻³⁴ J·s'], required: ['L', 'number of m_l', 'states in shell'], eqs: ['L = √(l(l + 1)) ħ', 'm_l = −l … +l', 'states = 2n²'],
             work: [`L = √(${l}·${l + 1}) ħ = ${s3(Lm)} J·s`, `m_l = ${-l} … ${l}: ${nml} values`, `shell: 2(${n})² = ${tot} states`],
             verify: 'l runs from 0 to n − 1 ✓',
             inputs: [{ id: 'L', label: 'L', unit: 'J·s', ans: Lm, abs: 1e-37 }, { id: 'm', label: 'm_l count', unit: '', ans: nml, abs: 0.1 }, { id: 't', label: 'states', unit: '', ans: tot, abs: 0.1 }],
-            draw: () => { let s = ''; for (let j = 0; j < n; j++) { const y = 300 - j * 60; s += tx(180, y + 4, ['s', 'p', 'd', 'f', 'g'][j] + ` (l = ${j})`, j === l ? CL.amb : CL.mute, 12, 'end'); for (let q = 0; q < 2 * j + 1; q++) s += rc(200 + q * 46, y - 16, 38, 30, j === l ? 'rgba(245,158,11,.18)' : '#0b1220', j === l ? CL.amb : CL.dim, 4) + tx(219 + q * 46, y + 4, '↑↓', CL.mute, 12); } return s + tx(370, 40, `n = ${n} shell`, CL.ink, 14, 'middle', 'bold'); } };
+            draw: () => { let s = ''; for (let j = 0; j < n; j++) { const y = 310 - j * rh, bh = Math.min(30, rh - 8); s += tx(180, y + 4, ['s', 'p', 'd', 'f', 'g', 'h', 'i'][j] + ` (l = ${j})`, j === l ? CL.amb : CL.mute, 12, 'end'); for (let q = 0; q < 2 * j + 1; q++) s += rc(200 + q * 38, y - bh / 2, 32, bh, j === l ? 'rgba(245,158,11,.18)' : '#0b1220', j === l ? CL.amb : CL.dim, 4) + tx(216 + q * 38, y + 4, '↑↓', CL.mute, 12); } return s + tx(440, 346, `n = ${n} shell`, CL.ink, 14, 'middle', 'bold'); } };
     });
     add(['atom'], () => { const B = rnd(0.2, 6.0, 0.1), l = pr([1, 2, 3, 4]), mB = 5.788e-5, dU = mB * B, span = 2 * l * dU, lam0 = pr([656.3, 486.1, 434.0, 410.2, 500.0, 589.0, 546.1, 632.8]), dl = lam0 * lam0 * dU / HC;
         return { badge: 'Ch 41 · Zeeman effect', title: 'Splitting levels in a magnetic field', statement: `An atomic level with ${sp('teal', `l = ${l}`)} is placed in a ${sp('vio', `${B} T`)} field. Find the energy difference between adjacent m_l sublevels, the number of sublevels and the total spread from lowest to highest.`,
@@ -14595,7 +14662,7 @@ const NEWTON_COURSE = (() => {
     const isP2 = () => cur === 'p2';
     const TEXT = {
         p1: { map: 'Course map, in Shankar chapter order', sub: 'Each module: key ideas, governing equations, a compact reference-sheet example, and common mistakes.' },
-        p2: { map: 'Course map, in University Physics chapter order', sub: 'Thermodynamics, electricity and magnetism, optics and modern physics. Each module: key ideas, equations, an example and common mistakes; full chapter notes below when ready.' }
+        p2: { map: 'Course map, in University Physics chapter order', sub: 'Thermodynamics, electricity and magnetism, optics and modern physics. Each module: key ideas, equations, an example and common mistakes; full chapter notes below.' }
     };
     function chrome() {
         const p2 = isP2();

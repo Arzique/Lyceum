@@ -1,0 +1,219 @@
+# Polynomial Functions | Quadratic functions, graphs of polynomials, division, and finding zeros
+over: Polynomials are the functions you can build with only adding and multiplying. Their graphs are smooth, with no breaks or corners, and a few facts decide the whole shape: the degree, the leading coefficient and the zeros.
+thru: **Zeros, factors and x-intercepts are one thing with three names.** f(c) = 0, (x − c) is a factor, and the graph meets the axis at c all say the same.
+
+**The ends follow the leading term.** Far from the origin the highest power beats all the others together.
+
+**Division takes one zero out at a time.** Find a zero, divide it out, and the problem that is left is one degree smaller.
+guide: For each polynomial, write three things before drawing: end behavior, zeros with multiplicity, and y-intercept. The sketch then nearly draws itself.
+fc: What are three ways to say that c is a zero of a polynomial f? || **f(c) = 0**, **(x − c) is a factor** of f(x), and, for real c, **the graph meets the x axis at c**.
+f: f(x) = a(x − h)² + k | vertex form, vertex (h, k) | quadratic-functions
+f: h = −b/(2a), k = f(h) | vertex from ax² + bx + c | quadratic-functions
+f: f(x) = (x − c)·q(x) + f(c) | remainder theorem | dividing-polynomials
+f: p/q, p divides the constant term, q divides the leading coefficient | possible rational zeros | zeros-of-polynomials
+f: degree n ⟹ n complex zeros, counted with multiplicity | fundamental theorem of algebra | zeros-of-polynomials
+g: Parabola | The graph of a quadratic function. | quadratic-functions
+g: Vertex | The turning point of a parabola, its lowest or highest point. | quadratic-functions
+g: End behavior | What a graph does far to the left and far to the right. | graphs-of-polynomials
+g: Multiplicity | How many times a factor (x − c) appears. Even: the graph touches the axis at c. Odd: it crosses. | graphs-of-polynomials
+g: Turning point | A point where a graph changes from rising to falling or the reverse; degree n allows at most n − 1. | graphs-of-polynomials
+g: Synthetic division | A short way to divide a polynomial by x − c using only the coefficients. | dividing-polynomials
+g: Rational zero theorem | Every fraction that is a zero has a top dividing the constant term and a bottom dividing the leading coefficient. | zeros-of-polynomials
+c: If 2 + 5i is a zero of a polynomial with real coefficients, what else is a zero? || Its conjugate, **2 − 5i**. Complex zeros of real polynomials come in pairs. | zeros-of-polynomials
+@ Quadratic Functions | Vertex form, the vertex formula, graphs, maximum and minimum problems | Parabola, Vertex
+## The parabola
+Every quadratic function can be written in **vertex form**, f(x) = a(x − h)² + k. That is the graph of x² moved to (h, k), stretched by a, and flipped if a is negative. So the **vertex** is (h, k) and the mirror line is x = h. If a > 0 it opens up and k is the **minimum**. If a < 0 it opens down and k is the **maximum**.
+
+## Finding the vertex
+From ax² + bx + c there are two ways. You can complete the square, or use
+
+**h = −b/(2a), then k = f(h).**
+
+This comes from the quadratic formula: the two zeros sit equally far on either side of −b/(2a), so the mirror line must be there, even when there are no real zeros.
+
+For f(x) = 2x² − 12x + 13: h = 12/4 = 3 and k = 18 − 36 + 13 = −5. So f(x) = 2(x − 3)² − 5.
+
+To sketch, plot the vertex, the y-intercept c, its mirror image, and the x-intercepts if there are any.
+
+## Maximum and minimum problems
+Whenever a quantity is quadratic, its best value is at the vertex. The steps are always the same:
+
+1) Name the variable and write the quantity as a function of it.
+2) Use the other fact in the story to get down to one variable.
+3) Find the vertex, and answer the question that was asked: h is *where* the best happens, k is *how good* it is.
+
+With 200 ft of fence along a river (no fence needed on the river side), the two ends are x and the long side is 200 − 2x. The area is A = x(200 − 2x) = −2x² + 200x. The vertex is at x = 50, so the best pen is 50 by 100 ft, with 5000 ft².
+
+[fig fence]
+ex: Find the vertex of f(x) = −x² + 6x − 4 and say whether it is a maximum.
+= h = −6/(−2) = 3, k = −9 + 18 − 4 = 5
+= **(3, 5), a maximum**
+ex: Write f(x) = x² + 8x + 11 in vertex form.
+= (x² + 8x + 16) − 16 + 11
+= **(x + 4)² − 5**
+ex: A ball's height is h = −16t² + 64t + 5 feet. How high does it go?
+= t = 64/32 = 2 s
+= h = −64 + 128 + 5 = **69 ft**
+more: A parabola has vertex (−2, 3) and passes through (0, −5). Find its equation.
+= −5 = a(2)² + 3, a = −2
+= **f(x) = −2(x + 2)² + 3**
+more: Two numbers add to 30. What is the largest possible product?
+= x(30 − x) = −x² + 30x, h = 15
+= **225**
+more: At $20 a ticket 500 people come, and each $1 rise loses 10 people. Which price brings in the most money?
+= R = (20 + x)(500 − 10x) = −10x² + 300x + 10000
+= x = 15
+= **$35**, for $12,250
+! (20+15)*(500-150) == 12250
+bad: Dropping the minus sign in −b/(2a).
+bad: Giving the vertex x when the question asks for the maximum value, or the reverse.
+bad: Completing the square without balancing: when a is not 1, factor it out of the x terms first and remember it multiplies what you add.
+fc: How do you find the vertex of f(x) = ax² + bx + c? || x = **−b/(2a)**, then put that x into f to get the y value. It is a minimum if a > 0 and a maximum if a < 0.
+@ Graphs of Polynomials | End behavior, zeros and multiplicity, turning points, sketching | End Behavior, Multiplicity
+## The ends
+For large |x| the term with the highest power is far bigger than the rest together. So the ends of a polynomial look like the ends of its **leading term** axⁿ.
+
+- n even, a > 0: both ends up, like x²
+- n even, a < 0: both ends down
+- n odd, a > 0: down on the left, up on the right, like x³
+- n odd, a < 0: up on the left, down on the right
+
+## The zeros
+Factor the polynomial and read off the zeros. The **multiplicity** of a zero is the power of its factor, and it decides what the graph does there.
+
+- **Odd** multiplicity: the graph **crosses** the axis. At 3, 5 and so on it flattens as it crosses.
+- **Even** multiplicity: the graph **touches** and turns back.
+
+The reason is the sign chart. An odd power changes sign at the zero and an even power does not.
+
+## Turning points
+A polynomial of degree n has **at most n − 1** turning points. So a graph with 4 turns needs degree 5 or more.
+
+## A full sketch
+Take f(x) = −x(x − 3)²(x + 2). The leading term is −x⁴, so both ends go down. Zeros: −2 (crosses), 0 (crosses), 3 (touches). The y-intercept is 0. One test value, f(1) = −1·4·3 = −12, tells you the graph is below the axis between 0 and 3. Now the picture is forced.
+
+[fig quartic]
+
+## Between two values
+Polynomial graphs have no breaks. So if f(1) is negative and f(2) is positive, there must be a zero between 1 and 2. This is the **intermediate value theorem**, and it is how a calculator finds zeros it cannot find exactly.
+ex: Describe the ends of f(x) = −2x⁵ + 7x² − 1.
+= odd degree, negative leading coefficient
+= **up on the left, down on the right**
+ex: Give the zeros and multiplicities of f(x) = x²(x − 4)³(x + 1).
+= **0 touches (2), 4 crosses and flattens (3), −1 crosses (1)**
+ex: Find a cubic with zeros −1, 2 and 3 through (0, 12).
+= f = a(x + 1)(x − 2)(x − 3), f(0) = 6a = 12
+= **f(x) = 2(x + 1)(x − 2)(x − 3)**
+more: At most how many turning points has a polynomial of degree 7?
+= **6**
+more: Show that x³ − x − 3 has a zero between 1 and 2.
+= f(1) = −3, f(2) = 3
+= opposite signs and no breaks: **yes, by the intermediate value theorem**
+more: Where is x³ − 4x ≥ 0?
+= x(x − 2)(x + 2), signs −, +, −, + from the left
+= **[−2, 0] ∪ [2, ∞)**
+bad: Reading end behavior from the constant term or the first term written. Use the term of highest power.
+bad: Drawing a graph that passes straight through a zero of even multiplicity.
+bad: Reading the zero of (x + 2) as 2. It is −2.
+fc: What does the multiplicity of a zero tell you about the graph? || **Odd**: the graph crosses the x axis there. **Even**: it touches the axis and turns back. Higher multiplicity means a flatter meeting.
+@ Dividing Polynomials | Long division, synthetic division, remainder and factor theorems | Synthetic Division, Remainder Theorem
+## Long division
+Dividing polynomials works like dividing whole numbers. Divide the leading terms, multiply back, subtract, bring down the next term, and repeat until what is left has smaller degree than the divisor. Write every missing power with a 0 so the columns line up.
+
+The result can be written as
+
+**f(x) = d(x)·q(x) + r(x)**
+
+just as 17 = 5·3 + 2.
+
+## Synthetic division
+When the divisor is **x − c**, only the coefficients matter. To divide 2x³ − 3x² + 4x − 5 by x − 2, write c = 2 and the coefficients 2, −3, 4, −5. Bring down the 2. Then multiply by 2 and add, over and over:
+
+- 2
+- −3 + 2·2 = 1
+- 4 + 2·1 = 6
+- −5 + 2·6 = 7
+
+The answer is 2x² + x + 6 with remainder 7. Each number except the last is a coefficient, one degree lower than you started.
+
+For x + 3, use c = −3.
+
+## Why the remainder matters
+Put x = c into f(x) = (x − c)q(x) + r. The first part vanishes and f(c) = r.
+
+- **Remainder theorem:** the remainder of f(x) ÷ (x − c) is f(c).
+- **Factor theorem:** x − c is a factor exactly when f(c) = 0.
+
+So synthetic division does two jobs at once. It evaluates f at c, and if the result is 0, it hands you the other factor.
+ex: Divide x³ − 2x² − 5x + 6 by x − 3.
+= coefficients 1, −2, −5, 6 with c = 3: 1, 1, −2, 0
+= **x² + x − 2, remainder 0**
+ex: Use long division: (2x³ + 3x² − 4) ÷ (x² + 1).
+= 2x, leaving 3x² − 2x − 4; then 3, leaving −2x − 7
+= **2x + 3 + (−2x − 7)/(x² + 1)**
+! near((2*8+12-4)/5, 2*2+3+(-4-7)/5, 1e-9)
+ex: Is x + 2 a factor of x⁴ − 3x² + 2x − 1?
+= f(−2) = 16 − 12 − 4 − 1 = −1
+= not zero: **no**
+more: Divide x⁴ − 16 by x − 2.
+= 1, 0, 0, 0, −16 with c = 2: 1, 2, 4, 8, 0
+= **x³ + 2x² + 4x + 8**
+more: Find k so that x − 1 is a factor of x³ + kx² − 5x + 2.
+= 1 + k − 5 + 2 = 0
+= **k = 2**
+more: Find f(5) for f(x) = x³ − 6x² + 3x + 9 by synthetic division.
+= 1, −1, −2, −1
+= **f(5) = −1**
+! 125-150+15+9 == -1
+bad: Leaving out a zero for a missing power. x⁴ − 16 has coefficients 1, 0, 0, 0, −16.
+bad: Using c = 3 for the divisor x + 3. It is x − (−3), so c = −3.
+bad: Using synthetic division for divisors such as x² + 1. It works only for x − c.
+fc: What do the remainder and factor theorems say? || The remainder when f(x) is divided by x − c is **f(c)**. So x − c is a factor exactly when **f(c) = 0**.
+@ Zeros of Polynomials | Rational zeros, conjugate pairs, the fundamental theorem, building a polynomial from its zeros | Rational Zero Theorem, Fundamental Theorem of Algebra
+## How many zeros?
+The **fundamental theorem of algebra** says that a polynomial of degree n ≥ 1 has exactly n zeros, if you count complex ones and repeat each one as often as its multiplicity. A cubic has three, but perhaps only one of them is real.
+
+If the coefficients are real, complex zeros come in **conjugate pairs**: 2 + 5i brings 2 − 5i. So a real polynomial of odd degree always has at least one real zero.
+
+## Where to look: rational zeros
+If a fraction p/q in lowest terms is a zero of a polynomial with whole-number coefficients, then **p divides the constant term and q divides the leading coefficient**. That gives a short list to test. For 2x³ − 3x² − 8x + 12, p is one of 1, 2, 3, 4, 6, 12 and q is 1 or 2, with either sign.
+
+## The full method
+1) Factor out any common factor or power of x.
+2) List the possible rational zeros.
+3) Test them by synthetic division until one leaves remainder 0. Try ±1 first.
+4) Continue with the **quotient**, not the original. Try the same zero again, because it may be repeated.
+5) When a quadratic is left, factor it or use the formula.
+
+For the example, x = 2 works: coefficients 2, 1, −6, 0. The quotient 2x² + x − 6 = (2x − 3)(x + 2). The zeros are 2, 3/2 and −2.
+
+## From zeros to a polynomial
+Multiply the factors. For a pair 2 ± 5i, multiply the two together first: (x − 2)² + 25 = x² − 4x + 29. All the i's are gone. The result can be multiplied by any constant, and one extra point fixes it.
+
+Not every polynomial has rational zeros. x³ − x − 3 has none, and its real zero, about 1.672, has to be found with a graph or by narrowing down.
+! near(1.672**3-1.672-3, 0, .01)
+ex: Find all zeros of x³ − 4x² + x + 6.
+= x = −1: 1, −5, 6, 0
+= x² − 5x + 6 = (x − 2)(x − 3)
+= **−1, 2, 3**
+ex: Find all zeros of x³ − 3x² + 4x − 12.
+= x²(x − 3) + 4(x − 3) = (x − 3)(x² + 4)
+= **3, 2i, −2i**
+ex: Find a cubic with real coefficients and zeros 1 and 3 − i.
+= the third zero is 3 + i
+= (x − 1)[(x − 3)² + 1] = (x − 1)(x² − 6x + 10)
+= **x³ − 7x² + 16x − 10**
+more: List the possible rational zeros of 3x³ + 2x − 4.
+= p: 1, 2, 4. q: 1, 3
+= **±1, ±2, ±4, ±1/3, ±2/3, ±4/3**
+more: Solve 2x³ + x² − 13x + 6 = 0.
+= x = 2: 2, 5, −3, 0
+= 2x² + 5x − 3 = (2x − 1)(x + 3)
+= **x = 2, 1/2, −3**
+more: Find all zeros of x⁴ + 3x² − 4.
+= (x² + 4)(x² − 1)
+= **±1, ±2i**
+bad: Going back to the original polynomial after finding a zero. Work with the quotient; it is smaller.
+bad: Turning the list upside down. In p/q the constant term gives the top.
+bad: Leaving out the conjugate when building a polynomial from complex zeros.
+fc: How do you find all the zeros of a cubic by hand? || List the possible rational zeros p/q, test them with **synthetic division** until the remainder is 0, then solve the **quadratic quotient** by factoring or the formula.
