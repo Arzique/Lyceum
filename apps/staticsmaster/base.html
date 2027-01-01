@@ -8124,7 +8124,7 @@ const bkRng = (a) => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a
 const BK_SEEDS = [101, 202];
 function bkSetItems(v) {
     const ids = v === 'ALL' ? STATICS_TOPICS.map(t => t.id) : v === 'MIX' ? STATICS_TOPICS.filter(t => GENS.some(g => g.topics.includes(t.id) && pracMixHas(g))).map(t => t.id) : bkScopeTopics(v), seen = new Set(), out = [];
-    ids.forEach(id => { const t = STATICS_TOPICS.find(x => x.id === id); const gs = GENS.filter(g => g.topics[0] === id || (ids.length === 1 && g.topics.includes(id))); BK_SEEDS.forEach((sd, k) => gs.forEach(g => { const key = GENS.indexOf(g) + ':' + sd; if (seen.has(key)) return; seen.add(key); out.push({ gen: g, seed: sd * 7919 + GENS.indexOf(g), label: (t ? t.arts.replace(/^Arts?\. /, '') : id), title: g.bookTitle }); })); });
+    ids.forEach(id => { const t = STATICS_TOPICS.find(x => x.id === id); const gs = GENS.filter(g => g.topics[0] === id || (ids.length === 1 && g.topics.includes(id))); BK_SEEDS.forEach((sd, k) => gs.forEach(g => { const key = GENS.indexOf(g) + ':' + sd; if (seen.has(key)) return; seen.add(key); out.push({ gen: g, seed: sd * 7919 + GENS.indexOf(g), label: (t ? t.arts.replace(/^Arts?\. /, '') : id), title: g.bookTitle || g.title }); })); });
     return out;
 }
 const BK = { mode: 'rand', idx: -1, scope: null, jump: false };
@@ -16200,7 +16200,7 @@ const DYN_GENS = (() => {
     const sp = (cls, s) => `<span class="t-${cls}">${s}</span>`;
     const SHORT = {}; DYN_TOPICS.forEach(t => { SHORT[t.id] = t.short; });
     // P(topics, dim, title, fn): fn() returns the problem fields; badge and dimLabel are filled in here
-    const P = (topics, dim, title, fn) => L.push({ topics, dim, make() { const o = fn(); return Object.assign({ badge: SHORT[topics[0]] + (o.tag ? ' · ' + o.tag : ''), dimLabel: o.dimLabel || (dim === 'both' ? '1D' : dim), title }, o); } });
+    const P = (topics, dim, title, fn) => L.push({ topics, dim, title, make() { const o = fn(); return Object.assign({ badge: SHORT[topics[0]] + (o.tag ? ' · ' + o.tag : ''), dimLabel: o.dimLabel || (dim === 'both' ? '1D' : dim), title }, o); } });
     const inp = (id, label, unit, ans, hint) => ({ id, label, unit, ans, hint: hint || '' });
     // ---- drawing helpers (740 × 370 canvas, dark theme) ----
     const CL = { ink: '#e2e8f0', mute: '#94a3b8', dim: '#475569', teal: '#2dd4bf', amb: '#f59e0b', rose: '#fb7185', sky: '#38bdf8', vio: '#c084fc', grn: '#34d399', pink: '#f472b6' };

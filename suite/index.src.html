@@ -653,6 +653,7 @@ const LYH = window.LYH = (() => {
     }
     // features a news item can open inside a subject
     const FEAT = {   // the subjects' feature modules are script-level consts, so reach them through the frame's eval
+        labs: (w) => { if (!w.LY_AD.courseId()) w.LY_AD.setCourse('p1'); setTimeout(() => w.LY.lab(), 60); }, drawit: (w) => { if (!w.LY_AD.courseId()) w.LY_AD.setCourse('o1'); setTimeout(() => w.LY.lab('drawit'), 60); }, ca: (w) => w.LY_AD.setCourse('ca'),
         p2: (w) => w.LY_AD.setCourse('p2'), dyn: (w) => w.LY_AD.setCourse('dy'),
         c1: (w) => w.LY_AD.setCourse('c1'), pc: (w) => w.LY_AD.setCourse('pc'), p1: (w) => w.LY_AD.setCourse('p1'), st: (w) => w.LY_AD.setCourse('st'), o1: (w) => w.LY_AD.setCourse('o1'),
         de: (w) => w.LY_AD.setCourse('de'), gc: (w) => w.LY_AD.setCourse('gc'), o2: (w) => w.LY_AD.setCourse('o2'), ic: (w) => w.LY_AD.setCourse('ic'),
@@ -710,6 +711,7 @@ const LYH = window.LYH = (() => {
     }
     /* What's new board: newest first. `run` opens the feature (see FEAT); one entry per thing worth trying. */
     const ART = {
+        labs: '<svg viewBox="0 0 120 72" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 8H70M54 8V28L36 58Q34 65 42 65H78Q86 65 84 58L66 28V8"/><path d="M45 44H75L82 58Q84 64 78 64H42Q36 64 38 58Z" fill="currentColor" fill-opacity=".22" stroke="none"/><circle cx="54" cy="54" r="3" fill="currentColor" stroke="none"/><circle cx="66" cy="49" r="2.2" fill="currentColor" stroke="none"/><path d="M10 62V26M10 62H28M12 52q6-18 14-14" opacity=".45"/><path d="M94 20h16M94 32h16M94 44h10" opacity=".45"/></svg>',
         grapher: '<svg viewBox="0 0 120 72" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 62H114M18 68V6" opacity=".35"/><path d="M30 60V40Q44 18 60 20T88 44V60Z" fill="currentColor" opacity=".18" stroke="none"/><path d="M14 58Q44 2 64 22T112 50"/><path d="M24 48L92 6" stroke-dasharray="5 5" opacity=".8"/><circle cx="52" cy="23" r="4" fill="currentColor"/></svg>',
         beams: '<svg viewBox="0 0 120 72" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12H110" stroke-width="4"/><path d="M10 12l-6 9h12zM110 12l-6 9h12z" fill="currentColor" stroke="none" opacity=".6"/><path d="M52 2v8M68 2v8" opacity=".7"/><path d="M10 30H110M10 54H110" opacity=".3"/><path d="M10 30V24H60V36H110V30" /><path d="M10 54Q35 40 60 42T110 54" fill="currentColor" fill-opacity=".18"/></svg>',
         mech: '<svg viewBox="0 0 120 72" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="24" cy="46" r="12" opacity=".5"/><circle cx="92" cy="46" r="12" opacity=".5"/><path d="M36 46H80" opacity=".35"/><path d="M28 30Q56 -2 88 28"/><path d="M80 22l9 7-11 2" fill="currentColor"/><circle cx="20" cy="30" r="2.6" fill="currentColor" stroke="none"/><circle cx="28" cy="30" r="2.6" fill="currentColor" stroke="none"/></svg>',
@@ -727,6 +729,9 @@ const LYH = window.LYH = (() => {
         fixes: '<svg viewBox="0 0 120 72" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="36" r="26" fill="currentColor" fill-opacity=".14"/><path d="M47 37l9 9 18-20" stroke-width="4"/></svg>'
     };
     const NEWS = [
+        { v: '1.3.0', id: 'labs', p: 'physicsmaster', art: 'labs', title: 'Labs in every subject', text: 'Nearly a hundred experiments to set up, drag and play: circuits, bridges, orbits, titrations, 3D surfaces and more. Find them under Tools, in the lessons they go with, or from the search bar.', run: 'feat:labs' },
+        { v: '1.3.0', id: 'e-courses', p: 'calcmaster', art: 'grapher', title: 'Three new math courses', text: 'College Algebra, Introductory Statistics and Fundamental Concepts of Math are here in full: 96 topics of notes, 128 problem types, tests, flashcards and arcade games.', run: 'feat:ca' },
+        { v: '1.3.0', id: 'draw', p: 'chemmaster', art: 'mech', title: 'Draw it and get graded', text: 'Draw a structure and Kekulé checks it, hunt for every isomer, or work out a molecule from its spectra.', run: 'feat:drawit' },
         { v: '1.2.2', id: 'c1-notes', p: 'calcmaster', art: 'grapher', title: 'Calculus I notes are complete', text: 'All 12 units, from limits and derivatives to integrals and volumes, are written out in full with worked examples and more than 100 figures.', run: 'feat:c1' },
         { v: '1.2.2', id: 'p2-figs', p: 'physicsmaster', art: 'p2', title: 'Clearer Physics 2 figures', text: 'A corrected light spectrum, and cleaner rays and labels in light, optics, circuits and motors.', run: 'feat:p2' },
         { v: '1.2.2', id: 'dy-figs', p: 'staticsmaster', art: 'dyn', title: 'Clearer Statics and Dynamics figures', text: 'Cut-off figure text in Statics is whole again, and the work, energy, momentum and impact figures in Dynamics are easier to read.', run: 'feat:dyn' },
