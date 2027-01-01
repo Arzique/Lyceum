@@ -1467,10 +1467,10 @@ function renderLearn(n) {
   $('v-learn').innerHTML = `<div class="card"><h2 style="font-size:19px;margin:0">Course map, in chapter order</h2><div class="muted" style="font-size:13px">Each chapter: notes, key tables and common traps, then practice by topic.</div>
     <div class="row" style="margin-top:10px"><button class="btn hot" onclick="startPractice(${n})">Practice this chapter</button>${T.some(t => t.ch === n && t.lv) ? `<button class="btn" style="border-color:#f43f5e;color:#fda4af" onclick="startPractice(${n}, null, '2')">Challenge questions</button>` : ''}<button class="btn" onclick="go('ref')">Reference sheet</button><button class="btn" onclick="FC.ch='${n}';FC.i=0;go('cards')">Chapter flashcards (${nc})</button></div>
     <div class="mapgrid">${CH.map(x => `<button class="${x.n === n ? 'on' : ''}" onclick="renderLearn(${x.n})"><small>${x.n ? 'Ch ' + x.n : 'Before Ch 1'}</small>${x.short}</button>`).join('')}</div></div>
-  <div class="card lesson" style="margin-top:14px"><div class="row"><span style="color:var(--ly-mut,#94a3b8);font-size:13px;font-weight:500">${c.n ? 'Chapter ' + c.n : 'Toolbox, before Chapter 1'}</span></div><h2 style="margin-top:8px">${c.title}</h2>${LESSONS[n]}
+  <div class="card lesson" style="margin-top:14px"><div class="row"><span style="color:var(--ly-mut,#94a3b8);font-size:13px;font-weight:500">${c.n ? 'Chapter ' + c.n : 'Toolbox, before Chapter 1'}</span></div><h2 style="margin-top:8px">${c.title}</h2>${LESSONS[n]}${mxLearn(n)}
     <div class="row" style="margin-top:14px">${n > 0 ? `<button class="btn" onclick="renderLearn(${n - 1})">← ${CH[n - 1].short}</button>` : ''}<button class="btn hot" style="margin-left:10px" onclick="startPractice(${n})">Practice this chapter</button><span style="margin-left:auto"></span>${n < CH.length - 1 ? `<button class="btn" onclick="renderLearn(${n + 1})">${CH[n + 1].short} →</button>` : ''}</div></div>
   <h3>Practice by topic</h3><div class="grid g3">${tys.map(([t, i]) => { const st = stats[t.id]; return `<div class="card chc" onclick="startPractice(${n},${i})"><div style="font-weight:600;color:#fff">${t.title}</div><div class="muted" style="font-size:12.5px">${t.n ?? t.qs.length} questions${st ? ` · ${st[0]}/${st[1]} correct` : ''}</div></div>`; }).join('')}</div>`;
-  window.scrollTo(0, 0);
+  mxLearnOpen(n); window.scrollTo(0, 0);
 }
 /* ---------- practice exam ---------- */
 let EX = null, exTimer = null;
@@ -1636,7 +1636,8 @@ const ACTS = [
   ['rush', 'Reaction Rush', 'Ninety seconds, three lives: predict products as fast as you can for a high score.', '#fb7185'],
   ['synth', 'Synthesis puzzles', 'Get from the starting material to the target in two or three steps by choosing each reagent.', '#2dd4bf'],
   ['route', 'Synthesis roadmap', 'Plan multi-step routes between functional groups on a reaction map, or fill in the whole map’s reagents.', '#38bdf8'],
-  ['mech', 'Mechanism arrows', 'Draw the curved arrows for S<sub>N</sub>1, S<sub>N</sub>2, E2, additions and rearrangements, one step at a time.', '#fbbf24'],
+  ['mech', 'Mechanism arrows', 'Draw the curved arrows for S<sub>N</sub>1, S<sub>N</sub>2, E2, additions and rearrangements, one step at a time. Get told what is wrong with each arrow.', '#fbbf24'],
+  ['res', 'Resonance arrows', 'Push lone pairs and π bonds to get from one resonance structure to the next.', '#2dd4bf'],
   ['tap', 'Tap the atoms', 'Find the chirality centers, the most acidic H, the sp carbons or the Markovnikov carbon by tapping the structure.', '#38bdf8'],
   ['names', 'Name it', 'Type the IUPAC name of the structure shown. Current and older styles both count.', '#34d399'],
   ['nmr', 'Spectra lab', 'Read a drawn <sup>1</sup>H NMR spectrum with the formula and IR, then pick the structure.', '#e879f9'],
@@ -1656,7 +1657,7 @@ function openAct(k) {
   document.querySelectorAll('.hb-nav .hb-btn[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === 'act'));
   stopRush(); window.scrollTo(0, 0);
   if (k === 'review') return startReview();
-  ({ hard: () => startPractice('all', null, '2'), daily: dailyStart, rush: rushStart, synth: synthNext, mech: () => mechStart(), route: () => routeStart(), tap: tapNext, names: nameNext, nmr: nmrNext, rank: rankNext, match: matchStart })[k]();
+  ({ hard: () => startPractice('all', null, '2'), daily: dailyStart, rush: rushStart, synth: synthNext, mech: () => { MX = null; mechStart(); }, res: () => { MX = null; mechStart('res'); }, route: () => routeStart(), tap: tapNext, names: nameNext, nmr: nmrNext, rank: rankNext, match: matchStart })[k]();
 }
 const back = (t, extra) => `<div class="row" style="margin-bottom:10px"><button class="btn" onclick="go('act')">← Activities</button><h2 style="margin:0 0 0 6px">${t}</h2><span style="margin-left:auto"></span>${extra || ''}</div>`;
 function setBest(k, v, higher = true) { const b = store.get('best', {}); if (b[k] == null || (higher ? v > b[k] : v < b[k])) { b[k] = v; store.set('best', b); return true; } return false; }
@@ -1979,7 +1980,7 @@ const KC = (() => {
   function get(id) {
     if (data[id]) return data[id]; const d = rd(id); if (!d) return null;
     BANK.add(d.mols);
-    return data[id] = { CH: d.CH, LESSONS: d.LESSONS, CARDS: d.CARDS, REF: d.REF, T: d.types, ACT: d.act || {}, ACTS: d.acts, KM: d.meta };
+    return data[id] = { CH: d.CH, LESSONS: d.LESSONS, CARDS: d.CARDS, REF: d.REF, T: d.types, ACT: d.act || {}, ACTS: id === 'o2' ? d.acts.flatMap(a => a[0] === 'tap' ? [['mech', 'Mechanism arrows', 'Draw the curved arrows for additions, substitutions on rings, aldols and ester hydrolysis, one step at a time.', '#fbbf24'], ['res', 'Resonance arrows', 'Push lone pairs and π bonds to get from one resonance structure to the next.', '#2dd4bf'], a] : [a]) : d.acts, KM: d.meta };
   }
   const swapA = (a, b) => a.splice(0, a.length, ...b);
   const swapO = (a, b) => { Object.keys(a).forEach(k => delete a[k]); Object.assign(a, b); };
@@ -2521,6 +2522,10 @@ const CO = (() => {
 .mx-svg .sel{fill:rgba(251,191,36,.35)!important;stroke:#fbbf24;stroke-width:1.5}
 .mx-svg .arr{fill:none;stroke:#fb7185;stroke-width:2.4;cursor:pointer}
 .mx-svg .arr.ok{stroke:var(--ok)}.mx-svg .arr.no{stroke:var(--bad)}.mx-svg .arr.ans{stroke:#38bdf8;stroke-dasharray:6 4}
+.mx-svg .arr.go{stroke:var(--acc);stroke-dasharray:260;animation:mxgo .7s ease both;cursor:default}@keyframes mxgo{from{stroke-dashoffset:260}to{stroke-dashoffset:0}}
+html.ly-still .mx-svg .arr.go{animation:none}@media (prefers-reduced-motion:reduce){.mx-svg .arr.go{animation:none}}
+.mx-learn{margin:22px 0 6px;padding:16px;border:1px solid var(--ln);border-radius:12px}.mx-frame{max-width:620px;margin:10px 0}.mx-cap{min-height:3.2em;margin:4px 0 10px}.mx-pick{gap:6px}.mx-pick .btn.on{border-color:var(--acc)}
+.mx-why{margin:6px 0 0;padding-left:18px}.mx-why li{margin:3px 0}
 .mx-steps{display:flex;gap:6px;flex-wrap:wrap}.mx-steps span{font:600 12px "JetBrains Mono",monospace;padding:3px 9px;border-radius:99px;border:1px solid var(--ln2);color:var(--mut)}
 .mx-steps span.on{border-color:var(--acc);color:#fff}.mx-steps span.dn{border-color:var(--ok);color:var(--ok)}
 </style>
@@ -2569,8 +2574,81 @@ const MECHS = [
       { a: ['C C 170 110', 'M1 H₃C 110 75', 'M2 H₃C 110 150', 'M3 CH₃ 225 65', 'O OH 245 140 2', 'H H 330 140', 'Br Br 400 140 3'], b: ['C-M1', 'C-M2', 'C-M3', 'C-O', 'H-Br'], ans: [['lp:O>H', 'H-Br>Br']], e: 'The OH is protonated: OH⁻ is a poor leaving group, but water is a good one.' },
       { a: ['C C 170 110', 'M1 H₃C 110 75', 'M2 H₃C 110 150', 'M3 CH₃ 225 65', 'O OH₂ 250 145 1 +', 'Br Br 400 60 4 -'], b: ['C-M1', 'C-M2', 'C-M3', 'C-O'], ans: [['C-O>O']], e: 'Water leaves, taking the C–O electrons, to give the tertiary carbocation.' },
       { a: ['C C 190 110 0 +', 'M1 H₃C 130 75', 'M2 H₃C 130 150', 'M3 CH₃ 245 70', 'Br Br 330 140 4 -'], b: ['C-M1', 'C-M2', 'C-M3'], ans: [['lp:Br>C']], e: 'Bromide attacks the carbocation.' }],
-    end: { a: ['C C 190 110', 'M1 H₃C 130 75', 'M2 H₃C 130 150', 'M3 CH₃ 245 70', 'Br Br 265 145 3'], b: ['C-M1', 'C-M2', 'C-M3', 'C-Br'] } }
+    end: { a: ['C C 190 110', 'M1 H₃C 130 75', 'M2 H₃C 130 150', 'M3 CH₃ 245 70', 'Br Br 265 145 3'], b: ['C-M1', 'C-M2', 'C-M3', 'C-Br'] } },
+  { id: 'ab', t: 'Proton transfer: acetic acid and hydroxide', why: 'Every acid–base step looks like this: two arrows, one to the H and one back to the atom it leaves.',
+    steps: [{ a: ['M H₃C 60 120', 'C C 125 120', 'O1 O 125 50 2', 'O2 O 190 120 2', 'H H 245 120', 'O OH 350 120 3 -'], b: ['M-C', 'C=O1', 'C-O2', 'O2-H'], ans: [['lp:O>H', 'O2-H>O2']], e: 'Hydroxide takes the proton, and the O–H electrons stay behind on oxygen. Acetate shares its charge over two oxygens, so the products win.' }],
+    end: { a: ['M H₃C 60 120', 'C C 125 120', 'O1 O 125 50 2', 'O2 O 190 120 3 -', 'O OH₂ 350 120 2'], b: ['M-C', 'C=O1', 'C-O2'] } },
+  { id: 'e1', t: 'E1: tert-butyl bromide loses HBr', why: 'Same first step as S<sub>N</sub>1. Then a weak base takes a β-H instead of attacking the carbon.',
+    steps: [
+      { a: ['C C 230 110', 'M1 H₃C 290 65', 'M2 CH₃ 290 160', 'C1 H₂C 160 110', 'H H 120 60', 'Br Br 230 185 3'], b: ['C-M1', 'C-M2', 'C-C1', 'C1-H', 'C-Br'], ans: [['C-Br>Br']], e: 'The slow step: the leaving group goes first, by itself.' },
+      { a: ['C C 230 120 0 +', 'M1 H₃C 290 75', 'M2 CH₃ 290 170', 'C1 H₂C 160 120', 'H H 120 70', 'O H₂O 60 30 2', 'Br Br 400 190 4 -'], b: ['C-M1', 'C-M2', 'C-C1', 'C1-H'], ans: [['lp:O>H', 'C1-H>C-C1']], e: 'Water takes a β-H. The C–H electrons slide over to fill the empty orbital and become the π bond.' }],
+    end: { a: ['C C 230 120', 'M1 CH₃ 290 75', 'M2 CH₃ 290 170', 'C1 H₂C 160 120', 'O H₃O 60 30 1 +', 'Br Br 400 190 4 -'], b: ['C-M1', 'C-M2', 'C1=C'] } },
+  { id: 'epox', t: 'Opening an epoxide with methoxide', why: 'The strained ring opens by S<sub>N</sub>2, even though an alkoxide is a poor leaving group. Water then adds the last H.',
+    steps: [
+      { a: ['C1 H₂C 150 140', 'C2 CH₂ 240 140', 'O O 195 75 2', 'N CH₃O 370 160 3 -'], b: ['C1-C2', 'C1-O', 'C2-O'], ans: [['lp:N>C2', 'C2-O>O'], ['lp:N>C1', 'C1-O>O']], e: 'Methoxide attacks a ring carbon from behind as its C–O bond breaks. Both carbons are the same here.' },
+      { a: ['C1 H₂C 130 120', 'C2 CH₂ 210 120', 'O O 130 55 3 -', 'N OCH₃ 285 120 2', 'H H 215 30', 'W OH 290 30 2'], b: ['C1-C2', 'C1-O', 'C2-N', 'H-W'], ans: [['lp:O>H', 'H-W>W']], e: 'The alkoxide takes a proton from water.' }],
+    end: { a: ['C1 H₂C 130 120', 'C2 CH₂ 210 120', 'O OH 130 55 2', 'N OCH₃ 285 120 2', 'W OH 380 50 3 -'], b: ['C1-C2', 'C1-O', 'C2-N'] } },
+  { id: 'da', c: 'o2', t: 'Diels–Alder: butadiene and ethene', why: 'Three arrows going round a ring, all at once. Two π bonds become two σ bonds, and one π bond moves to the middle.',
+    steps: [{ a: ['C1 H₂C 150 175', 'C2 HC 110 125', 'C3 HC 110 70', 'C4 H₂C 150 25', 'C5 CH₂ 300 70', 'C6 CH₂ 300 130'], b: ['C1=C2', 'C2-C3', 'C3=C4', 'C5=C6'], ans: [['C1=C2>C2-C3', 'C3=C4>C5', 'C5=C6>C1'], ['C3=C4>C2-C3', 'C1=C2>C6', 'C5=C6>C4']], e: 'The arrows can go round either way. Each new σ bond gets its electrons from a π bond.' }],
+    end: { a: ['C1 H₂C 200 180', 'C2 HC 140 145', 'C3 HC 140 75', 'C4 H₂C 200 40', 'C5 CH₂ 260 75', 'C6 CH₂ 260 145'], b: ['C1-C2', 'C2=C3', 'C3-C4', 'C4-C5', 'C5-C6', 'C6-C1'] } },
+  { id: 'eas', c: 'o2', t: 'Nitration of benzene', why: 'Every aromatic substitution has the same two steps: the ring attacks an electrophile, then loses H⁺ to become aromatic again.',
+    steps: [
+      { a: ['C1 CH 210 115', 'C2 CH 165 160', 'C3 CH 100 160', 'C4 HC 60 115', 'C5 HC 100 65', 'C6 CH 165 65', 'N N 320 115 0 +', 'Oa O 320 50 2', 'Ob O 320 180 2'], b: ['C1=C2', 'C2-C3', 'C3=C4', 'C4-C5', 'C5=C6', 'C6-C1', 'N=Oa', 'N=Ob'], ans: [['C1=C2>N', 'N-Oa>Oa'], ['C1=C2>N', 'N-Ob>Ob'], ['C5=C6>N', 'N-Oa>Oa'], ['C5=C6>N', 'N-Ob>Ob']], e: 'A π bond of the ring attacks nitrogen, and one N=O bond opens so nitrogen keeps its octet.' },
+      { a: ['C1 C 210 115', 'C2 CH 165 160 0 +', 'C3 CH 100 160', 'C4 HC 60 115', 'C5 HC 100 65', 'C6 CH 165 65', 'N NO₂ 285 80', 'H H 265 160', 'W H₂O 380 185 2'], b: ['C1-C2', 'C2-C3', 'C3=C4', 'C4-C5', 'C5=C6', 'C6-C1', 'C1-N', 'C1-H'], ans: [['lp:W>H', 'C1-H>C1-C2']], e: 'Water takes the H from the sp³ carbon. Its electrons drop back into the ring, which is aromatic again.' }],
+    end: { a: ['C1 C 210 115', 'C2 CH 165 160', 'C3 CH 100 160', 'C4 HC 60 115', 'C5 HC 100 65', 'C6 CH 165 65', 'N NO₂ 285 115', 'W H₃O 390 185 1 +'], b: ['C1=C2', 'C2-C3', 'C3=C4', 'C4-C5', 'C5=C6', 'C6-C1', 'C1-N'] } },
+  { id: 'grig', c: 'o2', t: 'Grignard reagent and acetaldehyde', why: 'The carbon of CH₃MgBr behaves like CH₃⁻. It adds to C=O, and acid in a second step gives the alcohol.',
+    steps: [
+      { a: ['M H₃C 90 120 1 -', 'C C 230 120', 'O O 230 45 2', 'H1 H 290 165', 'R CH₃ 170 175'], b: ['C=O', 'C-H1', 'C-R'], ans: [['lp:M>C', 'C-O>O']], e: 'The carbon nucleophile attacks the δ+ carbonyl carbon, pushing the π electrons up onto oxygen.' },
+      { a: ['M H₃C 150 120', 'C C 220 120', 'O O 220 55 3 -', 'H1 H 285 120', 'R CH₃ 220 185', 'H H 310 45', 'W OH₂ 390 45 1 +'], b: ['M-C', 'C-O', 'C-H1', 'C-R', 'H-W'], ans: [['lp:O>H', 'H-W>W']], e: 'Aqueous acid, added afterwards, protonates the alkoxide.' }],
+    end: { a: ['M H₃C 150 120', 'C C 220 120', 'O OH 220 50 2', 'H1 H 285 120', 'R CH₃ 220 185', 'W OH₂ 390 45 2'], b: ['M-C', 'C-O', 'C-H1', 'C-R'] } },
+  { id: 'sap', c: 'o2', t: 'Saponification of methyl acetate', why: 'Add, then eliminate: the pattern for every carboxylic acid derivative. The last proton transfer makes it go to completion.',
+    steps: [
+      { a: ['M H₃C 150 120', 'C C 220 120', 'O O 220 50 2', 'L OCH₃ 300 120 2', 'N HO 80 190 3 -'], b: ['M-C', 'C=O', 'C-L'], ans: [['lp:N>C', 'C-O>O']], e: 'Hydroxide adds to the carbonyl carbon and makes a tetrahedral intermediate.' },
+      { a: ['M H₃C 150 120', 'C C 220 120', 'O O 220 50 3 -', 'L OCH₃ 300 120 2', 'N OH 220 190 2'], b: ['M-C', 'C-O', 'C-L', 'C-N'], ans: [['lp:O>C-O', 'C-L>L']], e: 'The C=O forms again and pushes out methoxide.' },
+      { a: ['M H₃C 80 120', 'C C 145 120', 'O O 145 50 2', 'N O 210 120 2', 'H H 262 120', 'L OCH₃ 380 120 3 -'], b: ['M-C', 'C=O', 'C-N', 'N-H'], ans: [['lp:L>H', 'N-H>N']], e: 'Methoxide takes the acid proton. This step is so far downhill that the whole reaction cannot go back.' }],
+    end: { a: ['M H₃C 80 120', 'C C 145 120', 'O O 145 50 2', 'N O 210 120 3 -', 'L HOCH₃ 370 120 2'], b: ['M-C', 'C=O', 'C-N'] } },
+  { id: 'aldol', c: 'o2', t: 'Aldol addition of acetaldehyde', why: 'Base makes an enolate, the enolate attacks a second aldehyde, and water adds the last H.',
+    steps: [
+      { a: ['Ca H₂C 200 130', 'C CH 270 130', 'O O 270 60 2', 'H H 140 95', 'B HO 60 60 3 -'], b: ['Ca-H', 'Ca-C', 'C=O'], ans: [['lp:B>H', 'Ca-H>Ca-C', 'C-O>O']], e: 'The α-H is acidic because the charge ends up on oxygen. Three arrows, like an E2.' },
+      { a: ['Ca CH₂ 170 130', 'C HC 100 130', 'O O 100 60 3 -', 'C2 CH 290 130', 'O2 O 290 60 2', 'M CH₃ 350 170'], b: ['Ca=C', 'C-O', 'C2=O2', 'C2-M'], ans: [['lp:O>C-O', 'Ca-C>C2', 'C2-O2>O2']], e: 'The O⁻ pushes back down, and the enolate’s α-carbon attacks the other carbonyl. This makes the new C–C bond.' },
+      { a: ['Ca CH₂ 170 130', 'C HC 100 130', 'O O 100 60 2', 'C2 CH 240 130', 'O2 O 240 60 3 -', 'M CH₃ 310 130', 'H H 320 45', 'W OH 390 45 2'], b: ['Ca-C', 'C=O', 'Ca-C2', 'C2-O2', 'C2-M', 'H-W'], ans: [['lp:O2>H', 'H-W>W']], e: 'Water protonates the alkoxide and gives hydroxide back, so the base is a catalyst.' }],
+    end: { a: ['Ca CH₂ 170 130', 'C HC 100 130', 'O O 100 60 2', 'C2 CH 240 130', 'O2 OH 240 60 2', 'M CH₃ 310 130', 'W OH 400 60 3 -'], b: ['Ca-C', 'C=O', 'Ca-C2', 'C2-O2', 'C2-M'] } }
 ];
+/* resonance: the same arrows, but atoms stay put and only electrons move */
+const RESON = [
+  { id: 'r-all', t: 'Allyl cation', why: 'A π bond next to an empty orbital slides over. Nothing else moves.', steps: [{ a: ['C1 H₂C 130 120 0 +', 'C2 CH 220 75', 'C3 CH₂ 310 120'], b: ['C1-C2', 'C2=C3'], ans: [['C2=C3>C1-C2']], e: 'One arrow: the π bond moves toward the +, and the + turns up at the far end.' }], end: { a: ['C1 H₂C 130 120', 'C2 CH 220 75', 'C3 CH₂ 310 120 0 +'], b: ['C1=C2', 'C2-C3'] } },
+  { id: 'r-an', t: 'Allyl anion', why: 'A lone pair next to a π bond: push the pair in and the π electrons out.', steps: [{ a: ['C1 H₂C 130 120 1 -', 'C2 CH 220 75', 'C3 CH₂ 310 120'], b: ['C1-C2', 'C2=C3'], ans: [['lp:C1>C1-C2', 'C2=C3>C3']], e: 'Two arrows, so the middle carbon never has five bonds.' }], end: { a: ['C1 H₂C 130 120', 'C2 CH 220 75', 'C3 CH₂ 310 120 1 -'], b: ['C1=C2', 'C2-C3'] } },
+  { id: 'r-ac', t: 'Acetate ion', why: 'The two oxygens are equal: each carries half of the charge.', steps: [{ a: ['M H₃C 140 120', 'C C 220 120', 'O1 O 285 70 2', 'O2 O 285 175 3 -'], b: ['M-C', 'C=O1', 'C-O2'], ans: [['lp:O2>C-O2', 'C-O1>O1']], e: 'The O⁻ lone pair makes a new π bond while the old one goes up to the other oxygen.' }], end: { a: ['M H₃C 140 120', 'C C 220 120', 'O1 O 285 70 3 -', 'O2 O 285 175 2'], b: ['M-C', 'C-O1', 'C=O2'] } },
+  { id: 'r-en', t: 'Enolate ion', why: 'The charge is shared by a carbon and an oxygen. The form with O⁻ counts more, but the carbon does most of the reacting.', steps: [{ a: ['Ca H₂C 130 130 1 -', 'C CH 210 130', 'O O 275 75 2'], b: ['Ca-C', 'C=O'], ans: [['lp:Ca>Ca-C', 'C-O>O']], e: 'The pair on carbon becomes the C=C, and the C=O electrons go to oxygen.' }], end: { a: ['Ca H₂C 130 130', 'C CH 210 130', 'O O 275 75 3 -'], b: ['Ca=C', 'C-O'] } },
+  { id: 'r-am', t: 'Amide', why: 'This is why an amide nitrogen is flat and hardly basic: its lone pair is busy.', steps: [{ a: ['M H₃C 130 130', 'C C 210 130', 'O O 210 55 2', 'N NH₂ 290 130 1'], b: ['M-C', 'C=O', 'C-N'], ans: [['lp:N>C-N', 'C-O>O']], e: 'Nitrogen’s lone pair forms C=N, and the C=O opens onto oxygen.' }], end: { a: ['M H₃C 130 130', 'C C 210 130', 'O O 210 55 3 -', 'N NH₂ 290 130 0 +'], b: ['M-C', 'C-O', 'C=N'] } },
+  { id: 'r-oz', t: 'Ozone', why: 'Both O–O bonds come out the same length, between a single and a double.', steps: [{ a: ['O1 O 140 130 2', 'O2 O 220 80 1 +', 'O3 O 300 130 3 -'], b: ['O1=O2', 'O2-O3'], ans: [['lp:O3>O2-O3', 'O1-O2>O1']], e: 'The same two-arrow move as in acetate.' }], end: { a: ['O1 O 140 130 3 -', 'O2 O 220 80 1 +', 'O3 O 300 130 2'], b: ['O1-O2', 'O2=O3'] } },
+  { id: 'r-ox', t: 'Oxygen next to a carbocation', why: 'The second form is the better one: every atom has an octet, even though oxygen carries the +.', steps: [{ a: ['M H₃C 120 130', 'O O 200 130 2', 'C CH₂ 285 130 0 +'], b: ['M-O', 'O-C'], ans: [['lp:O>O-C']], e: 'One arrow: a lone pair fills the empty orbital next door.' }], end: { a: ['M H₃C 120 130', 'O O 200 130 1 +', 'C CH₂ 285 130'], b: ['M-O', 'O=C'] } },
+  { id: 'r-bz', t: 'Benzyl cation, all the way round', why: 'The charge visits the ortho and para positions, never meta. That is why it is so stable.', steps: [
+      { a: ['C C 320 115 0 +', 'C1 C 240 115', 'C2 CH 200 160', 'C3 CH 130 160', 'C4 HC 90 115', 'C5 HC 130 70', 'C6 CH 200 70', 'Ha H 365 75', 'Hb H 365 160'], b: ['C-Ha', 'C-Hb', 'C-C1', 'C1=C2', 'C2-C3', 'C3=C4', 'C4-C5', 'C5=C6', 'C6-C1'], ans: [['C1=C2>C-C1']], e: 'The nearest ring π bond moves out. Now the ortho carbon has the +.' },
+      { a: ['C C 320 115', 'C1 C 240 115', 'C2 CH 200 160 0 +', 'C3 CH 130 160', 'C4 HC 90 115', 'C5 HC 130 70', 'C6 CH 200 70', 'Ha H 365 75', 'Hb H 365 160'], b: ['C-Ha', 'C-Hb', 'C=C1', 'C1-C2', 'C2-C3', 'C3=C4', 'C4-C5', 'C5=C6', 'C6-C1'], ans: [['C3=C4>C2-C3']], e: 'The next π bond follows, and the + lands on the para carbon.' },
+      { a: ['C C 320 115', 'C1 C 240 115', 'C2 CH 200 160', 'C3 CH 130 160', 'C4 HC 90 115 0 +', 'C5 HC 130 70', 'C6 CH 200 70', 'Ha H 365 75', 'Hb H 365 160'], b: ['C-Ha', 'C-Hb', 'C=C1', 'C1-C2', 'C2=C3', 'C3-C4', 'C4-C5', 'C5=C6', 'C6-C1'], ans: [['C5=C6>C4-C5']], e: 'Once more, and the + is at the other ortho carbon.' }],
+    end: { a: ['C C 320 115', 'C1 C 240 115', 'C2 CH 200 160', 'C3 CH 130 160', 'C4 HC 90 115', 'C5 HC 130 70', 'C6 CH 200 70 0 +', 'Ha H 365 75', 'Hb H 365 160'], b: ['C-Ha', 'C-Hb', 'C=C1', 'C1-C2', 'C2=C3', 'C3-C4', 'C4=C5', 'C5-C6', 'C6-C1'] } }
+];
+RESON.forEach(m => m.res = 1);
+/* which mechanisms belong to which chapter */
+const MX_AT = { o1: { 1: ['r-ac', 'r-all', 'r-am', 'r-oz'], 4: ['ab', 'r-en'], 5: ['sn2', 'sn1', 'alk'], 6: ['e2', 'e1'], 7: ['hbr', 'hyd', 'shift', 'br2'], 8: ['rohbr', 'epox'] }, o2: { 0: ['sn2', 'e2'], 1: ['da', 'r-all'], 2: ['r-bz'], 3: ['eas', 'r-bz'], 4: ['grig'], 5: ['sap', 'r-am'], 6: ['aldol', 'r-en'] } };
+const MX_ALL = () => [...MECHS, ...RESON], mxCourse = () => window.KC_CUR === 'o2' ? 'o2' : 'o1', mxPool = (res) => res ? RESON : MECHS.filter(m => mxCourse() === 'o2' ? m.c === 'o2' || ['ab', 'sn2', 'e2', 'e1'].includes(m.id) : !m.c);
+/* step-through in the chapter notes: watch the arrows, one step at a time */
+function mxLearn(n) {
+  const ids = (MX_AT[window.KC_CUR || 'o1'] || {})[n]; if (!ids) return '';
+  return `<div class="mx-learn" id="mx-learn"></div>`;
+}
+let ML = null;
+function mxLearnOpen(n) { const ids = (MX_AT[window.KC_CUR || 'o1'] || {})[n]; if (!ids || !$('mx-learn')) return; ML = { ids, id: ids[0], at: 0 }; mxLearnShow(); }
+function mxLearnGo(d) { const m = MX_ALL().find(x => x.id === ML.id), N = m.steps.length * 2; ML.at = Math.max(0, Math.min(N, ML.at + d)); mxLearnShow(1); }
+function mxLearnShow() {
+  const m = MX_ALL().find(x => x.id === ML.id), k = Math.floor(ML.at / 2), arr = ML.at % 2, done = k >= m.steps.length, S = done ? null : m.steps[k], F = mxParse(done ? m.end : S), N = m.steps.length * 2;
+  const cap = done ? `<b>${m.res ? 'The last structure.' : 'Product.'}</b> ${m.why}` : arr ? `<b>${m.res ? 'Move' : 'Step'} ${k + 1}.</b> ${S.e}` : ML.at === 0 ? m.why : `<b>After ${m.res ? 'move' : 'step'} ${k}.</b> Where do the electrons go next?`;
+  $('mx-learn').innerHTML = `<h3 style="margin-top:0">${ids1(ML.ids) ? 'Resonance, one arrow at a time' : 'Mechanisms, one arrow at a time'}</h3><div class="row mx-pick">${ML.ids.map(id => { const x = MX_ALL().find(y => y.id === id); return `<button class="btn ${id === m.id ? 'on' : ''}" onclick="ML.id='${id}';ML.at=0;mxLearnShow()">${x.t}</button>`; }).join('')}</div>
+    <div class="mx-frame">${mxSVG(F, arr ? { arrows: S.ans[0], cls: S.ans[0].map(() => 'go') } : {})}</div><p class="mx-cap">${cap}</p>
+    <div class="row"><button class="btn" onclick="mxLearnGo(-1)" ${ML.at ? '' : 'disabled'}>Back</button><button class="btn hot" onclick="${ML.at >= N ? 'ML.at=0;mxLearnShow()' : 'mxLearnGo(1)'}">${ML.at >= N ? 'Start over' : arr ? 'See the result' : 'Show the arrows'}</button><span class="muted" style="font-size:13px">${Math.min(k + 1, m.steps.length)} of ${m.steps.length}</span><button class="btn" style="margin-left:auto" onclick="go('act');mechStart('${m.id}')">Draw the arrows yourself</button></div>`;
+}
+const ids1 = (l) => l.every(i => i.startsWith('r-'));
 let MX = null;
 function mxParse(fr) {
   const at = {}; fr.a.forEach(s => { const [id, lab, x, y, lp, q] = s.split(' '); at[id] = { id, lab, x: +x, y: +y, lp: +(lp || 0), q: q || '' }; });
@@ -2590,16 +2668,18 @@ function mxLPs(F, a) {
   const cands = [-90, 90, 180, 0, -135, -45, 135, 45].map(d => d * Math.PI / 180);
   const score = (t) => dirs.length ? Math.min(...dirs.map(d => { const x = Math.abs(((t - d + 3 * Math.PI) % (2 * Math.PI)) - Math.PI); return x; })) : 1;
   const r = Math.max(15, a.lab.length * 6.5);
-  return cands.slice().sort((p, q) => score(q) - score(p)).slice(0, a.lp).map(t => [a.x + Math.cos(t) * r, a.y + Math.sin(t) * 15 + 1, t]);
+  const gap = (t, u) => Math.abs(((t - u + 3 * Math.PI) % (2 * Math.PI)) - Math.PI), got = [];
+  for (let i = 0; i < a.lp; i++) { let b = null, bs = -1; cands.forEach(t => { if (got.includes(t)) return; const v = Math.min(dirs.length ? score(t) * 1.15 : 3, ...got.map(u => gap(t, u) * 1.3)); if (v > bs + 1e-6) { bs = v; b = t; } }); got.push(b); }
+  return got.map(t => [a.x + Math.cos(t) * r, a.y + Math.sin(t) * 15 + 1, t]);
 }
 function mxChargePos(F, a) {
   const used = F.bd.filter(d => d.a === a.id || d.b === a.id).map(d => { const o = F.at[d.a === a.id ? d.b : d.a]; return Math.atan2(o.y - a.y, o.x - a.x); }).concat(mxLPs(F, a).map(p => p[2]));
   const cands = [-45, -135, 45, 135, -90, 0, 180, 90].map(d => d * Math.PI / 180), sep = (t) => used.length ? Math.min(...used.map(d => Math.abs(((t - d + 3 * Math.PI) % (2 * Math.PI)) - Math.PI))) : 9;
-  const t = cands.reduce((b, c) => sep(c) > sep(b) + 1e-6 ? c : b, cands[0]), r = Math.max(16, a.lab.length * 7);
+  const t = cands.reduce((b, c) => sep(c) > sep(b) + 1e-6 ? c : b, cands[0]), r = 11 + a.lab.length * 6 + (a.lp ? 5 : 0);
   return [a.x + Math.cos(t) * r, a.y + Math.sin(t) * 17 + 5];
 }
 function mxArrowPath(F, arr) {
-  const [s, t] = arr.split('>'); let [x1, y1] = mxPt(F, s), [x2, y2] = mxPt(F, t);
+  const [s, t] = mxNorm(F, arr).split('>'); let [x1, y1] = mxPt(F, s), [x2, y2] = mxPt(F, t);
   if (!t.includes('-')) { const dx = x1 - x2, dy = y1 - y2, L = Math.hypot(dx, dy) || 1; x2 += dx / L * 13; y2 += dy / L * 13; }
   const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, L = Math.hypot(x2 - x1, y2 - y1) || 1, nx = -(y2 - y1) / L, ny = (x2 - x1) / L, bend = Math.min(45, 18 + L * 0.25), cx = mx + nx * bend, cy = my + ny * bend - 6;
   const ang = Math.atan2(y2 - cy, x2 - cx), h = 9;
@@ -2621,15 +2701,15 @@ function mxSVG(F, opts = {}) {
   return s + '</svg>';
 }
 function mechStart(id) {
-  const m = id ? MECHS.find(x => x.id === id) : MECHS[Math.floor(Math.random() * MECHS.length)];
+  const was = MX && MX.m, pool = mxPool(id === 'res' || (!id && was && was.res)).filter(x => x !== was || id === 'res'), m = id && id !== 'res' ? MX_ALL().find(x => x.id === id) : pool[Math.floor(Math.random() * pool.length)];
   MX = { m, step: 0, arrows: [], sel: null, checked: null, miss: 0, shown: false }; mechShow();
 }
 function mechShow() {
   const { m, step } = MX, done = step >= m.steps.length, F = mxParse(done ? m.end : m.steps[step]);
-  const pills = m.steps.map((_, j) => `<span class="${j < step ? 'dn' : j === step ? 'on' : ''}">Step ${j + 1}</span>`).join('') + `<span class="${done ? 'dn' : ''}">Product</span>`;
-  const pick = `<select class="btn" onchange="mechStart(this.value)">${MECHS.map(x => `<option value="${x.id}" ${x.id === m.id ? 'selected' : ''}>${x.t.replace(/<[^>]+>/g, '')}</option>`).join('')}</select>`;
+  const pills = m.steps.map((_, j) => `<span class="${j < step ? 'dn' : j === step ? 'on' : ''}">Step ${j + 1}</span>`).join('') + `<span class="${done ? 'dn' : ''}">${m.res ? 'Last structure' : 'Product'}</span>`;
+  const pick = `<select class="btn" onchange="mechStart(this.value)">${[...new Set([...mxPool(m.res), m])].map(x => `<option value="${x.id}" ${x.id === m.id ? 'selected' : ''}>${x.t.replace(/<[^>]+>/g, '')}</option>`).join('')}</select>`;
   let body;
-  if (done) body = `<div class="card"><div class="mx-steps">${pills}</div><div style="margin-top:10px">${mxSVG(F)}</div><div class="stat" style="margin-top:10px">${MX.miss ? `Done with ${MX.miss} wrong check${MX.miss > 1 ? 's' : ''}.` : 'Every arrow right the first time.'}</div><div class="muted" style="margin-top:4px">${m.why}</div><div class="row" style="margin-top:12px"><button class="btn hot" onclick="mechStart()">Another mechanism</button><button class="btn" onclick="mechStart('${m.id}')">Redo this one</button></div></div>`;
+  if (done) body = `<div class="card"><div class="mx-steps">${pills}</div><div style="margin-top:10px">${mxSVG(F)}</div><div class="stat" style="margin-top:10px">${MX.miss ? `Done with ${MX.miss} wrong check${MX.miss > 1 ? 's' : ''}.` : 'Every arrow right the first time.'}</div><div class="muted" style="margin-top:4px">${m.why}</div><div class="row" style="margin-top:12px"><button class="btn hot" onclick="mechStart()">${m.res ? 'Another one' : 'Another mechanism'}</button><button class="btn" onclick="mechStart('${m.id}')">Redo this one</button></div></div>`;
   else {
     const S = m.steps[step], cls = MX.checked ? MX.arrows.map((a, i) => MX.checked[i] ? 'ok' : 'no') : null;
     const ansArrows = MX.shown ? S.ans[0] : [];
@@ -2639,7 +2719,7 @@ function mechShow() {
       <div class="row" style="margin-top:10px">${MX.shown ? `<button class="btn hot" onclick="mechNext()">Next step</button>` : `<button class="btn hot" onclick="mechCheck()">Check</button><button class="btn" onclick="MX.arrows=[];MX.sel=null;MX.checked=null;mechShow()">Clear</button><button class="btn" onclick="mechHint()">Hint</button><button class="btn" onclick="MX.shown=true;MX.miss++;mechShow()">Show arrows</button>`}</div>
       <div class="fb ${MX.fb ? 'on' : ''}" id="mx-fb" style="margin-top:10px">${MX.fb || ''}</div></div>`;
   }
-  $('v-act').innerHTML = back('Mechanism arrows', pick) + `<div class="card" style="margin-bottom:12px"><div style="font-weight:700;color:#fff">${m.t}</div><div class="muted" style="font-size:13px;margin-top:3px">${m.why}</div></div>` + body;
+  $('v-act').innerHTML = back(m.res ? 'Resonance arrows' : 'Mechanism arrows', pick) + `<div class="card" style="margin-bottom:12px"><div style="font-weight:700;color:#fff">${m.t}</div><div class="muted" style="font-size:13px;margin-top:3px">${m.why}</div></div>` + body;
   if (!done && !MX.shown) {
     $('mx-host').querySelectorAll('[data-r]').forEach(el => el.onclick = (e) => { e.stopPropagation(); mechClick(el.dataset.r); });
     $('mx-host').querySelectorAll('path.arr').forEach(el => el.onclick = () => { MX.arrows.splice(+el.dataset.i, 1); MX.checked = null; MX.fb = ''; mechShow(); });
@@ -2659,7 +2739,20 @@ function mechCheck() {
   if (ok) { MX.fb = `<b class="ok">Right.</b> ${S.e}`; mechShow(); setTimeout(() => { MX.step++; MX.arrows = []; MX.checked = null; MX.fb = ''; MX.sel = null; mechShow(); if (MX.step >= MX.m.steps.length) { const n = store.get('mechdone', 0) + 1; store.set('mechdone', n); setBest('mech', n); } }, 1400); return; }
   MX.miss++;
   const missing = best.length - bestHit, extra = mine.length - bestHit;
-  MX.fb = `<b class="no">Not yet.</b> ${bestHit} of ${best.length} arrows right${extra ? `, ${extra} that don't belong (red)` : ''}${missing ? `, ${missing} still missing` : ''}.`; mechShow();
+  MX.fb = `<b class="no">Not yet.</b> ${bestHit} of ${best.length} arrows right${extra ? `, ${extra} that don't belong (red)` : ''}${missing ? `, ${missing} still missing` : ''}.${extra ? `<ul class="mx-why">${mine.map((a, i) => MX.checked[i] ? '' : `<li>${mxWhy(F, a, best, mine)}</li>`).join('')}</ul>` : ''}`; mechShow();
+}
+/* what is wrong with one arrow */
+const mxName = (F, r) => r.startsWith('lp:') ? `the lone pair on ${F.at[r.slice(3)].lab}` : r.includes('-') ? `the ${r.split('-').map(x => F.at[x].lab).join('–')} bond` : F.at[r].lab;
+function mxWhy(F, arrow, best, mine) {
+  const [s, t] = arrow.split('>'), B = best.map(a => a.split('>')), nm = `From ${mxName(F, s)} to ${mxName(F, t)}: `;
+  const plain = (r) => r.replace('lp:', ''), same = B.find(b => b[0] === s), into = B.find(b => b[1] === t);
+  if (B.some(b => plain(b[0]) === plain(t) && plain(b[1]) === plain(s))) return nm + 'that arrow points the wrong way. Start at the electrons and end where they go.';
+  if (s.includes('-') && t.includes('-') && s === t) return nm + 'an arrow has to take the electrons somewhere else.';
+  if (same) return nm + `the start is right, but these electrons ${same[1].includes('-') ? 'form a new bond between two atoms: end on that bond' : s.includes('-') ? 'go to a different atom when the bond breaks' : 'attack somewhere else'}.`;
+  if (into) return nm + `something does end up at ${mxName(F, t)}, but the electrons come from ${into[0].startsWith('lp:') ? 'a lone pair' : 'a bond'} somewhere else.`;
+  const a = F.at[t]; if (a && a.q === '-') return nm + 'that atom already has extra electrons, so nothing attacks it.';
+  if (a && /^(H[₂₃]?)?C/.test(a.lab) && !a.q && !mine.some(m => m.split('>')[0].split('-').includes(t))) return nm + 'that would give carbon five bonds, unless another of its bonds breaks.';
+  return nm + 'these electrons stay where they are in this step.';
 }
 function mechHint() {
   const S = MX.m.steps[MX.step], F = mxParse(S), set = S.ans[0], name = (r) => r.startsWith('lp:') ? `a lone pair on ${F.at[r.slice(3)].lab}` : r.includes('-') ? `the ${r.split('-').map(x => F.at[x].lab).join('–')} bond` : F.at[r].lab;
