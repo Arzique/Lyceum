@@ -1,0 +1,177 @@
+# Random Variables | Probability distributions, expected value, the binomial and other counting distributions
+over: A random variable is a number whose value depends on chance: the sum of two dice, the number of no-shows for a flight. This unit finds its long-run average and its spread, and studies the most useful case, counting successes in a fixed number of tries.
+thru: **A distribution lists the values and their chances.** It is a relative frequency table for the long run, and its probabilities add to 1.
+
+**Expected value is a weighted mean.** It is what you get on average over many repetitions, not what you should expect next time.
+
+**Binomial means counting yes answers.** Fixed number of tries, two results, same chance, independent. If those four hold, one formula does everything.
+guide: Use the Distributions lab in Tools, Labs, to see how the binomial changes with n and p, and how close it gets to a bell curve.
+fc: What are the four conditions for a binomial distribution? || **B**inary results (success or failure), **I**ndependent tries, a fixed **N**umber of tries, and the **S**ame chance of success each time. Remember BINS.
+f: μ = E(X) = Σ x·P(x) | expected value | discrete-random-variables
+f: σ² = Σ (x − μ)²·P(x) | variance of a random variable | discrete-random-variables
+f: E(aX + b) = aE(X) + b and σ = |a|·σ_{X} | change of scale | discrete-random-variables
+f: P(X = k) = C(n, k)·p^{k}(1 − p)^{n−k} | binomial probability | the-binomial-distribution
+f: μ = np and σ = √[np(1 − p)] | binomial mean and standard deviation | the-binomial-distribution
+f: P(X = k) = (1 − p)^{k−1}p, mean 1/p | geometric: first success on try k | geometric-and-poisson-distributions
+f: P(X = k) = e^{−λ}λ^{k}/k!, mean λ | Poisson: count of rare events | geometric-and-poisson-distributions
+g: Random variable | A number whose value depends on chance. | discrete-random-variables
+g: Probability distribution | The possible values of a random variable with their probabilities. | discrete-random-variables
+g: Expected value | The long-run average of a random variable. | discrete-random-variables
+g: Fair game | A game whose expected gain is zero. | discrete-random-variables
+g: Binomial distribution | The number of successes in n independent tries with the same chance p. | the-binomial-distribution
+g: Geometric distribution | The number of tries until the first success. | geometric-and-poisson-distributions
+g: Poisson distribution | The count of events that happen independently at a steady average rate. | geometric-and-poisson-distributions
+c: Variances of independent variables add. What about standard deviations? || They **do not add**. Add the variances, then take the square root: σ² = σ₁² + σ₂². This is true for differences too. | discrete-random-variables
+@ Discrete Random Variables | Distributions, expected value, standard deviation, fair games, combining variables | Expected Value, Probability Distribution
+## Numbers from chance
+A **random variable** X gives a number to each outcome. Its **distribution** lists each value with its probability. Two checks: every probability is between 0 and 1, and they add to 1.
+
+Toss two coins and count heads: P(0) = 0.25, P(1) = 0.50, P(2) = 0.25.
+
+## Expected value
+Weight each value by its probability and add:
+
+**μ = E(X) = Σ x·P(x).**
+
+A raffle sells 500 tickets at $5 for one prize of $1,000. Your gain is +995 with chance 1/500 and −5 with chance 499/500:
+
+E = 995(0.002) − 5(0.998) = 1.99 − 4.99 = −3.
+
+On average you lose $3 a ticket. You never lose exactly $3 on one ticket; it is the average over many. A game with E = 0 is **fair**. Insurance and casinos work because their expected gain is positive and they play very many times.
+
+## Spread
+**σ² = Σ (x − μ)²·P(x)**, and σ is its square root.
+
+For the coins μ = 1, so σ² = 1(0.25) + 0(0.5) + 1(0.25) = 0.5 and σ ≈ 0.71.
+
+## Changing and combining
+- Multiply by a and add b: the mean becomes aμ + b, and σ becomes |a|σ. Adding does not change the spread.
+- **Means always add:** E(X + Y) = E(X) + E(Y).
+- **Variances add if X and Y are independent**, and they add for X − Y as well. Standard deviations never simply add.
+ex: X is 0, 1, 2, 3 with probabilities 0.1, 0.4, 0.3, k. Find k and the mean.
+= k = 1 − 0.8 = 0.2
+= 0 + 0.4 + 0.6 + 0.6
+= **k = 0.2, μ = 1.6**
+ex: Find the standard deviation of that X.
+= (1.6)²(0.1) + (0.6)²(0.4) + (0.4)²(0.3) + (1.4)²(0.2) = 0.84
+= **σ ≈ {{sqrt(.84)|2}}**
+! near(2.56*.1+.36*.4+.16*.3+1.96*.2, .84, 1e-9)
+ex: You pay $2 to roll a die and win $10 on a six. Is the game fair?
+= E = 10/6 − 2 ≈ −0.33
+= **no, you lose about 33 cents a game on average**
+more: X has mean 20 and σ = 4. Find the mean and σ of 3X − 5.
+= **55 and 12**
+more: X and Y are independent with σ = 3 and σ = 4. Find σ of X − Y.
+= √(9 + 16)
+= **5**
+more: A $200,000 policy costs $450 a year, and the chance of a claim is 0.002. What does the company expect to gain?
+= 450 − 0.002·200000
+= **$50 a policy**
+bad: Dividing Σ x·P(x) by the number of values. The probabilities already do the averaging.
+bad: Forgetting the price of the ticket when computing a gain.
+bad: Adding standard deviations.
+fc: What does an expected value of −$3 mean? || Over **many** plays you lose about $3 per play on average. It is not the result of any one play.
+@ The Binomial Distribution | Conditions, the formula, mean and standard deviation, at most and at least | Binomial Probability
+## When it applies
+Count the successes X in n tries. X is **binomial** if
+
+- each try has two results, success or failure
+- the tries are independent
+- the number n is fixed in advance
+- the chance p of success is the same each time
+
+"Success" only means the thing you count. It may be a broken part.
+
+Drawing a sample from a large population without replacement is close enough if the sample is at most 10% of it.
+
+## The formula
+Take n = 5 and p = 0.3, and ask for exactly 2 successes. One way is SSFFF, with chance 0.3²·0.7³. There are C(5, 2) = 10 ways to place the two S's, each with the same chance:
+
+P(X = 2) = 10·0.09·0.343 ≈ {{binom(2,5,.3)|4}}.
+
+**P(X = k) = C(n, k)·p^{k}·(1 − p)^{n−k}**
+
+[fig binom]
+
+## At most, at least
+- "at most 2" is P(0) + P(1) + P(2)
+- "at least 1" is 1 − P(0)
+- "more than 3" is P(4) + P(5) + …, without the 3
+
+Calculators give P(X = k) as binompdf and P(X ≤ k) as binomcdf. The Distributions lab does both.
+
+## Mean and spread
+**μ = np and σ = √[np(1 − p)].**
+
+In 100 tosses of a fair coin you expect 50 heads with σ = 5. So 60 heads (2σ) is a little unusual and 70 (4σ) is hard to believe.
+ex: 20% of customers use a coupon. Find P(exactly 3 of 10).
+= C(10, 3)·0.2³·0.8⁷
+= **{{binom(3,10,.2)|4}}**
+ex: In the same case, find P(at least 1).
+= 1 − 0.8¹⁰
+= **{{1-.8**10|4}}**
+ex: Find the mean and standard deviation of the number of coupon users among 50 customers.
+= 50·0.2 and √(50·0.2·0.8)
+= **10 and {{sqrt(8)|2}}**
+ex: Is it binomial: drawing 5 cards without putting any back and counting hearts?
+= the chance changes, and 5 is close to 10% of 52
+= **no, the draws are not independent**
+more: A 12-question quiz has 4 choices each. Find P(exactly 5 right by guessing).
+= C(12, 5)·0.25⁵·0.75⁷
+= **{{binom(5,12,.25)|4}}**
+more: 90% of seeds sprout. Find P(at most 7 of 8).
+= 1 − 0.9⁸
+= **{{1-.9**8|4}}**
+more: X is binomial with μ = 12 and σ² = 4.8. Find n and p.
+= 1 − p = 4.8/12 = 0.4
+= **p = 0.6, n = 20**
+bad: Leaving out C(n, k). Without it you get the chance of one particular order.
+bad: Reading "at least 3" as 1 − P(X ≤ 3). It is 1 − P(X ≤ 2).
+bad: Using the binomial when the number of tries is not fixed.
+fc: What does each part of C(n, k)p^{k}(1 − p)^{n−k} mean? || **C(n, k)** counts the orders, **p^{k}** is the chance of the k successes, and **(1 − p)^{n−k}** is the chance of the failures.
+@ Geometric and Poisson Distributions | Waiting for the first success, counting rare events | Geometric Distribution, Poisson Distribution
+## Geometric: how long until the first success?
+Same setting as the binomial, but the number of tries is not fixed. You go on until it works. If the first success is on try k, there were k − 1 failures before it:
+
+**P(X = k) = (1 − p)^{k−1}·p, with mean 1/p.**
+
+Rolling a die until a six: on average 6 rolls. Needing more than k tries means failing k times in a row: P(X > k) = (1 − p)^{k}.
+
+The geometric has no memory. If you have rolled ten times without a six, you still expect 6 more rolls.
+
+## Poisson: how many events?
+Count things that happen now and then, independently, at a steady average rate λ: calls per hour, typing errors per page, flaws per meter of cloth.
+
+**P(X = k) = e^{−λ}·λ^{k}/k!, with mean λ and standard deviation √λ.**
+
+λ must fit the length you ask about. At 3 calls per hour, the rate for 20 minutes is 1.
+
+[fig poisson]
+
+The Poisson also replaces the binomial when n is large and p is tiny, with λ = np. Among 2,000 people with chance 0.001 each, λ = 2.
+
+## Which one?
+- Fixed number of tries, count successes: **binomial**
+- Count tries until the first success: **geometric**
+- Count events in a stretch of time or space, with no number of tries: **Poisson**
+ex: A player makes 70% of free throws. Find P(the first miss is on the 4th shot).
+= 0.7³·0.3
+= **0.1029**
+ex: A help desk gets 4 calls an hour. Find P(exactly 2 in an hour).
+= e^{−4}·4²/2!
+= **{{pois(2,4)|4}}**
+ex: In the same case, find P(at least 1 in 15 minutes).
+= λ = 1, 1 − e^{−1}
+= **{{1-exp(-1)|4}}**
+more: 5% of light bulbs are bad. How many do you test on average until you find one?
+= 1/0.05
+= **20**
+more: 1 in 500 people has a certain blood marker. Estimate P(no one in 800 has it).
+= λ = 1.6, e^{−1.6}
+= **{{exp(-1.6)|3}}**
+more: Name the distribution: potholes in 5 km of road.
+= **Poisson**
+bad: Using the hourly rate for a different length of time. Scale λ first.
+bad: Writing (1 − p)^{k} in the geometric formula. There are k − 1 failures before the success.
+bad: Thinking that after many failures a success is due.
+fc: When is a count Poisson and not binomial? || When there is **no fixed number of tries**: events happen independently at a steady average rate over time, length or area.

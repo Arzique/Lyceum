@@ -740,13 +740,13 @@ const P2_GENS = (() => {
     });
 
     /* ================= Ch 41 · atomic structure ================= */
-    add(['atom'], () => { const n = pr([2, 3, 4, 5, 6, 7]), l = Math.floor(Math.random() * n), Lm = sq(l * (l + 1)) * hb, nml = 2 * l + 1, tot = 2 * n * n;
+    add(['atom'], () => { const n = pr([2, 3, 4, 5, 6, 7]), l = Math.floor(Math.random() * n), rh = Math.min(60, 300 / n), Lm = sq(l * (l + 1)) * hb, nml = 2 * l + 1, tot = 2 * n * n;
         return { badge: 'Ch 41 · quantum numbers', title: `States of the n = ${n} shell`, statement: `For a hydrogen electron with ${sp('teal', `n = ${n}`)} and ${sp('amb', `l = ${l}`)}, find the size of the orbital angular momentum, the number of possible m_l values, and the total number of electron states (including spin) in the whole n = ${n} shell.`,
             givens: [`n = ${n}, l = ${l}`, 'ħ = 1.055 × 10⁻³⁴ J·s'], required: ['L', 'number of m_l', 'states in shell'], eqs: ['L = √(l(l + 1)) ħ', 'm_l = −l … +l', 'states = 2n²'],
             work: [`L = √(${l}·${l + 1}) ħ = ${s3(Lm)} J·s`, `m_l = ${-l} … ${l}: ${nml} values`, `shell: 2(${n})² = ${tot} states`],
             verify: 'l runs from 0 to n − 1 ✓',
             inputs: [{ id: 'L', label: 'L', unit: 'J·s', ans: Lm, abs: 1e-37 }, { id: 'm', label: 'm_l count', unit: '', ans: nml, abs: 0.1 }, { id: 't', label: 'states', unit: '', ans: tot, abs: 0.1 }],
-            draw: () => { let s = ''; for (let j = 0; j < n; j++) { const y = 300 - j * 60; s += tx(180, y + 4, ['s', 'p', 'd', 'f', 'g'][j] + ` (l = ${j})`, j === l ? CL.amb : CL.mute, 12, 'end'); for (let q = 0; q < 2 * j + 1; q++) s += rc(200 + q * 46, y - 16, 38, 30, j === l ? 'rgba(245,158,11,.18)' : '#0b1220', j === l ? CL.amb : CL.dim, 4) + tx(219 + q * 46, y + 4, '↑↓', CL.mute, 12); } return s + tx(370, 40, `n = ${n} shell`, CL.ink, 14, 'middle', 'bold'); } };
+            draw: () => { let s = ''; for (let j = 0; j < n; j++) { const y = 310 - j * rh, bh = Math.min(30, rh - 8); s += tx(180, y + 4, ['s', 'p', 'd', 'f', 'g', 'h', 'i'][j] + ` (l = ${j})`, j === l ? CL.amb : CL.mute, 12, 'end'); for (let q = 0; q < 2 * j + 1; q++) s += rc(200 + q * 38, y - bh / 2, 32, bh, j === l ? 'rgba(245,158,11,.18)' : '#0b1220', j === l ? CL.amb : CL.dim, 4) + tx(216 + q * 38, y + 4, '↑↓', CL.mute, 12); } return s + tx(440, 346, `n = ${n} shell`, CL.ink, 14, 'middle', 'bold'); } };
     });
     add(['atom'], () => { const B = rnd(0.2, 6.0, 0.1), l = pr([1, 2, 3, 4]), mB = 5.788e-5, dU = mB * B, span = 2 * l * dU, lam0 = pr([656.3, 486.1, 434.0, 410.2, 500.0, 589.0, 546.1, 632.8]), dl = lam0 * lam0 * dU / HC;
         return { badge: 'Ch 41 · Zeeman effect', title: 'Splitting levels in a magnetic field', statement: `An atomic level with ${sp('teal', `l = ${l}`)} is placed in a ${sp('vio', `${B} T`)} field. Find the energy difference between adjacent m_l sublevels, the number of sublevels and the total spread from lowest to highest.`,

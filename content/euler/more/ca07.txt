@@ -1,0 +1,234 @@
+# Exponential and Logarithmic Functions | Exponential graphs, the number e, logarithms, log rules, solving equations
+over: Linear functions add the same amount at each step. Exponential functions multiply by the same amount. That one change gives growth that starts slowly and then outruns every polynomial. Logarithms are the inverse: they answer the question "what power?"
+thru: **Adding against multiplying.** If equal steps in x multiply y by the same number, the function is exponential.
+
+**A logarithm is an exponent.** log₂ 8 = 3 says the same as 2³ = 8. Every log rule is an exponent rule read backwards.
+
+**Logs bring the unknown down.** When x is stuck in an exponent, taking a log of both sides frees it.
+guide: Say every logarithm as a question. log₅ 25 is "5 to what power is 25?" If you can turn a log into an exponent and back without thinking, this unit is easy.
+fc: What is log_{b} x in words? || The **exponent** you must put on b to get x. So log_{b} x = y means exactly b^{y} = x. For example log₂ 32 = 5.
+f: y = a·b^{x} | exponential function: start at a, multiply by b each step | exponential-functions
+f: log_{b} x = y ⟺ b^{y} = x | definition of a logarithm | logarithmic-functions
+f: log_{b}(MN) = log_{b} M + log_{b} N | product rule | properties-of-logarithms
+f: log_{b}(M/N) = log_{b} M − log_{b} N | quotient rule | properties-of-logarithms
+f: log_{b}(M^{p}) = p·log_{b} M | power rule | properties-of-logarithms
+f: log_{b} x = ln x / ln b | change of base | properties-of-logarithms
+f: e^{ln x} = x and ln(e^{x}) = x | e and ln undo each other | logarithmic-functions
+g: Exponential function | A function f(x) = a·b^{x} with the variable in the exponent, b > 0 and b ≠ 1. | exponential-functions
+g: Growth factor | The number b that the output is multiplied by when x goes up by 1. | exponential-functions
+g: The number e | About 2.71828, the base that appears when growth is continuous. | exponential-functions
+g: Logarithm | The exponent to which a base must be raised to give a number. | logarithmic-functions
+g: Common logarithm | The logarithm with base 10, written log x. | logarithmic-functions
+g: Natural logarithm | The logarithm with base e, written ln x. | logarithmic-functions
+g: Change of base | Writing a logarithm in any base as a quotient of natural or common logs. | properties-of-logarithms
+c: What is the domain of log(x − 4)? || x − 4 must be **positive**, so x > 4. A logarithm of zero or of a negative number does not exist. | logarithmic-functions
+@ Exponential Functions | Growth and decay, graphs, the number e, telling linear from exponential | Exponential Growth, The Number e
+## Multiplying at every step
+Fold a sheet of paper and the number of layers doubles: 1, 2, 4, 8, 16. After x folds there are 2^{x}. An **exponential function** has this form:
+
+**f(x) = a·b^{x}, with b > 0 and b ≠ 1.**
+
+Here a is the starting value, f(0), and b is the **growth factor**, what you multiply by each time x goes up by 1. If b > 1 the function grows. If 0 < b < 1 it decays.
+
+To tell from a table, look at equal steps in x. Equal **differences** in y mean linear. Equal **ratios** mean exponential. The values 5, 15, 45, 135 have ratio 3, so f(x) = 5·3^{x}.
+
+## The graph
+Every graph of y = b^{x} passes through (0, 1), because b^{0} = 1, and through (1, b). It never touches the x axis: y = 0 is a horizontal asymptote on one side. The domain is all real numbers and the range is (0, ∞). Decay is the mirror image of growth, since (1/2)^{x} = 2^{−x}.
+
+[fig expo]
+
+Transformations work as before. y = 2^{x−3} + 1 is moved right 3 and up 1, so its asymptote is y = 1.
+
+## The number e
+Put $1 in a bank at 100% interest for a year. Paid once, you end with $2. Paid twice, 1.5² = $2.25. Paid n times, (1 + 1/n)^{n}. Monthly gives {{(1+1/12)**12|3}}, daily {{(1+1/365)**365|4}}, and the values settle down to
+
+**e ≈ 2.71828.**
+
+So e is what growth at 100% becomes when it happens all the time. It is the natural base for continuous change, and calculus shows that e^{x} is the one exponential whose slope equals its own height.
+
+## Matching the bases
+If both sides can be written with the same base, set the exponents equal, because b^{x} is one-to-one. 8^{x} = 4^{x+1} becomes 2^{3x} = 2^{2x+2}, so x = 2.
+ex: A culture starts with 200 cells and triples every hour. Find the number after x hours and after 4 hours.
+= f(x) = 200·3^{x}
+= f(4) = 200·81 = **16,200**
+ex: Find the exponential function through (0, 6) and (2, 54).
+= a = 6, 6b² = 54, b = 3
+= **f(x) = 6·3^{x}**
+ex: Solve 9^{x} = 27^{x−1}.
+= 3^{2x} = 3^{3x−3}
+= 2x = 3x − 3, **x = 3**
+ex: Give the asymptote, domain and range of y = −2^{x} + 5.
+= flipped and raised 5
+= **y = 5; all real numbers; (−∞, 5)**
+more: Is 3, 7, 11, 15 linear or exponential?
+= differences are all 4
+= **linear: y = 3 + 4x**
+more: Solve 2^{x² − 3x} = 1/4.
+= x² − 3x = −2, (x − 1)(x − 2) = 0
+= **x = 1 or x = 2**
+more: Write the growth factor for a 7% yearly increase and for a 7% yearly decrease.
+= **1.07 and 0.93**
+bad: Multiplying the start into the base: 5·3² is 5·9 = 45, not 15² = 225.
+bad: Confusing x² with 2^{x}. In a power the variable is the base; in an exponential it is the exponent.
+bad: Reading b^{−x} as a negative number. 2^{−3} = 1/8.
+fc: How can you tell a linear table from an exponential one? || Take equal steps in x. Equal **differences** in y mean linear. Equal **ratios** mean exponential.
+@ Logarithmic Functions | Definition, evaluating logs, common and natural logs, graphs and domain | Logarithms, Natural Log
+## The question a logarithm answers
+Two to what power is 8? Three. We write **log₂ 8 = 3**. In general
+
+**log_{b} x = y means b^{y} = x.**
+
+The base stays the base, and the logarithm is the exponent. Read each one as a question:
+
+- log₅ 25 = 2, because 5² = 25
+- log₃ (1/9) = −2, because 3^{−2} = 1/9
+- log₄ 2 = 1/2, because 4^{1/2} = 2
+- log₇ 1 = 0, because 7⁰ = 1
+
+Since b^{y} is always positive, **you can take the log only of a positive number.** The answer itself may be negative.
+
+## Two special bases
+**log x** with no base means base 10, the common logarithm. It counts powers of ten, so log 1000 = 3 and log 0.01 = −2. **ln x** means base e, the natural logarithm. So ln e = 1, ln 1 = 0 and ln e⁵ = 5.
+
+Logarithmic scales are used when numbers cover a huge range. An earthquake one step higher on the magnitude scale shakes the ground 10 times as much, and a pH one lower means 10 times the acid.
+
+## Logs and exponentials undo each other
+They are inverse functions, so
+
+**log_{b}(b^{x}) = x and b^{log_{b} x} = x.**
+
+The graphs of y = b^{x} and y = log_{b} x are mirror images across y = x. Since b^{x} passes through (0, 1) with horizontal asymptote y = 0, log_{b} x passes through (1, 0) with vertical asymptote x = 0. Its domain is (0, ∞) and its range is all real numbers. It keeps rising forever, but very slowly.
+
+[fig logs]
+
+For the domain of a more complicated log, set what is inside greater than zero.
+ex: Evaluate log₂ 64, log₉ 3 and ln(1/e²).
+= 2⁶ = 64, 9^{1/2} = 3, 1/e² = e^{−2}
+= **6, 1/2, −2**
+ex: Write 10^{2.5} ≈ 316 as a logarithm and ln 20 ≈ 3.0 as an exponential.
+= **log 316 ≈ 2.5 and e^{3.0} ≈ 20**
+! near(log10(316), 2.5, .01) and near(log(20), 3, .01)
+ex: Find the domain of f(x) = log₃(8 − 2x).
+= 8 − 2x > 0, x < 4
+= **(−∞, 4)**
+more: Solve log_{x} 49 = 2.
+= x² = 49, and a base must be positive
+= **x = 7**
+more: Solve log₄ x = 3/2.
+= x = 4^{3/2} = 2³
+= **x = 8**
+more: An earthquake of magnitude 7 shakes the ground how many times as much as one of magnitude 4?
+= 10^{7−4}
+= **1000 times**
+more: Find the domain of ln(x² − 9).
+= x² > 9
+= **(−∞, −3) ∪ (3, ∞)**
+bad: Taking the log of a negative number or of zero. Neither exists.
+bad: Swapping base and answer: log₂ 8 = 3 means 2³ = 8, not 3² = 8.
+bad: Reading ln x as l times n times x. It is one function, log base e.
+fc: Why is log_{b} x defined only for x > 0? || Because log_{b} x is the y with b^{y} = x, and a positive base raised to any power is always **positive**. No exponent gives zero or a negative number.
+@ Properties of Logarithms | Product, quotient and power rules, expanding, condensing, change of base | Log Rules, Change of Base
+## Exponent rules, backwards
+Logs are exponents. When you multiply powers, you add exponents, so
+
+- **Product:** log_{b}(MN) = log_{b} M + log_{b} N
+- **Quotient:** log_{b}(M/N) = log_{b} M − log_{b} N
+- **Power:** log_{b}(M^{p}) = p·log_{b} M
+
+To see the first one, let M = b^{m} and N = b^{n}. Then MN = b^{m+n}, and its log is m + n. Before calculators, this is how people multiplied big numbers: look up two logs, add, and look back.
+
+The rules work only for products, quotients and powers **inside the log**. There is no rule for log(M + N), and (log M)² is not 2·log M.
+
+## Expanding
+To pull a log apart, do quotients and products first, then powers:
+
+log[x³√y/z²] = 3·log x + ½·log y − 2·log z.
+
+Roots are powers, so √y gives ½.
+
+## Condensing
+To put it back together, go the other way. Move the numbers in front up as exponents first, then combine:
+
+2·ln x − ln(x + 1) + 3·ln 2 = ln[8x²/(x + 1)].
+
+Terms with plus signs go on top and terms with minus signs go on the bottom. Condensing is the key step for solving log equations.
+
+## Change of base
+Calculators have log and ln, but what about log₂ 10? Call it y. Then 2^{y} = 10. Take ln of both sides: y·ln 2 = ln 10, so
+
+**log_{b} x = ln x / ln b = log x / log b.**
+
+log₂ 10 = ln 10/ln 2 ≈ {{log(10)/log(2)|4}}. A quick check: 2³ = 8 and 2⁴ = 16, so an answer a little above 3 is right.
+ex: Expand ln[(x²(x − 1))/√(x + 4)].
+= **2 ln x + ln(x − 1) − ½ ln(x + 4)**
+ex: Write 3 log x + log 5 − 2 log y as one log.
+= log x³ + log 5 − log y²
+= **log(5x³/y²)**
+ex: Given log_{b} 2 = 0.43 and log_{b} 3 = 0.68, find log_{b} 12.
+= 12 = 2²·3
+= 2(0.43) + 0.68 = **1.54**
+! near(2*.43+.68, 1.54, 1e-9)
+more: Find log₅ 60 to four decimals.
+= ln 60/ln 5
+= **{{log(60)/log(5)|4}}**
+more: Simplify log₆ 9 + log₆ 4.
+= log₆ 36
+= **2**
+more: Simplify e^{2 ln 5}.
+= e^{ln 25}
+= **25**
+more: Expand log₃(27x⁴).
+= log₃ 27 + 4 log₃ x
+= **3 + 4 log₃ x**
+bad: Splitting a sum: log(x + 5) is not log x + log 5.
+bad: Turning a quotient of logs into a difference: (log 8)/(log 2) is 3, while log 8 − log 2 is log 4.
+bad: Bringing down a power that is outside: (ln x)² is not 2 ln x. Only ln(x²) is.
+fc: State the three log rules. || **log(MN) = log M + log N**, **log(M/N) = log M − log N**, and **log(M^{p}) = p·log M**. They are the exponent rules read backwards.
+@ Exponential and Logarithmic Equations | Same base, taking logs, condensing, checking answers | Solving Exponential Equations
+## When x is in an exponent
+1) **Isolate the exponential.** In 5·2^{x} − 3 = 42, get 2^{x} = 9 first.
+2) **Same base?** If both sides are powers of the same number, set the exponents equal.
+3) **Otherwise take ln of both sides** and use the power rule to bring x down: x·ln 2 = ln 9, so x = ln 9/ln 2 ≈ {{log(9)/log(2)|3}}.
+
+If x is in two exponents with different bases, take ln and collect. 3^{x} = 5^{x−2} gives x·ln 3 = (x − 2)·ln 5, so x(ln 5 − ln 3) = 2·ln 5 and x ≈ {{2*log(5)/(log(5)-log(3))|3}}.
+
+Some are **quadratic in form**. In e^{2x} − 5e^{x} + 6 = 0 let u = e^{x}: u = 2 or u = 3, so x = ln 2 or x = ln 3. If u came out negative there would be no answer from it.
+
+## When x is inside a log
+1) **Condense** to a single log.
+2) **Rewrite as an exponential**, or, if there is a log on each side, set the insides equal.
+3) **Check.** Every log in the original must have a positive inside.
+
+log₂ x + log₂(x − 6) = 4 becomes log₂[x(x − 6)] = 4, so x² − 6x = 16 and x = 8 or x = −2. Putting −2 into log₂ x is not allowed, so only x = 8 works.
+
+The check is needed because condensing can widen the domain: x(x − 6) is positive at x = −2 even though neither factor is.
+
+## Exact or decimal
+ln 9/ln 2 is the exact answer and 3.170 is rounded. Keep the exact form until the last line, then use the calculator once.
+ex: Solve 4^{x} = 20.
+= x·ln 4 = ln 20
+= **x = ln 20/ln 4 ≈ {{log(20)/log(4)|3}}**
+ex: Solve 3e^{2x} + 1 = 25.
+= e^{2x} = 8, 2x = ln 8
+= **x = (ln 8)/2 ≈ {{log(8)/2|3}}**
+ex: Solve ln(x + 2) − ln x = ln 3.
+= (x + 2)/x = 3, x + 2 = 3x
+= **x = 1**, and both logs exist there
+ex: Solve log x + log(x + 15) = 2.
+= x² + 15x = 100, (x + 20)(x − 5) = 0
+= x = −20 is not allowed
+= **x = 5**
+more: Solve 2^{x+1} = 3^{x}.
+= (x + 1) ln 2 = x ln 3
+= x = ln 2/(ln 3 − ln 2)
+= **x ≈ {{log(2)/log(1.5)|3}}**
+more: Solve log₃(2x − 1) = 2.
+= 2x − 1 = 9
+= **x = 5**
+more: Solve e^{2x} − e^{x} − 12 = 0.
+= (e^{x} − 4)(e^{x} + 3) = 0, and e^{x} is never −3
+= **x = ln 4 ≈ {{log(4)|3}}**
+bad: Taking logs before isolating. ln(5·2^{x} − 3) does not simplify.
+bad: Cancelling ln across a division: ln 20/ln 4 is not ln 5 and not 5.
+bad: Skipping the check in a log equation, or throwing out every negative x. x = −1 is fine in log(x + 5); what matters is the inside.
+fc: How do you solve 5·2^{x} − 3 = 42? || **Isolate** the exponential, 2^{x} = 9, then take ln of both sides: x = ln 9/ln 2 ≈ 3.17.

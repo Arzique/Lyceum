@@ -357,7 +357,7 @@ def bank(B, n):
     def bpfp2(r):
         q = bpfp(r)
         if q is None: return None
-        v = float(q['a'][0]); q['tol'] = 0.02 / max(abs(v), 0.05) if abs(v) < 10 else 0.0006 if abs(v) < 130 else 0.0004
+        v = float(q['a'][0]); q['a'][0] = '%.*f' % (3 if abs(v) < 1 else 2, v); q['tol'] = 0.02 / max(abs(v), 0.05) if abs(v) < 10 else 0.0006 if abs(v) < 130 else 0.0004
         return q
     B.add('g11_bpfp', n, 'Freezing-point depression and boiling-point elevation', bpfp2, 50)['rush'] = True
 

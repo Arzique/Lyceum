@@ -1,0 +1,280 @@
+# Equations and Inequalities | Linear, quadratic, rational, radical and absolute value equations, and inequalities
+over: Solving means finding every value that makes a statement true. This unit covers the main types of equation in one variable and the one method each type needs, then does the same for inequalities, where the answer is usually an interval instead of a number.
+thru: **Do the same thing to both sides.** Every equation is solved by undoing operations in reverse order until the variable stands alone.
+
+**Each type has one key move.** Linear: collect x on one side. Quadratic: get zero on one side, then factor or use the formula. Rational: multiply by the common denominator. Radical: square. Absolute value: split into two cases.
+
+**Some moves can add false answers.** Squaring and multiplying by an expression with x in it can create answers that do not fit the original. Those types must be checked.
+
+**Inequalities ask where, not what.** Find the points where the sign can change, then test the pieces in between.
+guide: Before you touch a problem, name its type out loud. Choosing the method is half the work, and the practice set mixes types on purpose.
+fc: Which kinds of equation must be checked for false (extraneous) answers? || **Rational equations**, because a value may make a denominator zero, and **radical equations**, because squaring both sides can create answers that the original does not have.
+f: ax + b = c ⟹ x = (c − b)/a | linear equation, a not zero | linear-equations-and-formulas
+f: x = [−b ± √(b² − 4ac)]/(2a) | quadratic formula for ax² + bx + c = 0 | quadratic-equations
+f: D = b² − 4ac | discriminant: positive gives 2 real answers, zero gives 1, negative gives none | quadratic-equations
+f: i² = −1 and √(−a) = i√a | imaginary unit, a > 0 | quadratic-equations
+f: |X| = k ⟹ X = k or X = −k | absolute value equation, k > 0 | other-types-of-equations
+f: |X| < k ⟹ −k < X < k | absolute value less than: one interval | inequalities
+f: |X| > k ⟹ X < −k or X > k | absolute value greater than: two intervals | inequalities
+g: Solution | A value of the variable that makes the equation or inequality true. | linear-equations-and-formulas
+g: Identity | An equation that is true for every value of the variable, such as 2(x + 1) = 2x + 2. | linear-equations-and-formulas
+g: Contradiction | An equation that no value makes true, such as x + 1 = x. | linear-equations-and-formulas
+g: Completing the square | Adding (b/2)² to x² + bx so that it becomes a perfect square. | quadratic-equations
+g: Discriminant | The number b² − 4ac under the root in the quadratic formula. | quadratic-equations
+g: Complex number | A number a + bi, where i² = −1. | quadratic-equations
+g: Extraneous solution | A value that appears while solving but does not satisfy the original equation. | other-types-of-equations
+g: Interval notation | A way to write a stretch of numbers: [2, 5) means from 2, included, up to 5, not included. | inequalities
+g: Boundary point | A value where an expression is zero or undefined, the only places its sign can change. | inequalities
+c: When do you flip an inequality sign? || When you multiply or divide both sides by a **negative** number. Adding or subtracting never flips it. | inequalities
+@ Linear Equations and Formulas | Solving for x, clearing fractions, identities, solving formulas, word problems | Linear Equations
+## Solving in four steps
+A **linear equation** has x to the first power only. However long it looks, the steps are the same:
+
+1) Clear brackets, and clear fractions by multiplying every term by the common denominator.
+2) Move the x terms to one side and the plain numbers to the other.
+3) Combine like terms.
+4) Divide by the number in front of x.
+
+Then put the answer back into the original equation. If both sides agree, you are finished.
+
+## When x disappears
+Sometimes the x terms cancel. If what is left is true, such as 6 = 6, the equation is an **identity** and every number works. If it is false, such as 0 = 5, it is a **contradiction** and nothing works. Both are complete answers.
+
+## Solving a formula for one letter
+A formula is an equation with more letters. Treat the other letters as if they were numbers. To solve P = 2L + 2W for W, subtract 2L and divide by 2: W = (P − 2L)/2.
+
+If the letter you want appears twice, collect those terms and factor it out. From A = P + Prt we get A = P(1 + rt), so P = A/(1 + rt).
+
+## Word problems
+Most of the work is in the first two lines: **say what x is, with its unit, and write one sentence of the story as an equation.** A few patterns cover most problems.
+
+- **Percent change:** new = old·(1 + r). A price of x raised by 8% is 1.08x.
+- **Mixture:** amount of pure stuff in = amount of pure stuff out. Each part is (strength)(volume).
+- **Motion:** distance = rate × time. Two cars moving apart add their distances.
+- **Work:** if one person takes a hours, they do 1/a of the job per hour, and rates add.
+
+Ask at the end whether the number makes sense. A negative time or a 140% solution means the equation was set up wrongly.
+ex: Solve 3(x − 2) + 4 = 5x − 10.
+= 3x − 2 = 5x − 10
+= 8 = 2x
+= **x = 4**
+ex: Solve x/3 + (x − 1)/2 = 7.
+= times 6: 2x + 3(x − 1) = 42
+= 5x = 45
+= **x = 9**
+! near(9/3+8/2, 7, 1e-9)
+ex: How many liters of 20% acid must be added to 6 L of 50% acid to make 30% acid?
+= let x be the liters of 20% acid
+= 0.20x + 0.50(6) = 0.30(x + 6)
+= 0.20x + 3 = 0.30x + 1.8, so 1.2 = 0.10x
+= **x = 12 L**
+ex: Ana paints a room in 6 hours, Ben in 3. How long together?
+= 1/6 + 1/3 = 1/2 of the room per hour
+= **2 hours**
+more: Solve 2(3x + 1) = 6x + 5.
+= 6x + 2 = 6x + 5, so 2 = 5
+= never true: **no solution**
+more: Solve F = (9/5)C + 32 for C.
+= F − 32 = (9/5)C
+= **C = (5/9)(F − 32)**
+more: After a 15% discount a coat costs $68. What was the price?
+= 0.85x = 68
+= **x = $80**
+! near(68/.85, 80, 1e-9)
+more: Two trains leave the same station in opposite directions at 60 and 75 mph. When are they 405 miles apart?
+= 60t + 75t = 405, so 135t = 405
+= **t = 3 hours**
+bad: Clearing fractions on one side only, or missing the terms that are not fractions. Every term is multiplied.
+bad: Adding 15% back to undo a 15% discount. The percents are of different amounts; divide by 0.85 instead.
+bad: Stopping at x without answering the question. If x is one piece of a 20 foot board, the other piece is 20 − x.
+fc: While solving, all the x terms cancel. What does the answer depend on? || On what is left. A **true** statement such as 6 = 6 means every number is a solution. A **false** one such as 0 = 5 means there is no solution.
+@ Quadratic Equations | Factoring, square roots, completing the square, the formula, complex answers | Quadratic Formula, Completing the Square
+## Four ways in
+A **quadratic equation** can be written ax² + bx + c = 0 with a ≠ 0. All the methods start from that form, with zero on one side.
+
+**1. Factoring.** If the left side factors, each factor gives an answer. x² − 5x − 24 = 0 becomes (x − 8)(x + 3) = 0, so x = 8 or x = −3. This is the fastest way when it works.
+
+**2. Square roots.** With no x term, isolate the square and take both roots. (x − 1)² = 7 gives x − 1 = ±√7, so x = 1 ± √7. The ± is easy to forget and it is half of the answer.
+
+**3. Completing the square.** Any quadratic can be made into the form of method 2. Move c across, then add (b/2)² to both sides:
+
+x² + 6x = 2
+x² + 6x + 9 = 11
+(x + 3)² = 11, so x = −3 ± √11.
+
+**4. The quadratic formula.** Completing the square on ax² + bx + c = 0 once and for all gives
+
+**x = [−b ± √(b² − 4ac)]/(2a).**
+
+It always works. Use it whenever factoring does not show itself within a few seconds.
+
+[fig square]
+
+## The discriminant
+The number under the root, **D = b² − 4ac**, tells you what to expect before you finish.
+
+- D > 0: two real answers. If D is a perfect square they are fractions or whole numbers, and the quadratic factors.
+- D = 0: one real answer, counted twice.
+- D < 0: no real answers, but two complex ones.
+
+On the graph of y = ax² + bx + c these are the cases of crossing the x axis twice, touching it once, and missing it.
+
+## Complex numbers
+To answer every quadratic we need a number whose square is −1. Call it **i**, so i² = −1 and √(−9) = 3i. A **complex number** is a + bi with a and b real. Add and multiply as with any binomials, and replace i² with −1:
+
+(2 + 3i)(1 − 4i) = 2 − 8i + 3i − 12i² = 2 − 5i + 12 = 14 − 5i.
+
+To divide, multiply top and bottom by the **conjugate** of the bottom, since (c + di)(c − di) = c² + d² is real. Complex answers to a quadratic with real coefficients always come as a conjugate pair.
+
+## Problems that turn into quadratics
+Areas, falling objects, and products of two numbers all lead here. An object thrown up from height h₀ at speed v₀ (feet and seconds) has height h = −16t² + v₀t + h₀, and it lands when h = 0. Such problems often give two answers, one of which makes no sense, like a negative time. Say why you throw it out.
+ex: Solve 2x² + 5x − 3 = 0.
+= (2x − 1)(x + 3) = 0
+= **x = 1/2 or x = −3**
+ex: Solve x² − 4x + 1 = 0.
+= x = [4 ± √(16 − 4)]/2 = (4 ± 2√3)/2
+= **x = 2 ± √3**
+ex: Solve x² − 2x + 5 = 0.
+= D = 4 − 20 = −16
+= x = (2 ± 4i)/2
+= **x = 1 ± 2i**
+ex: A rectangle is 3 ft longer than it is wide and has area 40 ft². Find its sides.
+= w(w + 3) = 40, so w² + 3w − 40 = 0
+= (w + 8)(w − 5) = 0, and w > 0
+= **5 ft by 8 ft**
+more: Solve 3x² = 12x.
+= 3x² − 12x = 0, 3x(x − 4) = 0
+= **x = 0 or x = 4**
+more: Solve by completing the square: x² − 8x + 3 = 0.
+= x² − 8x + 16 = 13, (x − 4)² = 13
+= **x = 4 ± √13**
+more: A ball is thrown up at 48 ft/s from 64 ft. When does it land?
+= −16t² + 48t + 64 = 0, t² − 3t − 4 = 0
+= (t − 4)(t + 1) = 0
+= **t = 4 s** (t = −1 is before the throw)
+more: Write (3 + i)/(1 − 2i) as a + bi.
+= (3 + i)(1 + 2i)/(1 + 4) = (3 + 6i + i + 2i²)/5
+= (1 + 7i)/5 = **1/5 + (7/5)i**
+! near(((3+1j)/(1-2j)).real, .2, 1e-9) and near(((3+1j)/(1-2j)).imag, 1.4, 1e-9)
+bad: Dividing both sides by x. In 3x² = 12x that loses the answer x = 0. Move everything to one side and factor.
+bad: Setting factors equal to a number other than zero. (x − 1)(x + 2) = 4 does not mean x − 1 = 4.
+bad: Dividing only part of the top by 2a. In (4 ± 2√3)/2 both terms are divided.
+bad: Forgetting ± when taking a square root: x² = 25 has two answers.
+fc: What does the discriminant b² − 4ac tell you? || The kind of answers of ax² + bx + c = 0: **positive** means two real answers, **zero** means one repeated answer, **negative** means two complex answers and no real ones.
+@ Other Types of Equations | Rational, radical, absolute value, higher degree and quadratic in form | Radical Equations, Rational Equations
+## Rational equations
+Multiply every term by the LCD and the fractions vanish. Then solve what is left and **throw out any answer that makes a denominator zero**.
+
+For 3/(x − 2) = 6/(x² − 4) + 1, the LCD is (x − 2)(x + 2). Multiplying through gives 3(x + 2) = 6 + x² − 4, or x² − 3x − 4 = 0, so x = 4 or x = −1. Neither is ±2, so both stand.
+
+## Radical equations
+Get the root by itself, then raise both sides to the matching power. Squaring turns a false statement such as −3 = 3 into a true one, 9 = 9, so it can let in false answers. **Always check.**
+
+√(x + 7) = x − 5 becomes x + 7 = x² − 10x + 25, so x² − 11x + 18 = 0 and x = 9 or x = 2. Check: √16 = 4 and 9 − 5 = 4, good. √9 = 3 but 2 − 5 = −3, bad. Only x = 9 works. The false answer solves −√(x + 7) = x − 5 instead.
+
+With two roots, isolate one, square, then isolate the other and square again.
+
+## Absolute value equations
+|X| is the distance of X from zero. So |X| = 5 means X is 5 or −5. Isolate the absolute value first, then split:
+
+|2x − 1| = 7 gives 2x − 1 = 7 or 2x − 1 = −7, so x = 4 or x = −3.
+
+If the absolute value must equal a negative number, there is no answer. If it must equal 0, there is one case, not two.
+
+## Higher powers
+Bring everything to one side and factor. x³ = 4x becomes x(x − 2)(x + 2) = 0, with three answers.
+
+Some equations are **quadratic in form**: one power is twice the other. In x⁴ − 5x² + 4 = 0 let u = x². In x^{2/3} − x^{1/3} − 6 = 0 let u = x^{1/3}. Solve for u, then go back and solve for x. Stopping at u is a common way to lose points.
+ex: Solve 2/(x − 3) + 1/x = 2.
+= times x(x − 3): 2x + x − 3 = 2x² − 6x
+= 2x² − 9x + 3 = 0
+= **x = (9 ± √57)/4**, and neither is 0 or 3
+! near(2/((9+sqrt(57))/4-3)+4/(9+sqrt(57)), 2, 1e-9)
+ex: Solve √(2x + 3) = x.
+= 2x + 3 = x², (x − 3)(x + 1) = 0
+= check 3: √9 = 3, good. Check −1: √1 = 1, not −1
+= **x = 3**
+ex: Solve 3|x + 2| − 4 = 11.
+= |x + 2| = 5
+= x + 2 = 5 or x + 2 = −5
+= **x = 3 or x = −7**
+more: Solve x/(x − 1) = 1/(x − 1) + 3.
+= x = 1 + 3(x − 1), so x = 1
+= x = 1 makes the denominator zero: **no solution**
+more: Solve x⁴ − 10x² + 9 = 0.
+= u = x²: (u − 1)(u − 9) = 0
+= **x = ±1, ±3**
+more: Solve x^{2/3} = 4.
+= cube root of x is ±2
+= **x = 8 or x = −8**
+more: Solve √(x + 5) − √x = 1.
+= √(x + 5) = 1 + √x, so x + 5 = 1 + 2√x + x
+= √x = 2
+= **x = 4**, and it checks: 3 − 2 = 1
+bad: Squaring term by term. (1 + √x)² is 1 + 2√x + x, not 1 + x.
+bad: Splitting an absolute value before isolating it. In 2|x| + 1 = 9, first get |x| = 4.
+bad: Skipping the check after squaring or after clearing denominators.
+fc: Why must you check the answers of √(x + 7) = x − 5? || Squaring both sides also keeps the answers of −√(x + 7) = x − 5. Those are **extraneous**: they solve the squared equation but not the original one. Here x = 2 is false and x = 9 is real.
+@ Inequalities | Linear, compound and absolute value inequalities, sign charts for quadratics | Interval Notation, Sign Chart
+## Intervals
+The solution of an inequality is usually a whole stretch of numbers. Use a square bracket when the end is included and a round one when it is not. Infinity always gets a round bracket.
+
+- x ≥ 2 is [2, ∞)
+- −1 < x ≤ 4 is (−1, 4]
+- x < 0 or x > 3 is (−∞, 0) ∪ (3, ∞)
+
+## Linear inequalities
+Solve as you would an equation, with one extra rule: **multiplying or dividing by a negative number flips the sign.** You can see why with numbers: 2 < 5, but −2 > −5.
+
+A compound inequality such as −3 ≤ 2x + 1 < 7 is solved all at once. Do the same to all three parts: −4 ≤ 2x < 6, so −2 ≤ x < 3.
+
+## Absolute value inequalities
+Think of distance.
+
+- **|X| < k** means X is *within* k of zero: −k < X < k, one interval.
+- **|X| > k** means X is *farther* than k from zero: X < −k or X > k, two intervals.
+
+Quality control uses this all the time. "The bolt must be 10 mm, give or take 0.2" is |x − 10| ≤ 0.2.
+
+## Quadratic and other inequalities: the sign chart
+To solve x² − x − 6 > 0, do not try to "solve for x". Ask where the expression is positive.
+
+1) Get zero on one side and factor: (x − 3)(x + 2) > 0.
+2) Mark the **boundary points**, where a factor is zero: −2 and 3.
+3) They cut the number line into pieces. In each piece the sign cannot change, so test one number. At x = −3: (−6)(−1) = 6, positive. At 0: −6, negative. At 4: 6, positive.
+4) Keep the pieces you want: (−∞, −2) ∪ (3, ∞).
+
+[fig signs]
+
+The same chart handles rational inequalities such as (x + 1)/(x − 4) ≤ 0. Zeros of the bottom are boundary points too, but they are **never included**. Here the answer is [−1, 4). Never multiply across by x − 4, because you do not know its sign.
+ex: Solve 5 − 2x ≥ 11.
+= −2x ≥ 6, divide by −2 and flip
+= x ≤ −3: **(−∞, −3]**
+ex: Solve |3x − 2| < 7.
+= −7 < 3x − 2 < 7, so −5 < 3x < 9
+= **(−5/3, 3)**
+ex: Solve |x + 4| ≥ 3.
+= x + 4 ≤ −3 or x + 4 ≥ 3
+= **(−∞, −7] ∪ [−1, ∞)**
+ex: Solve x² ≤ 5x − 4.
+= x² − 5x + 4 ≤ 0, (x − 1)(x − 4) ≤ 0
+= negative between the boundary points
+= **[1, 4]**
+more: Solve −1 < (3 − x)/2 ≤ 4.
+= −2 < 3 − x ≤ 8, so −5 < −x ≤ 5
+= 5 > x ≥ −5
+= **[−5, 5)**
+more: Solve (x − 2)/(x + 3) > 0.
+= boundary points 2 and −3; signs +, −, +
+= **(−∞, −3) ∪ (2, ∞)**
+more: Solve |2x + 1| < −4.
+= an absolute value is never negative
+= **no solution**
+more: A phone plan costs $25 plus $0.10 per message. How many messages keep the bill at $40 or less?
+= 25 + 0.10m ≤ 40, 0.10m ≤ 15
+= **at most 150 messages**
+bad: Writing 3 < x < −2 for "x < −2 or x > 3". No number is above 3 and below −2 at once; use two intervals.
+bad: Treating x² > 9 as x > 3. The correct answer is x < −3 or x > 3.
+bad: Forgetting to flip the sign when dividing by a negative number.
+bad: Including a value that makes a denominator zero.
+fc: How do you solve x² − x − 6 > 0? || Factor to (x − 3)(x + 2), mark the boundary points −2 and 3, and test one number in each of the three pieces. The product is positive on **(−∞, −2) ∪ (3, ∞)**.
