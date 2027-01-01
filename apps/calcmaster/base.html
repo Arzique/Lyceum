@@ -4970,7 +4970,7 @@ function inputHTML(uid, pi, inp, k) {
     if (inp.type === 'self') return `<label class="flex items-center gap-2 text-sm text-slate-200 py-1.5" ><input type="checkbox" id="${id}" class="accent-violet-500 w-4 h-4">${esc(inp.label)}</label>`;
     const wide = inp.type === 'expr' || inp.type === 'points';
     const ph = inp.type === 'expr' ? PH.expr(inp.vars) : inp.type === 'points' ? PH.points : PH.num;
-    return `<label class="flex flex-col gap-1 ${wide ? 'w-full sm:w-72' : 'w-[calc(50%-0.5rem)] sm:w-40'}"><span class="text-[11px] text-slate-400 truncate">${esc(inp.label)}</span><input id="${id}" class="ans-in" data-uid="${uid}" data-pi="${pi}" placeholder="${esc(ph)}" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="${inp.type === 'num' ? 'text' : 'text'}"></label>`;
+    return `<label class="flex flex-col justify-end gap-1 ${wide ? 'w-full sm:w-72' : 'w-[calc(50%-0.5rem)] sm:w-40'}"><span class="text-[11px] text-slate-400 leading-snug">${esc(inp.label)}</span><input id="${id}" class="ans-in" data-uid="${uid}" data-pi="${pi}" placeholder="${esc(ph)}" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="${inp.type === 'num' ? 'text' : 'text'}"></label>`;
 }
 const tmplUses = (t) => [...t.ints.flat(), t.body].filter(x => typeof x === 'number');
 function tmplHTML(uid, pi, p) { // an answer laid out as an integral with boxes for its pieces
@@ -9294,7 +9294,7 @@ const CM = (() => {
     function pick(id) {
         sub = id; st.set('sub', id); $('cm-start').classList.add('hidden');
         const s = S(id);
-        document.body.dataset.cmSub = id;
+        document.body.dataset.cmSub = id; setTimeout(() => { if (window.LY && LY.panelRefresh) LY.panelRefresh(); }, 0);
         const btn = $('cm-subj-btn'); if (btn) { btn.textContent = `${s.name} ▾`; btn.style.borderColor = s.c; }
         const sb = $('cm-sub'); if (sb) sb.textContent = `${s.name} · ${s.code}`;
         document.title = `Euler · ${s.name}`;

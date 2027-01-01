@@ -319,6 +319,7 @@ html.still .view{transition:none}
 </div>
 <div class="modal" id="modal" onclick="if(event.target===this)LYH.close()"><div class="mbox" id="mbox" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status"></div>
+<script>/*TOUR*/</script>
 <script>
 /* =====================================================================
  * Lyceum: one app for the whole STEM Study Suite.
@@ -559,6 +560,7 @@ const LYH = window.LYH = (() => {
         requestAnimationFrame(() => requestAnimationFrame(() => inv('ready').catch(() => { })));
         try { report = JSON.parse(await inv('migration_report') || 'null'); } catch (e) { report = null; }
         if (report && (report.imported || []).length && !PREF.migrationSeen) { setPref({ migrationSeen: true }); migrationNote(); }
+        else if (!PREF.tour && !Object.keys(SUM).length) setTimeout(() => { if (view === 'home' && !$('modal').classList.contains('on')) tour(); }, 900);
         windowControls();
         document.addEventListener('keydown', (e) => {
             if (key(e)) { e.preventDefault(); e.stopPropagation(); return; }
@@ -929,7 +931,7 @@ const LYH = window.LYH = (() => {
                 ${row('Close a panel, menu or focus mode', K('Esc'))}</div>
               <div class="card"><b>Practice</b>
                 ${row('Similar problem (Newton, Varignon)', K('S'))}${row('Calculator: save to history', K('Enter'))}${row('Calculator: send to the answer box', K(C, 'Enter'))}</div>
-            </div><span class="mut">Single-letter keys work when you are not typing in a box.</span>`;
+            </div><span class="mut">Single-letter keys work when you are not typing in a box.</span><div class="card"><b>New here?</b><span class="mut">A short walk around Lyceum Home. Each subject has its own tour in its Settings.</span><div><button class="btn sm" onclick="LYH.tour()">Take the tour</button></div></div>`;
         } else {
             const hv = SUITE.history || [];
             h += `<div class="card"><div style="display:flex;gap:14px;align-items:center"><img src="${ICONS.launcher}" alt="" style="width:52px;height:52px;border-radius:12px"><div style="flex:1"><b style="font-size:16px">Lyceum v${esc(INFO.version || VERSION)}</b><div class="mut">The STEM Study Suite: Euler (mathematics), Newton (physics), Varignon (engineering mechanics) and Kekulé (chemistry), in one app.</div></div></div>
@@ -1053,6 +1055,18 @@ const LYH = window.LYH = (() => {
     function migrationNote() {
         const imp = report.imported.map(x => P(x.subject)).filter(Boolean);
         modal(`<span class="eb" style="color:var(--acc)">Welcome to the Lyceum app</span><h3>All four subjects are in one app now</h3><p class="mut">Use the tabs at the top to switch between Home, ${esc(andList(PROGRAMS.map(p => p.name)))}. Each subject keeps your place while you switch.</p><p class="mut">Your progress from ${esc(andList(imp.map(p => p.name)))} was copied in from the separate programs. They are not needed any more; you can remove them once you have checked that everything is here.</p><div class="acts"><button class="btn" onclick="LYH.close();LYH.settings('data')">Details</button><button class="btn pri" onclick="LYH.close()">Got it</button></div>`);
+    }
+    /* first start: a short walk around Lyceum Home (each subject has its own, in shell/lyceum-shell.js) */
+    function tour() {
+        close(); if (view !== 'home') go('home'); setPref({ tour: 1 });
+        LyTour([
+            { title: 'Welcome to Lyceum', text: `Four study programs in one app: ${esc(andList(PROGRAMS.map(p => p.subject.toLowerCase())))}. Here is a quick look around. Leave any time with <b>Esc</b>.` },
+            { at: '#tabs', title: 'Your subjects', text: 'Every subject has a tab here, and each keeps your place while you switch. Home is the first tab.' },
+            { at: '#hs-slot', title: 'Search everything', text: 'Type a topic such as <b>torque</b> or <b>chain rule</b> and open the right page in any subject.' },
+            { at: '.mypick', title: 'Choose your courses', text: 'Pick the ones you are taking, and Home shows only those.' },
+            { at: '.subs', title: 'Progress at a glance', text: 'Each card shows how far you are and what is due. Click one to open the subject.' },
+            { at: '#tb-set', title: 'Settings', text: 'Colors, light or dark, backups, sync between computers and reminders. You can replay this tour from there.', done: 'Start' }
+        ]);
     }
     async function scan() { found = await inv('migrate_scan').catch(() => []); render(false); }
     async function pick() { const r = await inv('migrate_pick').catch(() => null); if (r) { found = r; render(false); } }
@@ -1300,7 +1314,7 @@ const LYH = window.LYH = (() => {
     let toastT = null;
     function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2600); }
     return {
-        init, go, open, key, win, toast, close, quit: () => win('close'), checkUpdates, installUpdate, backupAll, restoreAll, scan, pick, importFound,
+        init, go, open, tour, key, win, toast, close, quit: () => win('close'), checkUpdates, installUpdate, backupAll, restoreAll, scan, pick, importFound,
         syncNow: () => syncNow('manual'), syncPick, syncSet, _sync: () => SYNC,
         settings: (tab) => { if (tab) setTab = tab; go('settings'); }, takeCourse, openAt,
         fcLimit: async (p) => { setPref({ fc: Object.assign({ cap: 0, fresh: 10 }, PREF.fc || {}, p) }); for (const id of Object.keys(frames)) { try { const w = frames[id].contentWindow; if (w.LY && w.LY.summary) await inv('fs_write_text', { path: sumPath(id), data: JSON.stringify(w.LY.summary()) }); } catch (e) { } } await readSummaries(); render(false); },

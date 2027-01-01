@@ -63,7 +63,7 @@ def host(src):
     suite = src['suite']
     for a, b in [('/*FONTS*/', read(R('launcher', 'fonts.css'))), ('/*ICON_launcher*/', icons['launcher']), ("'/*VERSION*/'", json.dumps(suite['version'])),
                  ('/*PROGRAMS*/', json.dumps(programs, ensure_ascii=False)), ('/*SUITE*/', json.dumps({'version': suite['version'], 'history': suite['history']}, ensure_ascii=False)),
-                 ('/*ICONS*/', json.dumps(icons)), ('/*ICON_SVG*/', json.dumps(svgs)), ('/*LOOKS*/', looks())]:
+                 ('/*ICONS*/', json.dumps(icons)), ('/*ICON_SVG*/', json.dumps(svgs)), ('/*LOOKS*/', looks()), ('/*TOUR*/', read(R('shell', 'tour.js')))]:
         assert h.count(a) == 1, a; h = h.replace(a, b)
     m = re.search(r'<head[^>]*>', h)
     return h[:m.end()] + f'<script>{read(R("suite", "native.js"))}</script>' + h[m.end():]

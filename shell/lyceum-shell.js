@@ -721,7 +721,7 @@
             data: `<h4>Back up and restore</h4><p class="ly-mut">A backup is one file with all of your ${esc(CFG.name)} progress: answers, flashcards, tests and settings. Restore it on another computer, or after reinstalling.</p>
                 <div class="ly-acts" style="justify-content:flex-start"><button class="ly-btn pri" onclick="LY.backup()">Back up progress…</button><button class="ly-btn" onclick="LY.restore()">Restore from a backup…</button></div>
                 ${ST.lastBackup ? `<p class="ly-mut">Last backup: ${new Date(ST.lastBackup).toLocaleString()}</p>` : ''}
-                <h4>Welcome tour</h4><div class="ly-acts" style="justify-content:flex-start"><button class="ly-btn sm" onclick="LY.close();LY.welcome()">Show the welcome again</button></div>`,
+                <h4>Getting started</h4><div class="ly-acts" style="justify-content:flex-start"><button class="ly-btn sm" onclick="LY.tour()">Take the tour</button><button class="ly-btn sm" onclick="LY.close();LY.welcome()">Show the welcome again</button></div>`,
             keys: `<h4>Keyboard shortcuts</h4>${[['Ctrl K  or  /', 'Search sections, topics and actions'], ['1 to 5', 'Home, Learn, Practice, Test, Tools (Alt 1 to 5 also works while typing)'], ['N', 'New problem in Practice'], ['F  or  Ctrl Shift F', 'Focus mode on or off'], ['Ctrl ,', 'Settings'], ['?', 'This list'], ['Esc', 'Close a window or leave focus mode']].concat(inSuite() ? [['Ctrl 1 to 5', 'Lyceum Home, then each subject'], ['Ctrl Tab', 'Next subject (Ctrl Shift Tab: previous)']] : []).map(([k, d]) => `<div class="ly-row"><div><b>${d}</b></div><span class="ly-kbd">${k}</span></div>`).join('')}${CFG.moreKeys ? `<p class="ly-mut">${esc(CFG.moreKeys)}</p>` : ''}`,
             about: `<p><b>${esc(CFG.name)} v${esc(CFG.version)}</b> · ${esc(CFG.subject || '')}</p><p class="ly-mut">Part of Lyceum, the STEM study suite. Updates come with the Lyceum app.</p>${(CFG.history || []).slice(0, 3).map(h => `<h4>v${esc(h.v)} <span class="ly-mut" style="font-weight:400">${esc(h.date || '')}</span></h4><ul>${(h.items || []).map(i => `<li>${esc(i)}</li>`).join('')}</ul>`).join('')}`
         };
@@ -797,21 +797,41 @@
 
     /* ---------------- welcome and what's new ---------------- */
     function welcome() {
-        let step = 0;
+        let step = 0, toured = false; try { toured = tourStore().getItem('lyceum:tour') === '1'; } catch (e) { }
         const steps = () => [
             `<h3>Welcome to ${esc(CFG.name)}</h3><p class="ly-mut">${esc(CFG.tagline || '')}</p><p style="font-size:14px;line-height:1.6">Everything is in five places on the left:</p><ul><li><b>Home</b>: your next step, flashcards due, upcoming tests and how each topic is going.</li><li><b>Learn</b>: notes, worked examples and formulas.</li><li><b>Practice</b>: problems, quizzes, flashcards and games.</li><li><b>Test</b>: your tests and assignments, readiness and practice tests.</li><li><b>Tools</b>: solvers, labs and references.</li></ul><p class="ly-mut">Press Ctrl K anywhere to search.</p>`,
-            `<h3>Pick a look</h3><p class="ly-mut">You can change this any time in Settings. It applies to every Lyceum program.</p><div class="ly-looks">${Object.entries(LOOKS).map(([k, l]) => { const p = isDark(appearance()) ? l.dark : l.light; return `<button class="ly-look ${appearance().look === k ? 'on' : ''}" data-look="${k}" style="font-family:${l.head || 'inherit'}"><i style="background:${p[0]};--a:${p[2]}"></i>${esc(l.name)}</button>`; }).join('')}</div><h4>Mode</h4><div class="ly-seg">${[['dark', 'Dark'], ['light', 'Light'], ['system', 'Match ' + SYS_NAME]].map(([k, l]) => `<button data-mode="${k}" class="${appearance().mode === k ? 'on' : ''}">${l}</button>`).join('')}</div>`,
+            `<h3>${toured ? 'Pick a look' : `Welcome to ${esc(CFG.name)}`}</h3><p class="ly-mut">${toured ? '' : 'Pick a look first. '}You can change this any time in Settings. It applies to every Lyceum program.</p><div class="ly-looks">${Object.entries(LOOKS).map(([k, l]) => { const p = isDark(appearance()) ? l.dark : l.light; return `<button class="ly-look ${appearance().look === k ? 'on' : ''}" data-look="${k}" style="font-family:${l.head || 'inherit'}"><i style="background:${p[0]};--a:${p[2]}"></i>${esc(l.name)}</button>`; }).join('')}</div><h4>Mode</h4><div class="ly-seg">${[['dark', 'Dark'], ['light', 'Light'], ['system', 'Match ' + SYS_NAME]].map(([k, l]) => `<button data-mode="${k}" class="${appearance().mode === k ? 'on' : ''}">${l}</button>`).join('')}</div>`,
             `<h3>Your tests and assignments</h3><p class="ly-mut">Add the dates you know. ${esc(CFG.name)} shows a countdown and how ready you are, and Lyceum Home lists them across all of your subjects.</p><div class="ly-acts" style="justify-content:flex-start"><button class="ly-btn" onclick="LY.close();LY.addItem()">Add one now</button></div>${AD.pickCourse ? `<h4>Course</h4><p class="ly-mut">You are on ${esc(call(AD.course) || '')}. Switch any time from the box under the ${esc(CFG.name)} name.</p>` : ''}`
         ];
         const draw = () => {
-            const s = steps(), box = modal(`<div class="ly-steps">${s.map((x, i) => `<i class="${i <= step ? 'on' : ''}"></i>`).join('')}</div>${s[step]}<div class="ly-acts"><button class="ly-btn ghost" id="ly-wskip">${step < s.length - 1 ? 'Skip' : 'Close'}</button>${step ? '<button class="ly-btn" id="ly-wback">Back</button>' : ''}<button class="ly-btn pri" id="ly-wnext">${step < s.length - 1 ? 'Next' : 'Start studying'}</button></div>`);
+            const s = toured ? steps() : steps().slice(1), box = modal(`<div class="ly-steps">${s.map((x, i) => `<i class="${i <= step ? 'on' : ''}"></i>`).join('')}</div>${s[step]}<div class="ly-acts"><button class="ly-btn ghost" id="ly-wskip">${step < s.length - 1 ? 'Skip' : 'Close'}</button>${toured && step === s.length - 1 ? '<button class="ly-btn" id="ly-wtour">Take the tour</button>' : ''}${step ? '<button class="ly-btn" id="ly-wback">Back</button>' : ''}<button class="ly-btn pri" id="ly-wnext">${step < s.length - 1 ? 'Next' : toured ? 'Start studying' : 'Show me around'}</button></div>`);
             box.querySelectorAll('[data-look]').forEach(b => b.onclick = () => { setAp({ look: b.dataset.look }); draw(); });
             box.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { setAp({ mode: b.dataset.mode }); draw(); });
             $('ly-wskip').onclick = () => { close(); };
             if ($('ly-wback')) $('ly-wback').onclick = () => { step--; draw(); };
-            $('ly-wnext').onclick = () => { if (step < s.length - 1) { step++; draw(); } else close(); };
+            $('ly-wnext').onclick = () => { if (step < s.length - 1) { step++; draw(); } else { close(); if (!toured) tour(); } };
+            if ($('ly-wtour')) $('ly-wtour').onclick = () => { close(); tour(); };
         };
         ST.welcomed = true; ST.seen = CFG.version; save(); draw();
+    }
+    // taking the tour in one subject counts for all four
+    const tourStore = () => { try { return inSuite() ? window.parent.localStorage : localStorage; } catch (e) { return localStorage; } };
+    /* the guided tour: the same walk in every subject, with this subject's own names */
+    function tour() {
+        if (!window.LyTour) return; close(); closeOverlays(); if (document.body.classList.contains('ly-focus')) focusMode(false);
+        const has = g => MODES.filter(m => m.group === g).map(m => m.label), list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1], nav = g => `#ly-side .ly-nav[data-g="${g}"]`, narrow = innerWidth <= 640;
+        const open = g => () => { if (narrow) document.body.classList.add('ly-sideopen'); closeOverlays(); openGroup(g); };
+        LyTour([
+            { title: `A short look around ${CFG.name}`, text: 'A few stops, under a minute. Use the arrow keys or the buttons, and leave any time with <b>Esc</b>.', go: open('home') },
+            { at: nav('home'), go: open('home'), title: 'Home', text: 'Start here each day. It shows your <b>next step</b>, the flashcards that are due, and how each topic is going.' },
+            { at: '#ly-course', go: open('home'), title: 'Course', text: `You are on <b>${esc(call(AD.course) || CFG.course || '')}</b>. ${call(AD.hasCourses) ? 'Click here to switch course. Each one keeps its own progress.' : ''}` },
+            { at: nav('learn'), go: open('learn'), title: 'Learn', text: `Notes with figures and worked examples${has('learn').length > 1 ? `. The tabs at the top hold ${esc(list(has('learn')))}` : ''}.` },
+            { at: nav('practice'), go: open('practice'), title: 'Practice', text: 'Problems with new numbers every time. Each one has hints and a full solution, and your results decide what Home suggests next.' },
+            { at: nav('test'), go: open('test'), title: 'Test', text: 'Add your test dates to see a countdown and how ready you are, or take a practice test.' },
+            { at: nav('tools'), go: open('tools'), title: 'Tools', text: '<b>Labs</b> you can play with, plus solvers and references.' },
+            { at: '#lysp-rail', go: open('practice'), title: 'Side panel', text: 'A calculator and formula sheets that stay next to your work. Click an icon to open one. You can choose and reorder them in Settings.' },
+            { at: '#ly-searchbtn', go: open('home'), title: 'Search', text: 'Press <b>Ctrl K</b> anywhere to jump to a topic, a lab or a setting. That’s everything.', done: 'Start studying' }
+        ], () => { try { tourStore().setItem('lyceum:tour', '1'); } catch (e) { } document.body.classList.remove('ly-sideopen'); openGroup('home'); });
     }
     function whatsNew(force) {
         const h = (CFG.history || [])[0]; if (!h) return;
@@ -1165,7 +1185,7 @@
     }
     async function syncShared() { if (ST.own) return; const n = await readShared(); if (n && n.classic) { location.reload(); return; } if (JSON.stringify(n) !== JSON.stringify(shared)) { shared = n; applyTheme(); } }
     window.LY = {
-        palette, settings, close, addItem, delItem, prepare, welcome, backup, restore, toast, refresh,
+        palette, settings, close, addItem, delItem, prepare, welcome, tour, backup, restore, toast, refresh,
         practice: (id) => call(AD.practice, id), review: reviewIn, quiz: () => call(AD.quiz), mode: openMode, testPage: openTestPage, today: openToday, exit: exitSection, overlays: () => openOverlays().map(o => o[0]),
         toggleAll: () => { showAll = !showAll; openToday(true); }, syncShared, oldSettings: () => call(AD.oldSettings), focus: focusMode, summary, applyTheme, _st: () => ST,
         index: () => call(AD.index) || [], lab: openLab, openHit, markHit,

@@ -24,7 +24,8 @@
         const rail = $('tools-rail'), ref = $('reference-sidebar');
         if (rail) { // Euler: Calc, Vectors, f(x,y,z), integrals, sheets
             const note = [...rail.children].find(c => !c.contains($('tool-tabs')));
-            const tool = (k, glyph, label, title, sub, extra) => ({ id: k, glyph, label, title, sub, els: [$('tool-' + k)].concat(extra || []), onShow: () => { if (typeof window.setTool === 'function') window.setTool(k); }, calc: k === 'calc', sheet: k === 'sheet' });
+            const late = () => !['ca', 'is', 'fm'].includes(document.body.dataset.cmSub);
+            const tool = (k, glyph, label, title, sub, extra) => ({ id: k, when: ['vec', 'fn', 'int'].includes(k) ? late : undefined, glyph, label, title, sub, els: [$('tool-' + k)].concat(extra || []), onShow: () => { if (typeof window.setTool === 'function') window.setTool(k); }, calc: k === 'calc', sheet: k === 'sheet' });
             if (typeof window.openSection === 'function') { const o = window.openSection; window.openSection = function (id) { eulerSec = id; return o.apply(this, arguments); }; }
             const tex = G('T');
             return {
