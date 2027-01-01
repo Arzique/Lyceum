@@ -1,0 +1,182 @@
+# Whole Numbers and Integers | Meaning and properties of the operations, why the methods work, negative numbers, order of operations
+over: You have added and multiplied for years. Here the question is what those operations mean, which properties make the shortcuts legal, and why the rules for negative numbers must be what they are.
+thru: **Each operation has several meanings.** Subtraction can be taking away, comparing, or finding a missing part. Knowing which one fits is what word problems are about.
+
+**A few properties do all the work.** Commutative, associative and distributive explain mental math, the paper methods and later all of algebra.
+
+**Extending a number system keeps its rules.** The sign rules for negatives are forced on us if the old properties are to go on working.
+guide: For each method you already know, ask which property allows each step. Then practice two mental math shortcuts a day until they feel natural.
+fc: Which three properties explain most mental math? || **Commutative** (a + b = b + a), **associative** ((a + b) + c = a + (b + c)), and **distributive** (a(b + c) = ab + ac). The first two also hold for multiplication.
+f: a(b + c) = ab + ac | distributive property | operations-and-their-properties
+f: a + b = b + a, ab = ba | commutative property | operations-and-their-properties
+f: (a + b) + c = a + (b + c), (ab)c = a(bc) | associative property | operations-and-their-properties
+f: a = bq + r, 0 ≤ r < b | division with remainder | why-the-methods-work
+f: a − b = a + (−b) | subtracting is adding the opposite | integers
+f: (−)(−) = +, (−)(+) = − | sign rules for multiplying and dividing | integers
+g: Whole numbers | 0, 1, 2, 3 and so on. | operations-and-their-properties
+g: Identity element | A number that changes nothing: 0 for addition, 1 for multiplication. | operations-and-their-properties
+g: Algorithm | A step-by-step method that always gives the answer. | why-the-methods-work
+g: Quotient and remainder | In 17 = 5·3 + 2, the quotient is 3 and the remainder is 2. | why-the-methods-work
+g: Integers | The whole numbers and their opposites: …, −2, −1, 0, 1, 2, … | integers
+g: Absolute value | The distance of a number from zero. | integers
+g: Opposite | The number the same distance from zero on the other side; also called the additive inverse. | integers
+c: Why is division by zero not allowed? || 6 ÷ 0 would be a number that gives 6 when multiplied by 0, and there is **none**. 0 ÷ 0 would be any number at all, so it has no single answer. | operations-and-their-properties
+@ Operations and Their Properties | Meanings of the four operations, commutative, associative, distributive, mental math | Distributive Property, Commutative Property
+## What the operations mean
+- **Addition** joins groups or moves forward on a number line.
+- **Subtraction** has three stories. Take away: 9 apples, 4 eaten. Compare: how many more is 9 than 4? Missing part: 4 and how many make 9? All are 9 − 4.
+- **Multiplication** is equal groups (3 bags of 5), rows and columns (3 rows of 5), or an area (3 by 5).
+- **Division** has two stories. Sharing: 15 cookies for 3 children, how many each? Measuring: 15 cookies, 3 to a bag, how many bags? Both are 15 ÷ 3.
+
+Subtraction undoes addition and division undoes multiplication. 15 ÷ 3 = 5 *because* 3 × 5 = 15. That is also why **division by zero** has no answer: nothing times 0 is 15.
+
+## Properties
+For all numbers:
+
+- **Commutative:** a + b = b + a, and ab = ba. A 3 by 5 array turned on its side is 5 by 3.
+- **Associative:** (a + b) + c = a + (b + c), and the same for multiplication.
+- **Identity:** a + 0 = a, and a·1 = a.
+- **Zero:** a·0 = 0.
+- **Distributive:** a(b + c) = ab + ac.
+
+Subtraction and division are **neither** commutative nor associative: 8 − 3 is not 3 − 8, and (12 ÷ 6) ÷ 2 = 1 while 12 ÷ (6 ÷ 2) = 4.
+
+[fig distrib]
+
+## Mental math
+- **Make tens:** 48 + 37 = 50 + 35 = 85
+- **Look for friends:** 25 · 17 · 4 = 100 · 17 = 1700
+- **Distribute:** 7 · 98 = 700 − 14 = 686
+- **Halve and double:** 16 · 35 = 8 · 70 = 560
+- **Equal additions:** 83 − 48 = 85 − 50 = 35
+
+Each one is a property in disguise. Halving and doubling is (8·2)·35 = 8·(2·35).
+ex: Which property: 6 + (4 + 9) = (6 + 4) + 9?
+= only the brackets move
+= **associative property of addition**
+ex: Find 6 · 103 in your head and name the property.
+= 600 + 18
+= **618, distributive**
+ex: Write a sharing story and a measuring story for 20 ÷ 4.
+= **20 cards dealt to 4 people: 5 each. 20 cards in piles of 4: 5 piles.**
+more: Find 125 · 24.
+= halve and double: 250·12 = 500·6 = 1000·3
+= **3000**
+more: Find 402 − 198.
+= add 2 to both: 404 − 200
+= **204**
+more: Is "the average of two numbers" commutative?
+= (a + b)/2 = (b + a)/2
+= **yes**
+bad: Using the commutative property for subtraction or division.
+bad: Saying that 0 ÷ 5 is undefined. It is 0. It is 5 ÷ 0 that has no value.
+bad: Distributing over multiplication: 2(3·4) is 24, not 6·8.
+fc: What is the distributive property and how does it help in mental math? || **a(b + c) = ab + ac**. It lets you split a hard product: 7·98 = 7·100 − 7·2 = 686.
+@ Why the Methods Work | Carrying, borrowing, partial products, lattice method, long division explained | Algorithms, Long Division
+## Adding and subtracting
+In 367 + 185 we add 7 + 5 = 12 ones, which is 1 ten and 2 ones. The little 1 we carry is a **ten**. Then 6 + 8 + 1 = 15 tens, or 1 hundred and 5 tens. Carrying is trading ten of one thing for one of the next.
+
+Borrowing is the same trade backwards. In 503 − 268 there are no tens to take from, so turn 5 hundreds into 4 hundreds and 10 tens, then one of those tens into 10 ones: 4 hundreds, 9 tens, 13 ones. Now subtract: 235.
+
+## Multiplying
+Write 24 × 36 as (20 + 4)(30 + 6) and use the distributive property twice:
+
+- 20·30 = 600
+- 20·6 = 120
+- 4·30 = 120
+- 4·6 = 24
+
+Together 864. Drawn as a rectangle cut into four parts, nothing is hidden.
+
+[fig area24]
+
+The usual method on paper joins these four into two lines, 24·6 = 144 and 24·30 = 720. The second line starts one place to the left because you multiply by 30, not by 3.
+
+The **lattice method** and the old Egyptian method of doubling are other ways to organize the same sums. To find 13 × 24 by doubling: 1 → 24, 2 → 48, 4 → 96, 8 → 192. Since 13 = 8 + 4 + 1, add 192 + 96 + 24 = 312. That is binary at work.
+
+## Dividing
+Long division takes away big groups first. For 937 ÷ 4: 200 fours leave 137, 30 more leave 17, and 4 more leave 1. So 937 = 4·234 + 1. In general
+
+**a = bq + r, with 0 ≤ r < b.**
+
+The remainder must be smaller than the divisor, or another group would fit.
+
+What you do with the remainder depends on the question. 50 people in cars that hold 4: 12 remainder 2, so you need **13** cars. 50 dollars for tickets at $4: you can buy **12**.
+ex: Find 47 × 26 by partial products.
+= 40·20 + 40·6 + 7·20 + 7·6 = 800 + 240 + 140 + 42
+= **1222**
+ex: Find 21 × 35 by doubling.
+= 21 = 16 + 4 + 1: 560 + 140 + 35
+= **735**
+ex: Divide 1,000 by 7 and write the result as a = bq + r.
+= **1000 = 7·142 + 6**
+! 7*142+6==1000
+more: What number divided by 9 gives 15 remainder 4?
+= 9·15 + 4
+= **139**
+more: 130 eggs go into boxes of 12. How many full boxes, and how many boxes to hold all the eggs?
+= 130 = 12·10 + 10
+= **10 and 11**
+more: Explain why the 1 you carry in 58 + 27 is worth 10.
+= **8 + 7 = 15 is one ten and five ones; the ten moves to the tens column**
+bad: Leaving out the zero when a quotient digit is 0: 612 ÷ 6 is 102, not 12.
+bad: Writing the second line of a product without moving it one place.
+bad: Ignoring what the remainder means in the story.
+fc: Why does the usual multiplication method work? || It uses **place value and the distributive property**: 24 × 36 = 24·6 + 24·30. Each line on the paper is one of these partial products.
+@ Integers | Opposites, absolute value, adding, subtracting, multiplying and dividing signed numbers, order of operations | Negative Numbers, Order of Operations
+## Below zero
+Temperatures, debts and depths need numbers below zero. The **integers** are …, −3, −2, −1, 0, 1, 2, 3, … Each number has an **opposite** at the same distance on the other side of zero, and that distance is its **absolute value**: |−7| = 7.
+
+On the number line, left is less. So −8 < −3, although 8 is more than 3.
+
+## Adding
+Use chips: blue for +1, red for −1. A blue and a red together make zero.
+
+- Same signs: add the sizes and keep the sign. −5 + (−3) = −8
+- Different signs: subtract the sizes and keep the sign of the larger. −5 + 3 = −2
+
+## Subtracting
+**Subtracting is adding the opposite:** a − b = a + (−b). So 4 − (−3) = 4 + 3 = 7. Taking away a debt of $3 makes you $3 richer. From −3° up to 4° is a rise of 7°.
+
+## Multiplying and dividing
+3·(−4) is three debts of 4: −12. But why should (−3)(−4) be **plus** 12? Follow the pattern:
+
+- 2·(−4) = −8
+- 1·(−4) = −4
+- 0·(−4) = 0
+- (−1)(−4) = ?
+
+Each line is 4 more than the one before, so the next must be 4. The distributive property forces the same result: 0 = (−3)(4 + (−4)) = −12 + (−3)(−4), so the last product must be 12.
+
+**Same signs give plus, different signs give minus**, for multiplication and for division.
+
+## Order of operations
+1) Brackets
+2) Powers
+3) Multiply and divide, from left to right
+4) Add and subtract, from left to right
+
+Multiplying does not come before dividing. They have the same rank, so 24 ÷ 4 · 2 = 12. Likewise 10 − 3 + 2 = 9. A minus in front of a power waits: −3² = −9, while (−3)² = 9.
+ex: Find −12 + 7 and −12 − 7.
+= **−5 and −19**
+ex: Find 8 − (−5) and −6 − (−10).
+= **13 and 4**
+ex: Find (−4)(−5)(−2).
+= 20·(−2)
+= **−40**
+ex: Find 18 − 6 ÷ 2 · (−4)².
+= (−4)² = 16; 6 ÷ 2 = 3; 3·16 = 48
+= **−30**
+more: The temperature goes from −8° to 15°. How much did it rise?
+= 15 − (−8)
+= **23°**
+more: Is a product of 7 negative numbers positive or negative?
+= an odd number of minus signs
+= **negative**
+more: Find |3 − 10| − |−2|.
+= 7 − 2
+= **5**
+bad: Applying "two minuses make a plus" to addition. −5 + (−3) is −8.
+bad: Thinking that −8 is greater than −3.
+bad: Always multiplying before dividing. Go from left to right.
+fc: Why is a negative times a negative positive? || Because the **distributive property** must keep working. 0 = (−3)(4 + (−4)) = −12 + (−3)(−4), so (−3)(−4) has to be +12.

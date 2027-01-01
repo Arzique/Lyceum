@@ -1,0 +1,168 @@
+# Two Variables: Correlation and Regression | Scatterplots, correlation, the least-squares line, residuals
+over: Often the question is how two measurements go together: study time and grade, age and price, dose and response. This unit draws the picture, measures how strong a straight pattern is, and finds the line that predicts best.
+thru: **Plot first, then calculate.** Four very different pictures can have the same correlation.
+
+**r measures direction and strength of a straight pattern**, nothing else. It has no unit and it does not know which variable you call x.
+
+**The line of best fit predicts an average.** It gives the typical y for a given x, and the residuals show how far off it is.
+
+**Going together is not causing.** That needs an experiment.
+guide: Use the Regression lab in Tools, Labs, to drag points around. Notice how one far-away point can swing the whole line.
+fc: What does r² tell you? || The **share of the variation in y** that the line explains. If r = 0.8 then r² = 0.64, so 64% of the differences in y go along with differences in x and the other 36% do not.
+f: r = Σ[(x − x̄)/s_{x}·(y − ȳ)/s_{y}]/(n − 1) | correlation coefficient | scatterplots-and-correlation
+f: ŷ = a + bx | least-squares line | the-least-squares-line
+f: b = r·s_{y}/s_{x} | slope of the least-squares line | the-least-squares-line
+f: a = ȳ − b·x̄ | intercept; the line passes through (x̄, ȳ) | the-least-squares-line
+f: residual = y − ŷ | actual minus predicted | residuals-and-cautions
+f: r² | share of the variation in y explained by the line | residuals-and-cautions
+g: Explanatory variable | The x variable, used to explain or predict. | scatterplots-and-correlation
+g: Response variable | The y variable, the result being predicted. | scatterplots-and-correlation
+g: Correlation coefficient | A number r from −1 to 1 for the direction and strength of a straight pattern. | scatterplots-and-correlation
+g: Least-squares line | The line that makes the sum of the squared residuals as small as possible. | the-least-squares-line
+g: Residual | The actual y minus the predicted y. | residuals-and-cautions
+g: Extrapolation | Predicting for x values outside the range of the data. | residuals-and-cautions
+g: Influential point | A point, usually far out in x, whose removal changes the line a lot. | residuals-and-cautions
+c: Does a correlation near 0 mean there is no relationship? || No, only no **straight-line** relationship. A perfect U shape can have r = 0. | scatterplots-and-correlation
+@ Scatterplots and Correlation | Reading scatterplots, direction, form, strength, the correlation r | Correlation Coefficient, Scatterplot
+## The picture
+Put the **explanatory** variable on the x axis and the **response** on the y axis, one dot for each case. Then describe:
+
+- **Direction:** positive if y tends to rise with x, negative if it tends to fall
+- **Form:** straight, curved, or in clumps
+- **Strength:** how closely the dots follow the form
+- **Unusual points**
+
+## The number r
+Change every x and y to z-scores, multiply each pair, and average (with n − 1):
+
+**r = Σ(z_{x}·z_{y})/(n − 1).**
+
+A point that is above average in both, or below in both, adds a positive amount. Points that disagree add a negative amount.
+
+What to know about r:
+
+- It is always between −1 and 1. The sign is the direction.
+- r = ±1 only when all the points lie exactly on a line. Near 0 means no straight pattern.
+- It has no unit. Changing inches to centimeters does not change it.
+- Swapping x and y does not change it.
+- It measures **straight** patterns only.
+- It is not resistant. One outlier can make it or ruin it.
+
+[fig corr]
+
+Rough words: above 0.8 is strong, 0.5 to 0.8 moderate, below 0.5 weak. What counts as strong depends on the field.
+
+## Correlation is not causation
+Towns with more firefighters have more fires. Firefighters do not cause fires; bigger towns have more of both. When x and y go together, there are several possible reasons: x causes y, y causes x, something else causes both, or it is chance. The data alone cannot say which.
+ex: For (1, 2), (2, 4), (3, 5), (4, 9), find r.
+= x̄ = 2.5, ȳ = 5; sum of products 11
+= sums of squares 5 and 26
+= r = 11/√130
+= **≈ {{corr([1,2,3,4],[2,4,5,9])|3}}**
+! near(11/sqrt(130), corr([1,2,3,4],[2,4,5,9]), 1e-9)
+ex: Height in inches and weight have r = 0.6. What is r with height in centimeters?
+= **still 0.6**
+ex: Which is the stronger straight pattern, r = −0.9 or r = 0.7?
+= strength is the distance from 0
+= **r = −0.9**
+more: Shoe size and reading level go together in children. Explain.
+= **age drives both**
+more: All the points lie exactly on a falling line. What is r?
+= **−1**
+more: What sign do you expect for the age of a car and its price?
+= **negative**
+bad: Giving r a unit or a percent sign.
+bad: Concluding that x causes y because r is large.
+bad: Using r for a curved pattern. Look at the plot first.
+fc: What does the correlation r measure? || The **direction and strength of a straight-line pattern**, from −1 to 1, with no unit. It does not measure curves, slope, or cause.
+@ The Least-Squares Line | Slope and intercept, interpreting them, predicting | Linear Regression, Line of Best Fit
+## The best line
+Draw any line through a cloud of points. Each point misses it by some vertical distance. Square those misses and add them. The **least-squares line** is the one line that makes that total as small as possible. Its equation is
+
+**ŷ = a + bx, with b = r·s_{y}/s_{x} and a = ȳ − b·x̄.**
+
+The hat on ŷ means "predicted". The second formula says that the line always passes through the point of averages, (x̄, ȳ).
+
+Since r is at most 1 in size, a point that is one standard deviation above average in x is predicted to be only r standard deviations above average in y. That pull toward the middle is called **regression to the mean**. It is why the children of very tall parents are usually tall, but not as tall.
+
+## Saying what it means
+For ŷ = 52 + 4.5x, where x is hours of study and y is the score:
+
+- **Slope:** each extra hour goes with a predicted score 4.5 points higher, *on average*.
+- **Intercept:** a student who does not study is predicted to score 52. This makes sense only if x = 0 is a sensible value near the data.
+
+To predict, put x in. At 6 hours ŷ = 79.
+
+[fig residual]
+
+## Which is x?
+Here it matters. The line that predicts weight from height is not the same as the line that predicts height from weight. Put the thing you want to predict on the y axis.
+ex: x̄ = 10, s_{x} = 2, ȳ = 50, s_{y} = 8, r = 0.75. Find the line.
+= b = 0.75·8/2 = 3
+= a = 50 − 30 = 20
+= **ŷ = 20 + 3x**
+ex: Find the least-squares line for (1, 2), (2, 4), (3, 5), (4, 9).
+= b = 11/5 = 2.2
+= a = 5 − 2.2(2.5) = −0.5
+= **ŷ = −0.5 + 2.2x**
+! near(slope([1,2,3,4],[2,4,5,9]), 2.2, 1e-9) and near(icpt([1,2,3,4],[2,4,5,9]), -.5, 1e-9)
+ex: For a used car, price in thousands is ŷ = 21.4 − 1.6x, x in years. Interpret the slope and predict for 5 years.
+= each year goes with a price about $1,600 lower
+= 21.4 − 8 = 13.4
+= **about $13,400**
+more: A student is 2 standard deviations above average on test 1, and r = 0.6 between the tests. Predict test 2.
+= 0.6·2
+= **1.2 standard deviations above average**
+more: The line is ŷ = 12 + 0.8x and x̄ = 40. Find ȳ.
+= the line goes through (x̄, ȳ)
+= **44**
+more: r = 0. What is the least-squares line?
+= slope 0
+= **ŷ = ȳ, a flat line**
+bad: Saying "each hour **causes** 4.5 more points". Say "goes with" unless it was an experiment.
+bad: Leaving out the word "predicted" or "on average".
+bad: Using the line for y from x to predict x from y.
+fc: How do you find the least-squares line from x̄, ȳ, s_{x}, s_{y} and r? || Slope **b = r·s_{y}/s_{x}**, then intercept **a = ȳ − b·x̄**. The line passes through (x̄, ȳ).
+@ Residuals and Cautions | Residual plots, r², extrapolation, influential points, lurking variables | Residual Plot, Coefficient of Determination
+## Residuals
+**Residual = actual − predicted = y − ŷ.** Positive means the point lies above the line. A student who studied 6 hours and scored 84, when the line says 79, has a residual of +5. The residuals of a least-squares line always add to zero.
+
+## The residual plot
+Plot the residuals against x. If a line is the right model, you see an even, shapeless band around zero.
+
+- A **curve** means the true pattern bends, and a line is the wrong model.
+- A **fan** that widens means predictions get worse as x grows.
+
+[fig resplot]
+
+## How good is the fit?
+**r²** is the share of the variation in y that the line explains. If r² = 0.64, then 64% of the variation in scores goes along with study time. The rest is due to everything else.
+
+The typical size of a residual is s = √[Σ(y − ŷ)²/(n − 2)]. It tells you how far off a prediction usually is, in the unit of y.
+
+## Three cautions
+1) **Extrapolation.** The line is known only where there is data. A child's growth from age 3 to 9 says nothing about age 40.
+2) **Influential points.** A point far out in x can pull the whole line toward itself. Fit the line with and without it. If the line changes a lot, report both.
+3) **Lurking variables.** A third variable may drive both. Averages also look more strongly related than individuals, because averaging hides the scatter.
+ex: The line is ŷ = 30 + 2x. Find the residual for the point (12, 51).
+= ŷ = 54
+= 51 − 54
+= **−3**, the point is below the line
+ex: r = −0.7. What share of the variation in y is explained?
+= 0.49
+= **49%**
+ex: A residual plot is U-shaped. What should you do?
+= **use a curved model; a line does not fit**
+more: r² = 0.81 and the slope is negative. Find r.
+= √0.81 with the sign of the slope
+= **−0.9**
+more: Data covers ages 20 to 60. Is a prediction for age 85 safe?
+= **no, it is extrapolation**
+more: Find the residuals for the line ŷ = −0.5 + 2.2x and the points (1, 2), (2, 4), (3, 5), (4, 9).
+= predictions 1.7, 3.9, 6.1, 8.3
+= **0.3, 0.1, −1.1, 0.7**, and they add to 0
+! near(.3+.1-1.1+.7, 0, 1e-9)
+bad: Computing predicted − actual. It is actual minus predicted.
+bad: Reading r² = 0.64 as "the line is right 64% of the time".
+bad: Judging a model by r² alone. A curved pattern can still give a high r².
+fc: What should a residual plot look like if a line is a good model? || An even, **patternless band around zero**. A curve means the line is the wrong shape, and a fan means the scatter changes with x.

@@ -1,0 +1,170 @@
+# Lines and Circles | The coordinate plane, distance, circles, slope, equations of lines, linear models
+over: The coordinate plane joins algebra to pictures: every equation in x and y has a graph, and every graph property can be found with algebra. This unit sets that up with the two simplest graphs, the line and the circle.
+thru: **The Pythagorean theorem gives distance.** Distance and the equation of a circle are the same idea written twice.
+
+**Slope is a rate.** It says how much y changes when x goes up by 1. On a graph with units, slope has units, such as dollars per hour.
+
+**Two facts fix a line.** Two points, or one point and a slope, are enough to write its equation. Point-slope form does it in one line.
+guide: Practice reading slope off a graph and out of a sentence. Linear models come back in every applied course, including statistics.
+fc: What does the slope of a line tell you in a real problem? || The **rate of change**: how much y changes for each increase of 1 in x. If y is cost in dollars and x is hours, the slope is dollars per hour. The y-intercept is the starting amount.
+f: d = √[(x₂ − x₁)² + (y₂ − y₁)²] | distance between two points | the-coordinate-plane-and-circles
+f: M = ((x₁ + x₂)/2, (y₁ + y₂)/2) | midpoint | the-coordinate-plane-and-circles
+f: (x − h)² + (y − k)² = r² | circle with center (h, k) and radius r | the-coordinate-plane-and-circles
+f: m = (y₂ − y₁)/(x₂ − x₁) | slope: rise over run | slope-and-equations-of-lines
+f: y − y₁ = m(x − x₁) | point-slope form | slope-and-equations-of-lines
+f: y = mx + b | slope-intercept form, b is the y-intercept | slope-and-equations-of-lines
+f: m₁ = m₂ and m₁·m₂ = −1 | parallel lines, perpendicular lines | slope-and-equations-of-lines
+g: Intercept | A point where a graph meets an axis. Set y = 0 for x-intercepts and x = 0 for the y-intercept. | the-coordinate-plane-and-circles
+g: Midpoint | The point halfway between two points, found by averaging the coordinates. | the-coordinate-plane-and-circles
+g: Standard form of a circle | (x − h)² + (y − k)² = r², which shows the center and radius. | the-coordinate-plane-and-circles
+g: Slope | The change in y divided by the change in x between any two points of a line. | slope-and-equations-of-lines
+g: Perpendicular lines | Lines that meet at a right angle; their slopes multiply to −1. | slope-and-equations-of-lines
+g: Linear model | A line used to describe or predict a real quantity. | linear-models
+g: Break-even point | The amount sold at which revenue equals cost. | linear-models
+c: What is the slope of a horizontal line? Of a vertical line? || Horizontal: 0. Vertical: undefined, because the run is zero. Their equations are y = b and x = a. | slope-and-equations-of-lines
+@ The Coordinate Plane and Circles | Distance, midpoint, graphs of equations, intercepts, circles | Distance Formula, Midpoint, Circles
+## Distance and midpoint
+Two points and a right angle make a right triangle whose legs are the change in x and the change in y. The Pythagorean theorem gives the distance:
+
+**d = √[(x₂ − x₁)² + (y₂ − y₁)²]**
+
+From (1, 2) to (4, 6), the legs are 3 and 4, so d = 5. The order of the points does not matter, because the differences are squared. The **midpoint** is the average of the x's and the average of the y's.
+
+## Graphs of equations
+The graph of an equation is the set of all points (x, y) that make it true. To check whether a point is on a graph, put it in. To sketch a graph, find a few points, starting with the **intercepts**: set y = 0 to find where it meets the x axis, and x = 0 for the y axis.
+
+## Circles
+A circle is every point at distance r from a center (h, k). Write that sentence with the distance formula and square both sides:
+
+**(x − h)² + (y − k)² = r²**
+
+Watch the signs. (x + 2)² + (y − 5)² = 9 has center (−2, 5) and radius 3.
+
+[fig circle]
+
+## Finding the center by completing the square
+Multiplied out, a circle looks like x² + y² + 4x − 10y + 20 = 0. To get the center back, group the x's and the y's and complete both squares:
+
+(x² + 4x + 4) + (y² − 10y + 25) = −20 + 4 + 25
+(x + 2)² + (y − 5)² = 9.
+
+Whatever you add on the left must be added on the right. If the right side comes out negative, no points fit and there is no circle.
+ex: Find the distance and midpoint between (−3, 1) and (5, 7).
+= d = √(8² + 6²) = √100
+= **d = 10, midpoint (1, 4)**
+ex: Write the circle with center (4, −1) through (7, 3).
+= r = √(3² + 4²) = 5
+= **(x − 4)² + (y + 1)² = 25**
+ex: Find the center and radius of x² + y² − 6x + 2y − 6 = 0.
+= (x² − 6x + 9) + (y² + 2y + 1) = 6 + 10
+= (x − 3)² + (y + 1)² = 16
+= **center (3, −1), radius 4**
+more: Find the intercepts of 2x − 5y = 10.
+= y = 0: x = 5. x = 0: y = −2
+= **(5, 0) and (0, −2)**
+more: The ends of a diameter are (−2, 3) and (6, 9). Write the circle.
+= center is the midpoint (2, 6), r = √(4² + 3²) = 5
+= **(x − 2)² + (y − 6)² = 25**
+more: Is the triangle with corners (0, 0), (4, 2), (3, 4) a right triangle?
+= squared sides: 20, 1 + 4 = 5, 9 + 16 = 25
+= 20 + 5 = 25: **yes**
+bad: Reading the center of (x + 2)² + (y − 5)² = 9 as (2, −5). The form is x − h, so x + 2 means h = −2.
+bad: Giving r² as the radius. The number on the right is the square of the radius.
+bad: Adding the squares to one side only when completing the square.
+fc: How do you find the center and radius of x² + y² + Dx + Ey + F = 0? || Group the x terms and the y terms, **complete the square** in each, and add the same numbers to the other side. Then read off (x − h)² + (y − k)² = r².
+@ Slope and Equations of Lines | Slope, point-slope and slope-intercept form, parallel and perpendicular | Slope, Point-Slope Form
+## Slope
+Between any two points of a line, the change in y over the change in x is the same number:
+
+**m = (y₂ − y₁)/(x₂ − x₁) = rise/run.**
+
+Positive slopes go up to the right and negative ones go down. Zero slope is flat, and a vertical line has no slope, because its run is zero. The bigger |m| is, the steeper the line.
+
+## Writing the equation
+If a line has slope m and goes through (x₁, y₁), then for every other point (y − y₁)/(x − x₁) = m. Clear the fraction:
+
+**y − y₁ = m(x − x₁)** (point-slope form).
+
+This is the form to start with, because it needs no extra solving. Simplify it to **y = mx + b** to see the y-intercept b. Three forms are in common use:
+
+- y = mx + b: best for graphing
+- y − y₁ = m(x − x₁): best for writing
+- Ax + By = C: best for intercepts and for systems
+
+Horizontal lines are y = b. Vertical lines are x = a, the only lines that cannot be written as y = mx + b.
+
+## Graphing quickly
+For y = −(2/3)x + 4, start at (0, 4). The slope says down 2, right 3, giving (3, 2), then (6, 0). Two points make the line and the third is a check.
+
+## Parallel and perpendicular
+Parallel lines have the **same slope**. Perpendicular lines have slopes that are **negative reciprocals**: turn the fraction over and change the sign. A line at right angles to y = (3/4)x has slope −4/3. The reason is a quarter turn: it swaps the rise and the run and reverses one of them.
+
+[fig perp]
+ex: Write the line through (2, −1) and (5, 8).
+= m = 9/3 = 3
+= y + 1 = 3(x − 2)
+= **y = 3x − 7**
+ex: Write the line through (4, 1) perpendicular to 2x + 3y = 6.
+= y = −(2/3)x + 2 has slope −2/3, so use 3/2
+= y − 1 = (3/2)(x − 4)
+= **y = (3/2)x − 5**
+ex: Find the slope and intercepts of 5x − 2y = 20.
+= y = (5/2)x − 10
+= **slope 5/2, (4, 0) and (0, −10)**
+more: Write the line through (−3, 5) parallel to y = −2x + 9.
+= y − 5 = −2(x + 3)
+= **y = −2x − 1**
+more: Write the vertical and horizontal lines through (6, −2).
+= **x = 6 and y = −2**
+more: For which k is the line through (1, k) and (4, 2k) of slope 3?
+= (2k − k)/3 = 3
+= **k = 9**
+bad: Mixing the order of the points: if you start with y₂ on top, start with x₂ on the bottom.
+bad: Reading the slope of 2x + 3y = 6 as 2. Solve for y first.
+bad: Using 1/m or −m for a perpendicular line. You need both changes: −1/m.
+fc: How do you write the equation of a line through two points? || Find the slope m = (y₂ − y₁)/(x₂ − x₁), then use either point in **y − y₁ = m(x − x₁)** and simplify.
+@ Linear Models | Writing a line from a story, reading slope and intercept, cost and revenue, predictions | Linear Regression Basics
+## From a story to a line
+A quantity that changes by the **same amount** for every step of x is linear. The starting amount is b and the change per step is m:
+
+**y = (rate)·x + (starting amount).**
+
+A pool holds 9000 gallons and drains at 250 gallons per hour: V = 9000 − 250t. The slope is negative because the volume falls, and its unit is gallons per hour.
+
+If you are given two facts instead, turn them into two points and find the line as before. A 150-mile rental costs $62 and a 250-mile rental costs $82. The points (150, 62) and (250, 82) give m = 20/100 = 0.20 and C = 0.20x + 32: a fixed fee of $32 plus 20 cents per mile.
+
+## Say what the numbers mean
+An answer such as "m = 0.20" is not finished. Say: each extra mile adds 20 cents. And check the **domain**: the pool model makes sense only for 0 ≤ t ≤ 36, because after 36 hours the pool is empty.
+
+## Cost, revenue and break-even
+If a stand pays $120 a day plus $2 per lemonade and sells each at $5, then cost is C = 120 + 2x, revenue is R = 5x, and profit is P = R − C = 3x − 120. It **breaks even** where R = C, here at x = 40.
+
+[fig breakeven]
+
+## Fitting a line to data
+Real data rarely sits exactly on a line. Draw a scatter plot and look for a straight trend. A calculator finds the **line of best fit**, the one that makes the sum of the squared vertical misses as small as possible. Predicting inside the range of the data is usually safe. Predicting far outside it, called **extrapolation**, is not: a child's growth line would make every adult eleven feet tall. [[is:the-least-squares-line|Statistics]] covers this in full.
+ex: A plant is 4 cm tall and grows 1.5 cm a week. When is it 19 cm tall?
+= h = 1.5w + 4 = 19
+= 1.5w = 15
+= **w = 10 weeks**
+ex: A $24,000 car is worth $15,000 after 5 years. Write a linear model.
+= m = (15000 − 24000)/5 = −1800 dollars per year
+= **V = 24000 − 1800t**
+ex: Costs are $450 plus $6 per shirt, and shirts sell for $15. Find the break-even point.
+= 15x = 450 + 6x, 9x = 450
+= **x = 50 shirts**
+more: Plan A costs $30 plus $0.15 a minute. Plan B costs $45 plus $0.05 a minute. When is B cheaper?
+= 45 + 0.05m < 30 + 0.15m
+= 15 < 0.10m
+= **above 150 minutes**
+more: Water freezes at 0 °C and 32 °F and boils at 100 °C and 212 °F. Find F from C.
+= m = 180/100 = 9/5
+= **F = (9/5)C + 32**
+more: In the car model above, when is the car worth nothing, and is that believable?
+= 24000 − 1800t = 0, t ≈ 13.3 years
+= **about 13 years**; real cars lose value more slowly as they age, so the line should not be trusted that far
+! near(24000/1800, 13.33, .01)
+bad: Swapping the rate and the starting amount. "A $30 fee plus $5 per hour" is 5x + 30.
+bad: Leaving out units. A slope of 1800 means nothing until you say dollars per year.
+bad: Trusting a line far outside the data it came from.
+fc: How do you recognize a linear situation? || The quantity changes by the **same amount** in each equal step. If it changes by the same **percent** instead, it is exponential.

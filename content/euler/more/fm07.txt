@@ -1,0 +1,183 @@
+# Fractions, Decimals and Real Numbers | Fractions and why their rules work, decimals, ratio and percent, irrational numbers
+over: Whole numbers count, and fractions measure. This unit explains the fraction rules so that none of them needs to be memorized, connects fractions with decimals and percents, and ends with the numbers that no fraction can express.
+thru: **A fraction is one number.** 3/4 is a single point on the number line, not two numbers stacked up.
+
+**Same size pieces first.** You can add only pieces of the same size, and that is why adding needs a common denominator and multiplying does not.
+
+**Three ways to write the same thing.** 3/4, 0.75 and 75% name one number. Choose the one that suits the job.
+guide: Draw every new rule once, with bars or rectangles. Then practice moving between fractions, decimals and percents until you do it without thinking.
+fc: Why do you need a common denominator to add fractions but not to multiply them? || Adding counts pieces, so the pieces must be the **same size**. Multiplying takes a **part of a part**, which makes a new size of piece: (a/b)(c/d) = ac/(bd).
+f: a/b = (a·n)/(b·n) | equal fractions | fractions
+f: a/b + c/d = (ad + bc)/(bd) | adding fractions | fractions
+f: a/b · c/d = ac/(bd) | multiplying fractions | fractions
+f: a/b ÷ c/d = a/b · d/c | dividing fractions | fractions
+f: part = percent × whole | the percent equation | ratio-proportion-and-percent
+f: percent change = (new − old)/old | change compared with the start | ratio-proportion-and-percent
+f: a/b = c/d ⟺ ad = bc | cross products in a proportion | ratio-proportion-and-percent
+g: Numerator and denominator | In a/b, a says how many pieces and b says what size. | fractions
+g: Reciprocal | The fraction turned over; a number times its reciprocal is 1. | fractions
+g: Rational number | A number that can be written as a fraction of two integers. | decimals-and-the-real-numbers
+g: Repeating decimal | A decimal with a block of digits that goes on forever, such as 0.272727… | decimals-and-the-real-numbers
+g: Irrational number | A real number that is not a fraction, such as √2 or π. Its decimal never ends or repeats. | decimals-and-the-real-numbers
+g: Real numbers | All the numbers on the number line, rational and irrational. | decimals-and-the-real-numbers
+g: Ratio | A comparison of two amounts by division. | ratio-proportion-and-percent
+g: Proportion | A statement that two ratios are equal. | ratio-proportion-and-percent
+g: Percent | Out of one hundred. | ratio-proportion-and-percent
+c: A price rises 20% and then falls 20%. Is it back where it began? || No. 1.20 × 0.80 = 0.96, so it is **4% lower**. The second percent is taken of a larger amount. | ratio-proportion-and-percent
+@ Fractions | Meaning, equal fractions, comparing, adding, multiplying and dividing with reasons | Adding Fractions, Dividing Fractions
+## What a fraction is
+To find 3/4, cut one whole into 4 **equal** pieces and take 3. The bottom names the size and the top counts. It also means 3 ÷ 4: three pizzas for four people.
+
+Multiplying top and bottom by the same number cuts each piece into smaller ones without changing the amount: 3/4 = 6/8 = 75/100. To simplify, divide both by their [[common-factors-and-multiples|GCF]].
+
+**Comparing.** Same bottom: larger top wins. Same top: **smaller** bottom wins, because the pieces are bigger. Otherwise use a common denominator, or cross multiply: 3/7 and 2/5 compare as 15 and 14, so 3/7 is larger. Often a landmark is enough: 5/11 is less than one half and 6/11 is more.
+
+## Adding
+1/2 + 1/3 is not 2/5, which is less than one half! Halves and thirds are different sizes. Cut both into sixths: 3/6 + 2/6 = 5/6.
+
+[fig addfrac]
+
+## Multiplying
+"Of" means times. 2/3 of 4/5: cut a square into 5 columns and shade 4, then into 3 rows and take 2. The square has 15 small pieces and 8 of them are in both. So (2/3)(4/5) = 8/15: multiply the tops and the bottoms. Cancel before multiplying when you can.
+
+## Dividing
+3 ÷ 1/2 asks how many halves are in 3: six. So dividing by 1/2 is the same as multiplying by 2. In general **multiply by the reciprocal**. The reason: 
+
+(a/b) ÷ (c/d) = [(a/b)·(d/c)]/[(c/d)·(d/c)] = (a/b)·(d/c)/1.
+
+Multiplying top and bottom by d/c turned the bottom into 1.
+
+Mixed numbers such as 2 3/4 are 2 + 3/4 = 11/4. Change them to this form before multiplying or dividing.
+ex: Find 5/6 − 3/8.
+= 20/24 − 9/24
+= **11/24**
+ex: Find (4/9)·(15/8).
+= cancel: (1/3)·(5/2)
+= **5/6**
+! F(4,9)*F(15,8)==F(5,6) and F(5,6)-F(3,8)==F(11,24)
+ex: Find 2 1/2 ÷ 3/4.
+= 5/2 · 4/3 = 10/3
+= **3 1/3**
+ex: A recipe uses 3/4 cup of sugar. How much for 2/3 of the recipe?
+= (2/3)(3/4)
+= **1/2 cup**
+more: Put in order: 5/8, 3/5, 2/3.
+= 0.625, 0.6, 0.667
+= **3/5, 5/8, 2/3**
+more: How many 3/8 inch strips can be cut from 6 inches?
+= 6·8/3
+= **16**
+more: Find a fraction between 1/3 and 1/2.
+= 4/12 and 6/12
+= **5/12**, one of many
+bad: Adding tops and bottoms: 1/2 + 1/3 is not 2/5.
+bad: Turning over the first fraction when dividing. Turn over the one you divide by.
+bad: Thinking that multiplying always makes a number bigger. Half of something is less.
+fc: Why does dividing by a fraction mean multiplying by its reciprocal? || Dividing by 1/2 counts **how many halves fit**, which is twice as many as wholes. In general, multiplying top and bottom by d/c turns the divisor into 1.
+@ Decimals and the Real Numbers | Decimal place value, operations, repeating decimals, irrational numbers, scientific notation | Repeating Decimals, Irrational Numbers
+## Place value goes on
+To the right of the point the places are tenths, hundredths, thousandths: 4.307 = 4 + 3/10 + 0/100 + 7/1000. Compare from the left, and fill in zeros if it helps: 0.4 > 0.35, because 0.40 > 0.35.
+
+- **Add and subtract:** line up the points, so that like is added to like.
+- **Multiply:** ignore the points, then count decimal places. 0.3·0.04 = 0.012, because 3/10 · 4/100 = 12/1000.
+- **Divide:** move both points until the divisor is whole. 4.5 ÷ 0.15 = 450 ÷ 15 = 30.
+
+## Fractions as decimals
+Divide. 3/8 = 0.375 **ends**, and 3/11 = 0.272727… **repeats**. One of the two must happen: when you divide by 11, there are only 11 possible remainders, so one comes back and the digits cycle.
+
+A fraction in lowest terms ends exactly when its bottom has no prime factors except 2 and 5.
+
+**Back again:** let x = 0.272727… Then 100x = 27.272727…, so 99x = 27 and x = 27/99 = 3/11. In the same way 0.999… = 1. They are two names for one number.
+
+## Numbers that are not fractions
+The diagonal of a unit square has length √2. Could it be a fraction a/b in lowest terms? Then a² = 2b², so a is even, say a = 2k. Then 4k² = 2b², so b² = 2k² and b is even too. But then a/b was not in lowest terms. So √2 is **irrational**.
+
+Its decimal, 1.41421356…, never ends and never repeats. √3, √5, π and e are irrational too. Square roots of whole numbers are irrational unless the number is a perfect square.
+
+Rational and irrational numbers together fill the **real** number line.
+
+[fig reals]
+
+## Very large and very small
+**Scientific notation** writes a number as a × 10^{n} with 1 ≤ a < 10. 93,000,000 = 9.3 × 10⁷ and 0.00052 = 5.2 × 10^{−4}. To multiply, multiply the front numbers and add the exponents.
+ex: Write 0.48 and 0.555… as fractions.
+= 48/100; 10x − x = 5
+= **12/25 and 5/9**
+ex: Does 7/40 end or repeat?
+= 40 = 2³·5
+= **it ends: 0.175**
+ex: Find (3 × 10⁵)(6 × 10^{−2}).
+= 18 × 10³
+= **1.8 × 10⁴**
+ex: Rational or irrational: √49, √50, 0.1010010001…?
+= **rational (7), irrational, irrational**
+more: Write 0.1666… as a fraction.
+= 100x − 10x = 15
+= x = 15/90
+= **1/6**
+more: Put in order: 0.3, 0.303, 0.33, 0.033.
+= **0.033, 0.3, 0.303, 0.33**
+more: Light goes 3 × 10⁸ m in a second. How far in an hour?
+= 3 × 10⁸ · 3.6 × 10³
+= **1.08 × 10¹² m**
+bad: Thinking that 0.35 > 0.4 because 35 > 4.
+bad: Writing π = 22/7 or 3.14 as if they were equal. They are close.
+bad: Believing that a long decimal is irrational. 1/17 repeats after 16 digits.
+fc: How can you tell whether a fraction gives an ending decimal? || Put it in lowest terms. It ends exactly when the bottom has **no prime factors other than 2 and 5**. Otherwise it repeats.
+@ Ratio, Proportion and Percent | Unit rates, solving proportions, percent problems, percent change, similar figures | Proportions, Percent Change, Unit Rate
+## Ratios and rates
+A **ratio** compares by division: 12 boys to 18 girls is 12 : 18 = 2 : 3. Watch what is compared. The boys are 2/3 of the *girls* but 2/5 of the *class*.
+
+A **unit rate** is a ratio with 1 on the bottom: $4.20 for 12 eggs is $0.35 an egg. Unit rates make prices easy to compare.
+
+## Proportions
+If two things grow in step, their ratio stays the same. A map has 2 cm for 5 km. How far is 7 cm?
+
+2/5 = 7/x, so 2x = 35 and x = 17.5 km.
+
+Cross products work because both sides were multiplied by 5x. Keep the units in matching places.
+
+Not everything is a proportion. If 1 painter needs 6 hours, 2 painters need 3, not 12.
+
+## Percent
+Percent means "out of 100", so 35% = 35/100 = 0.35. Every problem fits one sentence:
+
+**part = percent × whole.**
+
+- What is 35% of 80? 0.35·80 = 28
+- 28 is what percent of 80? 28/80 = 35%
+- 28 is 35% of what? 28/0.35 = 80
+
+The whole is usually the number after "of".
+
+## Percent change
+**Change ÷ the old value.** From $40 to $50 is a rise of 10/40 = 25%. From $50 back to $40 is a fall of 10/50 = 20%.
+
+The quick way is to multiply: up 25% is ×1.25 and down 20% is ×0.80. Two changes in a row are multiplied, not added: up 10% and up 10% is 1.1·1.1 = 1.21, up 21%.
+
+Percent and **percentage points** are different. If a tax goes from 5% to 6%, it rose by 1 percentage point, which is a rise of 20%.
+ex: 3 pounds cost $7.50. What do 5 pounds cost?
+= $2.50 a pound
+= **$12.50**
+ex: A shirt costs $36 after 25% off. What was the price?
+= 0.75x = 36
+= **$48**
+ex: A town grows from 12,500 to 14,000. Find the percent change.
+= 1500/12500
+= **12%**
+ex: A 6 foot person has a 4 foot shadow. A tree's shadow is 30 feet. How tall is it?
+= 6/4 = h/30
+= **45 feet**
+more: Which is the better buy: 16 oz for $3.04 or 24 oz for $4.32?
+= 19¢ and 18¢ an ounce
+= **the 24 oz**
+more: A stock falls 50%. How much must it rise to get back?
+= from half to whole
+= **100%**
+more: Mix paint 3 : 5, 40 liters in all. How much of each?
+= 8 parts of 5 liters
+= **15 and 25 liters**
+bad: Adding percents that follow one another.
+bad: Dividing by the new value to find a percent change.
+bad: Undoing a 25% discount by adding 25%. Divide by 0.75.
+fc: What is the percent equation? || **part = percent × whole**. Find which two you know, write the percent as a decimal, and solve for the third.

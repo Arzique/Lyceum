@@ -1,0 +1,19 @@
+> **What this course covers.** Problem solving, sets, logic, number systems and bases, whole numbers and integers, number theory, fractions, decimals and percents, and everyday mathematics.
+
+This course looks underneath the arithmetic everyone learns in school. Why does the multiplication method work? What does a place value system need? When is an argument valid, whatever it is about? Nothing beyond basic arithmetic is assumed, but everything is explained. It suits future teachers, liberal arts students, and anyone who wants mathematics to make sense.
+---
+## the-shape-of-the-course | The shape of the course
+**Unit 1: how to think about a problem.** A plan that works for almost any problem, and the difference between spotting a pattern and proving it.
+
+**Units 2 and 3: the language.** Sets and logic are what the rest of mathematics is written in.
+
+**Units 4 and 5: numbers and how we write them.** Ancient systems, place value, other bases, and why the usual methods work.
+
+**Units 6 and 7: inside the numbers.** Primes, divisibility, remainders, then fractions, decimals, percents and the real number line.
+
+**Unit 8: mathematics for daily life.** Units of measure, interest, loans, and voting.
+
+## how-to-study | How to study with this course
+The word to look for is **why**. After each rule, try to explain to someone else why it is true, with a picture or a small example. If you can do that, you will not need to memorize it.
+
+The **Venn diagrams**, **Truth tables** and **Number bases** labs in Tools, Labs, are made for Units 2, 3 and 4. Use them to check homework answers of your own.
