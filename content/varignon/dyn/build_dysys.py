@@ -7,7 +7,7 @@ g = 9.81
 b = t(20, 26, 'A system of particles: only external forces move the mass center', 'ti')
 P = [(120, 170, 2.0), (230, 90, 1.0), (300, 190, 3.0)]
 M = sum(p[2] for p in P); Gx = sum(p[0] * p[2] for p in P) / M; Gy = sum(p[1] * p[2] for p in P) / M
-b += '<ellipse cx="215" cy="150" rx="150" ry="100" fill="none" stroke="#a78bfa" stroke-dasharray="6 4" stroke-width="1.4"/>' + ct(80, 62, 'system boundary', VIO, 'start', 11)
+b += '<ellipse cx="215" cy="150" rx="150" ry="100" fill="none" stroke="#a78bfa" stroke-dasharray="6 4" stroke-width="1.4"/>' + ct(20, 54, 'system boundary', VIO, 'start', 11)
 for i, (x, y, m) in enumerate(P):
     b += circle(x, y, 6 + 3 * m, 'body') + t(x, y + 4, 'm' + '₁₂₃'[i], 'sm', 'middle')
 # internal pairs
@@ -17,7 +17,7 @@ def pair(a, c, col_):
     ra = 6 + 3 * a[2]; rc = 6 + 3 * c[2]
     return carrow(ax_ + ux * ra, ay_ + uy * ra, ax_ + ux * (ra + 28), ay_ + uy * (ra + 28), col_, 1.6, 6) + carrow(cx_ - ux * rc, cy_ - uy * rc, cx_ - ux * (rc + 28), cy_ - uy * (rc + 28), col_, 1.6, 6)
 b += pair(P[0], P[1], '#94a3b8') + pair(P[1], P[2], '#94a3b8') + pair(P[0], P[2], '#94a3b8')
-b += ct(215, 236, 'internal forces: equal and opposite pairs', '#94a3b8', 'middle', 10)
+b += ct(215, 219, 'gray: internal pairs', '#94a3b8', 'middle', 10)
 b += carrow(P[1][0] + 8, P[1][1] - 8, P[1][0] + 40, P[1][1] - 44, AMB) + ct(P[1][0] + 44, P[1][1] - 40, 'F₂', AMB, 'start', 12, True)
 b += carrow(P[2][0] + 16, P[2][1], P[2][0] + 76, P[2][1] + 10, AMB) + ct(P[2][0] + 80, P[2][1] + 14, 'F₃', AMB, 'start', 12, True)
 b += carrow(P[0][0] - 14, P[0][1], P[0][0] - 64, P[0][1] + 30, AMB) + ct(P[0][0] - 68, P[0][1] + 44, 'F₁', AMB, 'end', 12, True)
