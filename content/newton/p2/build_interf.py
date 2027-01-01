@@ -23,9 +23,9 @@ b = t(20, 26, 'Young’s double-slit experiment', 'ti')
 b += rect(140, 40, 8, 84, 'body', 0) + rect(140, 136, 8, 28, 'body', 0) + rect(140, 176, 8, 84, 'body', 0)
 for y in range(50, 260, 22):
     b += line(60, y, 120, y, 'gr') if False else ''
-for x in (70, 90, 110, 130):
+for x in (52, 72, 92, 112):
     b += line(x, 60, x, 240, 'c1')
-b += t(60, 256, 'plane waves', 'sm')
+b += t(50, 256, 'plane waves', 'sm')
 S1, S2 = (148, 130), (148, 170)
 b += t(160, 124, 'S₁', 'sm') + t(160, 184, 'S₂', 'sm')
 b += line(150, 130, 150, 170, 'ax') + t(132, 154, 'd', 'ti', 'end')
@@ -53,7 +53,7 @@ b += line(ox, oy + h, ox + w, oy + h, 'ax') + line(ox + w / 2, oy, ox + w / 2, o
 X = lambda u: ox + w / 2 + u * w / (2 * 3.3)
 b += curve(lambda u: math.cos(math.pi * u) ** 2, -3.3, 3.3, X, lambda v: oy + h - v * 160, 300, 'c1')
 for m in range(-3, 4):
-    b += t(X(m), oy + h + 16, 'm = %d' % m if m == 0 else str(m), 'sm', 'middle')
+    b += t(X(m), oy + h + 16, 'm = %d' % m if m == 0 else str(m).replace('-', '−'), 'sm', 'middle')
 b += t(ox + w, oy + h + 34, 'd sin θ / λ', 'sm', 'end')
 b += t(X(0) + 6, oy + 6, 'I₀', 'sm') + t(X(1.5), oy + h - 166, 'I = I₀ cos²(φ/2),  φ = (2πd/λ) sin θ', 'sm', 'middle')
 b += t(X(-2.5), oy + h - 166, 'dark: d sin θ = (m + ½)λ', 'sm', 'middle')
