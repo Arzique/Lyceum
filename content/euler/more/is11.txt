@@ -1,0 +1,178 @@
+# Counts and Several Groups | Chi-square tests, inference for a regression line, analysis of variance
+over: The last unit handles three common cases the earlier tests cannot: counts in several categories, the slope of a regression line, and three or more means at once.
+thru: **Compare what you saw with what you expected.** Chi-square adds up the gaps between observed and expected counts.
+
+**A slope is just another statistic.** It has a standard error and a t test like any mean.
+
+**Many means, one test.** ANOVA compares the spread between groups with the spread inside them, which avoids the false alarms of testing every pair.
+guide: For chi-square problems, write out the table of expected counts every time. It is where nearly all of the work and nearly all of the mistakes are.
+fc: What do chi-square tests compare? || **Observed counts** with the counts **expected** if H₀ were true: χ² = Σ(O − E)²/E. Large values mean a poor fit, so only the right tail counts.
+f: χ² = Σ (O − E)²/E | chi-square statistic | chi-square-tests
+f: df = k − 1 | goodness of fit with k categories | chi-square-tests
+f: E = (row total)(column total)/(grand total) | expected count in a two-way table | chi-square-tests
+f: df = (r − 1)(c − 1) | two-way table with r rows and c columns | chi-square-tests
+f: t = b/SE_{b}, df = n − 2 | test for a regression slope | inference-for-a-regression-slope
+f: F = MSG/MSE | ANOVA: variation between groups over variation within | analysis-of-variance
+g: Observed count | How many cases were actually in a category. | chi-square-tests
+g: Expected count | How many there would be on average if H₀ were true. | chi-square-tests
+g: Goodness of fit test | A chi-square test of whether counts follow a claimed distribution. | chi-square-tests
+g: Test of independence | A chi-square test of whether two categorical variables are related. | chi-square-tests
+g: Analysis of variance | A test of whether several means are equal; ANOVA for short. | analysis-of-variance
+g: F statistic | The ratio of variation between groups to variation within groups. | analysis-of-variance
+c: What does H₀ say in an ANOVA, and what does rejecting it tell you? || H₀: **all the means are equal**. Rejecting says that **at least one differs**, but not which one. | analysis-of-variance
+@ Chi-Square Tests | Goodness of fit, independence in two-way tables, expected counts, conditions | Chi-Square, Goodness of Fit
+## The statistic
+Roll a die 60 times. You expect 10 of each number and see 5, 8, 9, 8, 10 and 20. Is the die fair? Measure each gap, square it, and compare it with what was expected:
+
+**χ² = Σ (O − E)²/E.**
+
+Here (25 + 4 + 1 + 4 + 0 + 100)/10 = 13.4. If H₀ is true, χ² follows a **chi-square curve**, which starts at 0 and leans to the right. Its shape depends on the degrees of freedom. Only large values speak against H₀, so the P-value is always the **right tail**.
+
+[fig chi]
+
+## Goodness of fit
+Does one categorical variable follow a claimed distribution? E = n·(claimed share), and **df = k − 1**. For the die, df = 5 and P = {{1-chi(13.4,5)|3}}. The die does not look fair.
+
+## Independence
+Are two categorical variables related? H₀ says they are not. Put the counts in a two-way table. Then
+
+**E = (row total)·(column total)/(grand total), df = (r − 1)(c − 1).**
+
+Of 100 people under 30, 60 prefer streaming and 40 do not. Of 100 people over 30, 45 do and 55 do not. The columns total 105 and 95, so the expected counts in each row are 52.5 and 47.5.
+
+χ² = 7.5²/52.5 + 7.5²/47.5 + the same again = {{2*(7.5**2/52.5+7.5**2/47.5)|2}}, df = 1, P = {{1-chi(2*(7.5**2/52.5+7.5**2/47.5),1)|3}}. Age and preference seem to be related.
+
+To see *how*, look for the cells with the largest contribution and compare the row percentages.
+
+## Conditions
+Use **counts**, never percentages or means. The data must be random, each case belongs in one cell only, and every **expected** count should be at least 5.
+ex: A candy company claims 40% red, 35% blue, 25% green. A bag has 30, 45 and 25. Test the claim.
+= E = 40, 35, 25
+= χ² = 100/40 + 100/35 + 0 = {{100/40+100/35|2}}, df = 2
+= **P = {{1-chi(100/40+100/35,2)|3}}: not enough evidence against it**
+ex: Find the expected count for a row total of 80, a column total of 50 and a grand total of 200.
+= 80·50/200
+= **20**
+ex: A 3 × 4 table gives χ² = 15.2. Find df and P.
+= (2)(3) = 6
+= **P = {{1-chi(15.2,6)|3}}**
+more: Births on weekdays and weekends: 540 and 160 out of 700. Are they spread evenly over the 7 days?
+= E = 500 and 200
+= χ² = 1600/500 + 1600/200 = {{1600/500+1600/200|1}}, df = 1
+= **P = {{1-chi(11.2,1)|4}}: no**
+more: Can χ² be negative?
+= it is a sum of squares over positive numbers
+= **no**
+more: One expected count is 2.1. What can you do?
+= **combine similar categories or collect more data**
+bad: Putting percentages into the formula. Use counts.
+bad: Dividing by O instead of E.
+bad: Using df = n − 1. It depends on the number of categories, not on the number of people.
+bad: Checking that observed counts are at least 5. It is the expected ones.
+fc: How do you find the expected counts in a two-way table? || **E = (row total × column total)/grand total** for each cell. They are what you would expect if the two variables had nothing to do with each other.
+@ Inference for a Regression Slope | Testing β = 0, interval for the slope, conditions, reading computer output | Regression Inference
+## Is the slope real?
+Any sample gives some slope b, even when x and y have nothing to do with each other. The true line has a slope β that we do not know. The usual question is whether it could be zero:
+
+H₀: β = 0 (x does not help to predict y), and
+
+**t = b/SE_{b}, df = n − 2.**
+
+An interval for the slope is **b ± t*·SE_{b}**.
+
+SE_{b} is small when the points lie close to the line, when there are many of them, and when the x values are spread out. Software computes it.
+
+## Reading the output
+Regression output usually looks like this. Study hours and score, n = 20:
+
+- Constant: coefficient 52.1, SE 3.9, t = 13.4, P = 0.000
+- Hours: coefficient 4.50, SE 0.95, t = 4.74, P = 0.000
+- S = 7.2, R-sq = 55.5%
+
+The line is ŷ = 52.1 + 4.50x. The slope has t = 4.50/0.95 = {{4.5/.95|2}} with df = 18, and P below 0.001. Ignore the row for the constant; whether it is zero is seldom of interest. The 95% interval for the slope is 4.50 ± {{tq(.975,18)|3}}·0.95, or {{4.5-tq(.975,18)*.95|1}} to {{4.5+tq(.975,18)*.95|1}} points per hour.
+
+## Conditions
+Remember LINE:
+
+- **L**inear pattern: check the scatterplot and residual plot
+- **I**ndependent observations
+- **N**ormal residuals, roughly
+- **E**qual spread of residuals for all x
+
+[[residuals-and-cautions|Residual plots]] show most failures at a glance.
+ex: b = 0.82, SE_{b} = 0.31, n = 25. Test β = 0.
+= t = {{.82/.31|2}}, df = 23
+= **P = {{2*(1-tcdf(.82/.31,23))|3}}: significant at 0.05**
+ex: Find a 95% interval for that slope.
+= 0.82 ± {{tq(.975,23)|3}}·0.31
+= **{{.82-tq(.975,23)*.31|2}} to {{.82+tq(.975,23)*.31|2}}**
+ex: Output shows Age: coef −1.60, SE 0.25. Find t and say what the slope means if y is price in thousands.
+= t = −6.4
+= **each year goes with a price about $1,600 lower, and the relation is not luck**
+more: The interval for a slope is −0.4 to 1.1. What do you conclude?
+= it contains 0
+= **no clear relation between x and y**
+more: n = 12. What df does the test for the slope use?
+= **10**
+more: The residual plot is a fan. Which condition fails?
+= **equal spread**
+bad: Using df = n − 1. Two numbers, slope and intercept, were estimated, so df = n − 2.
+bad: Testing the intercept instead of the slope.
+bad: Concluding cause from a significant slope in an observational study.
+fc: How do you test whether x helps to predict y? || H₀: β = 0. Compute **t = b/SE_{b}** with **df = n − 2**. A small P-value means the slope is not just luck.
+@ Analysis of Variance | Comparing three or more means, the F statistic, the ANOVA table, conditions | ANOVA, F-Test
+## Why not many t tests?
+With 4 groups there are 6 pairs, and with 10 groups there are 45. At α = 0.05 each, a false alarm somewhere becomes likely. **ANOVA** asks one question once:
+
+H₀: μ₁ = μ₂ = … = μ_{k}, against Hₐ: at least one differs.
+
+## The idea
+Compare two kinds of variation.
+
+- **Between** groups: how far the group means are from one another.
+- **Within** groups: how much the values vary inside each group.
+
+If the means are far apart compared with the scatter inside the groups, they are probably different.
+
+[fig anova]
+
+**F = (variation between)/(variation within) = MSG/MSE**
+
+If H₀ is true, F is near 1. Large values speak against it, so the P-value is the right tail of an F curve.
+
+## The table
+With k groups and N values in all:
+
+- Groups: df = k − 1, MSG = SSG/(k − 1)
+- Error: df = N − k, MSE = SSE/(N − k)
+- F = MSG/MSE
+
+**SSG** = Σn_{i}(x̄_{i} − x̄)² and **SSE** = Σ(n_{i} − 1)s_{i}².
+
+Example: three diets, 5 people each, mean losses of 3, 5 and 7 kg, with standard deviations 1.6, 1.4 and 1.5. The overall mean is 5. SSG = 5(4 + 0 + 4) = 40, so MSG = 20. MSE = (2.56 + 1.96 + 2.25)/3 = {{(2.56+1.96+2.25)/3|3}}. F = {{20/((2.56+1.96+2.25)/3)|2}} with df 2 and 12, and P = {{1-fcdf(20/((2.56+1.96+2.25)/3),2,12)|3}}. The diets do not all work equally well.
+
+To find *which* differ, use a follow-up method such as Tukey's, which allows for the many comparisons.
+
+## Conditions
+Independent random samples, roughly normal groups, and similar spreads. A rule of thumb: the largest s is at most twice the smallest.
+ex: 4 groups of 8 values. Find the degrees of freedom.
+= k − 1 = 3, N − k = 28
+= **3 and 28**
+ex: SSG = 90 with df 3, SSE = 280 with df 28. Find F and P.
+= 30/10
+= **F = 3, P = {{1-fcdf(3,3,28)|3}}**
+ex: P = 0.003 in an ANOVA of five fertilizers. What may you say?
+= **at least one mean yield differs; a follow-up test is needed to say which**
+more: The group standard deviations are 2, 3 and 7. Is there a problem?
+= 7 is more than twice 2
+= **yes, the spreads are too different**
+more: What does F = 0.9 suggest?
+= the group means vary no more than luck would give
+= **no evidence of a difference**
+more: Fill in: SSG = 24, df = 2, SSE = 54, df = 27.
+= MSG = 12, MSE = 2
+= **F = 6**
+bad: Saying that all the means differ. Only "at least one" is shown.
+bad: Running a t test on every pair instead.
+bad: Swapping the two df. Groups first, then error.
+fc: What does the F statistic in ANOVA compare? || The variation **between** group means with the variation **within** groups. F near 1 fits H₀; a large F means the means differ by more than luck.

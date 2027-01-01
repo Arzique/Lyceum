@@ -1,0 +1,225 @@
+# Sets | Set language, operations, Venn diagrams, counting with sets, infinite sets
+over: A set is just a collection, and the idea is so simple that it can describe nearly everything in mathematics. This unit covers the notation, the ways to combine sets, and how to count with them.
+thru: **A set is known by its members.** Order and repeats make no difference.
+
+**Three operations.** And is intersection, or is union, and not is the complement. These match the connectives of logic in the next unit.
+
+**Counting needs care with overlaps.** Add the sizes, then take away what was counted twice.
+
+**Infinity comes in sizes.** Matching one to one shows that some endless sets are as big as others and some are bigger.
+guide: Draw a Venn diagram for every problem with two or three sets, and fill it in from the middle outward. The Venn lab shades any expression you type.
+fc: What is the difference between ∈ and ⊆? || **∈** is for a single member: 3 ∈ {1, 2, 3}. **⊆** is for a whole set inside another: {1, 3} ⊆ {1, 2, 3}.
+f: A ∪ B | union: in A or B or both | set-operations-and-venn-diagrams
+f: A ∩ B | intersection: in both | set-operations-and-venn-diagrams
+f: A′ | complement: not in A | set-operations-and-venn-diagrams
+f: (A ∪ B)′ = A′ ∩ B′ and (A ∩ B)′ = A′ ∪ B′ | De Morgan's laws | set-operations-and-venn-diagrams
+f: n(A ∪ B) = n(A) + n(B) − n(A ∩ B) | counting two sets | counting-with-sets
+f: a set with n members has 2^{n} subsets | number of subsets | the-language-of-sets
+g: Set | A collection of objects, called its members or elements. | the-language-of-sets
+g: Empty set | The set with no members, written ∅ or { }. | the-language-of-sets
+g: Subset | A is a subset of B if every member of A is also in B. | the-language-of-sets
+g: Proper subset | A subset that is not the whole set. | the-language-of-sets
+g: Cardinal number | How many members a set has, written n(A). | the-language-of-sets
+g: Universal set | U, everything under discussion in a problem. | set-operations-and-venn-diagrams
+g: Union | The set of everything that is in at least one of the sets. | set-operations-and-venn-diagrams
+g: Intersection | The set of everything that is in both sets. | set-operations-and-venn-diagrams
+g: Disjoint sets | Sets with no members in common. | set-operations-and-venn-diagrams
+g: One-to-one correspondence | A pairing in which each member of one set goes with exactly one of the other. | infinite-sets
+g: Countable set | A set that is finite or can be listed first, second, third and so on. | infinite-sets
+c: Is the empty set a subset of every set? || **Yes.** There is nothing in it that could fail to be in the other set. | the-language-of-sets
+@ The Language of Sets | Roster and set-builder notation, membership, subsets, number of subsets | Set Notation, Subsets
+## Collections
+A **set** is a collection of things, its **members**. The collection must be clear: "whole numbers below 5" is a set, and "nice people" is not, because we could not agree on it.
+
+Three ways to describe the same set:
+
+- words: the vowels
+- **roster**: {a, e, i, o, u}
+- **set-builder**: {x | x is a vowel}, read "all x such that x is a vowel"
+
+Dots show a pattern that goes on: {2, 4, 6, …, 100} or {1, 2, 3, …}.
+
+Order and repeats do not matter: {1, 2, 3} = {3, 1, 2} = {1, 1, 2, 3}. Two sets are **equal** if they have exactly the same members. They are **equivalent** if they only have the same *number* of members.
+
+## Members and subsets
+3 ∈ {1, 2, 3} says that 3 is a member. 7 ∉ {1, 2, 3} says that 7 is not.
+
+A is a **subset** of B, written A ⊆ B, if everything in A is also in B. It is a **proper** subset, A ⊂ B, if B has something more. Every set is a subset of itself, and the **empty set** ∅ is a subset of every set.
+
+Be careful: ∅ has no members, while {∅} and {0} have one each.
+
+## How many subsets?
+Each member is either in or out: 2 choices each. So a set with n members has **2^{n} subsets** and 2^{n} − 1 proper ones. The set {a, b, c} has 8:
+
+∅, {a}, {b}, {c}, {a, b}, {a, c}, {b, c}, {a, b, c}.
+
+A pizza with 10 possible toppings can be ordered in 2¹⁰ = 1024 ways.
+
+## Sets of numbers
+The sets you meet most are nested: natural numbers {1, 2, 3, …} ⊂ whole numbers {0, 1, 2, …} ⊂ integers ⊂ rational numbers ⊂ real numbers.
+ex: Write {x | x is a whole number and 3 < x ≤ 7} as a roster.
+= **{4, 5, 6, 7}**
+ex: True or false: {2} ∈ {1, 2, 3}.
+= 2 is a member, and {2} is a subset
+= **false**; 2 ∈ {1, 2, 3} and {2} ⊆ {1, 2, 3}
+ex: How many subsets and proper subsets has a set with 6 members?
+= **64 and 63**
+ex: Are {a, b, c} and {1, 2, 3} equal? Equivalent?
+= **not equal, but equivalent**
+more: Find n(A) for A = {5, 10, 15, …, 100}.
+= 100/5
+= **20**
+more: List the subsets of {x, y}.
+= **∅, {x}, {y}, {x, y}**
+more: A group of 5 friends: in how many ways can at least one of them go to a movie?
+= 2⁵ − 1
+= **31**
+bad: Writing 2 ⊆ {1, 2, 3}. A number is a member, not a subset.
+bad: Writing {∅} for the empty set. That set has one member.
+bad: Forgetting ∅ and the set itself when listing subsets.
+fc: Why does a set with n members have 2^{n} subsets? || To build a subset you decide for each member whether it is **in or out**. That is 2 choices, n times: 2·2·…·2 = 2^{n}.
+@ Set Operations and Venn Diagrams | Union, intersection, complement, difference, De Morgan's laws, products | Union, Intersection, De Morgan
+## Combining sets
+Let U be the **universal set**, everything under discussion. Say U = {1, …, 10}, A = {1, 2, 3, 4, 5} and B = {2, 4, 6, 8, 10}.
+
+- **Intersection** A ∩ B: in both. {2, 4}
+- **Union** A ∪ B: in at least one. {1, 2, 3, 4, 5, 6, 8, 10}
+- **Complement** A′: in U but not in A. {6, 7, 8, 9, 10}
+- **Difference** A − B: in A but not in B. {1, 3, 5}
+
+Two sets with nothing in common are **disjoint**: A ∩ B = ∅.
+
+## Venn diagrams
+Draw U as a box and each set as a circle. Each region then stands for one combination. Two circles make 4 regions and three make 8.
+
+[fig venn3]
+
+To shade a longer expression, do the brackets first. For (A ∪ B) ∩ C′, shade A ∪ B lightly, then keep only what lies outside C.
+
+If two expressions shade the same regions, they are equal **for all sets**. That is a proof, not only an example.
+
+## De Morgan's laws
+"Not in A or B" means "not in A **and** not in B":
+
+- **(A ∪ B)′ = A′ ∩ B′**
+- **(A ∩ B)′ = A′ ∪ B′**
+
+Taking the complement turns the operation over. Two other useful rules look like multiplication over addition:
+
+- A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)
+- A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C)
+
+## Pairs
+The **Cartesian product** A × B is the set of all ordered pairs (a, b). If A has 3 members and B has 4, A × B has 12. Points in the plane are pairs of real numbers, which is where the name comes from.
+ex: U = {1, …, 8}, A = {1, 3, 5, 7}, B = {3, 4, 5}. Find A ∩ B, A ∪ B and A′.
+= **{3, 5}, {1, 3, 4, 5, 7}, {2, 4, 6, 8}**
+ex: For the same sets find (A ∪ B)′ and A − B.
+= **{2, 6, 8} and {1, 7}**
+ex: Check De Morgan for these sets.
+= A′ ∩ B′ = {2, 4, 6, 8} ∩ {1, 2, 6, 7, 8} = {2, 6, 8}
+= **the same as (A ∪ B)′**
+more: Describe in words: F is the set of freshmen, M of math majors. What is F ∩ M′?
+= **freshmen who are not math majors**
+more: If A ⊆ B, what are A ∩ B and A ∪ B?
+= **A and B**
+more: Find {a, b} × {1, 2, 3}.
+= **{(a,1), (a,2), (a,3), (b,1), (b,2), (b,3)}**
+bad: Swapping ∪ and ∩. The union sign is open at the top like a U.
+bad: Writing (A ∪ B)′ = A′ ∪ B′. The operation must turn over.
+bad: Finding a complement without looking at U.
+fc: State De Morgan's laws for sets. || **(A ∪ B)′ = A′ ∩ B′** and **(A ∩ B)′ = A′ ∪ B′**. The complement of an "or" is an "and" of complements, and the other way round.
+@ Counting with Sets | Two-set and three-set counting, survey problems | Inclusion-Exclusion, Survey Problems
+## Two sets
+In a class of 30, 18 take Spanish, 14 take art and 7 take both. Adding 18 and 14 counts the 7 twice:
+
+**n(A ∪ B) = n(A) + n(B) − n(A ∩ B)** = 18 + 14 − 7 = 25.
+
+So 5 take neither. On a diagram: 7 in the middle, 11 in Spanish only, 7 in art only and 5 outside.
+
+## Three sets
+For three sets, add the singles, take off the pairs, and put back the triple:
+
+n(A ∪ B ∪ C) = n(A) + n(B) + n(C) − n(A ∩ B) − n(A ∩ C) − n(B ∩ C) + n(A ∩ B ∩ C).
+
+It is easier to fill in a diagram **from the middle outward**.
+
+**Example.** 100 people were asked about news: 50 use TV, 45 web, 30 papers; 18 TV and web, 12 TV and papers, 10 web and papers; 5 all three.
+
+1) The middle is 5.
+2) TV and web only: 18 − 5 = 13. TV and papers only: 7. Web and papers only: 5.
+3) TV only: 50 − 5 − 13 − 7 = 25. Web only: 45 − 5 − 13 − 5 = 22. Papers only: 30 − 5 − 7 − 5 = 13.
+4) Inside the circles: 5 + 13 + 7 + 5 + 25 + 22 + 13 = 90. None: 10.
+
+[fig survey]
+! 50+45+30-18-12-10+5 == 90
+
+## Read the words
+- "TV **and** web" includes those who use all three.
+- "**only** TV" means nothing else.
+- "**exactly** two" is the three regions around the middle, without the middle.
+- "**at least** two" includes the middle.
+ex: n(A) = 25, n(B) = 32, n(A ∪ B) = 44. Find n(A ∩ B).
+= 25 + 32 − 44
+= **13**
+ex: Of 60 people, 35 like tea, 28 like coffee and 10 like neither. How many like both?
+= 50 like at least one: 35 + 28 − 50
+= **13**
+ex: In the news survey, how many use exactly two sources?
+= 13 + 7 + 5
+= **25**
+ex: And how many use TV but not the web?
+= 50 − 18
+= **32**
+more: Of 80 students 45 have a cat, 38 a dog, and 12 neither. How many have only a cat?
+= both: 45 + 38 − 68 = 15
+= **30**
+more: n(A) = 10, n(B) = 15. What are the smallest and largest possible n(A ∪ B)?
+= A inside B, or disjoint
+= **15 and 25**
+more: How many numbers from 1 to 100 are divisible by 2 or 5?
+= 50 + 20 − 10
+= **60**
+bad: Putting 18 in the region for TV and web only. Take off the people in all three first.
+bad: Filling a three-circle diagram from the outside in.
+bad: Forgetting those who are in none of the sets.
+fc: In what order do you fill a three-circle Venn diagram? || **From the middle outward**: all three, then the pairs (minus the middle), then the singles (minus everything already inside), then the outside.
+@ Infinite Sets | Matching one to one, countable sets, uncountable sets | Countable, Cantor
+## Counting by matching
+How do you know that a theater has as many people as seats, without counting either? If every seat is taken and nobody stands, they match. A **one-to-one correspondence** pairs each member of one set with exactly one of the other. Two sets have the same size if such a pairing exists. That works for endless sets as well.
+
+## Strange results
+Pair each natural number with its double:
+
+1 ↔ 2, 2 ↔ 4, 3 ↔ 6, …, n ↔ 2n
+
+Every natural number has a partner and every even number is used. So there are **as many even numbers as natural numbers**, although the even numbers are only a part. For a finite set that is impossible. In fact it is a good definition: a set is **infinite** if it can be matched with a proper part of itself.
+
+A hotel with endless rooms, all full, can still take a new guest: everyone moves from room n to room n + 1, and room 1 is free.
+
+## Countable
+A set that can be listed first, second, third, … is **countable**. The integers are: 0, 1, −1, 2, −2, … Even the fractions are, if you walk through a table of them along the diagonals.
+
+## Bigger than that
+Georg Cantor showed in 1891 that the real numbers **cannot** be listed. Suppose someone gives you a list of all decimals between 0 and 1:
+
+- 0.**5**1738…
+- 0.2**4**906…
+- 0.33**3**33…
+
+Build a new decimal: make its first digit different from the first digit of the first number, its second different from the second digit of the second, and so on. The result is not on the list, because it differs from every number somewhere. So no list is complete. The real numbers are **uncountable**, a larger infinity.
+ex: Show that the multiples of 5 can be matched with the natural numbers.
+= **n ↔ 5n**
+ex: Match {1, 2, 3, …} with {4, 5, 6, …}.
+= **n ↔ n + 3**
+ex: Is the set of all whole numbers below one billion infinite?
+= **no, it is very large but finite**
+more: Match the natural numbers with the odd numbers 1, 3, 5, …
+= **n ↔ 2n − 1**
+more: The full endless hotel gets 10 new guests. What do they do?
+= **everyone moves from room n to room n + 10**
+more: Which is bigger, the set of fractions or the set of natural numbers?
+= **neither, both are countable**
+bad: Thinking that a part of an infinite set must be smaller.
+bad: Thinking that all infinite sets have the same size.
+bad: Calling a very large number infinite.
+fc: How can two infinite sets have the same size? || If their members can be **paired one to one** with none left over. The natural numbers and the even numbers match by n ↔ 2n.

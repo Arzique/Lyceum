@@ -10,7 +10,7 @@ One app for college math, science and engineering, with a subject for each field
 <a href="https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Mac.dmg"><img src="assets/buttons/download-mac.svg" alt="Download Lyceum for macOS" height="56"></a>
 <a href="https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Linux.AppImage"><img src="assets/buttons/download-linux.svg" alt="Download Lyceum for Linux" height="56"></a>
 
-The buttons always get the newest version (now **v1.2.2**, 12/31/2026). Also available: [Windows .msi](https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Windows.msi) · [Linux .deb](https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Linux.deb) · [Linux .rpm](https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Linux.rpm) · [all releases](https://github.com/Arzique/lyceum/releases)
+The buttons always get the newest version (now **v1.3.0**, 1/1/2027). Also available: [Windows .msi](https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Windows.msi) · [Linux .deb](https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Linux.deb) · [Linux .rpm](https://github.com/Arzique/lyceum/releases/latest/download/Lyceum-Linux.rpm) · [all releases](https://github.com/Arzique/lyceum/releases)
 
 ### Installing
 
@@ -28,7 +28,7 @@ Everything is in one window. The tabs at the top switch between **Home** and the
 
 | | Subject | Field | Courses | Coming soon |
 |---|---|---|---|---|
-| <img src="assets/icons/calcmaster.png" width="40"> | **Euler** | Mathematics | Pre-Calculus, Calculus I, Calculus II, Calculus III, Differential Equations | College Algebra, Introductory Statistics, Fundamental Concepts of Math |
+| <img src="assets/icons/calcmaster.png" width="40"> | **Euler** | Mathematics | Pre-Calculus, Calculus I, Calculus II, Calculus III, Differential Equations, College Algebra, Introductory Statistics, Fundamental Concepts of Math | – |
 | <img src="assets/icons/physicsmaster.png" width="40"> | **Newton** | Physics | Physics 1, Physics 2 | – |
 | <img src="assets/icons/staticsmaster.png" width="40"> | **Varignon** | Engineering Mechanics | Statics, Dynamics | – |
 | <img src="assets/icons/chemmaster.png" width="40"> | **Kekulé** | Chemistry | Organic Chemistry I, General Chemistry, Organic Chemistry II, Inorganic Chemistry | – |
@@ -57,31 +57,45 @@ Before the Lyceum app (v1.0.0), each subject was its own program (Euler.exe, New
 
 ## Latest changes
 
-### Lyceum v1.2.2 (12/31/2026)
-- Euler: Calculus I notes are complete. All 12 units, from limits to integrals and their applications, now have full explanations, worked examples and more than 100 labelled figures
-- Euler: figure titles are easy to read in light mode, and a figure of the twelve basic functions shows all twelve again
-- Euler: Library lines with absolute values and the Calculus III formula sheets no longer break into stray table cells
-- Newton: clearer figures in six Physics 2 chapters, including a corrected light spectrum
-- Varignon: figure text that was cut off in Statics is whole again, and several Dynamics figures are corrected
+### Lyceum v1.3.0 (1/1/2027)
+- Labs: a new Labs page under Tools in every subject, with nearly a hundred interactive experiments you can set up, drag, play and measure. Each one explains what is going on, gives you things to try, and most ask you a question with fresh numbers
+- Three new courses in Euler: College Algebra, Introductory Statistics and Fundamental Concepts of Math, with 96 topics of notes, 128 problem types, tests, flashcards and arcade games
+- Type answers as real math: fractions, roots and powers look the way you would write them in every Practice box. You can turn it off in Settings
+- Diagram maker in Tools: free-body diagrams, circuits, graphs and labels, saved on your computer and ready to copy as a picture
+- A short tour the first time you open Lyceum or a subject. Replay it any time from Settings
+- Lessons link to the labs that go with them, and the search bar on Home finds labs too
+- Kekulé: draw structures and have them graded, eight more mechanisms, resonance arrows, and mechanisms you can step through in Learn
+- Search the notes (Ctrl+K) now looks inside the notes, and formulas keep their exponents
+- Arcade rounds in Physics 1 and Statics use fresh numbers every time, and many problem types have more variety
+- Fixes: coefficients of 1 no longer show as 1x, readable buttons and labels in light mode, rounded answers in General Chemistry, and fair scoring in Match-up, Formula match and Slip, tip or stay. Dynamics problem sets list their titles again
 
-### Euler v1.2.2 (12/31/2026)
-- Calculus I notes are complete: 12 units and 57 topic pages with figures, worked examples and a self-check for each unit
-- Figure titles and labels are readable in light mode
-- Fixed Library lines with absolute values and Calculus III formula sheets that showed as broken tables
-- Restored the missing row in the twelve basic functions figure, and corrected the description of one Calculus I graph
+### Euler v1.3.0 (1/1/2027)
+- Three new courses: College Algebra, Introductory Statistics and Fundamental Concepts of Math
+- 24 labs, including a graphing board with sliders and 3D surfaces, solids of revolution, series, slope fields, phase planes, sampling and regression
+- Answers typed as real math in Practice
+- Search the notes looks inside every page, and the Library search covers all courses
+- Problem types that repeated now have many more versions, and a coefficient of 1 is no longer written out
+- Fixed two wrong explanations in the Calculus II worked examples
 
-### Newton v1.2.2 (12/31/2026)
-- Physics 2 figures: corrected the light spectrum, and clearer rays and labels in light, optics, circuits and motors
-- Minus signs in the Physics 2 notes are now true minus signs
+### Newton v1.3.0 (1/1/2027)
+- 37 labs: roller coaster, orbits, collisions, circuit builder, field lines, motors, optics bench, heat engines, quantum wells, a wind tunnel and more
+- An optics lab where you take your own readings and work out the wavelength
+- Physics 1 Arcade drills make fresh questions every round
+- Answers typed as real math in Practice
+- Fixed orbital labels for high shells in Atomic structure, and the Mechanics Lab toolbar fits narrow windows
 
-### Varignon v1.2.2 (12/31/2026)
-- Fixed figure text that was cut off in the Statics notes
-- Dynamics figures: corrected the direction of the moment in the angular momentum figure, and clearer labels in work, energy and impact
-- Minus signs in the Dynamics notes are now true minus signs
+### Varignon v1.3.0 (1/1/2027)
+- 20 labs: bridge designer, truss solver with every step checked, beam builder, Mohr’s circle, free-body sketcher, linkages, cams, rolling and vibration
+- Guided Dynamics problems: set one up step by step, then watch it move
+- Answers typed as real math in Practice
+- Statics Arcade drills make fresh questions every round, and Slip, tip or stay no longer has ties
 
-### Kekulé v1.2.1 (12/21/2026)
-- Organic Chemistry I notes are complete: alcohols, ethers and epoxides, spectroscopy, radicals and the general chemistry toolbox
-- Corrections to figures and text in chapters 1 and 3 to 6
+### Kekulé v1.3.0 (1/1/2027)
+- 19 labs: draw a molecule and see it in 3D, symmetry, unit cells, orbitals, NMR splitting, titration, equilibrium, calorimeter, electrochemistry and more
+- Draw a structure and have it graded, find every isomer, and solve structures from spectra
+- Eight more mechanisms, resonance arrows, and mechanisms you can step through in Learn
+- More questions in thin Organic Chemistry I types, and rounded answers in General Chemistry
+- Light mode: readable buttons, tags and exam titles
 
 Each subject's full history is in **Settings > About** in Lyceum, and inside the subject (click the version number).
 

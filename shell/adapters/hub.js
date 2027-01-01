@@ -24,7 +24,8 @@
         const rail = $('tools-rail'), ref = $('reference-sidebar');
         if (rail) { // Euler: Calc, Vectors, f(x,y,z), integrals, sheets
             const note = [...rail.children].find(c => !c.contains($('tool-tabs')));
-            const tool = (k, glyph, label, title, sub, extra) => ({ id: k, glyph, label, title, sub, els: [$('tool-' + k)].concat(extra || []), onShow: () => { if (typeof window.setTool === 'function') window.setTool(k); }, calc: k === 'calc', sheet: k === 'sheet' });
+            const late = () => !['ca', 'is', 'fm'].includes(document.body.dataset.cmSub);
+            const tool = (k, glyph, label, title, sub, extra) => ({ id: k, when: ['vec', 'fn', 'int'].includes(k) ? late : undefined, glyph, label, title, sub, els: [$('tool-' + k)].concat(extra || []), onShow: () => { if (typeof window.setTool === 'function') window.setTool(k); }, calc: k === 'calc', sheet: k === 'sheet' });
             if (typeof window.openSection === 'function') { const o = window.openSection; window.openSection = function (id) { eulerSec = id; return o.apply(this, arguments); }; }
             const tex = G('T');
             return {
@@ -166,9 +167,9 @@
             });
             return out;
         }
-        const tops = (book && book.T) || G('TOPICS') || G('STATICS_TOPICS') || [];
+        const dy = curCourse() === 'dy', tops = (!dy && book && book.T) || (dy && G('DYN_TOPICS')) || G('TOPICS') || G('STATICS_TOPICS') || [];
         tops.forEach(x => out.push({ i: x.id, t: t.title(x.title || x.short), c: course, cid: curCourse(), l: x.ch || '', k: 'Chapter', o: 'notes', a: [x.short, x.tag].filter(Boolean).join(' · '), h: t.heads(x.body || '').concat(x.boxA && x.boxA.t ? [x.boxA.t] : [], x.boxB && x.boxB.t ? [x.boxB.t] : []), x: t.plain([x.overview, x.boxA, x.boxB, x.formulas, x.example, x.pitfalls, x.deep, x.body]), p: pids.has(x.id) ? x.id : null }));
-        if (book && book.ch) book.ch.forEach(ch => (ch.secs || []).forEach(s => out.push({ i: s.id, t: t.title(`${s.id} ${s.t}`), c: course, cid: curCourse(), l: `Book ch ${ch.n} · ${ch.t}`, k: 'Book section', o: 'book', a: '', h: [], x: t.plain([s.s, s.k, s.n, s.w]), p: pids.has(ch.go) ? ch.go : null })));
+        if (!dy && book && book.ch) book.ch.forEach(ch => (ch.secs || []).forEach(s => out.push({ i: s.id, t: t.title(`${s.id} ${s.t}`), c: course, cid: curCourse(), l: `Book ch ${ch.n} · ${ch.t}`, k: 'Book section', o: 'book', a: '', h: [], x: t.plain([s.s, s.k, s.n, s.w]), p: pids.has(ch.go) ? ch.go : null })));
         return out;
     }
     const course0 = () => { try { return course(); } catch (e) { return ''; } };

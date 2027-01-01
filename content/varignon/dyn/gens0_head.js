@@ -10,7 +10,7 @@ const DYN_GENS = (() => {
     const sp = (cls, s) => `<span class="t-${cls}">${s}</span>`;
     const SHORT = {}; DYN_TOPICS.forEach(t => { SHORT[t.id] = t.short; });
     // P(topics, dim, title, fn): fn() returns the problem fields; badge and dimLabel are filled in here
-    const P = (topics, dim, title, fn) => L.push({ topics, dim, make() { const o = fn(); return Object.assign({ badge: SHORT[topics[0]] + (o.tag ? ' · ' + o.tag : ''), dimLabel: o.dimLabel || (dim === 'both' ? '1D' : dim), title }, o); } });
+    const P = (topics, dim, title, fn) => L.push({ topics, dim, title, make() { const o = fn(); return Object.assign({ badge: SHORT[topics[0]] + (o.tag ? ' · ' + o.tag : ''), dimLabel: o.dimLabel || (dim === 'both' ? '1D' : dim), title }, o); } });
     const inp = (id, label, unit, ans, hint) => ({ id, label, unit, ans, hint: hint || '' });
     // ---- drawing helpers (740 × 370 canvas, dark theme) ----
     const CL = { ink: '#e2e8f0', mute: '#94a3b8', dim: '#475569', teal: '#2dd4bf', amb: '#f59e0b', rose: '#fb7185', sky: '#38bdf8', vio: '#c084fc', grn: '#34d399', pink: '#f472b6' };

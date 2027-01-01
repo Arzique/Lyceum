@@ -1,0 +1,184 @@
+# Numeration Systems | Ancient numerals, place value, other bases, arithmetic in other bases
+over: The number twelve is not the same thing as the marks "12". People have written numbers in many ways, and comparing them shows how clever our own system is. Working in another base makes you learn place value again, this time knowing why it works.
+thru: **A numeral is a name for a number.** The number stays the same when the name changes.
+
+**Place value is the great idea.** With ten symbols and positions, every number can be written, and arithmetic can be done on paper.
+
+**Ten is not special.** Any whole number from 2 up can be the base. Computers use 2, and programmers use 16.
+
+**The same methods work in every base.** Only the size of the group you carry changes.
+guide: Use real objects or drawings at first: group beans in fives to see base five. The Number bases lab shows the groups for any number and base.
+fc: What does the numeral 2034 in base five mean? || 2·5³ + 0·5² + 3·5 + 4 = 250 + 0 + 15 + 4 = **269**. Each place is worth five times the one to its right.
+f: abc (base b) = a·b² + b·b + c | value of a three-digit numeral; digits are 0 to b − 1 | place-value-and-other-bases
+f: divide by b again and again, read the remainders upward | from base ten to base b | place-value-and-other-bases
+f: 3 binary digits = 1 octal digit, 4 binary digits = 1 hex digit | quick change between bases 2, 8 and 16 | place-value-and-other-bases
+f: I 1, V 5, X 10, L 50, C 100, D 500, M 1000 | Roman numerals | ancient-numeration-systems
+g: Numeral | A symbol or group of symbols that names a number. | ancient-numeration-systems
+g: Additive system | A system in which the values of the symbols are simply added. | ancient-numeration-systems
+g: Positional system | A system in which the value of a symbol depends on its place. | place-value-and-other-bases
+g: Base | The size of the groups in a positional system; the base of our system is ten. | place-value-and-other-bases
+g: Digit | One of the basic symbols of a positional system; base b uses 0 to b − 1. | place-value-and-other-bases
+g: Expanded form | A number written as a sum of digits times powers of the base. | place-value-and-other-bases
+g: Binary | Base two, with digits 0 and 1. | place-value-and-other-bases
+g: Hexadecimal | Base sixteen, with digits 0 to 9 and A to F. | place-value-and-other-bases
+g: Regrouping | Trading a full group for one of the next place, or the reverse; carrying and borrowing. | arithmetic-in-other-bases
+c: Why does a positional system need a zero? || To hold an **empty place**. Without it 25, 205 and 250 would look the same. | place-value-and-other-bases
+@ Ancient Numeration Systems | Tally, Egyptian, Roman and Babylonian numerals, additive and positional systems | Roman Numerals, Egyptian Numerals, Babylonian Numerals
+## From tallies to symbols
+The oldest way to record a number is one mark for each thing: |||| . It works, but 347 marks cannot be read. Every later system is a way of **grouping**.
+
+## Egyptian: add the symbols
+About 3000 BC the Egyptians used a separate sign for each power of ten: a stroke for 1, a heel bone for 10, a coil of rope for 100, a lotus flower for 1,000. To write 234 you drew two coils, three heel bones and four strokes. The order did not matter. This is an **additive** system: simple, but long. 999 needs 27 signs, and each new power of ten needs a new sign.
+
+## Roman: add, and sometimes subtract
+I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1000. Write from large to small and add: MDCLXVI = 1666. A smaller sign **before** a larger one is subtracted: IV = 4, IX = 9, XL = 40, XC = 90, CD = 400, CM = 900. Only these six are allowed, and no sign is used more than three times in a row.
+
+To read MCMXLIV: M, CM, XL, IV = 1000 + 900 + 40 + 4 = 1944.
+
+Try to multiply XLVIII by XIX, and you see why merchants wanted something better.
+
+## Babylonian: place value
+Around 2000 BC the Babylonians took the big step. They used only two marks, a wedge for 1 and a hook for 10, to write the numbers 1 to 59, and then used **position** for groups of **60**. So "2, 15" meant 2·60 + 15 = 135. For a long time they had no zero, and had to guess from the context.
+
+We still use their 60 in hours, minutes and seconds, and in the 360 degrees of a circle. The Maya used groups of twenty and did have a zero.
+
+Our own digits came from India, where zero became a number in its own right, and reached Europe by way of Arabic books. That is why they are called Hindu-Arabic.
+ex: Write 1994 and 2649 in Roman numerals.
+= 1000 + 900 + 90 + 4; 2000 + 600 + 40 + 9
+= **MCMXCIV and MMDCXLIX**
+ex: Read CDLXXIX.
+= 400 + 50 + 20 + 9
+= **479**
+ex: The Babylonian numeral 3, 20, 5 means what?
+= 3·3600 + 20·60 + 5
+= **12,005**
+! 3*3600+20*60+5 == 12005
+ex: How many Egyptian signs are needed for 4,302?
+= 4 + 3 + 0 + 2
+= **9**
+more: Write 88 in Roman numerals.
+= **LXXXVIII**
+more: What is wrong with IC for 99?
+= only I before V or X is allowed
+= **it should be XCIX**
+more: Write 200 in Babylonian groups.
+= 200 = 3·60 + 20
+= **3, 20**
+bad: Subtracting where it is not allowed. 99 is XCIX, not IC.
+bad: Mixing up the number and its name. Twelve is the same number as XII and 12.
+bad: Thinking that Egyptian numerals have place value. The order does not matter there.
+fc: What is the difference between an additive and a positional system? || In an **additive** system each symbol has a fixed value, and you add. In a **positional** system the value depends on the **place**, so a few symbols are enough for all numbers.
+@ Place Value and Other Bases | Expanded form, changing between bases, binary and hexadecimal | Binary, Hexadecimal, Number Bases
+## What the places mean
+In base ten, 3,407 is 3 thousands, 4 hundreds, 0 tens and 7 ones:
+
+3·10³ + 4·10² + 0·10 + 7.
+
+Each place is worth ten times the next. We group in tens most likely because we have ten fingers. Nothing else would change if we grouped in fives.
+
+## Base five
+In **base five** the places are worth 1, 5, 25, 125, … and the digits are 0, 1, 2, 3, 4. After 4 comes 10 (one five and no ones), so we count 1, 2, 3, 4, 10, 11, 12, 13, 14, 20, … Read 10 as "one zero, base five", not "ten".
+
+We write the base as a small word or number: 342_{five} = 3·25 + 4·5 + 2 = 97.
+
+[fig blocks]
+
+## From base ten to another base
+Divide by the base again and again and keep the remainders. For 97 in base five:
+
+- 97 ÷ 5 = 19 remainder **2**
+- 19 ÷ 5 = 3 remainder **4**
+- 3 ÷ 5 = 0 remainder **3**
+
+Read the remainders from the **bottom up**: 342_{five}. It works because the first remainder is what is left after making groups of five, and those are the ones.
+
+## Two and sixteen
+**Binary** uses only 0 and 1, which is ideal for a switch that is off or on. 101101₂ = 32 + 8 + 4 + 1 = 45.
+
+Binary numbers get long, so people shorten them with **base sixteen**, which needs six more digits: A = 10, B = 11, C = 12, D = 13, E = 14, F = 15. Since 16 = 2⁴, each group of four binary digits becomes one hex digit, starting from the right:
+
+1011 0110₂ = B6₁₆ = 11·16 + 6 = 182.
+
+Colors on a screen are written this way: #FF8000 is red 255, green 128, blue 0.
+! int('10110110',2) == 182 and int('101101',2) == 45
+ex: Write 2034 in base five in base ten.
+= 2·125 + 0 + 15 + 4
+= **269**
+ex: Write 75 in base two.
+= remainders 1, 1, 0, 1, 0, 0, 1 going down
+= **{{base(75,2)}}₂**
+ex: Write 500 in base eight.
+= 500 = 62·8 + 4, 62 = 7·8 + 6, 7
+= **{{base(500,8)}}₈**
+ex: Write 2F₁₆ in base ten and in base two.
+= 2·16 + 15 = 47; 0010 1111
+= **47 and 101111₂**
+more: What comes after 1444 in base five?
+= 1444 + 1: every 4 turns over
+= **2000**
+more: Write 300 in base twelve, with T = 10 and E = 11.
+= 300 = 25·12 + 0, 25 = 2·12 + 1
+= **210 (base twelve)**
+more: Which digits are used in base seven?
+= **0 to 6**
+more: A numeral 35 in base b equals 29. Find b.
+= 3b + 5 = 29
+= **8**
+bad: Using a digit that does not exist. There is no 5 in base five.
+bad: Reading the remainders from the top down.
+bad: Starting to group binary digits from the left. Start from the right.
+fc: How do you change a base ten number to base b? || **Divide by b repeatedly** and write down each remainder. The remainders, read from the last to the first, are the digits.
+@ Arithmetic in Other Bases | Adding, subtracting and multiplying with regrouping in any base | Base Five Arithmetic
+## Adding
+In base ten you carry when a column reaches ten. In base b you carry when it reaches **b**. Add 324_{five} + 143_{five}:
+
+- ones: 4 + 3 = 7 = one five and 2. Write 2, carry 1.
+- fives: 2 + 4 + 1 = 7. Write 2, carry 1.
+- twenty-fives: 3 + 1 + 1 = 5. Write 0, carry 1.
+
+The answer is 1022_{five}. Check in base ten: 89 + 48 = 137, and 125 + 10 + 2 = 137.
+
+## Subtracting
+When you borrow, you get a group of **b**, not ten. 412_{five} − 134_{five}:
+
+- ones: 2 − 4 needs a borrow: 2 + 5 = 7, and 7 − 4 = 3
+- fives: 1 became 0. 0 + 5 = 5, and 5 − 3 = 2
+- twenty-fives: 4 became 3, and 3 − 1 = 2
+
+The answer is 223_{five}. Check: 107 − 44 = 63, and 50 + 10 + 3 = 63.
+! int('324',5)+int('143',5)==int('1022',5) and int('412',5)-int('134',5)==int('223',5)
+
+## Multiplying
+Use the base ten facts and convert each product, or make a small table for the base. 34_{five} × 3: 4·3 = 12 = 22_{five}, write 2 and carry 2. 3·3 + 2 = 11 = 21_{five}. The answer is 212_{five}.
+! int('34',5)*3 == int('212',5)
+
+In any base, multiplying by 10 (one zero) moves every digit one place to the left. In binary that means doubling.
+
+## Why bother?
+Children learning to add meet every one of these steps for the first time. Doing it in base five puts you back in their seat. It also shows that carrying is no trick. It is trading a full group for one of the next size, whatever the size is.
+ex: Add 1011₂ + 110₂.
+= ones 1, twos 1 + 1 = 10, fours 0 + 1 + 1 = 10, eights 1 + 1 = 10
+= **10001₂** (11 + 6 = 17)
+! 0b1011+0b110 == 0b10001
+ex: Subtract 521₈ − 246₈.
+= ones 1 + 8 − 6 = 3; eights 1 + 8 − 4 = 5; then 4 − 2 = 2
+= **253₈**
+! int('521',8)-int('246',8)==int('253',8)
+ex: Multiply 23_{four} × 3.
+= 3·3 = 9 = 21 in base four; 2·3 + 2 = 8 = 20
+= **201_{four}**
+! int('23',4)*3==int('201',4)
+more: Add 4A₁₆ + 2B₁₆.
+= A + B = 21 = 15 in hex, write 5, carry 1; 4 + 2 + 1 = 7
+= **75₁₆**
+! 0x4a+0x2b==0x75
+more: Multiply 1101₂ by 10₂.
+= shift one place
+= **11010₂**
+more: In which base is 4 + 5 = 12?
+= nine is one group and 2, so the group is 7
+= **base seven**
+bad: Carrying at ten out of habit.
+bad: Borrowing ten instead of the base.
+bad: Changing to base ten, working, and forgetting to change back.
+fc: When you add in base five, when do you carry? || When a column reaches **five** or more. Write what is left over and carry one group of five to the next place.

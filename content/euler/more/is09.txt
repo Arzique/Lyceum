@@ -1,0 +1,213 @@
+# Hypothesis Tests | The logic of a test, P-values, tests for a proportion and a mean, errors and power
+over: A confidence interval asks "how big?" A hypothesis test asks "could this be luck?" You assume that nothing special is going on, and then see whether the data would be too strange under that assumption.
+thru: **Innocent until proven guilty.** The null hypothesis is assumed true, and the data must be strong to reject it. Failing to reject is not the same as proving it true.
+
+**The P-value measures surprise.** It is the chance of data at least this extreme if the null hypothesis were true. Small means surprising.
+
+**Mistakes are built in.** You choose how often to raise a false alarm, and the sample size decides how often you miss a real effect.
+guide: Write the same four steps every time: hypotheses, conditions, test statistic with P-value, and a conclusion in the words of the problem.
+fc: What is a P-value? || The probability, **assuming H₀ is true**, of getting a result **at least as extreme** as the one observed. It is not the probability that H₀ is true.
+f: z = (p̂ − p₀)/√[p₀(1 − p₀)/n] | test for one proportion | test-for-a-proportion
+f: t = (x̄ − μ₀)/(s/√n), df = n − 1 | test for one mean | test-for-a-mean
+f: reject H₀ if P ≤ α | decision rule | the-logic-of-a-test
+f: α = P(reject a true H₀) | Type I error, a false alarm | errors-power-and-good-sense
+f: β = P(keep a false H₀), power = 1 − β | Type II error, a miss | errors-power-and-good-sense
+g: Null hypothesis | H₀, the claim of no effect or no change, assumed true during the test. | the-logic-of-a-test
+g: Alternative hypothesis | Hₐ, the claim you look for evidence for. | the-logic-of-a-test
+g: Test statistic | How many standard errors the sample result is from what H₀ says. | the-logic-of-a-test
+g: P-value | The chance, if H₀ is true, of a result at least as extreme as the one seen. | the-logic-of-a-test
+g: Significance level | α, the cutoff for the P-value, chosen before looking at the data; usually 0.05. | the-logic-of-a-test
+g: Type I error | Rejecting a null hypothesis that is true. | errors-power-and-good-sense
+g: Type II error | Failing to reject a null hypothesis that is false. | errors-power-and-good-sense
+g: Power | The chance that a test detects an effect that is really there. | errors-power-and-good-sense
+c: Does a P-value of 0.30 prove that H₀ is true? || **No.** It only means the data is compatible with H₀. It may be compatible with many other values too. Say "fail to reject", never "accept". | the-logic-of-a-test
+@ The Logic of a Test | Null and alternative, one-sided and two-sided, P-value, significance, conclusions | P-Value, Null Hypothesis
+## An example before the words
+A friend claims to tell two colas apart. You give them 10 cups in random order, and they get 9 right. Could they be guessing? If so, each cup is a coin toss, and the chance of 9 or more right is {{1-binomc(8,10,.5)|4}}, about 1 in 100. Either something rare happened, or your friend can taste the difference. Most people would believe the friend.
+
+That is every hypothesis test. Now the names.
+
+## The four parts
+**1. Hypotheses.** The **null** H₀ says nothing is going on. It always has an equals sign: H₀: p = 0.5. The **alternative** Hₐ is what you look for evidence of. Three forms:
+
+- p > 0.5 or p < 0.5: **one-sided**
+- p ≠ 0.5: **two-sided**, when either direction would matter
+
+Choose before you see the data. Hypotheses are about **parameters** (p, μ), never about p̂ or x̄, because you can already see those.
+
+**2. Test statistic.** How many standard errors is the result from what H₀ says?
+
+**3. P-value.** If H₀ were true, how often would chance alone give a result at least this extreme, in the direction of Hₐ? For a two-sided test, count both tails.
+
+[fig pval]
+
+**4. Decision.** Compare with the **significance level** α, usually 0.05. If P ≤ α, **reject H₀**. If P > α, **fail to reject H₀**. Then say it in plain words.
+
+## What it does and does not mean
+A small P-value means that the data and H₀ do not fit together. It is *not* the chance that H₀ is true.
+
+A large P-value does not prove H₀. A jury that says "not guilty" has not shown that the person is innocent. It means the evidence was not strong enough.
+
+"Statistically significant" means "hard to explain by luck". It does not mean important.
+ex: A company claims a mean battery life of 20 hours. You suspect less. Write the hypotheses.
+= **H₀: μ = 20, Hₐ: μ < 20**
+ex: A test gives z = 2.10 with Hₐ: p ≠ 0.4. Find P and decide at α = 0.05.
+= two tails: 2·P(Z > 2.10) = 2({{1-Phi(2.1)|4}})
+= **P = {{2*(1-Phi(2.1))|3}}, reject H₀**
+ex: P = 0.08. Decide at α = 0.10 and at α = 0.05.
+= **reject at 0.10, fail to reject at 0.05**
+ex: What is wrong with H₀: p̂ = 0.5?
+= **hypotheses are about the population, so it must be p = 0.5**
+more: z = −1.40 with Hₐ: μ < 50. Find P.
+= P(Z < −1.40)
+= **{{Phi(-1.4)|4}}**
+more: The same z, but with Hₐ: μ ≠ 50.
+= **{{2*Phi(-1.4)|4}}**
+more: P = 0.002 for a new teaching method. Write the conclusion.
+= **there is strong evidence that the new method changes the mean score**
+bad: Saying "accept H₀". Say "fail to reject H₀".
+bad: Calling P the probability that H₀ is true.
+bad: Choosing a one-sided test after seeing which way the data went.
+bad: Writing hypotheses about p̂ or x̄.
+fc: What are the four steps of a hypothesis test? || **Hypotheses** (H₀ with =, and Hₐ), **conditions**, **test statistic and P-value**, and a **conclusion** in context: reject H₀ if P ≤ α.
+@ Test for a Proportion | One-proportion z test, conditions, one and two sides | One-Proportion Z-Test
+## The statistic
+Under H₀: p = p₀ we know exactly how p̂ behaves, so use p₀ in the standard deviation:
+
+**z = (p̂ − p₀)/√[p₀(1 − p₀)/n].**
+
+This is one difference from the confidence interval, where we had to use p̂ because there was no p₀.
+
+**Conditions:** a random sample, at most 10% of the population, and np₀ ≥ 10 and n(1 − p₀) ≥ 10. Check with p₀, not p̂.
+
+## A full example
+A company says that at most 8% of orders arrive late. In a random sample of 300 orders, 33 were late. Is the true rate higher?
+
+1) **H₀: p = 0.08, Hₐ: p > 0.08**, where p is the share of all orders that arrive late.
+2) Random sample, 300(0.08) = 24 and 300(0.92) = 276, both at least 10.
+3) p̂ = 33/300 = 0.11, SD = √(0.08·0.92/300) = {{sqrt(.08*.92/300)|4}}, z = 0.03/0.0157 = {{.03/sqrt(.08*.92/300)|2}}. P = P(Z > 1.92) = {{1-Phi(.03/sqrt(.08*.92/300))|3}}.
+4) P < 0.05, so reject H₀. There is evidence that more than 8% of orders arrive late.
+
+## Tests and intervals
+A two-sided test at α = 0.05 and a 95% interval nearly always agree: values **outside** the interval are the ones the test rejects. The interval tells you more, because it also says how large p might be. Here it is about {{.11-1.96*sqrt(.11*.89/300)|3}} to {{.11+1.96*sqrt(.11*.89/300)|3}}.
+
+(This interval contains 0.08 because it is two-sided, and the test above looked in one direction only.)
+ex: In 200 tosses a coin shows 115 heads. Is it fair, at α = 0.05?
+= H₀: p = 0.5, Hₐ: p ≠ 0.5
+= p̂ = 0.575, z = 0.075/0.0354 = {{.075/sqrt(.25/200)|2}}
+= P = {{2*(1-Phi(.075/sqrt(.25/200)))|3}}
+= **reject H₀: the coin does not seem fair**
+ex: 41% of 400 people prefer brand A. Is the true share below 45%?
+= SD = {{sqrt(.45*.55/400)|4}}, z = {{-.04/sqrt(.45*.55/400)|2}}
+= P = {{Phi(-.04/sqrt(.45*.55/400))|3}}
+= **P is a little above 0.05: fail to reject H₀**
+ex: Are the conditions met for p₀ = 0.03 and n = 250?
+= np₀ = 7.5
+= **no**
+more: Write the hypotheses: "Has the share of left-handed people, 11%, changed?"
+= **H₀: p = 0.11, Hₐ: p ≠ 0.11**
+more: 64 of 100 people choose the right-hand door. Test p = 0.5 against p > 0.5.
+= z = 0.14/0.05 = 2.8
+= **P = {{1-Phi(2.8)|4}}: strong evidence**
+more: The same 64%, but from 25 people. Find z.
+= 0.14/0.1
+= **1.4, not significant**; the sample is too small
+bad: Using p̂ in the standard deviation of the test. Use p₀.
+bad: Forgetting to double the tail for a two-sided test.
+bad: Ending with "reject H₀" and no sentence about the problem.
+fc: Why does the test use p₀ in the standard deviation but the interval uses p̂? || The test **assumes H₀ is true**, so p = p₀ is known. The interval assumes nothing, so the best guess for p is p̂.
+@ Test for a Mean | One-sample t test, paired t test, conditions | T-Test, Paired T-Test
+## The statistic
+For H₀: μ = μ₀,
+
+**t = (x̄ − μ₀)/(s/√n), df = n − 1.**
+
+As with intervals, s in place of σ means a t curve. The conditions are the same too: random data, and either a roughly normal population or a large n.
+
+## A full example
+A machine should fill bags with 250 g. A random sample of 16 bags has mean 247.4 g and s = 5.2 g, with no outliers. Is the mean off?
+
+1) **H₀: μ = 250, Hₐ: μ ≠ 250.**
+2) Random sample, and the data looks roughly normal.
+3) t = (247.4 − 250)/(5.2/4) = −2.6/1.3 = −2.00, df = 15. P = {{2*tcdf(-2,15)|3}}.
+4) P > 0.05. Fail to reject H₀. There is not enough evidence that the mean differs from 250 g.
+
+P is close to the line, so a sensible person would take more samples and not declare the machine perfect.
+
+## Tables give a range
+A printed t table may only tell you that t = 2.00 with df = 15 lies between the values for two-sided 0.10 and 0.05. Then write 0.05 < P < 0.10. The Distributions lab gives the exact value.
+
+## Paired data
+If each person or item is measured twice, test the **differences**: H₀: μ_{d} = 0. Ten typists try two keyboards, and the differences have mean 3.4 words a minute and s = 4.1. Then t = 3.4/(4.1/√10) = {{3.4/(4.1/sqrt(10))|2}} with df = 9, and P = {{2*(1-tcdf(3.4/(4.1/sqrt(10)),9))|3}}, a real difference.
+
+Treating the two lists as separate groups would throw away the pairing and often hide the effect.
+ex: n = 20, x̄ = 104, s = 9. Test μ = 100 against μ > 100.
+= t = 4/(9/√20) = {{4/(9/sqrt(20))|2}}, df = 19
+= P = {{1-tcdf(4/(9/sqrt(20)),19)|3}}
+= **reject H₀ at 0.05**
+ex: n = 36, x̄ = 7.6, s = 1.8. Test μ = 8 against μ ≠ 8.
+= t = −0.4/0.3 = {{-.4/.3|2}}, df = 35
+= P = {{2*tcdf(-4/3,35)|3}}
+= **fail to reject H₀**
+ex: Six patients' blood pressure falls by 8, 3, 11, −2, 6, 10. Is there a real drop?
+= mean 6, s = {{sd([8,3,11,-2,6,10])|2}}, t = {{6/(sd([8,3,11,-2,6,10])/sqrt(6))|2}}, df = 5
+= P = {{1-tcdf(6/(sd([8,3,11,-2,6,10])/sqrt(6)),5)|3}}
+= **yes, at the 0.05 level**
+! mean([8,3,11,-2,6,10]) == 6
+more: With n = 15, t = 2.5 and Hₐ: μ ≠ μ₀, find P.
+= df = 14
+= **{{2*(1-tcdf(2.5,14))|3}}**
+more: A 95% interval for μ is 12.1 to 15.8. Would a two-sided test at 0.05 reject μ = 16?
+= 16 is outside
+= **yes**
+more: n = 8 and the data is strongly skewed. Is a t test fine?
+= **no, the sample is too small for that**
+bad: Using the normal curve for small samples with s.
+bad: Testing paired data as if it were two separate groups.
+bad: Forgetting the √n: dividing by s instead of s/√n.
+fc: When do you use a paired t test? || When the two measurements belong to the **same person or matched pairs**. Take the differences and do a one-sample t test with H₀: μ_{d} = 0.
+@ Errors, Power and Good Sense | Type I and II errors, power, practical importance, testing many things | Type I Error, Type II Error, Statistical Power
+## Two ways to be wrong
+- **Type I error:** rejecting a true H₀. A false alarm. Its chance is α.
+- **Type II error:** keeping a false H₀. A miss. Its chance is β.
+
+For a smoke detector, a Type I error is an alarm with no fire, and a Type II error is a fire with no alarm. Making the detector less sensitive cuts false alarms but misses more fires. With a fixed sample size, **lowering one raises the other**.
+
+Choose α with the cost in mind. If a false alarm is expensive or dangerous, use 0.01.
+
+[fig errors]
+
+## Power
+**Power = 1 − β** is the chance of detecting an effect that is really there. Power rises when
+
+- the sample is larger
+- the true effect is bigger
+- the data varies less
+- α is larger
+
+A study with low power that finds nothing has said almost nothing. Planners usually aim for a power of 0.80 or more, and work out n before they begin.
+
+## Significant is not important
+With 100,000 people, a diet that takes off 0.1 kg on average can give P = 0.0001. The effect is real and useless. Always report the **size** of the effect, best with a confidence interval.
+
+The other way round, an effect that matters can fail to reach significance because the sample was small.
+
+## Testing many things
+At α = 0.05, one test in twenty of a true H₀ rejects it by luck. Test 20 useless vitamins and you should expect one "discovery". Trying many tests and reporting only the winners, called **P-hacking**, is a common reason why results do not hold up when others repeat them. Decide what you will test before you look at the data.
+ex: H₀: the water is safe. Describe the two errors.
+= **Type I: calling safe water unsafe. Type II: calling unsafe water safe**, which is the worse one here
+ex: α = 0.05 and the power against a certain effect is 0.70. Find β.
+= **0.30**
+ex: 40 tests are done at α = 0.05 and no effect is real. How many rejections do you expect?
+= 40·0.05
+= **2**
+more: How can you lower both error rates at once?
+= **take a larger sample**
+more: n = 50,000 and P = 0.0003, but the means differ by 0.2 points out of 100. What do you report?
+= **a real but tiny difference, of no practical use**
+more: H₀ is not rejected. Which error might have been made?
+= **Type II**
+bad: Mixing up the errors. Type I is a false alarm, Type II is a miss.
+bad: Treating "significant" as "large" or "important".
+bad: Running many tests and reporting only the one with P < 0.05.
+fc: What is the power of a test and how can you raise it? || The chance of rejecting H₀ when it is **really false**, 1 − β. Raise it with a **larger sample**, less variable data, or a larger α.
