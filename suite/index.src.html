@@ -1127,7 +1127,7 @@ const LYH = window.LYH = (() => {
     // suite/search-index.json is made at build time (tools/build_search_index.mjs); a subject that is open
     // replaces its own part with what it holds right now, so new chapter text is found as soon as it is there
     const HS = { ix: null, loading: null, live: {}, q: '', hits: [], sel: 0, el: null, vocab: null };
-    const KINDW = { 'Chapter': 1, 'Library page': 1, 'Unit overview': .95, 'Book section': .85, 'Reference': .7, 'Symbol': .6 };
+    const KINDW = { 'Chapter': 1, 'Library page': 1, 'Unit overview': .95, 'Book section': .85, 'Lab': .92, 'Reference': .7, 'Symbol': .6 };
     const SYN = { fbd: 'free body diagram', ke: 'kinetic energy', pe: 'potential energy', com: 'center of mass', shm: 'simple harmonic motion', cg: 'center of gravity', emf: 'electromotive', ivt: 'intermediate value', mvt: 'mean value', ftc: 'fundamental theorem', lhopital: 'hopital', ode: 'differential equation', iupac: 'nomenclature', imf: 'intermolecular', nmr: 'nmr spectroscopy', ir: 'infrared', mo: 'molecular orbital', vsepr: 'vsepr shape', sn1: 'sn1', sn2: 'sn2', e1: 'e1 elimination', e2: 'e2 elimination', trig: 'trigonometric', deriv: 'derivative', integ: 'integral', eq: 'equilibrium' };
     const SUBD = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9', '²': '2', '³': '3', 'ₓ': 'x', 'ᵧ': 'y' };
     const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[₀-₉²³ₓᵧ]/g, c => SUBD[c]).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9α-ωΑ-Ω]+/g, ' ').trim();
@@ -1147,7 +1147,7 @@ const LYH = window.LYH = (() => {
             const f = frames[p.id]; let w = null; try { w = f && f.contentWindow; } catch (e) { }
             if (!w || !w.LY || !w.LY.index || !w.document.documentElement.classList.contains('ly-ready')) continue;
             const L = HS.live[p.id]; if (L && Date.now() - L.t < 60000) continue;
-            let list = []; try { list = w.LY.index() || []; } catch (e) { continue; }
+            let list = []; try { list = (w.LY.index() || []).filter(e => e.cid); } catch (e) { continue; }
             HS.live[p.id] = { t: Date.now() }; if (!list.length) continue;
             const cids = new Set(list.map(e => e.cid)), keep = HS.ix[p.id].filter(e => !cids.has(e.cid));
             HS.ix[p.id] = keep.concat(list.map(e => hsPrep(JSON.parse(JSON.stringify(e)), p.id))); HS.vocab = null;
@@ -1237,7 +1237,7 @@ const LYH = window.LYH = (() => {
             r.hits.filter(e => e.sid === sid).forEach(e => {
                 const i = HS.hits.push({ kind: 'hit', e }) - 1, canP = !!(e.p || e.pu);
                 const meta = [e.c, e.l, e.k].filter(Boolean).map(esc).join(' · ');
-                h += `<div class="hsr" data-i="${i}" style="${cvars(p)}" role="option"><div class="t"><b>${hsMarkup(e.t, r.words)}</b><span class="m">${meta}</span><span class="s">${hsSnippet(e, r.words)}</span></div><div class="a"><button class="btn sm pri" data-act="read" data-i="${i}">Read</button>${canP ? `<button class="btn sm" data-act="practice" data-i="${i}">Practice</button>` : ''}</div></div>`;
+                h += `<div class="hsr" data-i="${i}" style="${cvars(p)}" role="option"><div class="t"><b>${hsMarkup(e.t, r.words)}</b><span class="m">${meta}</span><span class="s">${hsSnippet(e, r.words)}</span></div><div class="a"><button class="btn sm pri" data-act="read" data-i="${i}">${e.o === 'lab' ? 'Open' : 'Read'}</button>${canP ? `<button class="btn sm" data-act="practice" data-i="${i}">Practice</button>` : ''}</div></div>`;
             });
         });
         if (r.prac.length) {
@@ -1246,7 +1246,7 @@ const LYH = window.LYH = (() => {
         }
         if (!HS.hits.length) {
             const sug = hsSuggest(r.base);
-            h += `<div class="hsh">No chapters match “${esc(q)}”.${sug ? ` <button class="chip" data-q="${esc(sug)}">Try “${esc(sug)}”</button>` : ''}</div><div class="hsh"><span>Search inside the notes of</span>${PROGRAMS.map(p => `<button class="chip" style="${cvars(p)}" data-notes="${p.id}">${esc(p.name)}</button>`).join('')}</div>`;
+            h += `<div class="hsh">Nothing matches “${esc(q)}”.${sug ? ` <button class="chip" data-q="${esc(sug)}">Try “${esc(sug)}”</button>` : ''}</div><div class="hsh"><span>Search inside the notes of</span>${PROGRAMS.map(p => `<button class="chip" style="${cvars(p)}" data-notes="${p.id}">${esc(p.name)}</button>`).join('')}</div>`;
         } else h += `<div class="hsf"><kbd>↑</kbd><kbd>↓</kbd> choose · <kbd>Enter</kbd> read · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> practice · <kbd>Esc</kbd> close</div>`;
         return { html: h };
     }
@@ -1269,13 +1269,13 @@ const LYH = window.LYH = (() => {
         const e = x.e, f = frame(e.sid); show(e.sid); setPref({ last: e.sid });
         const w = await whenReady(f); if (!w) return;
         try { const clean = Object.assign({}, e); ['nt', 'na', 'nh', 'nl', 'nx', 'sid'].forEach(k => delete clean[k]); await w.LY.openHit(clean, what === 'practice' ? 'practice' : 'read', q); w.focus(); } catch (err) { console.warn(err); }
-        if (e.cid && SUM[e.sid] && e.c && SUM[e.sid].course && e.c !== SUM[e.sid].course) toast(`${P(e.sid).name} switched to ${e.c}`);
+        if (e.cid && e.o !== 'lab' && SUM[e.sid] && e.c && SUM[e.sid].course && e.c !== SUM[e.sid].course) toast(`${P(e.sid).name} switched to ${e.c}`);
     }
     async function hsNotes(id) { const q = HS.q.trim(); hsOpenPanel(false); const f = frame(id); show(id); const w = await whenReady(f); if (w && w.LY_AD && w.LY_AD.search) try { w.LY_AD.search(q); } catch (e) { } }
     let hsT = null;
     function hsBuild() {
         const el = document.createElement('div'); el.id = 'hs';
-        el.innerHTML = `<div class="hsbox">${SEARCH_SVG}<input type="text" enterkeyhint="search" placeholder="Search every chapter: torque, chain rule, SN2…" autocomplete="off" spellcheck="false" aria-label="Search chapters in every subject" role="combobox" aria-expanded="false"><button class="hsx" title="Clear" aria-label="Clear">✕</button><span class="hsk">${INFO.platform === 'macos' ? '⌘ F' : 'Ctrl F'}</span></div><div class="hsp" role="listbox"></div>`;
+        el.innerHTML = `<div class="hsbox">${SEARCH_SVG}<input type="text" enterkeyhint="search" placeholder="Search chapters and labs: torque, chain rule, SN2…" autocomplete="off" spellcheck="false" aria-label="Search chapters in every subject" role="combobox" aria-expanded="false"><button class="hsx" title="Clear" aria-label="Clear">✕</button><span class="hsk">${INFO.platform === 'macos' ? '⌘ F' : 'Ctrl F'}</span></div><div class="hsp" role="listbox"></div>`;
         const inp = el.querySelector('input'), pane = el.querySelector('.hsp');
         const run = () => { HS.q = inp.value; HS.sel = 0; hsLive(); hsPaint(); };
         inp.addEventListener('focus', async () => { hsOpenPanel(true); inp.setAttribute('aria-expanded', 'true'); if (!HS.ix) { pane.innerHTML = '<div class="hsh">Loading the chapter index…</div>'; await hsLoad(); } run(); });

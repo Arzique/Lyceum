@@ -9555,7 +9555,7 @@ const CM = (() => {
         solAll() { solAll = !solAll; renderLib(); },
         fcFlip() { fc.show = true; fcRender(); }, fcRate, fcUnit(u) { fcUnit = u; fc = null; fcRender(); },
         fcAhead() { fc.q = fc.all.filter(c => fcUnit === 'all' || String(c.u) === String(fcUnit)).sort((a, b) => ((recOf(a) || {}).due || 0) - ((recOf(b) || {}).due || 0)).slice(0, 20); fc.i = 0; fc.show = false; fcRender(); },
-        get sub() { return sub; }
+        get sub() { return sub; }, get page() { return tab === 'read' ? cur : ''; }
     };
 })();
 

@@ -183,7 +183,7 @@
             seenBoard.add(el);
             for (let a = el.parentElement, i = 0; a && a !== document.body && i < 4; a = a.parentElement, i++) {
                 const bg = getComputedStyle(a).backgroundColor;
-                if (bg && bg !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(bg)) { const q = a.getBoundingClientRect(); if (q.width * q.height <= 3.2 * r.width * r.height && !a.closest('#ly-side,#ly-top')) a.classList.add('ly-board'); break; }
+                if (bg && bg !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(bg)) { const q = a.getBoundingClientRect(); if (q.width * q.height <= 3.2 * r.width * r.height && !a.closest('#ly-side,#ly-top,#labs')) a.classList.add('ly-board'); break; }
             }
         });
     }
@@ -288,7 +288,7 @@
     function groupOf(id) { const m = MODES.find(x => x.id === id); return m ? m.group : null; }
     function refreshModes() {
         MODES = (call(AD.modes) || []).map(m => Object.assign({}, m, { group: (CFG.testModes || []).includes(m.id) ? 'test' : (m.group || 'tools') })).filter(m => !(CFG.hideModes || []).includes(m.id));
-        if (window.LABS && LABS.list().length) { const i = MODES.findIndex(m => m.group === 'tools'); MODES.splice(i < 0 ? MODES.length : i, 0, { id: '@labs', label: 'Labs', overlay: true, group: 'tools', desc: 'Simulations you can drag, change and measure.' }); }
+        if (window.LABS && LABS.list().length) { const i = MODES.findIndex(m => m.group === 'tools'); MODES.splice(i < 0 ? MODES.length : i, 0, { id: '@labs', label: 'Labs', overlay: true, group: 'tools', desc: 'Simulations you can drag, change and measure.' }, { id: '@draw', label: 'Diagram maker', overlay: true, group: 'tools', desc: 'Draw free bodies, circuits, beams, graphs and lab setups, and save them as pictures.' }); }
         const cl = $('ly-coursel'); if (cl) cl.textContent = call(AD.course) || CFG.course || '';
         // a group with nothing in it for this course (Dynamics has no Tools pages) leaves the sidebar
         document.querySelectorAll('#ly-side .ly-nav[data-g]').forEach(b => { const g = b.dataset.g; b.classList.toggle('ly-hidden', g !== 'home' && g !== 'test' && !MODES.some(m => m.group === g)); });
@@ -466,7 +466,7 @@
         document.body.classList.toggle('ly-ovopen', !!open.length);
         if ($('ly-together')) $('ly-together').classList.toggle('on', co);
         markNav(co ? null : o ? o[2] : cur.group);
-        if ($('ly-crumb')) drawCrumb(o && OVNAME[o[0]] ? [GROUPNAME[o[2]] || '', OVNAME[o[0]]].filter(Boolean) : crumbParts);
+        if ($('ly-crumb')) drawCrumb(o && OVNAME[o[0]] ? [GROUPNAME[o[2]] || '', o[0] === 'labs' && (LABS.cur() || { def: {} }).def.id === 'diagram' ? 'Diagram maker' : OVNAME[o[0]]].filter(Boolean) : crumbParts);
         const x = $('ly-exit'); if (x && o) x.classList.remove('ly-hidden');
         spAuto();
     }
@@ -543,6 +543,7 @@
     function openMode(id) {
         const g = groupOf(id) || 'tools', m = MODES.find(x => x.id === id);
         if (id === '@labs') { closeOverlays(); ST.last[g] = id; save(); LABS.open(); return; }
+        if (id === '@draw') { closeOverlays(); ST.last[g] = id; save(); LABS.open('diagram'); return; }
         if (m && m.overlay) { call(AD.go, id); return; }
         cur = { group: g, mode: id, page: 'mode' }; ST.last[g] = id; ST.lastMode = id; save();
         markNav(g); tabs(groupTabs(g), id); crumb([GROUPS.find(x => x[0] === g)[1], m ? m.label : id]);
@@ -880,7 +881,10 @@
         }
         if (tries > 0) setTimeout(() => markHit(q, tries - 1), 250);
     }
+    /* every lab, for the search on Lyceum Home */
+    const labIndex = () => !window.LABS ? [] : LABS.list().filter(d => d.id !== 'diagram').map(d => ({ i: d.id, t: d.title, c: CFG.name + ' labs', cid: 'labs', l: d.cat, k: 'Lab', o: 'lab', a: (d.keys || '') + ' lab simulation', h: [], x: d.desc }));
     async function openHit(e, what, q) {
+        if (e.o === 'lab') { const d = LABS.list().find(x => x.id === e.i); if (call(AD.startScreen) && AD.setCourse) { const c = (d && d.course || [])[0] || ((call(AD.courses) || []).find(x => x.ready) || {}).id; if (c) { call(AD.setCourse, c); await sleep(500); } } openLab(e.i); return 'lab'; }
         if (!AD.openHit) return;
         const r = await AD.openHit(e, what);
         if (what !== 'practice' && q) setTimeout(() => markHit(q), 350);
@@ -1189,7 +1193,7 @@
         palette, settings, close, addItem, delItem, prepare, welcome, tour, backup, restore, toast, refresh,
         practice: (id) => call(AD.practice, id), review: reviewIn, quiz: () => call(AD.quiz), mode: openMode, testPage: openTestPage, today: openToday, exit: exitSection, overlays: () => openOverlays().map(o => o[0]),
         toggleAll: () => { showAll = !showAll; openToday(true); }, syncShared, oldSettings: () => call(AD.oldSettings), focus: focusMode, summary, applyTheme, ap: appearance, _st: () => ST,
-        index: () => call(AD.index) || [], lab: openLab, openHit, markHit,
+        index: () => (call(AD.index) || []).concat(labIndex()), lab: openLab, openHit, markHit,
         panel: () => spCustomize(), panelRefresh: () => { refreshModes(); if (SPX) { spRail(); spSelect(spTool, true); } }, tools: (t) => spShow(t ? true : !spOpen, t || null, true)
     };
     // reveal the new layout (the build hides the page behind a loading screen until now)

@@ -83,3 +83,10 @@ html.ly-still .lb-card,html.ly-still .lb-note,html.ly-still .lb-tasks svg{transi
 .lb-mols{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}.lb-mols>div{border:1px solid var(--ly-line);border-radius:var(--ly-r2);background:var(--ly-bg);color:var(--ly-ink);height:86px;display:grid;place-items:center;overflow:hidden;padding:4px}.lb-mols svg{max-width:100%;max-height:100%}.lb-mols>div.miss{border-style:dashed;color:var(--ly-mut)}
 .lb-say{padding:10px 12px;border-radius:var(--ly-r2);background:var(--ly-soft);font-size:13.5px;color:var(--ly-ink)!important;border-left:3px solid var(--ly-mut)}.lb-say.ok{border-color:var(--ly-ok,#34d399)}.lb-say.no{border-color:var(--ly-bad,#f87171)}
 .lb-half #lb-dom{right:44%;border-right:1px solid var(--ly-line)}.lb-low #lb-dom{top:52%;border-top:1px solid var(--ly-line)}
+
+/* the diagram maker */
+.dg .dg-2{padding:6px 8px;gap:8px}.dg .dg-2 .lb-seg{flex:none}.dg .dg-2 .lb-seg button{height:26px;min-height:26px;display:block;border:0;flex:none;padding:0 10px}.dg-g{display:flex;flex-wrap:wrap;gap:2px}.dg-g[hidden]{display:none}
+.dg .dg-p{border-bottom:0;border-top:1px solid var(--ly-line)}.dg-c{display:flex;gap:1px}.dg-c button{min-width:26px;padding:0}.dg-c i{width:14px;height:14px;border-radius:50%;background:var(--c)}
+.dg .dg-l{width:150px;height:30px}.dg-l,.dg-in{border:1px solid var(--ly-line)!important;border-radius:7px;background:var(--ly-bg)!important;color:var(--ly-ink)!important;font:13px var(--ly-body);padding:0 9px}.dg-l:disabled{opacity:.45}.dg-l:focus,.dg-in:focus{outline:none;border-color:var(--ly-acc)!important}
+.dg-in{position:absolute;z-index:3;width:160px;height:34px;font-size:15px}.dg-in[hidden]{display:none}
+.ly-labrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}.ly-labrow[hidden]{display:none}.ly-labrow .ly-lablink{margin:0}.ly-lablink svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--ly-acc)}
