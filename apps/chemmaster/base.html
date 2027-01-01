@@ -1260,9 +1260,15 @@ const CHEM = {
 };
 const FMT = (q) => q.f || 'mc';
 const nfold = (s) => String(s).toLowerCase().replace(/[−–—]/g, '-').replace(/[\s()]/g, '').replace(/^-+|-+$/g, '');
+// 3/4, sqrt(2), 1.2*10^(-3): arithmetic typed into a number box
+function calcNum(a) {
+  const t = a.replace(/[−–]/g, '-').replace(/[×·]/g, '*').replace(/π/g, '(PI)').replace(/\blog\(/g, 'log10(').replace(/\bln\(/g, 'log(').replace(/\^/g, '**');
+  if (!/[*\/(]/.test(t) || !/^(?:[\d.\s+\-*\/()]|[\d.][eE]|PI|sqrt\(|cbrt\(|log10\(|log\()+$/.test(t)) return null;
+  try { const v = Function('with(Math){return (' + t.replace(/([\d.)])\s*(?=\(|PI|sqrt|cbrt|log)/g, (m, c, o) => /log1$/.test(t.slice(0, o + 1)) || /log10$/.test(t.slice(0, o + 1)) ? m : c + '*').replace(/\)\s*(?=\d)/g, ')*') + ')}')(); return Number.isFinite(v) ? v : null; } catch (e) { return null; }
+}
 function fillOk(q, a) {
   a = String(a || '').trim(); if (!a) return false;
-  if (q.u === 'number') { const v = parseFloat(a.replace(/−/g, '-').replace(/,/g, '').replace(/\s*[x×*]\s*10\s*\^?\s*\(?\s*([+-]?\d+)\)?/i, 'e$1')); return q.a.some(x => { const w = parseFloat(x); return q.tol ? Math.abs(w - v) <= q.tol * Math.abs(w) + 1e-12 : Math.abs(w - v) < 1e-9; }); }
+  if (q.u === 'number') { const v = calcNum(a) ?? parseFloat(a.replace(/−/g, '-').replace(/,/g, '').replace(/\s*[x×*]\s*10\s*\^?\s*\(?\s*([+-]?\d+)\)?/i, 'e$1')); return q.a.some(x => { const w = parseFloat(x); return q.tol ? Math.abs(w - v) <= q.tol * Math.abs(w) + 1e-12 : Math.abs(w - v) < 1e-9; }); }
   if (q.u === 'formula') { const n = a.replace(/\s+/g, '').replace(/[₀-₉]/g, d => '₀₁₂₃₄₅₆₇₈₉'.indexOf(d)); return q.a.some(x => x === n); }
   return q.a.some(x => nfold(x) === nfold(a));
 }
@@ -1299,7 +1305,7 @@ function bodyHTML(item, opts) {
     return `<div class="mt">${q.L.map((x, i) => `<div class="mrow"><div class="mleft">${typeof x === 'string' ? `<span>${x}</span>` : (MOLS[x.m] || '')}</div><select class="msel" data-i="${i}"><option value="">Choose…</option>${item.order.map((o, j) => `<option value="${o}">${L[j]}</option>`).join('')}</select></div>`).join('')}</div>
       <div class="chs${molCh ? ' mols' : ''} mright">${item.order.map((o, j) => `<div class="ch${isMol(q.c[o]) ? ' mol' : ''}" data-o="${o}"><span class="lt">${L[j]}</span>${choiceInner(q.c[o])}</div>`).join('')}</div>`;
   }
-  if (f === 'fill') return `<div class="row"><input class="fin" type="text" autocomplete="off" spellcheck="false" placeholder="${q.u === 'number' ? (q.un ? 'Type a number: ' + q.un : 'Type a number') : q.u === 'formula' ? 'e.g. C6H12O' : 'Type the name'}" style="min-width:${q.u === 'name' ? 320 : q.un ? 220 : 160}px"></div>`;
+  if (f === 'fill') return `<div class="row"><input class="fin" type="text" ${q.u === 'number' ? 'data-num="1"' : ''} autocomplete="off" spellcheck="false" placeholder="${q.u === 'number' ? (q.un ? 'Type a number: ' + q.un : 'Type a number') : q.u === 'formula' ? 'e.g. C6H12O' : 'Type the name'}" style="min-width:${q.u === 'name' ? 320 : q.un ? 220 : 160}px"></div>`;
   if (f === 'blank') return `<div class="scheme">${q.sc.map(t => t.m ? `<div class="sm">${MOLS[t.m] || ''}</div>` : t.q ? `<div class="sm unk">?</div>` : `<div class="sarr"><select class="bsel" data-b="${t.b}"><option value="">Step ${t.b + 1}…</option>${item.bo[t.b].map(o => `<option value="${o}">${q.bl[t.b][o].replace(/<[^>]+>/g, '')}</option>`).join('')}</select><div class="arr">⟶</div></div>`).join('')}</div>`;
   return '';
 }

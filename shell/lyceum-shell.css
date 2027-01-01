@@ -362,3 +362,13 @@ body :is(.hb-hero,#bk .bk-hero,#mbk .mb-hero,#slib .sl-hero){background:var(--ly
 /* pass 2: light mode keeps highlighted values and required chips readable (4.5:1 on white) */
 html.ly-light .t-teal{color:#0f766e!important}html.ly-light .t-amb{color:#b45309!important}html.ly-light .t-sky{color:#0369a1!important}html.ly-light .t-rose{color:#be123c!important}html.ly-light .t-vio{color:#6d28d9!important}html.ly-light .t-grn{color:#15803d!important}html.ly-light .t-orange{color:#c2410c!important}
 html.ly-light .hb2-eq.hb2-req{color:#92400e!important;border-color:#d97706!important}
+
+/* answers typed as real math (shell/mathin.js) */
+.lym-wrap { position: relative; display: inline-block; max-width: 100%; }
+input.lym-on { color: transparent !important; caret-color: transparent !important; transition: height .12s ease; }
+input.lym-on:not(:placeholder-shown)::selection { background: transparent; }
+math-field.lym { position: absolute; inset: 1px 0 1px 0; z-index: 2; display: flex; align-items: center; padding: 0 6px 0 0; margin: 0; border: 0; outline: none !important; box-shadow: none !important; background: transparent; color: var(--ly-ink, #e7e9f0); overflow: hidden; --caret-color: var(--ly-acc); --selection-background-color: color-mix(in srgb, var(--ly-acc) 35%, transparent); --selection-color: currentColor; --contains-highlight-background-color: transparent; --smart-fence-color: currentColor; --placeholder-color: var(--ly-mut); --placeholder-opacity: .8; }
+math-field.lym::part(virtual-keyboard-toggle), math-field.lym::part(menu-toggle) { display: none; }
+math-field.lym::part(container) { align-items: center; width: 100%; }
+input.lym-foc { border-color: var(--ly-acc) !important; box-shadow: 0 0 0 2px color-mix(in srgb, var(--ly-acc) 22%, transparent) !important; }
+input.lym-foc::placeholder { opacity: .45; }

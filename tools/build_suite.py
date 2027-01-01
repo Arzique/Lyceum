@@ -16,7 +16,7 @@ runs inside the Lyceum window with its saving, files and dialogs served by
 the app. Run `npm run build` (or `npx tauri build`) to build the installers;
 it runs this script first.
 """
-import base64, hashlib, json, os, re, sys
+import base64, hashlib, json, os, re, sys, shutil
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_app
 
@@ -115,6 +115,7 @@ def main():
         h, _ = subject_page(p['id'])
         open(os.path.join(OUT, 'subjects', p['id'] + '.html'), 'w', encoding='utf-8').write(h)
         print(f"{p['name']:10} v{p['version']:8} {len(h) / 1048576:5.1f} MB -> build/suite/subjects/{p['id']}.html")
+    shutil.copytree(R('suite', 'vendor'), os.path.join(OUT, 'vendor'), dirs_exist_ok=True)  # MathLive: loaded only when an answer box shows
     search_index(src)
     h = host(src)
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(h)

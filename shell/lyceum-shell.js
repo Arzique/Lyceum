@@ -230,6 +230,7 @@
         try { const d = await lyDir(); if (d) await Neutralino.filesystem.writeFile(d + '\\appearance.json', JSON.stringify(ap, null, 1)); } catch (e) { }
     }
     function setAp(patch) {
+        if ('math' in patch) setTimeout(() => window.LY_MATH && LY_MATH.apply(), 0);
         const ap = Object.assign(appearance(), patch);
         if (ST.own) { ST.ap = ap; save(); } else { ST.ap = ap; save(); writeShared(ap); }
         applyTheme();
@@ -714,7 +715,7 @@
                 <h4>Look</h4><div class="ly-looks">${L.map(([k, l]) => { const p = isDark(ap) ? l.dark : l.light; return `<button class="ly-look ${ap.look === k ? 'on' : ''}" data-look="${k}" style="font-family:${l.head || 'inherit'}"><i style="background:${p[0]};--a:${p[2]}"></i>${esc(l.name)}</button>`; }).join('')}</div>
                 <h4>Mode</h4><div class="ly-seg" id="ly-modes">${[['dark', 'Dark'], ['light', 'Light'], ['system', 'Match ' + SYS_NAME]].map(([k, l]) => `<button data-mode="${k}" class="${ap.mode === k ? 'on' : ''}">${l}</button>`).join('')}</div>
                 <h4>${esc(CFG.subject || CFG.name)} color</h4><div class="ly-swatches"><button class="ly-sw ${!cacc ? 'on' : ''}" data-acc="" title="Default" style="background:${CFG.accent}"></button>${SWATCHES.filter(c => c !== CFG.accent).map(c => `<button class="ly-sw ${cacc === c ? 'on' : ''}" data-acc="${c}" title="${c}" style="background:${c}"></button>`).join('')}</div>
-                <h4>Comfort</h4><label class="ly-tog">Larger text<input type="checkbox" id="ly-big" ${ap.big ? 'checked' : ''}></label><label class="ly-tog">Reduce motion (no animations)<input type="checkbox" id="ly-still" ${ap.still ? 'checked' : ''}></label>
+                <h4>Comfort</h4><label class="ly-tog">Larger text<input type="checkbox" id="ly-big" ${ap.big ? 'checked' : ''}></label><label class="ly-tog">Reduce motion (no animations)<input type="checkbox" id="ly-still" ${ap.still ? 'checked' : ''}></label><label class="ly-tog">Type answers as real math (fractions, roots, powers)<input type="checkbox" id="ly-math" ${ap.math !== false ? 'checked' : ''}></label>
                 <label class="ly-tog">Use these settings in every Lyceum program<input type="checkbox" id="ly-sync" ${!ST.own ? 'checked' : ''}></label>
                 ${SPX ? `<h4>Side panel</h4><p class="ly-mut" style="margin:0 0 8px">Pick its tools, their order, the calculator size and where it shows. It always follows this look.</p><div class="ly-acts" style="justify-content:flex-start;margin-top:0"><button class="ly-btn sm" onclick="LY.panel()">Customize the side panel…</button></div>` : ''}
                 ${AD.oldSettings ? `<div class="ly-acts" style="justify-content:flex-start"><button class="ly-btn sm" onclick="LY.close();LY.oldSettings()">More ${esc(CFG.name)} settings</button></div>` : ''}`,
@@ -732,7 +733,7 @@
         box.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { setAp({ mode: b.dataset.mode }); settings(); });
         box.querySelectorAll('[data-acc]').forEach(b => b.onclick = () => { const a = Object.assign({}, appearance().accents); if (b.dataset.acc) a[CFG.id] = b.dataset.acc; else delete a[CFG.id]; setAp({ accents: a }); settings(); });
         const bind = (id, k) => { const e = $(id); if (e) e.onchange = () => setAp({ [k]: e.checked }); };
-        bind('ly-big', 'big'); bind('ly-still', 'still');
+        bind('ly-big', 'big'); bind('ly-still', 'still'); bind('ly-math', 'math');
         box.querySelectorAll('[data-classic="1"]').forEach(b => b.onclick = () => setLayout(true));
         const sy = $('ly-sync'); if (sy) sy.onchange = () => { const ap2 = appearance(); ST.own = !sy.checked; ST.ap = ap2; save(); if (sy.checked) writeShared(ap2); applyTheme(); };
     }
@@ -924,7 +925,7 @@
 
     /* ---------------- keys ---------------- */
     function keys(e) {
-        const k = e.key.toLowerCase(), typing = /^(input|textarea|select)$/i.test((e.target || {}).tagName || '') || (e.target && e.target.isContentEditable);
+        const k = e.key.toLowerCase(), typing = /^(input|textarea|select|math-field)$/i.test((e.target || {}).tagName || '') || (e.target && e.target.isContentEditable);
         if ((e.ctrlKey || e.metaKey) && k === 'k') { e.preventDefault(); e.stopImmediatePropagation(); palette(); return; }
         if ((e.ctrlKey || e.metaKey) && e.shiftKey && k === 'f') { e.preventDefault(); e.stopImmediatePropagation(); focusMode(!document.body.classList.contains('ly-focus')); return; }
         if ((e.ctrlKey || e.metaKey) && k === ',') { e.preventDefault(); settings(); return; }
@@ -1187,7 +1188,7 @@
     window.LY = {
         palette, settings, close, addItem, delItem, prepare, welcome, tour, backup, restore, toast, refresh,
         practice: (id) => call(AD.practice, id), review: reviewIn, quiz: () => call(AD.quiz), mode: openMode, testPage: openTestPage, today: openToday, exit: exitSection, overlays: () => openOverlays().map(o => o[0]),
-        toggleAll: () => { showAll = !showAll; openToday(true); }, syncShared, oldSettings: () => call(AD.oldSettings), focus: focusMode, summary, applyTheme, _st: () => ST,
+        toggleAll: () => { showAll = !showAll; openToday(true); }, syncShared, oldSettings: () => call(AD.oldSettings), focus: focusMode, summary, applyTheme, ap: appearance, _st: () => ST,
         index: () => call(AD.index) || [], lab: openLab, openHit, markHit,
         panel: () => spCustomize(), panelRefresh: () => { refreshModes(); if (SPX) { spRail(); spSelect(spTool, true); } }, tools: (t) => spShow(t ? true : !spOpen, t || null, true)
     };

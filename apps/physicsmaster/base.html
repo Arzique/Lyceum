@@ -5304,7 +5304,7 @@ window.addEventListener('load', function () {
     loadSavedState(); initCurriculum(); initFBDPalette(); loadFBDScenario('incline'); resetMasses(); renderCollisionControls(); resetCollisionAnim();
     generatePracticeProblem(); switchMinigame('signs'); filterFlashcards(); renderFormulaSheet(); compute3DHelper(); renderVecAdder(); presetSUVAT('throw'); loadLabSample();
     switchMode('curriculum');
-    window.addEventListener('keydown', e => { if (appState.mode === 'flashcards' && !['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) { if (e.code === 'Space') { e.preventDefault(); flipFlashcard(); } if (e.code === 'ArrowRight') nextFlashcard(); if (e.code === 'ArrowLeft') prevFlashcard(); } });
+    window.addEventListener('keydown', e => { if (appState.mode === 'flashcards' && !['INPUT', 'SELECT', 'TEXTAREA', 'MATH-FIELD'].includes(document.activeElement.tagName)) { if (e.code === 'Space') { e.preventDefault(); flipFlashcard(); } if (e.code === 'ArrowRight') nextFlashcard(); if (e.code === 'ArrowLeft') prevFlashcard(); } });
 });
 </script>
 
@@ -7696,6 +7696,7 @@ const PhysPad = (() => {
     }
     function insert(t) {
         const el = cur; if (!el || !document.body.contains(el)) return;
+        if (el._mf) { el._mf._key(t); preview(); return; }
         const s = el.value, a = el.selectionStart ?? s.length, b = el.selectionEnd ?? a;
         if (t === '@left') { el.selectionStart = el.selectionEnd = Math.max(0, a - 1); return; }
         if (t === '@right') { let p = b; if (s[p] === ')') { p++; const m = /^(\/\(|\^\(|\)\/\()/.exec(s.slice(p)); if (m) p += m[0].length; } else p = Math.min(s.length, p + 1); el.selectionStart = el.selectionEnd = p; return; }
@@ -7737,7 +7738,7 @@ const PhysPad = (() => {
     function refresh(el) {
         const w = el.parentNode; if (!w || !w.classList || !w.classList.contains('pp-wrap')) return;
         const ov = w.querySelector('.pp-ov'), v = el.value.trim();
-        if (document.activeElement === el || !v || isPlain(v)) { ov.classList.add('hidden'); el.classList.remove('pp-on'); ov.dataset.v = ''; return; }
+        if (document.activeElement === el || el._mf || !v || isPlain(v)) { ov.classList.add('hidden'); el.classList.remove('pp-on'); ov.dataset.v = ''; return; }
         if (ov.dataset.v === v && !ov.classList.contains('hidden')) return;
         const h = htmlOf(v), n = PCalc.num(v); if (!h) { ov.classList.add('hidden'); el.classList.remove('pp-on'); return; }
         const cs = getComputedStyle(el);
@@ -7749,7 +7750,7 @@ const PhysPad = (() => {
     }
     function init() {
         document.addEventListener('focusin', (e) => { const el = e.target; if (eligible(el)) { if (overlayOK(el) && !el.dataset.pp) { wrap(el); el.focus(); } refresh(el); show(el); } });
-        document.addEventListener('focusout', (e) => { const el = e.target; if (eligible(el)) setTimeout(() => { refresh(el); if (!eligible(document.activeElement)) hide(); }, 0); });
+        document.addEventListener('focusout', (e) => { const el = e.target; if (eligible(el)) setTimeout(() => { refresh(el); if (!eligible(document.activeElement) && !(document.activeElement || {})._in) hide(); }, 0); });
         document.addEventListener('input', (e) => { if (e.target === cur) preview(); });
         const scan = (root) => { if (root.querySelectorAll) root.querySelectorAll('input.pp-in').forEach(wrap); };
         new MutationObserver((ms) => { for (const m of ms) m.addedNodes.forEach(n => { if (n.nodeType === 1) { if (eligible(n)) wrap(n); else scan(n); } }); }).observe(document.body, { childList: true, subtree: true });
@@ -8078,7 +8079,7 @@ const Hub = (() => {
     function closePrint() { document.body.classList.remove('hb-printing'); const b = $('hb-print'); if (b) b.innerHTML = ''; }
     /* ---------- keys ---------- */
     function keys(e) {
-        const tag = (document.activeElement || {}).tagName, typing = /INPUT|TEXTAREA|SELECT/.test(tag) || (document.activeElement && document.activeElement.isContentEditable);
+        const tag = (document.activeElement || {}).tagName, typing = /INPUT|TEXTAREA|SELECT|MATH-FIELD/.test(tag) || (document.activeElement && document.activeElement.isContentEditable);
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); palette(); return; }
         if (e.key === 'Escape') { closePal(); const h = $('hb-help'); if (h) h.classList.add('hidden'); if (document.body.classList.contains('hb-printing')) closePrint(); return; }
         if (typing) return;
@@ -8331,7 +8332,7 @@ const Hub2 = (() => {
         if (isCalc()) { if (typeof openSection === 'function') { const _o = openSection; window.openSection = function (id) { const r = _o.apply(this, arguments); try { moduleIndex(id); } catch (e) { } return r; }; } }
         else if (typeof selectCurriculumTopic === 'function') { const _s = selectCurriculumTopic; window.selectCurriculumTopic = function (id) { const r = _s.apply(this, arguments); try { moduleIndex(id); } catch (e) { } return r; }; const cur = typeof appState !== 'undefined' && (appState.activeTopicId || appState.currentTopic || appState.topic); if (cur) try { moduleIndex(cur); } catch (e) { } }
     }
-    function keys(e) { if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; if (e.key === 's' || e.key === 'S') { const v = $('view-practice'); if (v && !v.classList.contains('hidden')) { e.preventDefault(); similar(); } } }
+    function keys(e) { if (e.target && /INPUT|TEXTAREA|SELECT|MATH-FIELD/.test(e.target.tagName)) return; if (e.key === 's' || e.key === 'S') { const v = $('view-practice'); if (v && !v.classList.contains('hidden')) { e.preventDefault(); similar(); } } }
     /* ---------- useful equations panel (physics and statics practice) ---------- */
     let usefulOn = true; try { usefulOn = localStorage.getItem('hb2useful') !== '0'; } catch (e) { }
     function topicList() { return typeof STATICS_TOPICS !== 'undefined' ? STATICS_TOPICS : (typeof TOPICS !== 'undefined' ? TOPICS : []); }
