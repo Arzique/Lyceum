@@ -3,9 +3,25 @@
   "repo": "Arzique/Sams-Math-and-Engineering-Programs",
   "suite": {
     "repo": "Arzique/lyceum",
-    "version": "1.2.2",
+    "version": "1.3.0",
     "name": "Lyceum",
     "history": [
+      {
+        "v": "1.3.0",
+        "date": "1/1/2027",
+        "items": [
+          "Labs: a new Labs page under Tools in every subject, with nearly a hundred interactive experiments you can set up, drag, play and measure. Each one explains what is going on, gives you things to try, and most ask you a question with fresh numbers",
+          "Three new courses in Euler: College Algebra, Introductory Statistics and Fundamental Concepts of Math, with 96 topics of notes, 128 problem types, tests, flashcards and arcade games",
+          "Type answers as real math: fractions, roots and powers look the way you would write them in every Practice box. You can turn it off in Settings",
+          "Diagram maker in Tools: free-body diagrams, circuits, graphs and labels, saved on your computer and ready to copy as a picture",
+          "A short tour the first time you open Lyceum or a subject. Replay it any time from Settings",
+          "Lessons link to the labs that go with them, and the search bar on Home finds labs too",
+          "Kekulé: draw structures and have them graded, eight more mechanisms, resonance arrows, and mechanisms you can step through in Learn",
+          "Search the notes (Ctrl+K) now looks inside the notes, and formulas keep their exponents",
+          "Arcade rounds in Physics 1 and Statics use fresh numbers every time, and many problem types have more variety",
+          "Fixes: coefficients of 1 no longer show as 1x, readable buttons and labels in light mode, rounded answers in General Chemistry, and fair scoring in Match-up, Formula match and Slip, tip or stay. Dynamics problem sets list their titles again"
+        ]
+      },
       {
         "v": "1.2.2",
         "date": "12/31/2026",
@@ -137,14 +153,26 @@
       "id": "calcmaster",
       "name": "Euler",
       "subject": "Mathematics",
-      "version": "1.2.2",
+      "version": "1.3.0",
       "color": "#a78bfa",
       "icon": "assets/icons/calcmaster.png",
-      "tagline": "Mathematics from Pre-Calculus through Calculus III (Stewart) and Differential Equations (Lebl). College Algebra, Introductory Statistics and Fundamental Concepts of Math coming soon.",
-      "description": "Pick a subject on the start screen: Pre-Calculus, Calculus I, Calculus II, Calculus III or Differential Equations, with College Algebra, Introductory Statistics and Fundamental Concepts of Math coming soon. Differential Equations follows Jiří Lebl’s open-licensed Notes on Diffy Qs: twelve units and 46 topics covering first-order equations and their applications, second-order linear equations, forced oscillations and resonance, power series solutions, the Laplace transform, systems and the matrix exponential, eigenvalue methods and phase portraits, nonlinear systems and stability, Fourier series and boundary value problems, the heat and wave equations, and numerical methods, with 52 randomized problem types, matrix and vector-field rendering, and two arcade games (name that phase portrait, pick the method). Every subject has full course notes that follow Stewart section by section, worked example banks, a Home page with progress by unit, a Course Map with key ideas, formulas, a worked example and common mistakes for every unit, sample and randomized tests plus a final, guided step-by-step practice, timed quizzes, arcade games, spaced-repetition flashcards, formula sheets by test, an equation solver, a 3D lab and Study together.",
+      "tagline": "Mathematics from College Algebra and Pre-Calculus through Calculus III (Stewart) and Differential Equations (Lebl), plus Introductory Statistics and Fundamental Concepts of Math, with 24 interactive labs.",
+      "description": "Pick a subject on the start screen: Pre-Calculus, Calculus I, Calculus II, Calculus III, Differential Equations, College Algebra, Introductory Statistics or Fundamental Concepts of Math. The last three have 96 topics of notes and 128 randomized problem types between them. Tools holds 24 interactive labs, from a graphing board and 3D surfaces to phase planes and sampling, and a diagram maker. Differential Equations follows Jiří Lebl’s open-licensed Notes on Diffy Qs: twelve units and 46 topics covering first-order equations and their applications, second-order linear equations, forced oscillations and resonance, power series solutions, the Laplace transform, systems and the matrix exponential, eigenvalue methods and phase portraits, nonlinear systems and stability, Fourier series and boundary value problems, the heat and wave equations, and numerical methods, with 52 randomized problem types, matrix and vector-field rendering, and two arcade games (name that phase portrait, pick the method). Every subject has full course notes that follow Stewart section by section, worked example banks, a Home page with progress by unit, a Course Map with key ideas, formulas, a worked example and common mistakes for every unit, sample and randomized tests plus a final, guided step-by-step practice, timed quizzes, arcade games, spaced-repetition flashcards, formula sheets by test, an equation solver, a 3D lab and Study together.",
       "file": "Euler.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.3.0",
+          "date": "1/1/2027",
+          "items": [
+            "Three new courses: College Algebra, Introductory Statistics and Fundamental Concepts of Math",
+            "24 labs, including a graphing board with sliders and 3D surfaces, solids of revolution, series, slope fields, phase planes, sampling and regression",
+            "Answers typed as real math in Practice",
+            "Search the notes looks inside every page, and the Library search covers all courses",
+            "Problem types that repeated now have many more versions, and a coefficient of 1 is no longer written out",
+            "Fixed two wrong explanations in the Calculus II worked examples"
+          ]
+        },
         {
           "v": "1.2.2",
           "date": "12/31/2026",
@@ -374,7 +402,7 @@
           ]
         }
       ],
-      "date": "12/18/2026",
+      "date": "1/1/2027",
       "courses": [
         {
           "id": "pc",
@@ -404,17 +432,17 @@
         {
           "id": "ca",
           "name": "College Algebra",
-          "ready": false
+          "ready": true
         },
         {
           "id": "is",
           "name": "Introductory Statistics",
-          "ready": false
+          "ready": true
         },
         {
           "id": "fm",
           "name": "Fundamental Concepts of Math",
-          "ready": false
+          "ready": true
         }
       ]
     },
@@ -422,14 +450,25 @@
       "id": "physicsmaster",
       "name": "Newton",
       "subject": "Physics",
-      "version": "1.2.2",
+      "version": "1.3.0",
       "color": "#2dd4bf",
       "icon": "assets/icons/physicsmaster.png",
-      "tagline": "Physics 1 (Shankar) and Physics 2 (University Physics): lessons, chapter notes, practice and flashcards, plus exam prep and a book companion for Physics 1.",
-      "description": "Choose your course on the start screen: Physics 1 or Physics 2. Physics 2 covers thermodynamics, electric potential and capacitance, magnetism and induction, DC and AC circuits, optics, relativity, quantum and nuclear physics from University Physics, with 24 modules, 86 randomized problem types and flashcards. Physics 1: Exam prep for standards p01 to p17 with six past exams and new versions of every problem type, timed mock exams, 109 randomized problems modeled on the book's end-of-chapter exercises, lessons including Heat & Thermodynamics, a section-by-section companion to Shankar's Fundamentals of Physics, physics games and Study together.",
+      "tagline": "Physics 1 (Shankar) and Physics 2 (University Physics): lessons, chapter notes, practice and flashcards, plus exam prep and a book companion for Physics 1, and 37 interactive labs.",
+      "description": "Choose your course on the start screen: Physics 1 or Physics 2. Physics 2 covers thermodynamics, electric potential and capacitance, magnetism and induction, DC and AC circuits, optics, relativity, quantum and nuclear physics from University Physics, with 24 modules, 86 randomized problem types and flashcards. Physics 1: Exam prep for standards p01 to p17 with six past exams and new versions of every problem type, timed mock exams, 109 randomized problems modeled on the book's end-of-chapter exercises, lessons including Heat & Thermodynamics, a section-by-section companion to Shankar's Fundamentals of Physics, physics games and Study together. Tools holds 37 interactive labs across both courses and a diagram maker.",
       "file": "Newton.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.3.0",
+          "date": "1/1/2027",
+          "items": [
+            "37 labs: roller coaster, orbits, collisions, circuit builder, field lines, motors, optics bench, heat engines, quantum wells, a wind tunnel and more",
+            "An optics lab where you take your own readings and work out the wavelength",
+            "Physics 1 Arcade drills make fresh questions every round",
+            "Answers typed as real math in Practice",
+            "Fixed orbital labels for high shells in Atomic structure, and the Mechanics Lab toolbar fits narrow windows"
+          ]
+        },
         {
           "v": "1.2.2",
           "date": "12/31/2026",
@@ -718,7 +757,7 @@
           ]
         }
       ],
-      "date": "12/17/2026",
+      "date": "1/1/2027",
       "courses": [
         {
           "id": "p1",
@@ -736,14 +775,24 @@
       "id": "staticsmaster",
       "name": "Varignon",
       "subject": "Engineering Mechanics",
-      "version": "1.2.2",
+      "version": "1.3.0",
       "color": "#38bdf8",
       "icon": "assets/icons/staticsmaster.png",
-      "tagline": "Engineering Mechanics: Statics and Dynamics (Meriam & Kraige): lessons, chapter notes, practice with diagrams and flashcards, plus exam prep and a book companion for Statics.",
-      "description": "Choose your course on the start screen: Statics or Dynamics. Dynamics covers particle kinematics and kinetics, work-energy, impulse-momentum and impact, systems of particles, rigid-body kinematics and kinetics, mass moments of inertia and vibration, with 29 modules, 91 randomized problem types with diagrams, a Dynamics library and flashcards. Statics: A 272-page searchable library, a book companion for every Meriam & Kraige article, exam prep by standard built from five real exams with mock exams, 169 practice types with hints and a challenge level, plus a truss solver, drag-and-drop FBDs, games and Study together.",
+      "tagline": "Engineering Mechanics: Statics and Dynamics (Meriam & Kraige): lessons, chapter notes, practice with diagrams and flashcards, plus exam prep and a book companion for Statics, and 20 interactive labs.",
+      "description": "Choose your course on the start screen: Statics or Dynamics. Dynamics covers particle kinematics and kinetics, work-energy, impulse-momentum and impact, systems of particles, rigid-body kinematics and kinetics, mass moments of inertia and vibration, with 29 modules, 91 randomized problem types with diagrams, a Dynamics library and flashcards. Statics: A 272-page searchable library, a book companion for every Meriam & Kraige article, exam prep by standard built from five real exams with mock exams, 169 practice types with hints and a challenge level, plus a truss solver, drag-and-drop FBDs, games and Study together. Tools holds 20 interactive labs across both courses, guided Dynamics problems and a diagram maker.",
       "file": "Varignon.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.3.0",
+          "date": "1/1/2027",
+          "items": [
+            "20 labs: bridge designer, truss solver with every step checked, beam builder, Mohr’s circle, free-body sketcher, linkages, cams, rolling and vibration",
+            "Guided Dynamics problems: set one up step by step, then watch it move",
+            "Answers typed as real math in Practice",
+            "Statics Arcade drills make fresh questions every round, and Slip, tip or stay no longer has ties"
+          ]
+        },
         {
           "v": "1.2.2",
           "date": "12/31/2026",
@@ -1024,7 +1073,7 @@
           ]
         }
       ],
-      "date": "12/17/2026",
+      "date": "1/1/2027",
       "courses": [
         {
           "id": "st",
@@ -1042,14 +1091,25 @@
       "id": "chemmaster",
       "name": "Kekulé",
       "subject": "Chemistry",
-      "version": "1.2.1",
+      "version": "1.3.0",
       "color": "#fb7185",
       "icon": "assets/icons/chemmaster.png",
-      "tagline": "Four chemistry courses in one app: General Chemistry, Organic Chemistry I and II and Inorganic Chemistry, each with chapter notes, drawn-structure practice, a timed practice exam, games, drills and flashcards.",
-      "description": "Choose your course on the start screen: General Chemistry, Organic Chemistry I, Organic Chemistry II or Inorganic Chemistry. Each course has its own chapter notes with drawn figures, its own practice bank, flashcards, reference sheet, practice exam and activities, and its own progress, so you can switch between them from the header without losing your place. General Chemistry: 19 chapters from measurement and atomic structure through stoichiometry, gases, thermochemistry, bonding, kinetics, equilibrium, acids and bases, thermodynamics, electrochemistry and nuclear chemistry, with 165 question types, about 6,700 questions and eight typed drills (balance it, name the compound, write the formula, molar mass, electron configurations, oxidation numbers, counting electrons and a pH sprint). Organic Chemistry I: a general chemistry toolbox plus ten chapters (structure and bonding, naming, isomers and stereochemistry, acids and bases, SN1/SN2, E1/E2, alkene and alkyne additions, alcohols and ethers, spectroscopy, radicals) with about 3,800 questions with drawn structures. Organic Chemistry II: nine chapters covering conjugation and the Diels–Alder reaction, aromaticity, electrophilic aromatic substitution, aldehydes and ketones, carboxylic acids and their derivatives, enols and enolates, multistep synthesis and retrosynthesis, and biomolecules, with about 2,600 questions, computed products and synthesis puzzles. Inorganic Chemistry: eleven chapters covering atomic structure and periodic trends, VSEPR and valence bond theory, molecular orbitals, solids and band theory, acids and bases, redox with Latimer and Frost diagrams, symmetry and character tables, coordination compounds, crystal and ligand field theory, terms and Tanabe–Sugano diagrams, and the spectroscopic and instrumental methods, with about 2,500 questions. Every question has a hint and an explanation, every course has a timed practice exam scored by chapter, a review queue for missed questions and Study together.",
+      "tagline": "Four chemistry courses in one app: General Chemistry, Organic Chemistry I and II and Inorganic Chemistry, each with chapter notes, drawn-structure practice, a timed practice exam, games, drills, flashcards and 19 interactive labs.",
+      "description": "Choose your course on the start screen: General Chemistry, Organic Chemistry I, Organic Chemistry II or Inorganic Chemistry. Each course has its own chapter notes with drawn figures, its own practice bank, flashcards, reference sheet, practice exam and activities, and its own progress, so you can switch between them from the header without losing your place. General Chemistry: 19 chapters from measurement and atomic structure through stoichiometry, gases, thermochemistry, bonding, kinetics, equilibrium, acids and bases, thermodynamics, electrochemistry and nuclear chemistry, with 165 question types, about 6,700 questions and eight typed drills (balance it, name the compound, write the formula, molar mass, electron configurations, oxidation numbers, counting electrons and a pH sprint). Organic Chemistry I: a general chemistry toolbox plus ten chapters (structure and bonding, naming, isomers and stereochemistry, acids and bases, SN1/SN2, E1/E2, alkene and alkyne additions, alcohols and ethers, spectroscopy, radicals) with about 3,800 questions with drawn structures. Organic Chemistry II: nine chapters covering conjugation and the Diels–Alder reaction, aromaticity, electrophilic aromatic substitution, aldehydes and ketones, carboxylic acids and their derivatives, enols and enolates, multistep synthesis and retrosynthesis, and biomolecules, with about 2,600 questions, computed products and synthesis puzzles. Inorganic Chemistry: eleven chapters covering atomic structure and periodic trends, VSEPR and valence bond theory, molecular orbitals, solids and band theory, acids and bases, redox with Latimer and Frost diagrams, symmetry and character tables, coordination compounds, crystal and ligand field theory, terms and Tanabe–Sugano diagrams, and the spectroscopic and instrumental methods, with about 2,500 questions. Every question has a hint and an explanation, every course has a timed practice exam scored by chapter, a review queue for missed questions and Study together. Tools holds 19 interactive labs, from drawing molecules and seeing them in 3D to a titration bench, and a diagram maker.",
       "file": "Kekule.exe",
       "other": [],
       "history": [
+        {
+          "v": "1.3.0",
+          "date": "1/1/2027",
+          "items": [
+            "19 labs: draw a molecule and see it in 3D, symmetry, unit cells, orbitals, NMR splitting, titration, equilibrium, calorimeter, electrochemistry and more",
+            "Draw a structure and have it graded, find every isomer, and solve structures from spectra",
+            "Eight more mechanisms, resonance arrows, and mechanisms you can step through in Learn",
+            "More questions in thin Organic Chemistry I types, and rounded answers in General Chemistry",
+            "Light mode: readable buttons, tags and exam titles"
+          ]
+        },
         {
           "v": "1.2.1",
           "date": "12/21/2026",
@@ -1226,7 +1286,7 @@
           ]
         }
       ],
-      "date": "12/18/2026",
+      "date": "1/1/2027",
       "courses": [
         {
           "id": "o1",

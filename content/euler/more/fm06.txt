@@ -1,0 +1,224 @@
+# Number Theory | Divisibility, primes, common factors and multiples, clock arithmetic
+over: Number theory studies the whole numbers themselves: which divide which, how they break into primes, and what their remainders do. It is the oldest part of mathematics, and it now keeps your bank password safe.
+thru: **Primes are the building blocks.** Every whole number above 1 is a product of primes in exactly one way.
+
+**Factorizations answer almost everything.** Common factors, common multiples and the number of divisors can be read from them.
+
+**Remainders have an arithmetic of their own.** Clocks, calendars and check digits all work with remainders.
+guide: Practice factoring numbers under 200 until it is quick. Test 2, 3, 5, 7, 11 and 13, and you are done for anything under 289.
+fc: What does the fundamental theorem of arithmetic say? || Every whole number greater than 1 can be written as a **product of primes in exactly one way**, apart from the order.
+f: divisible by 3 (or 9) ⟺ digit sum divisible by 3 (or 9) | divisibility test | divisibility
+f: divisible by 4 (or 8) ⟺ last 2 (or 3) digits divisible by 4 (or 8) | divisibility test | divisibility
+f: GCF(a, b)·LCM(a, b) = a·b | link between the two | common-factors-and-multiples
+f: n = p^{a}q^{b}… has (a + 1)(b + 1)… divisors | number of divisors | prime-numbers
+f: a ≡ b (mod m) ⟺ m divides a − b | same remainder on division by m | modular-arithmetic
+g: Divides | a divides b if b = a·k for some whole number k. | divisibility
+g: Factor | A number that divides another; also called a divisor. | divisibility
+g: Prime number | A whole number greater than 1 whose only factors are 1 and itself. | prime-numbers
+g: Composite number | A whole number greater than 1 that is not prime. | prime-numbers
+g: Prime factorization | A number written as a product of primes. | prime-numbers
+g: Greatest common factor | The largest number that divides both. | common-factors-and-multiples
+g: Least common multiple | The smallest positive number that both divide. | common-factors-and-multiples
+g: Relatively prime | Two numbers whose greatest common factor is 1. | common-factors-and-multiples
+g: Congruent | Having the same remainder on division by the modulus. | modular-arithmetic
+c: How far must you test to see whether n is prime? || Only primes up to **√n**. If n = a·b, one of the two factors is at most √n. | prime-numbers
+@ Divisibility | Factors and multiples, tests for 2 to 11, why the tests work | Divisibility Rules
+## Dividing evenly
+We say **a divides b**, written a | b, if b is a whole number times a. So 6 | 42, because 42 = 6·7. Then 6 is a **factor** of 42 and 42 is a **multiple** of 6.
+
+If a divides two numbers, it divides their sum and their difference. That small fact explains most of the tests.
+
+## Tests
+- **2:** the last digit is even
+- **5:** the last digit is 0 or 5
+- **10:** the last digit is 0
+- **4:** the last two digits make a number divisible by 4
+- **8:** the last three digits make a number divisible by 8
+- **3:** the **sum of the digits** is divisible by 3
+- **9:** the sum of the digits is divisible by 9
+- **6:** divisible by 2 and by 3
+- **11:** add and subtract the digits in turn; the result is divisible by 11 (0 counts)
+
+Is 5,814 divisible by 9? 5 + 8 + 1 + 4 = 18, so yes. By 4? 14 is not, so no.
+
+## Why they work
+For 4: 100 is divisible by 4, so all the hundreds are. Only the last two digits can spoil it.
+
+For 9: take 5,814 = 5·1000 + 8·100 + 1·10 + 4. Each power of ten is one more than a row of nines: 1000 = 999 + 1. So
+
+5,814 = (5·999 + 8·99 + 1·9) + (5 + 8 + 1 + 4).
+
+The first bracket is always divisible by 9, so everything depends on the second, the digit sum. The same works for 3.
+
+To combine tests, the numbers must share no common factor. Divisible by 3 and 4 gives 12. But divisible by 4 and 6 does not give 24: try 12.
+ex: By which of 2, 3, 4, 5, 6, 8, 9 is 3,420 divisible?
+= ends in 0; digit sum 9; 20 is divisible by 4; 420 ÷ 8 is not whole
+= **2, 3, 4, 5, 6, 9**
+! [d for d in (2,3,4,5,6,8,9) if 3420%d==0] == [2,3,4,5,6,9]
+ex: Find the digit d that makes 47d2 divisible by 9.
+= 4 + 7 + d + 2 = 13 + d, so 18
+= **d = 5**
+ex: Is 918,082 divisible by 11?
+= 9 − 1 + 8 − 0 + 8 − 2 = 22
+= **yes**
+! 918082%11==0
+more: List all the factors of 36.
+= in pairs: 1·36, 2·18, 3·12, 4·9, 6·6
+= **1, 2, 3, 4, 6, 9, 12, 18, 36**
+more: Show that the sum of three numbers in a row is divisible by 3.
+= n + (n + 1) + (n + 2) = 3n + 3 = 3(n + 1)
+= **yes, always**
+more: Is 7,000,000,028 divisible by 4?
+= 28 is
+= **yes**
+bad: Testing divisibility by 3 with the last digit.
+bad: Writing 42 | 6 for "6 divides 42". The divisor comes first.
+bad: Combining tests for 2 and 4 to get 8. The two must have no common factor.
+fc: Why does the digit sum test work for 9? || Each power of ten is **one more than a multiple of 9**. So a number and its digit sum leave the same remainder on division by 9.
+@ Prime Numbers | Sieve of Eratosthenes, testing for primes, factor trees, number of divisors, infinitely many primes | Prime Factorization, Sieve of Eratosthenes
+## Primes
+A **prime** has exactly two factors, 1 and itself: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, … A number with more is **composite**. The number 1 is neither. If it were prime, 6 = 2·3 = 1·2·3 = 1·1·2·3, and factorizations would no longer be unique.
+
+## The sieve
+To find all primes to 50, Eratosthenes (about 240 BC) wrote the numbers in rows. Circle 2 and cross out its other multiples. Go to the next number still standing, 3, and do the same. Then 5, then 7. Now stop: what is left is prime, because any composite up to 50 has a prime factor of at most √50 ≈ 7.07.
+
+[fig sieve]
+
+That also tells you **how to test one number**. For 173, √173 ≈ 13.2, so try 2, 3, 5, 7, 11, 13. None divides it, so 173 is prime.
+! all(173%d for d in range(2,173))
+
+## Prime factorization
+Split a number in any way and go on until only primes are left. 360 = 36·10 = (4·9)·(2·5), so
+
+360 = 2³·3²·5.
+
+Whichever way you start, you end with the same primes. This is the **fundamental theorem of arithmetic**.
+
+**Counting divisors.** A divisor of 360 uses 0 to 3 twos, 0 to 2 threes and 0 or 1 five. That is 4·3·2 = **24** divisors: add one to each exponent and multiply.
+
+## They never end
+Euclid's argument: suppose somebody had a complete list of primes. Multiply them all and add 1. The result leaves remainder 1 on division by every prime in the list, so its prime factors are not in the list. So no list is complete.
+
+Simple questions are still open. Is every even number above 2 the sum of two primes? (Goldbach, 1742.) Are there infinitely many pairs like 11 and 13? Nobody knows.
+ex: Find the prime factorization of 756.
+= 4·189 = 4·27·7
+= **2²·3³·7**
+! 4*27*7==756
+ex: Is 221 prime?
+= test up to 14: 221 = 13·17
+= **no**
+ex: How many divisors has 200?
+= 2³·5²: 4·3
+= **12**
+more: Find the smallest number with exactly 5 divisors.
+= exponent 4: 2⁴
+= **16**
+more: Write 50 as a sum of two primes in two ways.
+= **3 + 47 and 7 + 43** (also 13 + 37 and 19 + 31)
+more: Why is 2 the only even prime?
+= **every other even number has 2 as a further factor**
+bad: Calling 1 a prime, or forgetting that 2 is one.
+bad: Stopping a factor tree too early: 2·3·9 is not finished.
+bad: Taking 51, 57, 87 or 91 for primes. 51 = 3·17, 57 = 3·19, 87 = 3·29, 91 = 7·13.
+fc: How do you check whether 173 is prime? || Divide by the primes up to **√173 ≈ 13.2**: 2, 3, 5, 7, 11, 13. None works, so 173 is prime.
+@ Common Factors and Multiples | GCF, LCM, Euclid's algorithm, when to use which | GCF, LCM, Euclidean Algorithm
+## Greatest common factor
+The **GCF** of 24 and 36 is the largest number that divides both: 12. Three ways to find it:
+
+1) **List** the factors. Fine for small numbers.
+2) **Primes:** take each prime they share, to the **smaller** power. 24 = 2³·3 and 36 = 2²·3², so 2²·3 = 12.
+3) **Euclid's algorithm:** divide, then divide the divisor by the remainder, until the remainder is 0. For 252 and 198: 252 = 198 + 54, 198 = 3·54 + 36, 54 = 36 + 18, 36 = 2·18 + 0. The GCF is **18**.
+! gcd(252,198)==18
+
+Euclid's method needs no factoring and is fast even for huge numbers. It works because any number that divides both 252 and 198 also divides their difference.
+
+If the GCF is 1, the numbers are **relatively prime**, like 8 and 15.
+
+## Least common multiple
+The **LCM** is the smallest positive number that both divide. Take every prime that appears, to the **larger** power: for 24 and 36, 2³·3² = 72.
+
+There is a neat link: **GCF · LCM = a · b**. For each prime, one takes the smaller power and the other the larger. So 12·72 = 864 = 24·36. With a large pair, find the GCF by Euclid and divide.
+
+## Which one is it?
+- **Cutting or sharing** into the biggest equal parts: GCF. The largest square tile for a 24 by 36 inch tray is 12 inches.
+- **Meeting again** or smallest amount that works for both: LCM. Buses that leave every 24 and every 36 minutes leave together every 72 minutes.
+
+You use the GCF to simplify fractions and the LCM as the common denominator.
+ex: Find the GCF and LCM of 84 and 120.
+= 2²·3·7 and 2³·3·5
+= **12 and 840**
+! gcd(84,120)==12 and lcm(84,120)==840
+ex: Find the GCF of 1,071 and 462 with Euclid.
+= 1071 = 2·462 + 147, 462 = 3·147 + 21, 147 = 7·21
+= **21**
+! gcd(1071,462)==21
+ex: Hot dogs come in packs of 10 and buns in packs of 8. What is the fewest of each so that they match?
+= LCM = 40
+= **4 packs of hot dogs and 5 of buns**
+more: Two numbers have GCF 6 and LCM 180. One is 36. Find the other.
+= 6·180/36
+= **30**
+more: 48 pens and 60 pads go into identical boxes with nothing left over. What is the most boxes?
+= GCF
+= **12**, each with 4 pens and 5 pads
+more: Find the LCM of 4, 6 and 15.
+= 2²·3·5
+= **60**
+bad: Swapping the powers. The GCF takes the smaller ones and the LCM the larger.
+bad: Multiplying the two numbers to get the LCM. That works only if they are relatively prime.
+bad: Using the LCM for a problem about cutting into equal pieces.
+fc: How do you get the GCF and LCM from prime factorizations? || **GCF**: shared primes with the **smaller** powers. **LCM**: all primes with the **larger** powers. Their product equals the product of the two numbers.
+@ Modular Arithmetic | Clock arithmetic, congruence, calendars, check digits | Clock Arithmetic, Congruence
+## Clocks
+It is 9 o'clock. In 5 hours it will be 2 o'clock, not 14. On a clock 9 + 5 = 2, because we throw away full turns of 12. We write
+
+9 + 5 ≡ 2 (mod 12)
+
+and say "is congruent to". Two numbers are **congruent mod m** if they leave the same remainder on division by m, which is the same as saying that m divides their difference.
+
+[fig clock]
+
+## Working with remainders
+You can add, subtract and multiply, and reduce **whenever you like**. That makes huge problems small. What is the remainder of 347·892 divided by 5? 347 ≡ 2 and 892 ≡ 2, so the product is ≡ 4.
+
+Powers: what is the last digit of 7¹⁰⁰? Work mod 10. 7² = 49 ≡ 9, and 7⁴ ≡ 81 ≡ 1. Since 100 = 4·25, 7¹⁰⁰ ≡ 1. The last digit is 1.
+! 7**100%10==1 and 347*892%5==4
+
+Negative numbers fit in: −3 ≡ 4 (mod 7). Three days before Sunday is the same as four days after.
+
+Dividing is not always allowed. 2·3 ≡ 2·9 (mod 12), but 3 and 9 are not congruent.
+
+## Calendars
+A year has 365 = 7·52 + 1 days, so a date moves one weekday forward each year, and two if a February 29 lies in between. In 100 days it will be 100 ≡ 2 (mod 7) weekdays later.
+
+## Check digits
+The last digit of a book's 13-digit ISBN is chosen so that, multiplying the digits by 1, 3, 1, 3, … in turn, the sum is ≡ 0 (mod 10). If you mistype one digit, the sum no longer fits, and the computer tells you. Credit cards use a similar trick.
+
+Codes that protect messages on the internet raise numbers to big powers mod a number with hundreds of digits. They are safe because nobody knows a fast way to factor such a number.
+ex: Find 8 + 9 and 5·7 on a 12-hour clock.
+= 17 ≡ 5, 35 ≡ 11
+= **5 and 11**
+ex: Today is Wednesday. What day is it in 200 days?
+= 200 = 7·28 + 4
+= **Sunday**
+ex: Is 83 ≡ 27 (mod 8)?
+= 83 − 27 = 56 = 8·7
+= **yes**
+ex: Find the last digit of 3⁵⁰.
+= 3⁴ ≡ 1, and 50 = 4·12 + 2, so 3² = 9
+= **9**
+! 3**50%10==9
+more: Find −10 mod 7 as a number from 0 to 6.
+= −10 + 14
+= **4**
+more: Solve x + 9 ≡ 3 (mod 12).
+= x ≡ −6
+= **x = 6**
+more: The first 12 digits of an ISBN are 978030640615. Find the check digit.
+= 9 + 21 + 8 + 0 + 3 + 0 + 6 + 12 + 0 + 18 + 1 + 15 = 93
+= **7**
+! sum(int(c)*(3 if i%2 else 1) for i,c in enumerate('978030640615'))==93
+bad: Giving a negative remainder. Add the modulus until you are between 0 and m − 1.
+bad: Reducing an exponent mod m. Only the base may be reduced that way.
+bad: Cancelling a factor that shares a divisor with the modulus.
+fc: What does a ≡ b (mod m) mean? || a and b leave the **same remainder** on division by m. Equivalently, **m divides a − b**.

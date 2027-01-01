@@ -1,0 +1,222 @@
+# Logic | Statements, truth tables, conditionals, quantifiers, valid arguments
+over: Logic is about what follows from what. It does not care whether the topic is triangles or taxes. This unit replaces sentences by letters, works out when combined statements are true, and uses that to tell good arguments from bad ones.
+thru: **Form, not content.** An argument is valid because of its shape. Valid arguments can have silly sentences in them.
+
+**Truth tables settle everything.** With a few letters there are only a few cases, so check them all.
+
+**"If" promises less than people think.** A conditional is false only when the first part is true and the second is false.
+guide: Learn the tables for and, or, not and if-then by heart. Then practice negating sentences, which is the part that trips up most people.
+fc: When is "if p then q" false? || Only when **p is true and q is false**. If p is false the promise was never tested, and the statement counts as true.
+f: ~(p ∧ q) ≡ ~p ∨ ~q and ~(p ∨ q) ≡ ~p ∧ ~q | De Morgan's laws | statements-and-truth-tables
+f: p → q ≡ ~p ∨ q | a conditional written with "or" | conditional-statements
+f: p → q ≡ ~q → ~p | a conditional equals its contrapositive | conditional-statements
+f: ~(p → q) ≡ p ∧ ~q | negation of a conditional | conditional-statements
+f: p → q, p ⟹ q | law of detachment (modus ponens) | valid-arguments
+f: p → q, ~q ⟹ ~p | law of contraposition (modus tollens) | valid-arguments
+f: p → q, q → r ⟹ p → r | law of syllogism | valid-arguments
+g: Statement | A sentence that is either true or false, but not both. | statements-and-truth-tables
+g: Negation | The opposite of a statement, ~p; it is true exactly when p is false. | statements-and-truth-tables
+g: Conjunction | p ∧ q, "p and q", true only when both are true. | statements-and-truth-tables
+g: Disjunction | p ∨ q, "p or q", false only when both are false. | statements-and-truth-tables
+g: Tautology | A statement that is true in every case. | statements-and-truth-tables
+g: Conditional | p → q, "if p then q". | conditional-statements
+g: Converse | The conditional with its parts swapped: q → p. | conditional-statements
+g: Contrapositive | The conditional swapped and negated: ~q → ~p. It is equivalent to the original. | conditional-statements
+g: Biconditional | p ↔ q, "p if and only if q", true when both have the same truth value. | conditional-statements
+g: Quantifier | A word such as all, some or none that says how many. | quantified-statements
+g: Valid argument | An argument whose conclusion must be true whenever all its premises are true. | valid-arguments
+g: Fallacy | An argument that looks right but is not valid. | valid-arguments
+c: What is the negation of "All birds can fly"? || "**Some** birds cannot fly" (at least one cannot). It is not "No birds can fly". | quantified-statements
+@ Statements and Truth Tables | Negation, and, or, truth tables, equivalent statements | Truth Table, Conjunction, Disjunction
+## Statements
+A **statement** is a sentence that is true or false. "Paris is in France" is one, and so is "2 + 2 = 5". Questions, orders, opinions and "this sentence is false" are not.
+
+Call statements p, q, r, and join them:
+
+- **~p**, not p: turns the truth value over
+- **p ∧ q**, p and q: true only if **both** are true
+- **p ∨ q**, p or q: false only if **both** are false
+
+In mathematics "or" includes both. "You need a passport or a visa" is satisfied by someone who has the two.
+
+Other words hide the same signs. "But" and "although" mean *and*. "Neither p nor q" is ~p ∧ ~q.
+
+## Truth tables
+List every combination. With n letters there are 2^{n} rows. Start with TTFF for p and TFTF for q, then work out from the inside. For ~p ∨ q:
+
+<div class="cm-tw"><table><thead><tr><th>p</th><th>q</th><th>~p</th><th>~p ∨ q</th></tr></thead><tbody><tr><td>T</td><td>T</td><td>F</td><td><b>T</b></td></tr><tr><td>T</td><td>F</td><td>F</td><td><b>F</b></td></tr><tr><td>F</td><td>T</td><td>T</td><td><b>T</b></td></tr><tr><td>F</td><td>F</td><td>T</td><td><b>T</b></td></tr></tbody></table></div>
+
+A statement that is true in every row is a **tautology**, such as p ∨ ~p. One that is false in every row is a **contradiction**, such as p ∧ ~p.
+
+## Saying the same thing
+Two statements are **equivalent** (≡) if their columns match in every row. De Morgan's laws are the most useful pair:
+
+- ~(p ∧ q) ≡ ~p ∨ ~q
+- ~(p ∨ q) ≡ ~p ∧ ~q
+
+So the opposite of "It is cold and wet" is "It is not cold **or** not wet". Compare this with the laws for [[set-operations-and-venn-diagrams|sets]]: ∩ matches ∧, ∪ matches ∨, and the complement matches ~.
+ex: p is true, q is false. Find the value of ~p ∨ (p ∧ ~q).
+= ~p is F. p ∧ ~q is T ∧ T = T
+= **true**
+ex: Negate: "I will call or I will write."
+= **I will not call and I will not write**
+ex: Write in symbols: "It is raining (p) but it is not cold (q)."
+= **p ∧ ~q**
+ex: How many rows has a truth table with 4 letters?
+= 2⁴
+= **16**
+more: Is "Close the door" a statement?
+= **no, it is an order; it is neither true nor false**
+more: Show that p ∨ (p ∧ q) ≡ p.
+= rows TT, TF, FT, FF give T, T, F, F, the same as p
+= **equivalent**
+more: Negate: "The car is red and has two doors."
+= **The car is not red or does not have two doors**
+bad: Negating "p and q" as "not p and not q". The "and" becomes "or".
+bad: Reading "or" as "one but not both".
+bad: Leaving out rows of a truth table. There are 2^{n} of them.
+fc: How do you negate "p and q" and "p or q"? || **De Morgan**: ~(p ∧ q) ≡ ~p ∨ ~q, and ~(p ∨ q) ≡ ~p ∧ ~q. Negate each part and switch and with or.
+@ Conditional Statements | If-then, converse, inverse, contrapositive, negation, if and only if | Converse, Contrapositive, If and Only If
+## A promise
+"If you get an A, then I will buy you a bike." When was the promise broken? Only if you **got the A** and there was **no bike**. If you did not get an A, nothing was promised, and the statement stands.
+
+So **p → q is false only in the row T, F.** Here p is the **hypothesis** and q is the **conclusion**.
+
+<div class="cm-tw"><table><thead><tr><th>p</th><th>q</th><th>p → q</th><th>q → p</th><th>~q → ~p</th></tr></thead><tbody><tr><td>T</td><td>T</td><td><b>T</b></td><td>T</td><td><b>T</b></td></tr><tr><td>T</td><td>F</td><td><b>F</b></td><td>T</td><td><b>F</b></td></tr><tr><td>F</td><td>T</td><td><b>T</b></td><td>F</td><td><b>T</b></td></tr><tr><td>F</td><td>F</td><td><b>T</b></td><td>T</td><td><b>T</b></td></tr></tbody></table></div>
+
+## Three relatives
+From "If it is a square, then it is a rectangle":
+
+- **Converse** q → p: If it is a rectangle, it is a square. (False here.)
+- **Inverse** ~p → ~q: If it is not a square, it is not a rectangle. (False here.)
+- **Contrapositive** ~q → ~p: If it is not a rectangle, it is not a square. (True.)
+
+The table shows it: a conditional always agrees with its **contrapositive**, and never has to agree with its converse. Much bad reasoning in daily life comes from swapping a statement and its converse.
+
+## Words that hide "if"
+All of these mean p → q:
+
+- q if p
+- p only if q
+- p is sufficient for q
+- q is necessary for p
+- all p are q
+
+"You may drive **only if** you have a license" means: if you drive, you have a license. It does not say that everyone with a license drives.
+
+## Negation
+The opposite of a promise is a broken promise: **~(p → q) ≡ p ∧ ~q**. Not "If it rains, we stay home" is "It rains **and** we do not stay home". The negation of an if-then is never another if-then.
+
+## If and only if
+**p ↔ q** means p → q and q → p together. It is true when both have the same truth value. Definitions are of this kind: a number is even if and only if it is divisible by 2.
+ex: Write the converse and contrapositive of "If it snows, school is closed."
+= **Converse: if school is closed, it snows. Contrapositive: if school is open, it is not snowing.**
+ex: True or false: "If 2 + 2 = 5, then the moon is cheese."
+= the hypothesis is false
+= **true**
+ex: Negate: "If I study, I will pass."
+= **I study and I do not pass**
+ex: Write as if-then: "Being 18 is necessary for voting."
+= **If you can vote, then you are 18**
+more: p is false. What can you say about p → q?
+= **it is true, whatever q is**
+more: Write p → q with "or".
+= **~p ∨ q**
+more: "A triangle has equal sides if and only if it has equal angles." Which two statements does it contain?
+= **equal sides imply equal angles, and equal angles imply equal sides**
+bad: Swapping a statement with its converse. All squares are rectangles, but not all rectangles are squares.
+bad: Negating p → q as p → ~q. It is p ∧ ~q.
+bad: Reading "p only if q" as q → p. It is p → q.
+fc: Which relative of p → q is always equivalent to it? || The **contrapositive** ~q → ~p. The converse q → p and the inverse ~p → ~q are equivalent to each other, but not to the original.
+@ Quantified Statements | All, some, none, negations, Euler diagrams | Quantifiers, All Some None
+## Saying how many
+**All**, **every** and **no** make claims about a whole group. **Some** means **at least one**, and in logic it may even mean all.
+
+Each can be drawn with circles:
+
+- All A are B: circle A lies inside B.
+- No A are B: the circles do not touch.
+- Some A are B: they overlap, with a mark in the overlap.
+- Some A are not B: a mark inside A and outside B.
+
+[fig euler]
+
+## Negating
+To deny "All swans are white" you need **one** swan that is not white:
+
+- not(**All** A are B) is **Some** A are **not** B
+- not(**No** A are B) is **Some** A are B
+- not(**Some** A are B) is **No** A are B
+- not(**Some** A are not B) is **All** A are B
+
+All and "some are not" are opposites, and so are "none" and "some". "All" and "none" are not opposites, because both can be false: some swans are white and some are black.
+
+Symbols make this automatic. ∀ means "for all" and ∃ means "there is". Moving a negation inward turns one into the other: ~∀x P(x) ≡ ∃x ~P(x).
+
+## Testing with diagrams
+Is this right? All cats are mammals. All mammals have hearts. So all cats have hearts. Put cats in mammals and mammals in things with hearts, and the conclusion can be seen.
+
+Now this one: All poets are dreamers. Ann is a dreamer. So Ann is a poet. Ann is a mark inside the big circle, and it may lie outside the small one. The argument fails. **If you can draw the premises so that the conclusion is false, the argument is not valid.**
+ex: Negate: "Some students are late."
+= **No students are late**
+ex: Negate: "All of the lights are on."
+= **At least one light is not on**
+ex: Negate: "No dogs are allowed."
+= **Some dogs are allowed**
+more: Is this right? All roses are flowers. Some flowers fade quickly. So some roses fade quickly.
+= the quick faders may all lie outside the roses
+= **not valid**
+more: Is this right? No fish are mammals. All whales are mammals. So no whales are fish.
+= whales lie inside mammals, which do not touch fish
+= **valid**
+more: Negate: "Some numbers are not positive."
+= **All numbers are positive**
+bad: Negating "all" with "none". One exception is enough.
+bad: Reading "some" as "some but not all".
+bad: Drawing only the picture that fits the conclusion. Look for one that breaks it.
+fc: What are the negations of "all", "some" and "no"? || Not all A are B: **some A are not B**. Not some A are B: **no A are B**. Not no A are B: **some A are B**.
+@ Valid Arguments | Standard forms, fallacies, testing with truth tables | Modus Ponens, Fallacies, Syllogism
+## What "valid" means
+An argument has **premises** and a **conclusion**. It is **valid** if the conclusion must be true whenever the premises are all true. That is about form only. This one is valid, although a premise is false: All fish can sing. Sharks are fish. So sharks can sing.
+
+An argument that is valid *and* has true premises is called **sound**.
+
+## Four good forms
+- **Detachment:** p → q, p. So **q**. *If it rains, the game is off. It rains. The game is off.*
+- **Contraposition:** p → q, ~q. So **~p**. *The game is on, so it is not raining.*
+- **Syllogism:** p → q, q → r. So **p → r**.
+- **Elimination:** p ∨ q, ~p. So **q**.
+
+## Two famous fallacies
+- **Fallacy of the converse:** p → q, q. So p. *If it rains, the game is off. The game is off. So it rained.* Perhaps the field was locked.
+- **Fallacy of the inverse:** p → q, ~p. So ~q. *It is not raining, so the game is on.* The same problem.
+
+Advertisements use these all the time: "Winners wear these shoes. Wear them and be a winner."
+
+## Testing any argument
+Write (premise 1 ∧ premise 2 ∧ …) → conclusion and make a truth table. If every row is T, the argument is valid. A quicker way: try to make **all premises true and the conclusion false**. If that can be done, it is invalid. If it cannot, it is valid.
+
+Take p → q, q → r, ~r, so ~p. Try to break it: let p be true. Then q must be true, and so r must be true, but ~r says that r is false. It cannot be broken. Valid.
+ex: If Kim is home, the light is on. The light is off. What follows?
+= contraposition
+= **Kim is not home**
+ex: Valid? If it is a dog, it has four legs. Rex has four legs. So Rex is a dog.
+= p → q, q, so p
+= **no, fallacy of the converse**
+ex: Valid? Either the bus is late or I am early. I am not early. So the bus is late.
+= elimination
+= **yes**
+ex: If I work, I earn money. If I earn money, I can travel. What follows?
+= **If I work, I can travel**
+more: Valid? If you exercise, you sleep well. You do not exercise. So you do not sleep well.
+= **no, fallacy of the inverse**
+more: Valid? p → q, ~q ∨ r, p. So r.
+= p gives q, so ~q is false, so r
+= **yes**
+more: Can a valid argument have a false conclusion?
+= yes, if a premise is false
+= **yes**
+bad: Judging an argument by whether you agree with its conclusion.
+bad: Mixing up valid and true. Statements are true or false, and arguments are valid or invalid.
+bad: Concluding p from p → q and q.
+fc: Name the two common fallacies of conditionals. || **Converse**: from p → q and q, concluding p. **Inverse**: from p → q and ~p, concluding ~q. Both ignore that q can happen for other reasons.

@@ -1,0 +1,221 @@
+# Probability | Basic rules, conditional probability, independence, trees and Bayes, counting
+over: Probability puts a number on chance. In statistics it answers one question over and over: if nothing special were going on, how surprising would this result be?
+thru: **Probability is a long-run share.** A fair coin does not owe you a tail after five heads, but over thousands of tosses the share of heads settles near one half.
+
+**"Or" adds, "and" multiplies, "not" subtracts from one.** Each has one catch: overlap for "or", dependence for "and".
+
+**New information changes the whole.** A conditional probability looks only at the cases where the information is true.
+guide: Draw something for every problem: a list, a two-way table, a Venn diagram or a tree. When a problem gives percentages, pretend there are 1,000 people and fill in a table with counts.
+fc: What is the difference between disjoint and independent events? || **Disjoint** events cannot both happen: P(A and B) = 0. **Independent** events do not affect each other: P(A and B) = P(A)·P(B). If both have positive probability, disjoint events are never independent.
+f: P(A) = outcomes in A / all outcomes | equally likely outcomes | probability-rules
+f: P(not A) = 1 − P(A) | complement rule | probability-rules
+f: P(A or B) = P(A) + P(B) − P(A and B) | addition rule | probability-rules
+f: P(A given B) = P(A and B)/P(B) | conditional probability | conditional-probability-and-independence
+f: P(A and B) = P(A)·P(B given A) | multiplication rule | conditional-probability-and-independence
+f: P(A and B) = P(A)·P(B) | only when A and B are independent | conditional-probability-and-independence
+f: P(A given B) = P(A)·P(B given A)/P(B) | Bayes' rule | trees-and-bayes-rule
+f: C(n, k) = n!/(k!(n − k)!) | groups of k chosen from n | counting-methods
+g: Sample space | The set of all possible outcomes. | probability-rules
+g: Event | A set of outcomes. | probability-rules
+g: Complement | Everything that is not in the event. | probability-rules
+g: Disjoint events | Events that cannot happen together; also called mutually exclusive. | probability-rules
+g: Law of large numbers | Over many repetitions, the share of times an event happens approaches its probability. | probability-rules
+g: Conditional probability | The probability of an event when you already know that another happened. | conditional-probability-and-independence
+g: Independent events | Events for which knowing one does not change the probability of the other. | conditional-probability-and-independence
+g: False positive | A test that says yes for someone who does not have the condition. | trees-and-bayes-rule
+c: How do you find P(at least one)? || **1 − P(none)**. For independent tries with chance p each, that is 1 − (1 − p)^{n}. | conditional-probability-and-independence
+@ Probability Rules | Sample space, equally likely outcomes, complement, addition rule, law of large numbers | Addition Rule, Complement Rule
+## What probability means
+The **probability** of an event is the share of times it happens in the long run. It is a number from 0 (never) to 1 (always). The **law of large numbers** says that the share in real trials gets closer to the probability as trials pile up. It does *not* say that luck evens out in the short run.
+
+The **sample space** is the list of all outcomes, and their probabilities add to 1. An **event** is any part of that list. When all outcomes are equally likely,
+
+**P(A) = (number of outcomes in A)/(number of outcomes in all).**
+
+For two dice there are 36 equally likely pairs. Six of them add to 7, so P(7) = 6/36 = 1/6. Only one pair adds to 2, which is why it is not "one sum out of eleven".
+
+## Not
+**P(not A) = 1 − P(A).** Use it whenever the opposite is easier to count, above all for "at least one".
+
+## Or
+In probability, "A or B" means at least one of them. Adding P(A) and P(B) counts the overlap twice, so take it off once:
+
+**P(A or B) = P(A) + P(B) − P(A and B).**
+
+From a deck of cards, P(heart or king) = 13/52 + 4/52 − 1/52 = 16/52.
+
+If the events cannot happen together, they are **disjoint** and the overlap is zero.
+
+[fig venn]
+ex: Two dice are rolled. Find P(sum is at least 10).
+= sums 10, 11, 12: 3 + 2 + 1 = 6 pairs
+= **6/36 = 1/6**
+ex: P(rain) = 0.3, P(wind) = 0.4, P(both) = 0.15. Find P(rain or wind) and P(neither).
+= 0.3 + 0.4 − 0.15 = 0.55
+= **0.55 and 0.45**
+ex: Three coins are tossed. Find P(at least one head).
+= 1 − P(no heads) = 1 − 1/8
+= **7/8**
+more: A bag has 5 red, 3 blue and 2 green balls. Find P(not blue).
+= **0.7**
+more: P(A) = 0.5, P(B) = 0.4, P(A or B) = 0.9. Are A and B disjoint?
+= 0.5 + 0.4 = 0.9, no overlap
+= **yes**
+more: A coin has shown 6 heads in a row. What is P(heads) next?
+= the coin has no memory
+= **1/2**
+bad: Counting outcomes that are not equally likely as if they were.
+bad: Adding without taking off the overlap.
+bad: Thinking that a run of heads makes tails "due".
+fc: State the addition rule. || **P(A or B) = P(A) + P(B) − P(A and B)**. The overlap is taken off because it was counted twice. For disjoint events it is zero.
+@ Conditional Probability and Independence | Two-way tables, P(A given B), multiplication rule, testing independence | Independent Events, Multiplication Rule
+## Shrinking the whole
+**P(A given B)**, written P(A | B), is the probability of A when you know that B happened. Only the cases in B count now:
+
+**P(A | B) = P(A and B)/P(B).**
+
+Two-way tables make this easy. 200 students:
+
+- plays a sport: 48 have a job, 72 do not (120)
+- no sport: 52 have a job, 28 do not (80)
+
+P(job) = 100/200 = 0.50. P(job | sport) = 48/120 = 0.40. P(sport | job) = 48/100 = 0.48. The last two have the same top but different bottoms. **The order matters.** Nearly all basketball players are tall, but few tall people are basketball players.
+
+## And
+Turn the formula around:
+
+**P(A and B) = P(A)·P(B | A).**
+
+Two cards without putting the first one back: P(both aces) = 4/52 · 3/51 ≈ {{4/52*3/51|4}}.
+
+## Independence
+A and B are **independent** if knowing one does not change the other: P(A | B) = P(A). Then
+
+**P(A and B) = P(A)·P(B).**
+
+Separate coin tosses are independent. Draws without replacement are not. In the table, P(job | sport) = 0.40 but P(job) = 0.50, so playing a sport and having a job are *not* independent.
+
+If a population is large, drawing without replacement is close to independent. The usual rule: the sample should be at most 10% of the population.
+
+## At least one
+For independent tries, **P(at least one) = 1 − P(none)**. If each of 5 alarms works with probability 0.9, all five fail with probability 0.1⁵.
+ex: From the table, find P(no sport | no job).
+= 28/(72 + 28)
+= **0.28**
+ex: P(A) = 0.6, P(B) = 0.5, P(A and B) = 0.3. Are they independent?
+= 0.6·0.5 = 0.30
+= **yes**
+ex: A box has 4 good and 2 bad fuses. Two are taken. Find P(both good).
+= 4/6 · 3/5
+= **0.4**
+ex: A shot goes in 30% of the time. Find P(at least one in 4 tries), if the tries are independent.
+= 1 − 0.7⁴
+= **{{1-.7**4|4}}**
+more: P(B) = 0.4 and P(A | B) = 0.25. Find P(A and B).
+= **0.10**
+more: 60% of customers buy coffee, and 20% of those buy a muffin. What share buys both?
+= 0.6·0.2
+= **12%**
+more: Two dice are rolled and the sum is 8. Find P(one of them is a 3).
+= pairs: 26, 35, 44, 53, 62; two of the five
+= **2/5**
+bad: Mixing up P(A | B) and P(B | A).
+bad: Multiplying P(A)·P(B) without checking independence.
+bad: Calling disjoint events independent. If A happened, B cannot, so they affect each other completely.
+fc: How do you check whether two events are independent? || See whether **P(A and B) = P(A)·P(B)**, or whether **P(A | B) = P(A)**. If either holds, they are independent.
+@ Trees and Bayes Rule | Tree diagrams, total probability, reversing a condition, medical tests | Bayes' Theorem, Tree Diagram
+## Trees
+When chance happens in stages, draw a tree. Write each probability on its branch, conditional on the path so far. **Multiply along** a path, and **add across** the paths that give the event.
+
+A factory has two machines. A makes 70% of the parts and 2% of its parts are bad. B makes 30%, and 5% are bad.
+
+- A and bad: 0.70·0.02 = 0.014
+- B and bad: 0.30·0.05 = 0.015
+- P(bad) = 0.029
+
+[fig tree]
+
+## Going backwards
+You pick up a bad part. Which machine made it? We know P(bad | A) and want P(A | bad):
+
+P(A | bad) = 0.014/0.029 ≈ {{.014/.029|3}}.
+
+Machine A makes most of the parts, yet a bad one is a little more likely to be from B. This reversal is **Bayes' rule**:
+
+**P(A | B) = P(A)·P(B | A)/P(B).**
+
+In words: the path you want over all the paths that end in what you saw.
+
+## The surprising test
+A disease affects 1% of people. The test finds 95% of those who have it, and it wrongly says yes for 4% of those who do not. Your test says yes. How likely is it that you have the disease?
+
+Imagine 10,000 people. 100 have it, and 95 of them test positive. 9,900 do not, and 396 of them test positive too. So among 491 positives only 95 are ill:
+
+95/491 ≈ {{95/491*100|0}}%.
+
+Most positives are **false positives**, because there are so many healthy people. When a condition is rare, even a good test gives mostly false alarms, and doctors test again. Counting imaginary people like this avoids most mistakes.
+ex: For the factory above, find P(B | bad).
+= 0.015/0.029
+= **{{.015/.029|3}}**
+ex: 40% of mail is spam. "Winner" appears in 30% of spam and 1% of other mail. Find P(spam | winner).
+= 0.12/(0.12 + 0.006)
+= **{{.12/.126|3}}**
+ex: An urn has 3 red and 2 white balls. Two are drawn without replacement. Find P(the second is red).
+= 3/5·2/4 + 2/5·3/4 = 0.3 + 0.3
+= **0.6**
+more: A condition affects 10%. The test catches 90% and has 5% false positives. Find P(ill | positive).
+= 0.09/(0.09 + 0.045)
+= **{{.09/.135|3}}**
+more: In the same test, find P(healthy | negative).
+= 0.9·0.95/(0.9·0.95 + 0.1·0.1) = 0.855/0.865
+= **{{.855/.865|3}}**
+more: 70% of a class studied. 90% of those passed, and 40% of the others did. Find the share that passed.
+= 0.63 + 0.12
+= **75%**
+bad: Reading "the test is 95% accurate" as "a positive person is 95% likely to be ill".
+bad: Forgetting one of the paths in the bottom of Bayes' rule.
+bad: Adding along a path. Multiply along, add across.
+fc: Why are most positive results for a rare disease false? || Because there are so many more **healthy** people. A small error rate on a huge group gives more positives than a high success rate on a tiny group.
+@ Counting Methods | Multiplication principle, permutations, combinations, probabilities by counting | Combinations, Permutations
+## Count the choices
+If one step can be done in m ways and the next in n, both can be done in **m·n** ways. Three shirts and four pairs of pants make 12 outfits.
+
+- **Orders** of n different things: n! = n(n − 1)…1.
+- **Permutations**, k out of n in order: P(n, k) = n!/(n − k)!.
+- **Combinations**, k out of n with order ignored: **C(n, k) = n!/(k!(n − k)!)**.
+
+Ask: if I swap two of the chosen ones, is it a different result? Prizes, passwords and seats: yes, permutation. Teams, hands of cards and samples: no, combination.
+
+## Probability by counting
+If all samples are equally likely, count the good ones and divide by all. From 6 women and 4 men, choose 3 people. What is P(exactly 2 women)?
+
+- Good: C(6, 2)·C(4, 1) = 15·4 = 60
+- All: C(10, 3) = 120
+- P = 60/120 = 0.5
+
+The numbers chosen add up (2 + 1 = 3), and so do the groups (6 + 4 = 10). That is a good check.
+
+## Why this matters for statistics
+C(n, k) counts the ways to get k successes in n tries. It is the first factor of the binomial formula in the next unit.
+ex: In how many ways can 7 books stand on a shelf?
+= 7!
+= **5040**
+ex: How many 4-digit codes have no repeated digit?
+= 10·9·8·7
+= **5040**
+ex: A hand of 5 cards is dealt. Find P(all hearts).
+= C(13, 5)/C(52, 5) = 1287/2598960
+= **≈ {{comb(13,5)/comb(52,5)|5}}**
+more: How many different samples of 4 can be drawn from 20 people?
+= C(20, 4)
+= **{{comb(20,4)|0}}**
+more: 5 of 12 phones are broken. Three are picked. Find P(none broken).
+= C(7, 3)/C(12, 3) = 35/220
+= **{{35/220|3}}**
+more: A lottery draws 6 of 49 numbers. Find the chance of matching all 6.
+= 1/C(49, 6)
+= **1 in {{format(comb(49,6), ',')}}**
+bad: Using permutations for a group. A committee has no order.
+bad: Counting order on top but not on the bottom of a probability.
+bad: Forgetting to multiply the two groups together: C(6, 2) alone ignores the man.
+fc: When do you use C(n, k)? || When you choose k things from n and the **order does not matter**: teams, hands of cards, random samples.

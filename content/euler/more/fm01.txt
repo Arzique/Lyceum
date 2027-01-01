@@ -1,0 +1,120 @@
+# Problem Solving | A four-step plan, strategies, patterns and two kinds of reasoning
+over: Most of mathematics is not calculating. It is deciding what to calculate. This unit gives a plan for problems you have never seen and a set of strategies to try when you are stuck.
+thru: **Understand before you compute.** Most wrong answers come from answering a different question.
+
+**Being stuck is normal.** A strategy is something to try next, such as a smaller case, a table, or working backwards.
+
+**A pattern is a guess until it is explained.** Inductive reasoning finds ideas and deductive reasoning makes sure of them.
+guide: Work each example with the solution covered for at least five minutes. The struggle is the exercise.
+fc: What are Pólya's four steps of problem solving? || **Understand** the problem, **make a plan**, **carry it out**, and **look back** to check the answer and the question.
+f: 1 + 2 + … + n = n(n + 1)/2 | sum of the first n counting numbers | patterns-and-reasoning
+f: 1 + 3 + 5 + … (n odd numbers) = n² | sum of the first n odd numbers | patterns-and-reasoning
+f: n people: n(n − 1)/2 handshakes | pairs from n things | strategies-for-problems
+f: aₙ = a₁ + (n − 1)d | nth term when the same amount is added | patterns-and-reasoning
+g: Inductive reasoning | Concluding a general rule from examples. It may be wrong. | patterns-and-reasoning
+g: Deductive reasoning | Reaching a conclusion that must follow from things already known. | patterns-and-reasoning
+g: Counterexample | One example that shows a general claim is false. | patterns-and-reasoning
+g: Conjecture | A statement believed to be true but not yet proved. | patterns-and-reasoning
+g: Estimation | Finding a quick answer that is close enough to check or decide. | strategies-for-problems
+c: How many examples prove a general claim? How many disprove one? || No number of examples proves it. **One counterexample** disproves it. | patterns-and-reasoning
+@ Strategies for Problems | Pólya's four steps, drawing, tables, smaller cases, working backwards, estimating | Polya, Problem Solving Strategies
+## Four steps
+George Pólya, a mathematician who wrote a famous book about solving problems, described a plan that fits almost anything.
+
+1) **Understand.** What is asked? What is known? Say it in your own words.
+2) **Make a plan.** Pick a strategy from the list below.
+3) **Carry it out.** Work carefully, and change the plan if it leads nowhere.
+4) **Look back.** Does the answer fit every condition? Is there a shorter way?
+
+People skip steps 1 and 4, and that is where most mistakes are made and missed.
+
+## Strategies
+- **Draw a picture.** A snail climbs a 10 foot wall, up 3 feet each day and back 2 each night. It does not take 10 days. After 7 days and nights it is at 7 feet, and on day 8 it climbs 3 more and is out.
+- **Make a table or an organized list.** Ways to make 30 cents from quarters, dimes and nickels: list by quarters first, and nothing is missed.
+- **Solve a smaller problem.** Ten people all shake hands. Two people: 1. Three: 3. Four: 6. The pattern adds 2, 3, 4, … so ten people make 1 + 2 + … + 9 = 45.
+- **Work backwards.** You spent half of your money, then $4, and had $7. Before the $4 you had $11, so you began with $22.
+- **Guess and check.** Two numbers add to 20 and multiply to 96. Try 10 and 10: 100. Try 8 and 12: 96.
+- **Write an equation** when the other ways get long.
+
+[fig handshake]
+
+## Estimate first
+Round the numbers to ones you can handle in your head. 38 tickets at $19.75 is about 40 × 20 = $800. If your calculator says $7,505, you typed something wrong.
+! 38*19.75 == 750.5
+ex: A farmer has chickens and rabbits, 20 heads and 56 legs in all. How many of each?
+= if all were chickens: 40 legs, 16 too few
+= each rabbit adds 2: 8 rabbits
+= **8 rabbits and 12 chickens**
+ex: How many squares of every size are on a 4 by 4 board?
+= sizes 1, 2, 3, 4: 16 + 9 + 4 + 1
+= **30**
+ex: After giving away a third of her marbles and then 5 more, Mia has 11. How many did she have?
+= before the 5: 16, which is two thirds
+= **24**
+ex: In how many ways can you make 30 cents with quarters, dimes and nickels?
+= 25 + 5: 1 way. No quarters: 3, 2, 1 or 0 dimes: 4 ways
+= **5**
+more: A rope is cut into 8 pieces. How many cuts?
+= **7**
+more: Three friends pay $30 for a room and get $5 back, and the bellhop keeps $2 of it. Each paid $9, which makes $27. With the $2 that is $29. Where is the missing dollar?
+= the $27 already includes the $2: 25 + 2
+= **nothing is missing; adding the 2 again makes no sense**
+more: A lily patch doubles in size every day and covers the pond on day 30. When was it half covered?
+= work backwards one day
+= **day 29**
+more: How many handshakes are there among 25 people?
+= 25·24/2
+= **300**
+bad: Starting to calculate before knowing what is asked.
+bad: Dropping a strategy after one failed try, or never dropping it at all.
+bad: Skipping the check. Put the answer back into the story.
+fc: What can you do when you are stuck on a problem? || Try a **smaller version**, draw a picture, make a table, work backwards, or guess and check. Then look for what the small cases have in common.
+@ Patterns and Reasoning | Inductive and deductive reasoning, counterexamples, number patterns, figurate numbers | Inductive Reasoning, Deductive Reasoning
+## Two ways to reach a conclusion
+**Inductive** reasoning goes from examples to a rule. The sun has come up every day so far, so it will come up tomorrow. It is how we find ideas, but it can fail. Take a circle and mark points on it, and join every pair with a line, with no three lines meeting inside. With 1, 2, 3, 4, 5 points the circle is cut into 1, 2, 4, 8, 16 regions. Surely 6 points give 32? They give 31.
+
+**Deductive** reasoning goes from known facts to a conclusion that must be true. All squares have four sides, and this is a square, so it has four sides. If the facts are right, no surprise is possible.
+
+One **counterexample** is enough to sink a claim. "All odd numbers greater than 1 are prime" fails at 9. Yet a thousand examples cannot prove one.
+
+## Number patterns
+Look at the **differences** first.
+
+- 5, 8, 11, 14: the same difference, 3. The nth term is 5 + 3(n − 1).
+- 3, 6, 12, 24: no common difference, but a common ratio, 2.
+- 1, 4, 9, 16, 25: the differences 3, 5, 7, 9 grow by 2 each time. These are squares.
+- 1, 1, 2, 3, 5, 8: each is the sum of the two before, the Fibonacci numbers.
+
+## Seeing why
+**Square numbers.** 1 = 1, 1 + 3 = 4, 1 + 3 + 5 = 9. Is the sum of the first n odd numbers always n²? A picture explains it: each odd number wraps around the square as an L and makes the next square.
+
+[fig squares]
+
+**Triangular numbers.** 1 + 2 + 3 + … + n is half of an n by n + 1 rectangle of dots, so it is **n(n + 1)/2**. That is the same number as the handshakes among n + 1 people, because the first meets n others, the next n − 1 new ones, and so on.
+
+When a picture works for every n, you have more than a pattern. You have a reason.
+ex: Inductive or deductive: "Every dog I have met barks, so all dogs bark."
+= from examples to a rule
+= **inductive**
+ex: Find the next two terms: 2, 5, 10, 17, 26.
+= differences 3, 5, 7, 9, then 11 and 13
+= **37, 50**
+ex: Find a counterexample: "The sum of two primes is always even."
+= 2 + 3 = 5
+= **2 and 3**
+ex: Add 1 + 3 + 5 + … + 39.
+= 20 odd numbers
+= **20² = 400**
+more: Find the 50th term of 7, 11, 15, 19, …
+= 7 + 49·4
+= **203**
+more: Show that the sum of two even numbers is even.
+= 2a + 2b = 2(a + b), a multiple of 2
+= **true for every pair; this is a deduction**
+more: Find the 12th triangular number.
+= 12·13/2
+= **78**
+bad: Believing that a pattern must go on because it worked four times.
+bad: Trying to prove a general claim with examples.
+bad: Looking at only the first two terms of a sequence before deciding on the rule.
+fc: What is the difference between inductive and deductive reasoning? || **Inductive**: from examples to a likely rule, which may be wrong. **Deductive**: from accepted facts to a conclusion that must be true.

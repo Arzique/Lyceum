@@ -1,0 +1,156 @@
+# Confidence Intervals | Estimating a proportion and a mean, margin of error, choosing a sample size
+over: A single number such as 47% looks exact and is almost surely wrong. A confidence interval gives a range and says how reliable the method is. It is usually the most useful thing that statistics can tell you.
+thru: **Estimate ± margin of error.** Every interval in the course has this shape: statistic ± (critical value)·(standard error).
+
+**Confidence belongs to the method.** 95% of the intervals made this way catch the truth. Any one of them either does or does not.
+
+**There is a price.** More confidence makes the interval wider. More data makes it narrower.
+guide: For every interval, write four things: what you are estimating, the conditions, the calculation, and a sentence in plain words.
+fc: What does "95% confident" mean? || If we took many samples and made an interval from each, **about 95% of them would contain the true value**. It is a statement about the method, not a probability about one finished interval.
+f: p̂ ± z*·√[p̂(1 − p̂)/n] | interval for a proportion | confidence-intervals-for-a-proportion
+f: x̄ ± t*·s/√n, df = n − 1 | interval for a mean | confidence-intervals-for-a-mean
+f: z* = 1.645, 1.960, 2.576 | for 90%, 95%, 99% confidence | confidence-intervals-for-a-proportion
+f: n = (z*/E)²·p(1 − p) | sample size for a proportion; use p = 0.5 if unknown | choosing-a-sample-size
+f: n = (z*σ/E)² | sample size for a mean | choosing-a-sample-size
+g: Point estimate | A single number used as a best guess of a parameter. | confidence-intervals-for-a-proportion
+g: Margin of error | Half the width of a confidence interval. | confidence-intervals-for-a-proportion
+g: Confidence level | The share of intervals made by the method that contain the true value. | confidence-intervals-for-a-proportion
+g: Critical value | The number of standard errors to go out on each side, z* or t*. | confidence-intervals-for-a-proportion
+g: t distribution | A bell with heavier tails than the normal, used when σ is estimated by s. | confidence-intervals-for-a-mean
+g: Degrees of freedom | The number that picks which t curve to use; n − 1 for one mean. | confidence-intervals-for-a-mean
+c: How do confidence and sample size change the width of an interval? || **More confidence: wider. Larger sample: narrower**, by the square root of n. | choosing-a-sample-size
+@ Confidence Intervals for a Proportion | The idea, the formula, conditions, saying what it means | Margin of Error, Confidence Level
+## The idea
+From the last unit, p̂ lands within about 2 standard deviations of p in 95% of samples. So if we reach out 2 standard deviations from p̂, we catch p 95% of the time. We do not know p, so we use p̂ in the formula for the spread, and call the result the **standard error**:
+
+**p̂ ± z*·√[p̂(1 − p̂)/n].**
+
+The **critical value** z* sets the confidence: 1.645 for 90%, 1.96 for 95%, 2.576 for 99%.
+
+[fig ci]
+
+## A full example
+In a random sample of 500 adults, 190 own a bicycle. Find a 95% interval.
+
+1) **What:** p, the share of all adults who own a bicycle.
+2) **Conditions:** the sample is random, it is under 10% of adults, and there are 190 yes and 310 no answers, both at least 10.
+3) **Calculate:** p̂ = 0.38, SE = √(0.38·0.62/500) = {{sqrt(.38*.62/500)|4}}, margin = 1.96·0.0217 = {{1.96*sqrt(.38*.62/500)|3}}. The interval is {{.38-1.96*sqrt(.38*.62/500)|3}} to {{.38+1.96*sqrt(.38*.62/500)|3}}.
+4) **Say it:** we are 95% confident that between 33.7% and 42.3% of all adults own a bicycle.
+
+## What it does not say
+- It is *not* "95% of adults are in the interval". It is about the overall share.
+- It is *not* "there is a 95% chance that p is in here". p is a fixed number. The interval is what varies.
+- The margin of error covers **luck only**. It does not cover bias from a bad sample.
+
+If someone claims that half of adults own a bicycle, 0.50 is outside the interval, so the data speaks against it.
+ex: 84 of 150 patients improved. Find a 95% interval for the true share.
+= p̂ = 0.56, SE = {{sqrt(.56*.44/150)|4}}
+= margin {{1.96*sqrt(.56*.44/150)|3}}
+= **{{.56-1.96*sqrt(.56*.44/150)|3}} to {{.56+1.96*sqrt(.56*.44/150)|3}}**
+ex: Find the 90% interval for the same data.
+= margin 1.645·0.0405 = {{1.645*sqrt(.56*.44/150)|3}}
+= **{{.56-1.645*sqrt(.56*.44/150)|3}} to {{.56+1.645*sqrt(.56*.44/150)|3}}**, narrower
+ex: An interval is 0.42 to 0.50. Find p̂ and the margin of error.
+= middle and half the width
+= **0.46 and 0.04**
+more: A poll reports 53% ± 3%. Can the candidate be sure of a majority?
+= 50% to 56% includes 50%
+= **no**
+more: May you use the formula with 4 yes answers out of 60?
+= fewer than 10
+= **no**
+more: Out of 200 intervals at 95% confidence, about how many miss?
+= **about 10**
+bad: Saying that there is a 95% probability that p is in this interval.
+bad: Putting the count 190 into the formula instead of the proportion 0.38.
+bad: Believing that the margin of error covers a biased sample.
+fc: What is the formula for a confidence interval for a proportion? || **p̂ ± z*·√[p̂(1 − p̂)/n]**, with z* = 1.96 for 95%. Check that there are at least 10 yes and 10 no answers.
+@ Confidence Intervals for a Mean | The t distribution, degrees of freedom, conditions, paired data | T-Interval, T Distribution
+## A new problem
+For a mean we would like x̄ ± z*·σ/√n. But if we do not know μ, we almost never know σ. Using s in its place adds more luck, above all in small samples, and the z interval would miss too often.
+
+William Gosset, who tested small batches of barley for a brewery, worked out the fix in 1908. The ratio (x̄ − μ)/(s/√n) follows a **t distribution**: a bell with heavier tails. Its shape depends on the **degrees of freedom**, df = n − 1. With large df it is nearly the normal curve.
+
+**x̄ ± t*·s/√n, df = n − 1**
+
+[fig tcurve]
+
+For 95% confidence t* is {{tq(.975,4)|3}} for df = 4, {{tq(.975,9)|3}} for df = 9, {{tq(.975,29)|3}} for df = 29, and 1.960 in the limit.
+
+## Conditions
+- The data is from a random sample.
+- The population is roughly normal, **or** n is large. Under 15, the data should show no skew and no outliers. From 15 to 30, avoid outliers and strong skew. Above 30, the central limit theorem takes care of it.
+
+## Example
+12 cars of one model have mean 31.4 mpg with s = 2.3. Find a 95% interval.
+
+df = 11, t* = {{tq(.975,11)|3}}, SE = 2.3/√12 = {{2.3/sqrt(12)|3}}, margin = {{tq(.975,11)*2.3/sqrt(12)|2}}.
+
+We are 95% confident that the mean for all cars of this model is between {{31.4-tq(.975,11)*2.3/sqrt(12)|1}} and {{31.4+tq(.975,11)*2.3/sqrt(12)|1}} mpg. This is about the **mean**, not about single cars.
+
+## Paired data
+For before and after measurements on the same people, take the **differences** and make a t interval from those. If it does not contain 0, there was a change.
+ex: n = 25, x̄ = 48, s = 10. Find a 95% interval for μ.
+= df = 24, t* = {{tq(.975,24)|3}}, SE = 2
+= 48 ± {{2*tq(.975,24)|2}}
+= **{{48-2*tq(.975,24)|1}} to {{48+2*tq(.975,24)|1}}**
+ex: n = 10, x̄ = 5.2, s = 0.8. Find a 90% interval.
+= df = 9, t* = {{tq(.95,9)|3}}, SE = {{.8/sqrt(10)|3}}
+= **{{5.2-tq(.95,9)*.8/sqrt(10)|2}} to {{5.2+tq(.95,9)*.8/sqrt(10)|2}}**
+ex: Eight people lost on average 3.1 kg with s = 2.4 for the differences. Is there a change at 95% confidence?
+= df = 7, t* = {{tq(.975,7)|3}}, margin = {{tq(.975,7)*2.4/sqrt(8)|2}}
+= interval {{3.1-tq(.975,7)*2.4/sqrt(8)|2}} to {{3.1+tq(.975,7)*2.4/sqrt(8)|2}}
+= **yes, 0 is not inside**
+more: Which is wider for the same data, a t or a z interval?
+= t* is larger than z*
+= **the t interval**
+more: n = 9 and the data has one extreme outlier. May you use a t interval?
+= **no, small samples need data without outliers**
+more: An interval for the mean wait is 6.2 to 9.8 minutes. Is a claim of 5 minutes believable?
+= **no, 5 is below the interval**
+bad: Using z* with s for a small sample.
+bad: Taking df = n. It is n − 1.
+bad: Saying that 95% of the cars get between 29.9 and 32.9 mpg. The interval is for the mean.
+fc: Why use t and not z for a mean? || Because σ is unknown and **s takes its place**. That adds uncertainty, and the heavier tails of the t curve with df = n − 1 allow for it.
+@ Choosing a Sample Size | Margin of error, solving for n, rounding up, cost of precision | Sample Size
+## Plan before you collect
+The margin of error for a proportion is E = z*·√[p(1 − p)/n]. Solve it for n:
+
+**n = (z*/E)²·p(1 − p).**
+
+But p is what you are trying to find. Use a guess from earlier studies, or **p = 0.5**, which gives the largest n and is always safe.
+
+For 95% confidence and E = 0.03: n = (1.96/0.03)²·0.25 = {{(1.96/.03)**2*.25|1}}, so 1,068 people. That is why so many national polls ask about 1,000.
+
+Always **round up**, even from 1,067.1, because rounding down misses the target.
+
+For a mean, **n = (z*σ/E)²**, with a guess for σ. If you know nothing else, the range divided by 4 is a rough guess.
+
+## The cost of precision
+n grows with the **square** of 1/E. Half the margin needs four times the people. Going from ±3% to ±1% needs nine times as many: 9,604 instead of 1,068. There comes a point where it is not worth the money.
+! near((1.96/.01)**2*.25, 9604, .01)
+
+[fig size]
+
+The size of the population hardly matters, unless the sample would be a large part of it.
+ex: How many people for ±4% at 95% confidence with no earlier guess?
+= (1.96/0.04)²·0.25 = {{(1.96/.04)**2*.25|2}}
+= **601**
+ex: The same, if an earlier study found about 20%.
+= (1.96/0.04)²·0.16 = {{(1.96/.04)**2*.16|2}}
+= **385**
+ex: Estimate a mean time within 2 minutes at 99% confidence, with σ about 9.
+= (2.576·9/2)² = {{(2.576*4.5)**2|1}}
+= **135**
+more: A sample of 400 gives ±5%. What n gives ±2.5%?
+= four times
+= **1600**
+more: Data ranges from about 20 to 100. Guess σ.
+= 80/4
+= **about 20**
+more: Your interval is too wide and you cannot collect more data. What can you do?
+= **accept a lower confidence level**
+bad: Rounding n down.
+bad: Putting E in as 3 instead of 0.03.
+bad: Doubling n and expecting half the margin. It takes four times as many.
+fc: How do you choose n for a proportion when you have no idea what p is? || Use **p = 0.5** in n = (z*/E)²·p(1 − p). It gives the largest n, so the margin is at most E whatever p turns out to be. Round up.
