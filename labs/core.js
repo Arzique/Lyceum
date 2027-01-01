@@ -20,7 +20,7 @@ window.LABS = (() => {
     /* ---------- typed math: compile('x^2 sin(3x)', ['x']) -> f(x). Names that are not known throw, unless `free` collects them. ---------- */
     const FN = { sin: Math.sin, cos: Math.cos, tan: Math.tan, sec: x => 1 / Math.cos(x), csc: x => 1 / Math.sin(x), cot: x => 1 / Math.tan(x), asin: Math.asin, acos: Math.acos, atan: Math.atan, arcsin: Math.asin, arccos: Math.acos, arctan: Math.atan, sinh: Math.sinh, cosh: Math.cosh, tanh: Math.tanh, exp: Math.exp, ln: Math.log, log: Math.log10, sqrt: Math.sqrt, cbrt: Math.cbrt, abs: Math.abs, floor: Math.floor, ceil: Math.ceil, sign: Math.sign, step: x => x >= 0 ? 1 : 0, u: x => x >= 0 ? 1 : 0, sinc: x => x ? Math.sin(x) / x : 1 };
     function compile(src, vars = ['x'], free) {
-        let s = String(src).replace(/\s+/g, '').replace(/[−–]/g, '-').replace(/[×·]/g, '*').replace(/÷/g, '/').replace(/π/g, 'pi').replace(/θ/g, 'theta').replace(/²/g, '^2').replace(/³/g, '^3').replace(/√/g, 'sqrt').replace(/\*\*/g, '^'), i = 0;
+        let s = String(src).replace(/([a-zA-Zθ]+)\s+(?=[a-zA-Zθπ(])/g, (m, n) => n in FN && n !== 'u' ? n + ' ' : n + '*').replace(/\s+/g, '').replace(/[−–]/g, '-').replace(/[×·]/g, '*').replace(/÷/g, '/').replace(/π/g, 'pi').replace(/θ/g, 'theta').replace(/²/g, '^2').replace(/³/g, '^3').replace(/√/g, 'sqrt').replace(/\*\*/g, '^'), i = 0;
         if (!s) throw Error('Type a formula'); const names = Object.keys(FN).sort((a, b) => b.length - a.length), vs = vars.slice().sort((a, b) => b.length - a.length);
         const at = t => s.startsWith(t, i), eat = t => at(t) && (i += t.length, true);
         const wrap = f => { f.ok = 1; return f; };
@@ -100,7 +100,7 @@ window.LABS = (() => {
                 if (o.ynum !== false) yt.forEach(v => G.text(o.yfmt ? o.yfmt(v) : tl(v, yr[1] - yr[0]), x0 - 6, Y(v), { a: 'right', v: 'middle', s: 11, c: C.mut, halo: false }));
                 if (o.xl) G.text(o.xl, x0 + w / 2, y0 + h + 29, { a: 'center', s: 12, c: C.mut, halo: false });
                 let lx = x0; if (o.title) { G.text(o.title, x0, o.y + 16, { s: 12.5, b: 1, halo: false }); g.font = `600 12.5px ${C.font}`; lx += g.measureText(o.title).width + 16; } else if (o.yl) { G.text(o.yl, x0, o.y + 16, { s: 12, c: C.mut, halo: false }); g.font = `400 12px ${C.font}`; lx += g.measureText(o.yl).width + 16; }
-                G.clip(x0, y0, w, h, () => { if (o.under) o.under({ X, Y, x0, y0, w, h }); S.forEach((s, i) => { const pts = data[i].map(p => p && [X(p[0]), Y(p[1])]); if (s.fill) { const z = Y(clamp(0, yr[0], yr[1])); const q = pts.filter(p => p && isFinite(p[1])); if (q.length) G.poly([[q[0][0], z], ...q, [q[q.length - 1][0], z]], null, 0, s.fill); } if (s.dots) pts.forEach(p => p && G.circ(p[0], p[1], s.dots, s.c || C.list[i % 6])); else G.poly(pts, s.c || C.list[i % 6], s.w || 2, null, s.dash); }); });
+                G.clip(x0, y0, w, h, () => { if (o.under) o.under({ X, Y, x0, y0, w, h }); S.forEach((s, i) => { const pts = data[i].map(p => p && [X(p[0]), Y(p[1])]); if (s.fill) { const z = Y(clamp(0, yr[0], yr[1])); const q = pts.filter(p => p && isFinite(p[1])); if (q.length) G.poly([[q[0][0], z], ...q, [q[q.length - 1][0], z]], null, 0, s.fill); } if (s.dots) pts.forEach(p => p && G.circ(p[0], p[1], s.dots, s.c || C.list[i % 6])); if (!s.dots || s.w) G.poly(pts, s.c || C.list[i % 6], s.w || 2, null, s.dash); }); });
                 (o.marks || []).forEach(m => { const mx = X(m.x), my = Y(m.y ?? 0); if (mx < x0 - 1 || mx > x0 + w + 1) return; if (m.y === undefined || m.v) G.line(mx, y0, mx, y0 + h, m.c || C.acc, 1.2, [4, 4]); if (m.y !== undefined) G.circ(mx, clamp(my, y0, y0 + h), m.r || 4.5, m.c || C.acc, C.panel, 1.5); if (m.t) G.text(m.t, mx + (mx > x0 + w - 70 ? -8 : 8), m.y === undefined ? y0 + 14 : clamp(my, y0 + 24, y0 + h - 4) - 12, { s: 12, c: m.c || C.ink, b: 1, a: mx > x0 + w - 70 ? 'right' : 'left' }); });
                 if (S.filter(s => s.name).length) S.forEach((s, i) => { if (!s.name || G.mini) return; const c = s.c || C.list[i % 6]; g.font = `500 12px ${C.font}`; const tw = g.measureText(s.name).width; if (lx + tw + 24 > x0 + w + 8) return; G.line(lx, o.y + 12, lx + 14, o.y + 12, c, 2.5, s.dash); G.text(s.name, lx + 19, o.y + 16, { s: 12, c: C.ink, halo: false }); lx += tw + 34; });
                 return { X, Y, ix, iy, x0, y0, w, h, xr, yr };
@@ -222,7 +222,7 @@ window.LABS = (() => {
     }
     /* draws the control rows; a lab can pass a new list with L.def.ui and call LABS.ui() */
     function controls() {
-        const el = $('lb-ui'); if (!el) return; el.innerHTML = (cur.def.ui || []).filter(u => !u.when || u.when(cur.p)).map(row).join('').replace(/(?:<button class="ly-btn sm" data-act[^]*?<\/button>)+/g, m => `<div class="lb-acts">${m}</div>`); UIEL = {};
+        const el = $('lb-ui'); if (!el || !cur) return; el.innerHTML = (cur.def.ui || []).filter(u => !u.when || u.when(cur.p)).map(row).join('').replace(/(?:<button class="ly-btn sm" data-act[^]*?<\/button>)+/g, m => `<div class="lb-acts">${m}</div>`); UIEL = {};
         const acts = (cur.def.ui || []).filter(u => u.act);
         el.querySelectorAll('[data-act]').forEach(b => b.onclick = () => { acts.find(u => u.act === b.dataset.act).run(cur); syncUI(); cur && cur.redraw(); });
         el.querySelectorAll('[data-k]').forEach(r => {
