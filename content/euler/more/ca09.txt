@@ -1,0 +1,293 @@
+# Systems and Matrices | Systems in two and three variables, nonlinear systems, linear programming, matrices, determinants
+over: Many problems have several unknowns and several facts. A system of equations holds all the facts at once, and its solution is the point that satisfies every one. Matrices do the same work with only the numbers, which is how computers solve systems with thousands of unknowns.
+thru: **A solution is a crossing point.** Two lines can cross once, never, or be the same line, and that is why a linear system has one solution, none, or endlessly many.
+
+**Elimination is the main idea.** Add multiples of equations until one unknown is gone. Gaussian elimination on a matrix is exactly the same thing with the letters left out.
+
+**A matrix can be undone.** When its determinant is not zero, a matrix has an inverse, and AX = B gives X = A⁻¹B.
+guide: Always put your answer into every original equation, not only the last one you used. In word problems, name each unknown with its unit first.
+fc: How many solutions can a linear system have, and what does each case look like while solving? || **One**: you find a value for each unknown. **None**: you reach something false, such as 0 = 5. **Endlessly many**: you reach 0 = 0, and the equations describe the same line or plane.
+f: Ax + By = C, Dx + Ey = F | two lines: cross, parallel, or the same | systems-in-two-variables
+f: det [a b; c d] = ad − bc | determinant of a 2 by 2 matrix | inverses-and-determinants
+f: [a b; c d]⁻¹ = (1/(ad − bc))·[d −b; −c a] | inverse of a 2 by 2 matrix | inverses-and-determinants
+f: AX = B ⟹ X = A⁻¹B | solving with an inverse | inverses-and-determinants
+f: x = Dₓ/D, y = Dᵧ/D | Cramer's rule | inverses-and-determinants
+f: (m × n)(n × p) = m × p | which matrices can be multiplied | matrices-and-row-operations
+g: System of equations | Two or more equations that must all be true at once. | systems-in-two-variables
+g: Consistent system | A system with at least one solution. | systems-in-two-variables
+g: Dependent system | A system with endlessly many solutions. | systems-in-two-variables
+g: Triangular form | A system or matrix with zeros below the diagonal, solved from the bottom up. | larger-and-nonlinear-systems
+g: Feasible region | The set of points that satisfy every inequality of a system. | systems-of-inequalities-and-linear-programming
+g: Objective function | The quantity to make as large or as small as possible. | systems-of-inequalities-and-linear-programming
+g: Matrix | A rectangular table of numbers; m × n means m rows and n columns. | matrices-and-row-operations
+g: Augmented matrix | The coefficients of a system with the right sides as an extra column. | matrices-and-row-operations
+g: Identity matrix | A square matrix with 1s on the diagonal and 0s elsewhere; multiplying by it changes nothing. | inverses-and-determinants
+g: Determinant | A number computed from a square matrix; it is zero exactly when there is no inverse. | inverses-and-determinants
+c: Is AB always equal to BA for matrices? || **No.** The order matters, and one of the products may not even exist. | matrices-and-row-operations
+@ Systems in Two Variables | Graphing, substitution, elimination, special cases, word problems | Substitution Method, Elimination Method
+## What a solution is
+A solution of a system is a pair (x, y) that makes **both** equations true. On a graph, it is where the two lines cross.
+
+## Substitution
+Solve one equation for one letter and put it into the other. This is best when a letter already stands alone. From y = 2x − 1 and 3x + 2y = 12: 3x + 2(2x − 1) = 12, so 7x = 14, x = 2 and y = 3.
+
+## Elimination
+Multiply the equations so that one letter has opposite coefficients, then add. This is best when nothing stands alone. For
+
+3x + 4y = 10 and 5x − 2y = 8,
+
+double the second and add: 13x = 26, so x = 2. Put it back: 6 + 4y = 10, y = 1.
+
+[fig lines]
+
+## When the letters vanish
+If both letters cancel, look at what is left.
+
+- **False** (0 = 7): the lines are parallel, and there is **no solution**.
+- **True** (0 = 0): the two equations are the same line, and every point on it works. Write the answer as (x, mx + b).
+
+## Word problems
+Two unknowns need two facts. Often one equation counts *things* and the other counts *value*. A show sells 300 tickets, adults $12 and children $7, for $2850 in all:
+
+a + c = 300 and 12a + 7c = 2850.
+
+Substituting c = 300 − a gives 5a = 750, so a = 150 and c = 150.
+
+Another common type is wind or current: with the wind the speed is p + w, against it p − w.
+! 12*150+7*150 == 2850
+ex: Solve x + 2y = 7, 3x − y = 7.
+= y = 3x − 7: x + 6x − 14 = 7
+= x = 3, y = 2
+= **(3, 2)**
+ex: Solve 2x + 3y = 1, 5x + 4y = −8.
+= times 5 and −2: 10x + 15y = 5, −10x − 8y = 16
+= 7y = 21, y = 3, x = −4
+= **(−4, 3)**
+! 2*-4+9 == 1 and -20+12 == -8
+ex: Solve 4x − 6y = 8, −2x + 3y = −4.
+= twice the second plus the first: 0 = 0
+= **every point on y = (2x − 4)/3**
+ex: A plane flies 1200 miles in 2 hours with the wind and takes 3 hours back. Find its speed and the wind's.
+= p + w = 600, p − w = 400
+= **plane 500 mph, wind 100 mph**
+more: Solve 6x − 3y = 12, 2x − y = 1.
+= three times the second: 6x − 3y = 3, but it must be 12
+= **no solution**
+more: How many pounds of $4 nuts and $9 nuts make 20 pounds worth $6 a pound?
+= a + b = 20, 4a + 9b = 120
+= 5b = 40
+= **12 lb of the $4 nuts, 8 lb of the $9 nuts**
+more: $10,000 is split between 3% and 5% accounts and earns $420 in a year. How much is in each?
+= 0.03x + 0.05(10000 − x) = 420, −0.02x = −80
+= **$4000 at 3%, $6000 at 5%**
+bad: Finding x and stopping. The answer is a pair.
+bad: Multiplying only the left side of an equation before adding.
+bad: Writing "no solution" when you reach 0 = 0. That means endlessly many.
+fc: When is substitution better and when is elimination better? || **Substitution** when a variable already stands alone or has coefficient 1. **Elimination** when both equations look like Ax + By = C.
+@ Larger and Nonlinear Systems | Three variables, triangular form, circles and parabolas with lines | Three-Variable Systems
+## Three unknowns
+An equation such as x + 2y − z = 4 is a plane in space. Three planes usually meet in one point. Eliminate in an organized way:
+
+1) Use the first equation to remove x from the second and the third.
+2) Use the new second equation to remove y from the third.
+3) The system is now **triangular**. Solve the last equation for z, go back up to get y, then x.
+
+For x + y + z = 6, 2x − y + z = 3, x + 2y − z = 2:
+
+- Row 2 − 2·Row 1: −3y − z = −9
+- Row 3 − Row 1: y − 2z = −4
+- Row 2 + 3·(new Row 3): −7z = −21, so z = 3, then y = 2 and x = 1.
+
+As before, 0 = 5 means no solution, and 0 = 0 means endlessly many. Then let z = t and write x and y in terms of t.
+
+## A parabola through three points
+Three points give three equations for a, b and c in y = ax² + bx + c. Through (1, 4), (2, 9) and (−1, 6): a + b + c = 4, 4a + 2b + c = 9, a − b + c = 6. Subtract the third from the first: 2b = −2, so b = −1. Then a + c = 5 and 4a + c = 11, so a = 2, c = 3.
+
+## Nonlinear systems
+If an equation has a square or a product, graphs may cross several times. **Substitution** nearly always works. For a line and a circle, x + y = 7 and x² + y² = 25: y = 7 − x gives 2x² − 14x + 24 = 0, so x = 3 or 4, and the points are (3, 4) and (4, 3).
+
+When both equations contain x² and y², eliminate one of the squares.
+
+A sketch first tells you how many answers to expect. Complex answers mean that the curves do not meet.
+ex: Solve x + y + z = 2, x − y + z = 6, 2x + y − z = 1.
+= subtract the first two: 2y = −4, y = −2
+= x + z = 4 and 2x − z = 3, so 3x = 7
+= **(7/3, −2, 5/3)**
+! near(7/3-2+5/3, 2, 1e-9) and near(7/3+2+5/3, 6, 1e-9) and near(14/3-2-5/3, 1, 1e-9)
+ex: Solve y = x² − 3, y = 2x.
+= x² − 2x − 3 = 0, x = 3 or −1
+= **(3, 6) and (−1, −2)**
+ex: Solve x² + y² = 13, x² − y² = 5.
+= add: 2x² = 18, x = ±3; y² = 4
+= **(3, 2), (3, −2), (−3, 2), (−3, −2)**
+more: Solve x + z = 5, y − z = 1, x + y = 6.
+= add the first two: x + y = 6, the same as the third
+= **endlessly many: (5 − t, 1 + t, t)**
+more: The sides of a rectangle have product 60 and its diagonal is 13. Find the sides.
+= ab = 60, a² + b² = 169, so (a + b)² = 289, a + b = 17
+= **5 and 12**
+more: Solve xy = 6, x + y = 1.
+= x(1 − x) = 6, x² − x + 6 = 0, D = −23
+= **no real solution**
+bad: Eliminating a different letter from each pair of equations. Pick one letter and remove it from two equations.
+bad: Giving only one point when a line cuts a curve twice.
+bad: Pairing the wrong values: after x = 3, find the y that goes with it from the original equation.
+fc: What is triangular form, and why is it useful? || A system in which each equation has one unknown fewer than the one above it. The last one gives z at once, and **going back up** gives y and then x.
+@ Systems of Inequalities and Linear Programming | Shading half planes, corner points, best value | Linear Programming, Feasible Region
+## One inequality
+The graph of 2x + y ≤ 8 is half of the plane. Draw the line 2x + y = 8, solid because "equal" is allowed and dashed for < or >. Then test a point that is not on it, such as (0, 0): 0 ≤ 8 is true, so shade the side with the origin.
+
+## Several at once
+The solution of a system of inequalities is where all the shaded parts overlap. This **feasible region** has corners, where two boundary lines meet. Find each corner by solving those two equations together.
+
+## Linear programming
+A shop makes x tables and y chairs. Each table needs 4 hours of cutting and 2 of painting, and each chair needs 2 and 3. There are 80 cutting hours and 60 painting hours. Profit is $50 a table and $40 a chair. What should it make?
+
+- Constraints: 4x + 2y ≤ 80, 2x + 3y ≤ 60, x ≥ 0, y ≥ 0
+- Objective: P = 50x + 40y
+
+The key fact: **if there is a best value, it happens at a corner.** Lines of equal profit are parallel, and sliding them outward, the last point of the region they touch is a corner.
+
+The corners are (0, 0), (20, 0), (15, 10) and (0, 20). The profits are 0, 1000, 1150 and 800. So 15 tables and 10 chairs are best.
+
+[fig lp]
+! 4*15+2*10==80 and 2*15+3*10==60 and 50*15+40*10==1150
+ex: Does (3, 1) satisfy x + y < 5 and 2x − y ≥ 4?
+= 4 < 5 is true, 5 ≥ 4 is true
+= **yes**
+ex: Find the corners of x + y ≤ 6, y ≤ 2x, y ≥ 0.
+= x + y = 6 with y = 2x: (2, 4). With y = 0: (6, 0). y = 2x with y = 0: (0, 0)
+= **(0, 0), (6, 0), (2, 4)**
+ex: Maximize P = 3x + 5y on that region.
+= 0, 18, 26
+= **26 at (2, 4)**
+more: Write the inequality for the region below a dashed line through (0, 3) and (6, 0).
+= y = −x/2 + 3
+= **y < −x/2 + 3**
+more: A diet needs at least 12 units of iron and 10 of zinc. Food A has 3 iron and 1 zinc for $2. Food B has 1 iron and 2 zinc for $1. Find the cheapest mix.
+= 3x + y ≥ 12, x + 2y ≥ 10; corners (0, 12), (2.8, 3.6), (10, 0)
+= costs 12, 9.20, 20
+= **2.8 of A and 3.6 of B, $9.20**
+! near(3*2.8+3.6, 12, 1e-9) and near(2.8+7.2, 10, 1e-9) and near(5.6+3.6, 9.2, 1e-9)
+more: Why might a region have a smallest cost but no largest?
+= **it can stretch out without end, so the cost can grow forever while the smallest is still at a corner**
+bad: Testing a point that lies on the line. It tells you nothing about the sides.
+bad: Shading below for every ≤. That works only when y is alone on the left.
+bad: Forgetting x ≥ 0 and y ≥ 0 when the unknowns are amounts of something.
+fc: Where does a linear programming problem reach its best value? || At a **corner** of the feasible region. So list the corners, compute the objective at each, and pick the best.
+@ Matrices and Row Operations | Matrix arithmetic, multiplication, augmented matrices, Gaussian elimination | Gaussian Elimination, Matrix Multiplication
+## Tables of numbers
+A **matrix** is a rectangular table. An m × n matrix has m rows and n columns. Two matrices of the same size are added entry by entry. Multiplying by a number multiplies every entry.
+
+## Multiplying matrices
+Each entry of AB is a **row of A times a column of B**: multiply matching entries and add. So the rows of A must be as long as the columns of B:
+
+**(m × n)·(n × p) gives m × p.**
+
+For A = [1 2; 3 4] and B = [5 6; 7 8], where a semicolon starts a new row:
+
+- top left: 1·5 + 2·7 = 19
+- top right: 1·6 + 2·8 = 22
+- bottom left: 3·5 + 4·7 = 43
+- bottom right: 3·6 + 4·8 = 50
+
+Why this rule? Think of a row as amounts and a column as prices. The entry is the total cost. In the other order, BA = [23 34; 31 46]. **Order matters.**
+
+## A system as a matrix
+Write only the numbers. The system 2x + 3y = 8, x − y = −1 becomes the **augmented matrix** [2 3 | 8; 1 −1 | −1].
+
+Three **row operations** do not change the solution:
+
+1) Swap two rows.
+2) Multiply a row by a number that is not zero.
+3) Add a multiple of one row to another.
+
+**Gaussian elimination** uses them to make zeros below the diagonal, and then you solve from the bottom up. Going on until there are 1s on the diagonal and 0s above it gives **reduced row echelon form**, where the answer can be read off. Graphing calculators call this rref.
+
+For the example: swap to get [1 −1 | −1; 2 3 | 8]. Row 2 − 2·Row 1 gives [1 −1 | −1; 0 5 | 10]. So y = 2 and x = 1.
+
+A row 0 0 | 5 means no solution. A row 0 0 | 0 means one equation told you nothing new.
+ex: Find 2A − B for A = [1 −2; 0 3] and B = [4 1; −1 2].
+= [2 −4; 0 6] − [4 1; −1 2]
+= **[−2 −5; 1 4]**
+ex: Multiply [2 0 1; −1 3 2] by the column [4; 1; 5].
+= 8 + 0 + 5 = 13 and −4 + 3 + 10 = 9
+= **[13; 9]**
+ex: Solve with row operations: x + 2y = 5, 3x + 5y = 13.
+= [1 2 | 5; 3 5 | 13], R₂ − 3R₁: [0 −1 | −2]
+= y = 2, x = 1
+= **(1, 2)**
+more: A is 3 × 2 and B is 2 × 4. Which of AB and BA exist?
+= AB: inner sizes 2 and 2 match; BA: 4 and 3 do not
+= **only AB, and it is 3 × 4**
+more: Read the solution from [1 0 2 | 3; 0 1 −1 | 4; 0 0 0 | 0].
+= z = t, x = 3 − 2t, y = 4 + t
+= **(3 − 2t, 4 + t, t)**
+more: Solve x + y + z = 4, 2x + 3y + z = 9, x − y − 2z = −3 by row operations.
+= R₂ − 2R₁: 0 1 −1 | 1. R₃ − R₁: 0 −2 −3 | −7
+= R₃ + 2R₂: 0 0 −5 | −5, z = 1, y = 2, x = 1
+= **(1, 2, 1)**
+! 1+2+1==4 and 2+6+1==9 and 1-2-2==-3
+bad: Multiplying matrices entry by entry. Use rows times columns.
+bad: Reversing the order of a product. AB and BA are usually different.
+bad: Changing a row without changing its right side too.
+fc: How do you find one entry of a product AB? || Take the matching **row of A** and **column of B**, multiply entry by entry, and add. The product exists only if A has as many columns as B has rows.
+@ Inverses and Determinants | Inverse of a matrix, solving AX = B, determinants, Cramer's rule | Inverse Matrix, Cramer's Rule
+## The identity and the inverse
+The **identity matrix** I has 1s on the diagonal and 0s elsewhere. It acts like the number 1: AI = IA = A.
+
+The **inverse** A⁻¹ acts like a reciprocal: A⁻¹A = I. If a system is AX = B, multiply by A⁻¹ **on the left**:
+
+**X = A⁻¹B.**
+
+This pays off when you must solve for many right sides with the same A.
+
+## Two by two
+For A = [a b; c d] the number **ad − bc** is the **determinant**, and
+
+**A⁻¹ = (1/(ad − bc))·[d −b; −c a].**
+
+Swap the diagonal, change the sign of the other two, divide by the determinant. If ad − bc = 0 there is no inverse, and the system has either no solution or endlessly many.
+
+For A = [2 1; 5 3] the determinant is 1 and A⁻¹ = [3 −1; −5 2]. So 2x + y = 4, 5x + 3y = 11 has X = [3·4 − 11; −5·4 + 2·11] = [1; 2].
+
+For larger matrices, write [A | I] and use row operations until the left half is I. The right half is then A⁻¹.
+
+## Larger determinants
+Expand along a row: each entry times the determinant left when its row and column are removed, with signs + − +. For a 3 × 3:
+
+det = a(ei − fh) − b(di − fg) + c(dh − eg).
+
+Pick the row or column with the most zeros, and use the sign pattern + − + / − + − / + − +.
+
+## Cramer's rule
+For two equations, let D be the determinant of the coefficients. Replace the x column by the right sides to get Dₓ, and the y column to get Dᵧ. Then
+
+**x = Dₓ/D and y = Dᵧ/D.**
+
+It is handy when you want only one of the unknowns.
+ex: Find the inverse of [4 7; 1 2].
+= det = 8 − 7 = 1
+= **[2 −7; −1 4]**
+ex: Find det [2 0 1; 3 −1 4; 0 5 2].
+= 2(−2 − 20) − 0 + 1(15 − 0)
+= **−29**
+! 2*(-1*2-4*5) + 1*(3*5-0) == -29
+ex: Solve 3x + 2y = 7, 5x − 4y = −3 by Cramer's rule.
+= D = −12 − 10 = −22
+= Dₓ = −28 + 6 = −22, Dᵧ = −9 − 35 = −44
+= **x = 1, y = 2**
+more: For which k has [k 6; 2 3] no inverse?
+= 3k − 12 = 0
+= **k = 4**
+more: Use an inverse to solve 4x + 7y = 1, x + 2y = 1.
+= [2 −7; −1 4]·[1; 1]
+= **x = −5, y = 3**
+! -20+21==1 and -5+6==1
+more: Are [3 5; 1 2] and [2 −5; −1 3] inverses?
+= product: [6 − 5, −15 + 15; 2 − 2, −5 + 6] = [1 0; 0 1]
+= **yes**
+bad: Writing X = BA⁻¹. The inverse goes on the left: X = A⁻¹B.
+bad: Forgetting the minus sign on the middle term of a 3 × 3 expansion.
+bad: Dividing matrices. There is no such operation; multiply by the inverse.
+fc: When does a square matrix have an inverse? || Exactly when its **determinant is not zero**. For [a b; c d] that means ad − bc ≠ 0.

@@ -1,0 +1,20 @@
+> **What this course covers.** Collecting and describing data, lines of best fit, probability, random variables, the normal curve, sampling, confidence intervals, and hypothesis tests for one group, two groups and tables of counts.
+
+Statistics is about learning from data when you cannot see everything. You ask 1,000 people to learn about 200 million. You test 40 batteries to learn about a whole factory. The course answers two questions: **what does this sample show**, and **how much can you trust it**?
+---
+## the-shape-of-the-course | The shape of the course
+**Units 1 to 3: describe.** Where data comes from, how to picture it, and how to sum it up with a few honest numbers.
+
+**Units 4 to 6: chance.** Probability, random variables and the normal curve say what ordinary luck looks like.
+
+**Unit 7: the bridge.** Averages from samples follow a normal curve even when the data does not. Everything after this rests on that fact.
+
+**Units 8 to 11: decide.** Confidence intervals say how big something is. Hypothesis tests say whether a difference could be luck.
+
+## how-to-study | How to study with this course
+Very little algebra is needed: square roots, substituting into formulas, and lines. The hard part is words. For each problem, write down what one observation is, what is being measured, and whether a number describes the **sample** or the **population**.
+
+You will need values from the normal, t, chi-square and F curves. The **Distributions** lab in Tools, Labs, shows each curve, shades the area you ask for, and gives the exact number, so no printed tables are needed. The **Sampling** lab lets you draw thousands of samples and watch the theory come true.
+
+## rounding | A note on rounding
+Answers on these pages keep full accuracy until the last line. If you use a printed table your last digit may differ a little, and the practice problems allow for that.

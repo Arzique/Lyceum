@@ -1,0 +1,237 @@
+# Sequences, Series and the Binomial Theorem | Patterns of numbers, arithmetic and geometric sums, counting, expanding powers
+over: A sequence is an ordered list of numbers, and a series is what you get by adding one up. The two most useful kinds follow the two most useful functions: arithmetic sequences are linear and geometric ones are exponential. The unit ends with counting and the binomial theorem.
+thru: **Add or multiply.** An arithmetic sequence adds the same number each time. A geometric one multiplies by the same number each time.
+
+**Sums have shortcuts.** Pairing the ends adds an arithmetic series. Multiply and subtract adds a geometric one.
+
+**Some endless sums are finite.** If the ratio is between −1 and 1, a geometric series adds up to a real number even though it never stops.
+
+**Counting explains the binomial theorem.** The coefficients of (a + b)ⁿ count the ways to choose which brackets give a b.
+guide: First decide the type: subtract neighbors, then divide neighbors. Most errors here are being off by one, so check your formula on the first and second terms.
+fc: How do you tell an arithmetic sequence from a geometric one? || Arithmetic: each term minus the one before is the **same number d**. Geometric: each term divided by the one before is the **same number r**.
+f: aₙ = a₁ + (n − 1)d | arithmetic, nth term | arithmetic-sequences-and-series
+f: Sₙ = n(a₁ + aₙ)/2 | arithmetic, sum of n terms | arithmetic-sequences-and-series
+f: aₙ = a₁r^{n−1} | geometric, nth term | geometric-sequences-and-series
+f: Sₙ = a₁(1 − r^{n})/(1 − r) | geometric, sum of n terms | geometric-sequences-and-series
+f: S = a₁/(1 − r), |r| < 1 | endless geometric sum | geometric-sequences-and-series
+f: C(n, k) = n!/(k!(n − k)!) | ways to choose k from n | counting-and-the-binomial-theorem
+f: P(n, k) = n!/(n − k)! | ways to arrange k from n | counting-and-the-binomial-theorem
+f: (a + b)^{n} = Σ C(n, k)a^{n−k}b^{k}, k = 0 to n | binomial theorem | counting-and-the-binomial-theorem
+g: Sequence | An ordered list of numbers; aₙ is the nth term. | sequences-and-sigma-notation
+g: Series | The sum of the terms of a sequence. | sequences-and-sigma-notation
+g: Recursive formula | A rule that gives each term from the ones before it. | sequences-and-sigma-notation
+g: Sigma notation | A short way to write a sum with the Greek letter Σ. | sequences-and-sigma-notation
+g: Common difference | The number added at each step of an arithmetic sequence. | arithmetic-sequences-and-series
+g: Common ratio | The number multiplied at each step of a geometric sequence. | geometric-sequences-and-series
+g: Factorial | n! = n(n − 1)…(2)(1), the number of orders for n things; 0! = 1. | counting-and-the-binomial-theorem
+g: Permutation | A selection in which order matters. | counting-and-the-binomial-theorem
+g: Combination | A selection in which order does not matter. | counting-and-the-binomial-theorem
+c: When does an endless geometric series have a sum? || When **−1 < r < 1**. Then the sum is a₁/(1 − r). Otherwise the terms do not shrink to zero and there is no sum. | geometric-sequences-and-series
+@ Sequences and Sigma Notation | Explicit and recursive rules, factorials, sums written with Σ | Sigma Notation, Recursive Sequences
+## Lists with a rule
+A **sequence** is a list in a fixed order: a₁, a₂, a₃ and so on. Think of it as a function whose inputs are 1, 2, 3, …
+
+An **explicit** rule gives any term straight away. With aₙ = n² + 1 the list is 2, 5, 10, 17, and the 50th term is 2501.
+
+A **recursive** rule gives a start and a way to get the next term. a₁ = 3, aₙ = 2aₙ₋₁ + 1 gives 3, 7, 15, 31. The Fibonacci sequence 1, 1, 2, 3, 5, 8, 13 adds the two terms before. Recursive rules are easy to write, but to get the 50th term you need the first 49.
+
+Alternating signs come from (−1)ⁿ. For example, (−1)ⁿ⁺¹/n gives 1, −1/2, 1/3, −1/4.
+
+## Finding a rule
+Look at differences, then ratios, then compare with squares and powers of 2. For 3, 8, 15, 24: each is one less than a square, 4 − 1, 9 − 1, so aₙ = (n + 1)² − 1. A few terms never force one single rule, so the question always means the simplest one.
+
+## Sigma notation
+**Σ** means add. The sum of k² for k from 1 to 4 is written Σ_{k=1}^{4} k² and equals 1 + 4 + 9 + 16 = 30. Put in each whole number from the bottom value to the top one.
+
+Sums split over plus signs, and constants come out in front: Σ(3k + 2) = 3Σk + Σ2. Adding the constant 2 from k = 1 to n gives 2n. Three sums are worth knowing:
+
+- Σk = n(n + 1)/2
+- Σk² = n(n + 1)(2n + 1)/6
+- Σk³ = [n(n + 1)/2]²
+! all(sum(k*k for k in range(1,n+1)) == n*(n+1)*(2*n+1)//6 for n in range(1,9))
+ex: Write the first four terms of aₙ = (−1)ⁿ·2n.
+= **−2, 4, −6, 8**
+ex: a₁ = 5, aₙ = aₙ₋₁ − 3. Find a₄.
+= 5, 2, −1, −4
+= **−4**
+ex: Evaluate Σ (2k − 1) for k = 1 to 5.
+= 1 + 3 + 5 + 7 + 9
+= **25**
+ex: Write 1/2 + 2/3 + 3/4 + 4/5 in sigma notation.
+= **Σ k/(k + 1), k = 1 to 4**
+more: Find a rule for 2, 6, 12, 20, 30.
+= 1·2, 2·3, 3·4, 4·5, 5·6
+= **aₙ = n(n + 1)**
+more: Find Σ (k² − 4) for k = 1 to 10.
+= 385 − 40
+= **345**
+more: Simplify 8!/6!.
+= 8·7
+= **56**
+bad: Starting at the wrong index. If the sum starts at k = 0 there is one more term.
+bad: Reading Σk² as (Σk)². Square first, then add.
+bad: Leaving out the constant n times: Σ 5 from 1 to 20 is 100, not 5.
+fc: What is the difference between an explicit and a recursive rule? || An **explicit** rule gives aₙ directly from n. A **recursive** rule gives each term from earlier terms and needs a starting value.
+@ Arithmetic Sequences and Series | Common difference, the nth term, sums | Arithmetic Series
+## Adding the same amount
+In an **arithmetic** sequence each term is the one before plus a fixed number d, the **common difference**. To get from the first term to the nth you take n − 1 steps:
+
+**aₙ = a₁ + (n − 1)d.**
+
+It is a linear function of n with slope d. For 7, 11, 15, … the 30th term is 7 + 29·4 = 123.
+
+If you know two terms, the steps between them give d. With a₄ = 10 and a₉ = 30, five steps make 20, so d = 4 and a₁ = 10 − 3·4 = −2.
+
+## Adding them up
+To add 1 + 2 + … + 100, write the list forwards and backwards. Each pair makes 101, there are 100 pairs, and every number was counted twice: 100·101/2 = 5050. The same idea works for any arithmetic series:
+
+**Sₙ = n(a₁ + aₙ)/2**,
+
+the number of terms times the average of the first and the last.
+
+[fig pairs]
+
+To add 5 + 9 + 13 + … + 81 you need n first: 81 = 5 + (n − 1)4, so n = 20. Then S = 20·86/2 = 860.
+
+Use these when something grows by equal amounts: seats in a theater, a raise of a fixed number of dollars, or stacked logs.
+ex: Find the 40th term of 12, 9, 6, …
+= 12 + 39(−3)
+= **−105**
+ex: Add the first 25 terms of 3, 8, 13, …
+= a₂₅ = 3 + 120 = 123
+= 25(3 + 123)/2 = **1575**
+ex: A theater has 20 seats in row 1 and 2 more in each row after. How many seats are in 15 rows?
+= a₁₅ = 48
+= 15·68/2 = **510**
+more: a₃ = 11 and a₈ = 31. Find a₁ and d.
+= 5d = 20, d = 4, a₁ = 11 − 8
+= **a₁ = 3, d = 4**
+more: How many terms are in 6, 13, 20, …, 146?
+= 140/7 + 1
+= **21**
+more: Add all the whole numbers from 1 to 200 that are divisible by 3.
+= 3 + 6 + … + 198, n = 66
+= 66·201/2 = **6633**
+bad: Using n steps instead of n − 1. The first term takes no steps.
+bad: Forgetting that d is negative when the terms fall.
+bad: Using the sum formula before knowing how many terms there are.
+fc: What is the sum of an arithmetic series in words? || **Number of terms × average of the first and last terms**: Sₙ = n(a₁ + aₙ)/2.
+@ Geometric Sequences and Series | Common ratio, the nth term, finite and endless sums, annuities | Geometric Series, Annuity
+## Multiplying by the same amount
+In a **geometric** sequence each term is the one before times a fixed **common ratio** r:
+
+**aₙ = a₁r^{n−1}.**
+
+For 3, 6, 12, … the 10th term is 3·2⁹ = 1536. To find r, divide any term by the one before.
+
+## Adding them up
+Let S = a + ar + … + ar^{n−1}. Multiply by r and subtract: everything cancels except the first and the last, so S − rS = a − ar^{n} and
+
+**Sₙ = a₁(1 − r^{n})/(1 − r).**
+
+With 3 + 6 + 12 + … to 10 terms: 3(1 − 1024)/(1 − 2) = 3069.
+
+## Sums that never end
+If −1 < r < 1, then r^{n} shrinks to 0 and the sum settles down to
+
+**S = a₁/(1 − r).**
+
+Walk half of the way to a wall, then half of what is left, and so on: 1/2 + 1/4 + 1/8 + … = (1/2)/(1/2) = 1. You never pass the wall.
+
+[fig halves]
+
+This turns repeating decimals into fractions. 0.272727… = 27/100 + 27/10000 + … = 0.27/(1 − 0.01) = 27/99 = 3/11.
+
+If |r| ≥ 1 there is no sum. The formula still gives a number, but it means nothing.
+
+## Saving every month
+Put R dollars into an account at the end of each period at rate i per period. The last payment earns nothing, the one before grows once, and so on. That is a geometric series with ratio 1 + i:
+
+**A = R[(1 + i)^{n} − 1]/i.**
+
+$200 a month at 6% a year for 30 years is 200(1.005^{360} − 1)/0.005 ≈ ${{200*(1.005**360-1)/.005|0}}, although you paid in only $72,000.
+ex: Find the 8th term of 5, −10, 20, …
+= r = −2: 5(−2)⁷
+= **−640**
+ex: Add 2 + 6 + 18 + … to 7 terms.
+= 2(1 − 3⁷)/(1 − 3) = 3⁷ − 1
+= **2186**
+ex: Find the sum 12 + 4 + 4/3 + …
+= r = 1/3: 12/(2/3)
+= **18**
+more: Write 0.4545… as a fraction.
+= 0.45/0.99 = 45/99
+= **5/11**
+more: A ball dropped from 10 ft bounces to 60% of its height each time. How far does it travel in all?
+= 10 down, then up and down: 10 + 2·6/(1 − 0.6)
+= **40 ft**
+more: a₂ = 6 and a₅ = 48. Find r and a₁.
+= r³ = 8
+= **r = 2, a₁ = 3**
+more: How much must you save each month at 6% for 10 years to have $20,000?
+= R = 20000·0.005/(1.005^{120} − 1)
+= **about ${{20000*.005/(1.005**120-1)|2}}**
+bad: Using a₁/(1 − r) when |r| ≥ 1.
+bad: Multiplying a₁ by r and then raising to the power. Only r is raised.
+bad: Mixing the yearly rate with monthly payments. Use i = r/12 and count months.
+fc: Why does 1/2 + 1/4 + 1/8 + … equal 1? || It is geometric with a₁ = 1/2 and r = 1/2. Since |r| < 1 the sum is a₁/(1 − r) = (1/2)/(1/2) = **1**.
+@ Counting and the Binomial Theorem | Multiplication principle, permutations, combinations, Pascal's triangle, expanding (a + b)ⁿ | Combinations, Permutations, Pascal's Triangle
+## Counting without listing
+**Multiplication principle:** if one choice can be made in m ways and the next in n ways, together there are m·n ways. A plate with 3 letters and then 3 digits can be made in 26³·10³ = 17,576,000 ways.
+
+**Factorials** count orders: n different things can be lined up in n! = n(n − 1)…1 ways. By agreement 0! = 1.
+
+**Permutations** count arrangements of k out of n, when order matters: P(n, k) = n!/(n − k)!. Gold, silver and bronze among 8 runners: 8·7·6 = 336.
+
+**Combinations** count groups, when order does not matter. Each group of k was counted k! times above, so divide:
+
+**C(n, k) = n!/(k!(n − k)!).**
+
+Three people out of 8 for a committee: 336/6 = 56.
+
+Ask one question: *would swapping two of them make a different result?* If yes, permutation. If no, combination.
+
+## Pascal's triangle
+Each number is the sum of the two above it, and row n holds C(n, 0) to C(n, n):
+
+1
+1 1
+1 2 1
+1 3 3 1
+1 4 6 4 1
+1 5 10 10 5 1
+
+## The binomial theorem
+Multiply out (a + b)³. Each term picks a or b from each of three brackets. To get ab² you choose b from two of the three, which can be done in C(3, 2) = 3 ways. So the numbers in Pascal's triangle are the coefficients:
+
+**(a + b)^{n} = C(n, 0)a^{n} + C(n, 1)a^{n−1}b + … + C(n, n)b^{n}.**
+
+In each term the exponents add to n. The powers of a go down while those of b go up.
+
+To find one term, you need not write them all. The term with b^{k} is C(n, k)a^{n−k}b^{k}. In (x + 2)⁸ the x⁵ term has k = 3: C(8, 3)·x⁵·2³ = 56·8x⁵ = 448x⁵.
+! comb(8,3)*8 == 448
+ex: Expand (x − 3)⁴.
+= 1, 4, 6, 4, 1 with a = x and b = −3
+= **x⁴ − 12x³ + 54x² − 108x + 81**
+ex: Find the coefficient of x³ in (2x + 1)⁵.
+= C(5, 2)(2x)³ = 10·8x³
+= **80**
+ex: In how many ways can 5 cards be dealt from a deck of 52?
+= C(52, 5)
+= **{{comb(52,5)|0}}**
+more: How many ways can a club of 12 choose a president, a secretary and a treasurer?
+= order matters: 12·11·10
+= **1320**
+more: How many ways can a club of 12 choose 3 people to go to a meeting?
+= C(12, 3) = 1320/6
+= **220**
+more: In how many orders can the letters of LEVEL be arranged?
+= 5!/(2!·2!), two L's and two E's
+= **30**
+more: Find the middle term of (a + 2b)⁶.
+= C(6, 3)a³(2b)³ = 20·8a³b³
+= **160a³b³**
+bad: Leaving the minus sign or the coefficient out of the power: (2x)³ is 8x³.
+bad: Counting a group as an arrangement. A committee of Ann and Bo is the same as Bo and Ann.
+bad: Adding choices that should be multiplied. "And then" means multiply, "or" means add.
+fc: What is the difference between a permutation and a combination? || In a **permutation** order matters, n!/(n − k)!. In a **combination** it does not, so divide by the k! orders of each group.

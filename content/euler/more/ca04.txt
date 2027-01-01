@@ -1,0 +1,241 @@
+# Functions | What a function is, domain and range, graphs, transformations, combining and inverting functions
+over: A function is a rule that gives exactly one output for each input. It is the central idea of the rest of the course. This unit builds the vocabulary once, so that polynomials, exponentials and logarithms are only new examples of the same thing.
+thru: **One input, one output.** That single requirement is what the vertical line test checks, and it is what makes f(x) a clear name for one number.
+
+**A graph is a picture of all input and output pairs.** Domain, range, where a function rises, and its highest points can all be read from the picture.
+
+**New graphs come from old ones.** Shifting, stretching and reflecting a few basic shapes gives most of the graphs in this course.
+
+**Functions can be chained and undone.** Composition runs one after another. An inverse runs a function backwards.
+guide: Learn the eight basic graphs by heart: x, x², x³, √x, ³√x, |x|, 1/x and 1/x². Then use the graphing board in Tools, Labs, to watch each transformation as you change one number.
+fc: What makes a rule a function? || Each input has **exactly one** output. Two inputs may share an output, as with f(x) = x², but one input may not have two outputs. On a graph, no vertical line meets the curve more than once.
+f: [f(b) − f(a)]/(b − a) | average rate of change from a to b | graphs-of-functions
+f: y = a·f(x − h) + k | shift right h, up k, stretch by a, reflect if a < 0 | transformations
+f: (f∘g)(x) = f(g(x)) | composition: g acts first | combining-and-inverting-functions
+f: f⁻¹(f(x)) = x | an inverse undoes the function | combining-and-inverting-functions
+f: f(−x) = f(x), f(−x) = −f(x) | even function, odd function | graphs-of-functions
+f: [f(x + h) − f(x)]/h | difference quotient | functions-and-function-notation
+g: Function | A rule that gives exactly one output for each allowed input. | functions-and-function-notation
+g: Domain | The set of all allowed inputs. | functions-and-function-notation
+g: Range | The set of all outputs the function actually gives. | functions-and-function-notation
+g: Vertical line test | A graph is a function of x if no vertical line meets it more than once. | functions-and-function-notation
+g: Piecewise function | A function with different formulas on different parts of its domain. | graphs-of-functions
+g: Even function | A function with f(−x) = f(x); its graph is a mirror image across the y axis. | graphs-of-functions
+g: Odd function | A function with f(−x) = −f(x); its graph looks the same after a half turn about the origin. | graphs-of-functions
+g: Composition | Using the output of one function as the input of another. | combining-and-inverting-functions
+g: One-to-one function | A function that never gives the same output for two different inputs. | combining-and-inverting-functions
+g: Inverse function | The function that takes each output back to its input. | combining-and-inverting-functions
+c: How do you find the domain of a formula? || Start with all real numbers and remove what breaks it: values that make a **denominator zero**, a **negative number under an even root**, or a number that is **not positive inside a logarithm**. | functions-and-function-notation
+@ Functions and Function Notation | Inputs and outputs, f(x), domain and range, the vertical line test, difference quotient | Domain and Range, Vertical Line Test
+## The idea
+A **function** f takes an input x and gives back exactly one output, called f(x), read "f of x". The brackets do not mean multiplication. They hold the input.
+
+If f(x) = x² − 3x, then whatever goes in the brackets replaces every x:
+
+- f(4) = 16 − 12 = 4
+- f(−2) = 4 + 6 = 10
+- f(a + 1) = (a + 1)² − 3(a + 1) = a² − a − 2
+
+Put brackets around the input when you substitute. That one habit prevents most sign errors.
+
+A function can be given by a formula, a table, a graph or words. In each case the test is the same: one input, one output. On a graph this is the **vertical line test**. A circle fails it, so a circle is not the graph of a function of x.
+
+## Domain and range
+The **domain** is every input that is allowed. If nobody tells you the domain, take all real numbers for which the formula makes sense. Two things cause trouble in this unit:
+
+- a denominator may not be zero
+- the number under an even root may not be negative
+
+For f(x) = √(x + 3)/(x − 1) we need x ≥ −3 and x ≠ 1, so the domain is [−3, 1) ∪ (1, ∞).
+
+The **range** is every output that really occurs. It is easiest to read from a graph: look at which heights the curve reaches. For g(x) = x² + 2 the range is [2, ∞).
+
+## The difference quotient
+The expression **[f(x + h) − f(x)]/h** is the slope between two points of the graph that are h apart. Calculus is built on it. To work it out, find f(x + h), subtract all of f(x), and simplify until the h on the bottom cancels. For f(x) = x²:
+
+(x² + 2xh + h² − x²)/h = (2xh + h²)/h = 2x + h.
+ex: For f(x) = 2x² − x + 1, find f(−3) and f(2a).
+= f(−3) = 18 + 3 + 1 = **22**
+= f(2a) = 2(4a²) − 2a + 1 = **8a² − 2a + 1**
+ex: Find the domain of f(x) = (x + 1)/(x² − 4).
+= x² − 4 = 0 at x = ±2
+= **(−∞, −2) ∪ (−2, 2) ∪ (2, ∞)**
+ex: Find the domain of g(x) = √(6 − 2x).
+= 6 − 2x ≥ 0, x ≤ 3
+= **(−∞, 3]**
+ex: Find the difference quotient of f(x) = 3x² − 5x.
+= f(x + h) = 3x² + 6xh + 3h² − 5x − 5h
+= subtract f(x): 6xh + 3h² − 5h
+= divide by h: **6x + 3h − 5**
+more: Is y a function of x in x = y²?
+= x = 4 gives y = 2 and y = −2
+= **no**
+more: Is y a function of x in 3x + 2y = 8?
+= y = (8 − 3x)/2, one value for each x
+= **yes**
+more: Find the difference quotient of f(x) = 1/x.
+= [1/(x + h) − 1/x]/h = [(x − x − h)/(x(x + h))]/h
+= **−1/[x(x + h)]**
+more: Find the range of f(x) = 5 − x².
+= x² ≥ 0, so f(x) ≤ 5
+= **(−∞, 5]**
+bad: Reading f(x + 2) as f(x) + 2 or f(x) + f(2). Replace x by (x + 2) everywhere.
+bad: Leaving off brackets: f(−3) for x² is (−3)² = 9, not −3² = −9.
+bad: Excluding values that make the top zero. Only the bottom matters.
+fc: How do you find the domain of f(x) = √(x + 3)/(x − 1)? || The root needs x + 3 ≥ 0 and the bottom needs x ≠ 1. Together: **[−3, 1) ∪ (1, ∞)**.
+@ Graphs of Functions | Reading graphs, increasing and decreasing, maxima, average rate of change, even and odd, piecewise | Average Rate of Change, Piecewise Functions
+## Reading a graph
+The point (a, b) is on the graph of f exactly when f(a) = b. So "find f(2)" means go to x = 2 and read the height, and "solve f(x) = 2" means go to height 2 and read every x. Mixing these up is the most common error on graph questions.
+
+Reading left to right, f is **increasing** where the graph climbs and **decreasing** where it falls. Give these as intervals of **x**. A **local maximum** is a point higher than its neighbors, and a **local minimum** is lower than its neighbors.
+
+## Average rate of change
+How fast does f change from a to b, on the whole? Take the slope of the line between those two points of the graph:
+
+**[f(b) − f(a)]/(b − a).**
+
+If f(t) is a distance in miles after t hours, this is the average speed in miles per hour. For f(x) = x² from 1 to 4 it is (16 − 1)/3 = 5. For a straight line it is the same everywhere, and that is what makes a line a line.
+
+## Even and odd
+Replace x by −x and simplify.
+
+- If you get f(x) back, f is **even**, and the y axis is a mirror. Examples: x², |x|, x⁴ − 3.
+- If you get −f(x), f is **odd**, and a half turn about the origin leaves the graph the same. Examples: x, x³, 1/x.
+- Most functions are neither.
+
+## Piecewise functions
+Some rules change partway. A plumber who charges $80 for up to an hour and $50 for each hour after that has
+
+C(t) = 80 for 0 < t ≤ 1, and C(t) = 80 + 50(t − 1) for t > 1.
+
+To evaluate, first decide which piece the input belongs to, then use only that formula. To graph, draw each piece on its own part of the x axis. Use a filled dot where the end is included and an open dot where it is not. The absolute value is piecewise too: |x| = x for x ≥ 0 and −x for x < 0.
+
+[fig piece]
+ex: Find the average rate of change of f(x) = x³ − x from x = 1 to x = 3.
+= f(1) = 0, f(3) = 24
+= 24/2 = **12**
+ex: Is f(x) = x³ − 4x even, odd or neither?
+= f(−x) = −x³ + 4x = −f(x)
+= **odd**
+ex: For f(x) = x² when x < 1 and f(x) = 5 − x when x ≥ 1, find f(−2), f(1) and f(4).
+= −2 < 1: 4. 1 ≥ 1: 4. 4 ≥ 1: 1
+= **4, 4, 1**
+more: A car is 30 miles away at 1:00 and 150 miles away at 3:30. What is its average speed?
+= 120 miles in 2.5 hours
+= **48 mph**
+more: Is f(x) = x² + x even, odd or neither?
+= f(−x) = x² − x, which is neither f(x) nor −f(x)
+= **neither**
+more: Write |x − 3| as a piecewise function.
+= **x − 3 for x ≥ 3, and 3 − x for x < 3**
+bad: Giving increasing intervals with y values. "Increasing on (1, 4)" means for x from 1 to 4.
+bad: Using both formulas of a piecewise function at one input.
+bad: Testing even or odd with a single number. f(−1) = f(1) for one value proves nothing; use x itself.
+fc: How do you test whether a function is even or odd? || Work out f(−x). If it equals **f(x)**, the function is even. If it equals **−f(x)**, it is odd. Otherwise it is neither.
+@ Transformations | Basic graphs, shifts, reflections, stretches, the order of steps | Shifting Graphs, Parent Functions
+## The basic graphs
+Know these shapes without plotting: y = x, x², x³, √x, ³√x, |x|, 1/x and 1/x². Everything here starts from one of them.
+
+## Outside changes y, inside changes x
+For a graph y = f(x):
+
+- **f(x) + k** moves it up k (down if k is negative)
+- **f(x − h)** moves it right h (left if the inside is x + h)
+- **a·f(x)** stretches it away from the x axis by a, or squashes it if 0 < a < 1
+- **f(bx)** squashes it toward the y axis by b
+- **−f(x)** flips it over the x axis
+- **f(−x)** flips it over the y axis
+
+Changes **outside** the brackets do what you expect and act on heights. Changes **inside** act on x and go the opposite way. Why does f(x − 3) move right? Because x must be 3 larger than before to put the same number into f.
+
+[fig shifts]
+
+## Doing several at once
+For y = a·f(x − h) + k, start with f, shift right by h, stretch and flip by a, then shift up by k. In short, follow the order of operations.
+
+Take y = −2√(x + 1) + 3. Start with √x. Move left 1, stretch heights by 2, flip over the x axis, then move up 3. The starting point (0, 0) goes to (−1, 3), and (1, 1) goes to (0, 1). Following two or three key points like this is the surest way to draw the result.
+
+If there is a number in front of x, factor it out before you read the shift: √(2x − 6) = √(2(x − 3)) is a shift of 3, not 6.
+
+## Writing an equation from a graph
+Name the basic shape, find where its key point went (the corner of |x|, the vertex of x²), and use one more point to find a. A V with its corner at (2, −1) through (4, 3) is y = a|x − 2| − 1 with 3 = 2a − 1, so a = 2.
+ex: Describe how to get y = (x + 4)² − 5 from y = x².
+= **left 4, down 5**; the vertex is (−4, −5)
+ex: The point (2, 6) is on y = f(x). Which point must be on y = 3f(x − 1) + 2?
+= x: 2 + 1 = 3. y: 3(6) + 2 = 20
+= **(3, 20)**
+ex: Write the equation of y = |x| reflected over the x axis, then moved right 2 and up 7.
+= **y = −|x − 2| + 7**
+more: Describe y = ½√(−x).
+= flip over the y axis, then halve every height
+= **domain (−∞, 0]**
+more: Find the domain and range of y = −2√(x + 1) + 3.
+= x ≥ −1, and the root is at least 0, so y is at most 3
+= **domain [−1, ∞), range (−∞, 3]**
+more: A parabola has vertex (1, −8) and goes through (3, 0). Find its equation.
+= 0 = a(3 − 1)² − 8, a = 2
+= **y = 2(x − 1)² − 8**
+bad: Moving f(x + 4) to the right. Inside the brackets everything is reversed: it goes left 4.
+bad: Shifting up before stretching. In 3f(x) + 2, the 2 is added after multiplying by 3.
+bad: Reading a shift of 6 in √(2x − 6). Factor first: the shift is 3.
+fc: In y = a·f(x − h) + k, what do a, h and k do? || **h** moves the graph right, **a** stretches heights and flips the graph if it is negative, and **k** moves it up. Inside changes act on x, outside changes act on y.
+@ Combining and Inverting Functions | Sums and products, composition, one-to-one functions, finding an inverse | Composition, Inverse Functions
+## Arithmetic with functions
+Functions can be added, subtracted, multiplied and divided by doing the same to their outputs: (f + g)(x) = f(x) + g(x). The domain is where both exist, and for f/g the values where g(x) = 0 are also removed.
+
+## Composition
+**(f∘g)(x) = f(g(x))** means do g first, then feed the result to f. With f(x) = x² and g(x) = x + 3:
+
+- f(g(x)) = (x + 3)²
+- g(f(x)) = x² + 3
+
+These are different, so **the order matters**. Real chains work the same way: if a store takes 20% off and then $10 off, the price is 0.8x − 10. The other order gives 0.8(x − 10).
+
+For the domain of f∘g, x must be allowed in g, and g(x) must be allowed in f.
+
+It is also useful to go backwards and see a function as a chain. √(x² + 1) is f(g(x)) with g(x) = x² + 1 and f(x) = √x. This is called decomposing.
+
+## Inverse functions
+If f turns 3 into 7, its **inverse** f⁻¹ turns 7 back into 3. For this to work, no two inputs may share an output. Such a function is **one-to-one**, and its graph passes the **horizontal line test**: no horizontal line meets it twice.
+
+The −1 is not an exponent: f⁻¹(x) is not 1/f(x).
+
+To find a formula:
+
+1) Write y = f(x).
+2) Swap x and y.
+3) Solve for y.
+
+For f(x) = (2x + 1)/5: x = (2y + 1)/5, so 5x = 2y + 1 and f⁻¹(x) = (5x − 1)/2.
+
+Check with f⁻¹(f(x)) = x. The domain of the inverse is the range of f, and the two graphs are mirror images across the line y = x.
+
+[fig inverse]
+
+If a function is not one-to-one, restrict it. x² has no inverse on all real numbers, but on x ≥ 0 its inverse is √x.
+ex: For f(x) = 3x − 2 and g(x) = x² + 1, find f(g(x)) and g(f(x)).
+= f(g(x)) = 3(x² + 1) − 2 = **3x² + 1**
+= g(f(x)) = (3x − 2)² + 1 = **9x² − 12x + 5**
+ex: Find the inverse of f(x) = x³ − 4.
+= x = y³ − 4, y³ = x + 4
+= **f⁻¹(x) = ³√(x + 4)**
+ex: Find the inverse of f(x) = (x + 2)/(x − 3).
+= x(y − 3) = y + 2, xy − y = 3x + 2
+= y(x − 1) = 3x + 2
+= **f⁻¹(x) = (3x + 2)/(x − 1)**
+! near((3*((5+2)/(5-3))+2)/((5+2)/(5-3)-1), 5, 1e-9)
+more: With f(x) = √x and g(x) = x − 5, find the domain of f∘g.
+= √(x − 5) needs x ≥ 5
+= **[5, ∞)**
+more: Write h(x) = (2x + 1)⁴ as f(g(x)).
+= **g(x) = 2x + 1 and f(x) = x⁴**
+more: f(1) = 4, f(4) = 2 and f(2) = 5. Find f(f(1)) and f⁻¹(4).
+= f(4) = 2, and f⁻¹(4) = 1
+= **2 and 1**
+more: Are f(x) = 2x + 6 and g(x) = x/2 − 3 inverses?
+= f(g(x)) = x − 6 + 6 = x, and g(f(x)) = x + 3 − 3 = x
+= **yes**
+bad: Doing f first in f(g(x)). The function closest to x acts first.
+bad: Multiplying instead of composing: f(g(x)) is not f(x)·g(x).
+bad: Writing f⁻¹(x) as 1/f(x).
+fc: How do you find a formula for an inverse function? || Write y = f(x), **swap x and y**, and solve for y. First make sure f is one-to-one. Check with f⁻¹(f(x)) = x.

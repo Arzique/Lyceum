@@ -1,0 +1,20 @@
+> **What this course covers.** Exponents and factoring, equations and inequalities, lines, functions, polynomial and rational functions, exponentials and logarithms, systems, matrices, and sequences.
+
+College algebra is the language every later math course is written in. It has two halves. Units 1 to 3 are about **solving**: rewriting an expression or an equation, one legal step at a time, until the answer is plain to see. Units 4 to 8 are about **functions**: what a rule does to its input, what its graph looks like, and which kind of function fits a real situation. Units 9 and 10 handle several unknowns at once, and patterns that go on forever.
+---
+## the-shape-of-the-course | The shape of the course
+**Units 1 to 3: the tools.** Exponent rules and factoring, then linear, quadratic and other equations, inequalities, and straight lines.
+
+**Units 4 to 6: functions.** What a function is and how its graph moves, then polynomial and rational functions in detail.
+
+**Units 7 and 8: growth.** Exponential functions describe anything that changes by a constant percent. Logarithms undo them.
+
+**Units 9 and 10: many unknowns and patterns.** Systems of equations, matrices, then sequences, series and the binomial theorem.
+
+## how-to-study | How to study with this course
+Read a topic, cover the solutions of its worked examples, and try each one before looking. Then press **Practice** at the bottom of the page: every problem there is made fresh, checked as you type, and comes with hints and a full solution. Algebra is a skill, so ten short sessions beat one long one.
+
+When an answer is wrong, find the first line that is not true. Almost every mistake in this course is one of four: a lost minus sign, a power spread over a sum, a fraction cancelled through a plus sign, or dividing by something that could be zero.
+
+## where-next | Where this leads
+[[pc:pre-calculus|Pre-Calculus]] picks up with trigonometry and a deeper look at functions, and then comes [[c1:calculus-i|Calculus I]]. For business, nursing and social science, [[is:introductory-statistics|Introductory Statistics]] is the usual next course, and it needs only the first half of this one.
