@@ -32,10 +32,10 @@
 .lb-row>select,.lb-row>.lb-seg,.lb-row>.lb-text,.lb-row>input[type=range],.lb-err{grid-column:1/-1}
 .lb-row>select{width:100%}
 .lb-num{display:inline-flex;align-items:baseline;gap:4px;font:600 13px var(--ly-mono,monospace)}
-.lb-num input{width:62px;text-align:right;background:transparent;border:0;border-bottom:1px solid var(--ly-line);color:var(--ly-ink);font:inherit;padding:1px 2px}
+.lb-num input{width:62px;border-radius:0!important;border-width:0 0 1px!important;padding:1px 2px!important;min-height:0;background:transparent!important;text-align:right;background:transparent;border:0;border-bottom:1px solid var(--ly-line);color:var(--ly-ink);font:inherit;padding:1px 2px}
 .lb-num input:focus{outline:none;border-color:var(--ly-acc)}
 .lb-num i{font:400 12px var(--ly-body);color:var(--ly-mut)}
-#labs input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:18px;background:transparent;margin:0;cursor:pointer}
+#labs input[type=range]{border:0!important;padding:0!important;min-height:0;box-shadow:none;-webkit-appearance:none;appearance:none;width:100%;height:18px;background:transparent;margin:0;cursor:pointer}
 #labs input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:3px;background:linear-gradient(90deg,var(--ly-acc) var(--f,50%),var(--ly-line) var(--f,50%))}
 #labs input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;margin-top:-5.5px;border-radius:50%;background:var(--ly-acc);border:2px solid var(--ly-bg);box-shadow:0 0 0 1px var(--ly-acc)}
 .lb-seg{display:flex;gap:3px;padding:3px;border-radius:9px;background:var(--ly-soft)}

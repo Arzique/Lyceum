@@ -93,7 +93,11 @@ def page(pid):
     labs = [R('labs', 'core.js')] + [R('labs', f) for f in sorted(os.listdir(R('labs'))) if re.fullmatch(LAB[pid] + r'(-\w+)?\.js', f)]
     for f in labs: assert '</script' not in read(f).lower(), f + ' has a </script> in it'
     head += f'<style id="labs-css">{read(R("labs", "core.css"))}</style>'
-    tail = ''.join(f'<script>{read(f)}</script>' for f in labs) + tail
+    # kept as plain text until a lab asks for it (LABS.u.lib), so it does not slow the start
+    lib = R('labs', 'lib', LAB[pid])
+    libs = [(f[:-3], read(os.path.join(lib, f))) for f in sorted(os.listdir(lib))] if os.path.isdir(lib) else []
+    for n, x in libs: assert '</script' not in x.lower() and '<!--' not in x, n + ' cannot sit in a script tag'
+    tail = ''.join(f'<script type="text/plain" id="lib-{n}">{x}</script>' for n, x in libs) + ''.join(f'<script>{read(f)}</script>' for f in labs) + tail
     assert h.count('</head>') >= 1 and h.rfind('</body>') > 0
     # loading screen: the program's own layout stays hidden until the shell has built the new one
     head += ('<style id="ly-pre">html:not(.ly-ready) body>*:not(#ly-splash){visibility:hidden!important}'

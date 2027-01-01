@@ -9,6 +9,8 @@ window.LABS = (() => {
     const $ = id => document.getElementById(id), LIST = [], TAU = 2 * Math.PI;
     const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t;
+    /* run a bundled library the first time it is needed (see tools/build_app.py) */
+    const lib = n => { const e = document.getElementById('lib-' + n); if (e && !lib[n]) { lib[n] = 1; const x = document.createElement('script'); x.textContent = e.textContent; document.head.appendChild(x); e.textContent = ''; } };
     const pick = a => a[Math.floor(Math.random() * a.length)], rnd = (a, b, s = 1) => +(a + Math.round(Math.random() * (b - a) / s) * s).toFixed(6);
     function fmt(v, sig = 3) {
         if (typeof v !== 'number') return v; if (!isFinite(v)) return isNaN(v) ? '–' : v > 0 ? '∞' : '−∞';
@@ -115,7 +117,7 @@ window.LABS = (() => {
         const light = (() => { const v = [.35, -.45, .82]; return v; })();
         const S = {
             p3, k,
-            quad(pts, c, o2 = {}) { const q = pts.map(p3); if (q.some(a => !isFinite(a[0]) || !isFinite(a[1]))) return; const a = pts[0], b = pts[1], d = pts[pts.length - 1], U = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], V = [d[0] - a[0], d[1] - a[1], d[2] - a[2]], N = [U[1] * V[2] - U[2] * V[1], U[2] * V[0] - U[0] * V[2], U[0] * V[1] - U[1] * V[0]], n = Math.hypot(...N) || 1, l = Math.abs((N[0] * light[0] + N[1] * light[1] + N[2] * light[2]) / n); const col = o2.raw ? c : shade(c, lerp(-.5, .28, l)); items.push([q.reduce((s, a) => s + a[2], 0) / q.length + (o2.bias || 0), () => { const x = g.g; x.globalAlpha = o2.a ?? 1; g.poly(q, o2.edge === undefined ? col : o2.edge, o2.ew ?? .6, col, null, true); x.globalAlpha = 1; }]); },
+            quad(pts, c, o2 = {}) { const q = pts.map(p3); if (q.some(a => !isFinite(a[0]) || !isFinite(a[1]))) return; const a = pts[0], b = pts[1], d = pts[pts.length - 1], U = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], V = [d[0] - a[0], d[1] - a[1], d[2] - a[2]], N = [U[1] * V[2] - U[2] * V[1], U[2] * V[0] - U[0] * V[2], U[0] * V[1] - U[1] * V[0]], M = o2.n, n = M ? 1 : Math.hypot(...N) || 1, l = M ? Math.max(0, (M[0] * light[0] + M[1] * light[1] + M[2] * light[2])) * .8 + .2 * Math.abs(M[2]) : Math.abs((N[0] * light[0] + N[1] * light[1] + N[2] * light[2]) / n); const col = o2.raw ? c : shade(c, lerp(-.5, .28, l)); items.push([q.reduce((s, a) => s + a[2], 0) / q.length + (o2.bias || 0), () => { const x = g.g; x.globalAlpha = o2.a ?? 1; g.poly(q, o2.edge === undefined ? col : o2.edge, o2.ew ?? .6, col, null, true); x.globalAlpha = 1; }]); },
             line(a, b, c = C.ink, w = 1.5, dash, bias = 0) { const p = p3(a), q = p3(b); if (!isFinite(p[0] + q[0] + p[1] + q[1])) return; items.push([(p[2] + q[2]) / 2 + bias, () => g.line(p[0], p[1], q[0], q[1], c, w, dash)]); },
             path(pts, c = C.ink, w = 2, bias = .02, dash) { for (let i = 1; i < pts.length; i++) if (pts[i] && pts[i - 1]) S.line(pts[i - 1], pts[i], c, w, dash, bias); },
             arrow(a, b, c = C.ink, w = 2.5, label, bias = .05) { const p = p3(a), q = p3(b); items.push([(p[2] + q[2]) / 2 + bias, () => g.arrow(p[0], p[1], q[0], q[1], c, w, label)]); },
@@ -273,5 +275,5 @@ window.LABS = (() => {
         cv.onkeydown = e => { if (cur.def.key && cur.def.key(cur, e)) { e.preventDefault(); e.stopPropagation(); queue(); } };
     }
     return { add: d => { LIST.push(d); return d; }, list: () => LIST, open, close, index, run, ui: controls, sync: () => syncUI(), play: v => play(v), cur: () => cur, redraw: queue, here: () => LIST.filter(d => fits(d, course())),
-        u: { compile, rk4, integral, root, solve, contour, fmt, clamp, lerp, pick, rnd, ticks, nice, alpha, shade, TAU, esc }, _test: { make, paint, colors } };
+        u: { lib, compile, rk4, integral, root, solve, contour, fmt, clamp, lerp, pick, rnd, ticks, nice, alpha, shade, TAU, esc }, _test: { make, paint, colors } };
 })();
