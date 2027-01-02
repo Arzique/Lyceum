@@ -26,7 +26,7 @@ b += circle(O[0], O[1], 6, 'body') + t(O[0] - 10, O[1] + 18, 'fixed axis O', 'sm
 b += t(270, 244, 'every point on a circle about O', 'sm')
 # general plane motion
 b += t(470, 56, '(c) general plane motion', 'sm')
-for i, (x, a) in enumerate(((500, 0.0), (570, 0.7), (640, 1.6))):
+for i, (x, a) in enumerate(((500, 0.0), (561, -0.8), (622, -1.6))):
     b += circle(x, 190, 22, 'body' if i == 2 else 'fl') + mark(x, 190, a, 22)
 b += line(470, 212, 670, 212, 'ax') + t(470, 244, 'translation + rotation together', 'sm')
 fig1 = fig(1, svg(700, 256, 'Three sketches: a plate translating along a curve without turning, a plate rotating about a fixed axis, and a wheel rolling along the ground', b),
@@ -39,18 +39,18 @@ b += '<path d="M%.1f,%.1f A100,100 0 0 0 %.1f,%.1f" fill="none" stroke="#64748b"
 th = math.radians(40)
 P = (O[0] + r * math.cos(th), O[1] - r * math.sin(th))
 b += polygon([(O[0] - 30, O[1] + 20), (O[0] + 20, O[1] + 26), (P[0] + 24, P[1] + 4), (P[0] - 10, P[1] - 22), (O[0] - 40, O[1] - 30)], 'fl')
-b += circle(O[0], O[1], 6, 'body') + t(O[0] - 10, O[1] + 18, 'O', 'ti', 'end')
-b += carrow(O[0], O[1], P[0] - 3, P[1] + 3, '#94a3b8', 1.4) + ct((O[0] + P[0]) / 2 + 6, (O[1] + P[1]) / 2 + 14, 'r', '#94a3b8', 'start', 13, True)
-b += line(O[0], O[1], O[0] + 130, O[1], 'ax', '3 3') + arcp(O[0], O[1], 34, 0, 40) + t(O[0] + 40, O[1] - 10, 'θ', 'sm')
-b += circle(P[0], P[1], 5, 'dt2') + t(P[0] + 6, P[1] - 8, 'P', 'ti')
+b += circle(O[0], O[1], 6, 'body') + t(O[0] - 10, O[1] - 6, 'O', 'ti', 'end')
+b += carrow(O[0], O[1], P[0] - 3, P[1] + 3, '#94a3b8', 1.4) + ct(O[0] + 62 * math.cos(th) + 7, O[1] - 62 * math.sin(th) + 12, 'r', '#94a3b8', 'start', 13, True)
+b += line(O[0], O[1], O[0] + 130, O[1], 'ax', '3 3') + arcp(O[0], O[1], 34, 0, 40) + t(O[0] + 39, O[1] - 8, 'θ', 'sm')
+b += circle(P[0], P[1], 5, 'dt2') + t(P[0] + 2, P[1] + 20, 'P', 'ti')
 tx, ty = -math.sin(th), -math.cos(th)
-b += carrow(P[0], P[1], P[0] + 70 * tx, P[1] + 70 * ty, AMB) + ct(P[0] + 74 * tx - 4, P[1] + 74 * ty, 'v = rω', AMB, 'end', 12, True)
+b += carrow(P[0], P[1], P[0] + 60 * tx, P[1] + 60 * ty, AMB) + ct(P[0] + 60 * tx - 7, P[1] + 60 * ty + 8, 'v = rω', AMB, 'end', 12, True)
 nx, ny = (O[0] - P[0]) / r, (O[1] - P[1]) / r
 b += carrow(P[0], P[1], P[0] + 60 * nx, P[1] + 60 * ny, PINK) + ct(P[0] + 60 * nx - 30, P[1] + 60 * ny - 6, 'a_n = rω²', PINK, 'end', 12, True)
 ox_, oy_ = -nx * 14, -ny * 14
-b += carrow(P[0] + ox_, P[1] + oy_, P[0] + ox_ + 40 * tx, P[1] + oy_ + 40 * ty, VIO, 1.8) + ct(P[0] + ox_ + 8, P[1] + oy_ + 6, 'a_t = rα', VIO, 'start', 11, True)
-b += '<path d="M%.1f,%.1f A26,26 0 1 0 %.1f,%.1f" fill="none" stroke="#a78bfa" stroke-width="1.6"/>' % (O[0] - 26, O[1], O[0], O[1] + 26)
-b += ct(O[0] - 34, O[1] + 28, 'ω, α', VIO, 'end', 11)
+b += carrow(P[0] + ox_, P[1] + oy_, P[0] + ox_ + 40 * tx, P[1] + oy_ + 40 * ty, VIO, 1.8) + ct(P[0] + ox_ + 2, P[1] + oy_ - 16, 'a_t = rα', VIO, 'start', 12, True)
+b += '<path d="M%.1f,%.1f A26,26 0 0 0 %.1f,%.1f" fill="none" stroke="#a78bfa" stroke-width="1.8"/>' % (O[0] - 22, O[1] + 14, O[0] + 22, O[1] + 14) + carrow(O[0] + 20, O[1] + 17, O[0] + 25, O[1] + 7, VIO, 1.8)
+b += ct(O[0], O[1] + 44, 'ω, α', VIO, 'middle', 12)
 b += t(410, 80, 'v = rω  (tangent to the circle)', 'ti') + t(410, 106, 'a_t = rα  (along the tangent)', 'ti') + t(410, 132, 'a_n = rω² = v²/r  (toward O)', 'ti')
 b += t(410, 166, 'Vector form, ω and α along the axis:', 'sm') + t(410, 186, 'v = ω × r', 'ti') + t(410, 208, 'a = α × r + ω × (ω × r)', 'ti')
 fig2 = fig(3, svg(700, 250, 'A body rotating about a fixed pin O, with a point P at radius r showing its velocity tangent to the circle and its normal and tangential acceleration components', b),
@@ -59,7 +59,8 @@ fig2 = fig(3, svg(700, 250, 'A body rotating about a fixed pin O, with a point P
 # ---------- Figure 3: omega vs time, flywheel ----------
 b = t(20, 26, 'Angular velocity of a flywheel spinning up at constant α', 'ti')
 ox, oy, w, hh = 80, 50, 500, 190
-b += axes(ox, oy, w, hh, 't (s)', 'ω (rad/s)')
+b += axes(ox, oy, w, hh, 't (s)', '')
+b += t(ox + 8, oy + 4, 'ω (rad/s)', 'sm')
 w0, w1, T = 300 * 2 * math.pi / 60, 900 * 2 * math.pi / 60, 6.0
 X = lambda tt: ox + tt / 7 * w; Y = lambda om: oy + hh - om / 110 * hh
 b += polygon([(X(0), Y(0)), (X(0), Y(w0)), (X(T), Y(w1)), (X(T), Y(0))], 'fl') + line(X(0), Y(w0), X(T), Y(w1), 'c1')
@@ -82,7 +83,7 @@ def tang(c, r, sgn):
 pa1 = (A[0] - ra * math.sin(phi), A[1] - ra * math.cos(phi)); pb1 = (B[0] - rb * math.sin(phi), B[1] - rb * math.cos(phi))
 pa2 = (A[0] - ra * math.sin(phi), A[1] + ra * math.cos(phi)); pb2 = (B[0] - rb * math.sin(phi), B[1] + rb * math.cos(phi))
 b += line(pa1[0], pa1[1], pb1[0], pb1[1], 'c2') + line(pa2[0], pa2[1], pb2[0], pb2[1], 'c2')
-b += '<path d="M%.1f,%.1f A%d,%d 0 1 0 %.1f,%.1f" fill="none" stroke="#f59e0b" stroke-width="2.4"/>' % (pa1[0], pa1[1], ra, ra, pa2[0], pa2[1])
+b += '<path d="M%.1f,%.1f A%d,%d 0 0 0 %.1f,%.1f" fill="none" stroke="#f59e0b" stroke-width="2.4"/>' % (pa1[0], pa1[1], ra, ra, pa2[0], pa2[1])
 b += '<path d="M%.1f,%.1f A%d,%d 0 1 1 %.1f,%.1f" fill="none" stroke="#f59e0b" stroke-width="2.4"/>' % (pb1[0], pb1[1], rb, rb, pb2[0], pb2[1])
 b += circle(A[0], A[1], ra - 4, 'body') + circle(B[0], B[1], rb - 4, 'body') + circle(A[0], A[1], 4, 'dt') + circle(B[0], B[1], 4, 'dt')
 b += t(A[0], A[1] + 4 + 22, 'motor', 'sm', 'middle') + t(B[0], B[1] + 30, 'driven', 'sm', 'middle')
@@ -157,7 +158,7 @@ html = f'''<h4>What this module is for</h4>
 <div class="lb-ex"><b>Example 4 · Acceleration of a rim point</b>A disk of radius 0.20 m turns at 4.0 rad/s and is slowing at 3.0 rad/s². Find the acceleration of a rim point.
 <p>a_n = rω² = 0.20(16) = {an4:.2f} m/s² toward the center; a_t = rα = 0.20(−3.0) = {at4:.2f} m/s², opposite to the motion. |a| = √({an4:.2f}² + {abs(at4):.2f}²) = <b>{a4:.2f} m/s²</b>, at tan<sup>−1</sup>({abs(at4):.2f}/{an4:.2f}) = {math.degrees(math.atan2(abs(at4), an4)):.1f}° from the radius, tilted backward.</p></div>
 <div class="lb-ex"><b>Example 5 · Vector form</b>A plate rotates about the z axis through O with ω = 3k rad/s and α = −2k rad/s². Find the velocity and acceleration of the point at r = 0.3i + 0.4j m.
-<p>v = ω × r = 3k × (0.3i + 0.4j) = <b>{v5[0]}i + {v5[1]}j m/s</b> (speed 1.5 = rω with r = 0.5 m). a = α × r − ω²r = (0.8i − 0.6j) − 9(0.3i + 0.4j) = <b>{a5[0]:.1f}i {a5[1]:.1f}j m/s²</b>.</p></div>
+<p>v = ω × r = 3k × (0.3i + 0.4j) = <b>{v5[0]}i + {v5[1]}j m/s</b> (speed 1.5 = rω with r = 0.5 m). a = α × r − ω²r = (0.8i − 0.6j) − 9(0.3i + 0.4j) = <b>{a5[0]:.1f}i − {abs(a5[1]):.1f}j m/s²</b>.</p></div>
 
 <h4>7. Check yourself</h4>
 <ul>
