@@ -19,7 +19,7 @@ th = math.radians(18)
 for y in (124, 162.4, 200):
     b += line(132, y, 132 + 300 * math.cos(th), y - 300 * math.sin(th), 'c2')
 b += line(132, 124, 132 + 76 * math.sin(th) * math.cos(th), 124 + 76 * math.sin(th) ** 2, 'gr')
-b += line(132, 120, 132, 204, 'ax') + t(118, 166, 'a', 'ti', 'end')
+b += line(132, 120, 132, 204, 'ax') + t(136, 184, 'a', 'ti')
 b += line(132, 162, 300, 162, 'ax', '4 4')
 b += '<path class="c3" d="M 222 162 A 90 90 0 0 0 %.1f %.1f"/>' % (132 + 90 * math.cos(th), 162 - 90 * math.sin(th)) + t(228, 152, 'θ', 'ti')
 b += t(340, 210, 'Split the slit into a top half and a bottom half.', 'sm')
@@ -37,7 +37,7 @@ b += line(ox, oy + h, ox + w, oy + h, 'ax') + line(ox + w / 2, oy, ox + w / 2, o
 X = lambda u: ox + w / 2 + u * w / (2 * 3.5)
 b += curve(lambda u: sinc2(math.pi * u), -3.5, 3.5, X, lambda v: oy + h - v * 170, 400, 'c1')
 for m in (-3, -2, -1, 1, 2, 3):
-    b += t(X(m), oy + h + 16, str(m), 'sm', 'middle')
+    b += t(X(m), oy + h + 16, str(m).replace('-', '−'), 'sm', 'middle')
 b += t(ox + w, oy + h + 34, 'a sin θ / λ', 'sm', 'end')
 b += t(X(1.55), oy + h - 26, '4.5%', 'sm', 'middle') + t(X(2.5), oy + h - 16, '1.6%', 'sm', 'middle')
 b += t(X(0) + 8, oy + 10, 'I₀', 'sm') + t(X(1.6), oy + 40, 'I = I₀ [sin(β/2)/(β/2)]²', 'sm') + t(X(1.6), oy + 56, 'β = (2πa/λ) sin θ', 'sm')
@@ -63,7 +63,7 @@ def multi(oy, N, lab):
 b += multi(40, 2, 'N = 2')
 b += multi(150, 8, 'N = 8')
 for m in (-2, -1, 0, 1, 2):
-    b += t(60 + 310 + m * 620 / 5.2, 262, 'm = %d' % m, 'sm', 'middle')
+    b += t(60 + 310 + m * 620 / 5.2, 262, ('m = %d' % m).replace('-', '−'), 'sm', 'middle')
 b += t(60, 282, 'Principal maxima stay at d sin θ = mλ; their width shrinks roughly as 1/N. (Outer peaks fade because each slit also diffracts.)', 'sm')
 fig3 = fig(3, svg(740, 292, 'Intensity patterns for 2 and 8 slits with the same spacing, showing much narrower peaks for 8 slits', b),
            'With N slits the bright fringes stay at d sin θ = mλ, but they become much narrower and brighter (peak intensity grows as N²), with N − 2 tiny secondary maxima between them. A diffraction grating, with thousands of slits, turns them into very sharp lines.')
@@ -85,7 +85,7 @@ for m in (1, 2):
             for sg in (1, -1):
                 Lr = min(520, 100 / (math.sin(a) * 0.55)); ex, ey = 88 + Lr * math.cos(a), 150 - sg * Lr * math.sin(a) * 0.55
                 b += '<line x1="88" y1="150" x2="%.1f" y2="%.1f" style="stroke:%s;stroke-width:1.6"/>' % (ex, ey, col)
-b += t(620, 80, 'm = 1', 'sm') + t(395, 48, 'm = 2', 'sm') + t(620, 228, 'm = −1', 'sm')
+b += t(620, 80, 'm = 1', 'sm') + t(262, 42, 'm = 2', 'sm') + t(620, 228, 'm = −1', 'sm')
 b += t(110, 276, 'd sin θ = mλ: red (long λ) is bent most. Here d = 1.67 μm (600 lines/mm).', 'sm')
 fig4 = fig(4, svg(760, 286, 'White light hitting a diffraction grating and leaving as a central white beam plus first- and second-order spectra on each side', b),
            'A grating sends each wavelength to its own angle, d sin θ = mλ. Unlike a prism, it bends red <i>more</i> than violet, and it gives a series of spectra (orders) on both sides. Higher orders are more spread out and can overlap. (Vertical scale squeezed for clarity.)')
@@ -108,13 +108,13 @@ def pane(ox, sep, lab):
     w, h, oy = 210, 150, 60
     X = lambda u: ox + w / 2 + u * w / 20
     s += line(ox, oy + h, ox + w, oy + h, 'ax')
-    s += curve(lambda u: airy(u + sep / 2), -10, 10, X, lambda v: oy + h - v * 120, 300, 'gr')
-    s += curve(lambda u: airy(u - sep / 2), -10, 10, X, lambda v: oy + h - v * 120, 300, 'gr')
-    s += curve(lambda u: airy(u + sep / 2) + airy(u - sep / 2), -10, 10, X, lambda v: oy + h - v * 120 * 0.8, 300, 'c1')
+    s += curve(lambda u: airy(u + sep / 2), -10, 10, X, lambda v: oy + h - v * 78, 300, 'c2')
+    s += curve(lambda u: airy(u - sep / 2), -10, 10, X, lambda v: oy + h - v * 78, 300, 'c3')
+    s += curve(lambda u: airy(u + sep / 2) + airy(u - sep / 2), -10, 10, X, lambda v: oy + h - v * 78, 300, 'c1')
     s += t(ox + w / 2, oy + h + 22, lab, 'sm', 'middle')
     return s
 b += pane(30, 7.5, 'well resolved') + pane(270, 3.83, 'just resolved (θ = 1.22λ/D)') + pane(510, 1.8, 'not resolved')
-b += t(30, 268, 'The centre of one image falls on the first dark ring of the other: sin θ₁ = 1.22 λ/D.', 'sm')
+b += t(30, 268, 'Orange and pink: each source alone. Teal: what you see, their sum. Just resolved means one centre sits on the other’s first dark ring.', 'sm')
 fig5 = fig(5, svg(760, 280, 'Combined diffraction patterns of two point sources at three separations: well resolved, just resolved, and merged', b),
            'A circular lens of diameter D turns each point of light into a small disc with faint rings (the Airy pattern). Two points can just be told apart when the centre of one disc falls on the first dark ring of the other. Bigger apertures and shorter wavelengths resolve finer detail.')
 
@@ -151,7 +151,7 @@ html = f'''<h4>What this chapter is for</h4>
 <p>The intensity is zero whenever β/2 = mπ, which is the dark-fringe condition again. Between the zeros lie the side maxima, at roughly β/2 = (m + ½)π, with intensities of only about 4.5%, 1.6%, 0.8%, … of the central peak. Almost all the light (about 90%) goes into the central maximum.</p>
 ''' + fig2 + f'''
 <div class="lb-ex"><b>Example 2 · Halfway to the first dark fringe</b>In a single-slit pattern, what is the intensity at the angle where a sin θ = λ/2 (about halfway from the centre to the first dark fringe)?
-<p>β = (2π/λ)(λ/2) = π, so β/2 = π/2 and I/I₀ = [sin(π/2)/(π/2)]² = (2/π)² = <b>{I2:.3f}</b>. Notice that the dark fringe is not where it would be if the curve were a triangle: the light is concentrated toward the centre.</p></div>
+<p>β = (2π/λ)(λ/2) = π, so β/2 = π/2 and I/I₀ = [sin(π/2)/(π/2)]² = (2/π)² = <b>{I2:.3f}</b>. A straight-line fall from centre to dark fringe would give 0.5, so the real curve drops a little faster: the light is concentrated toward the centre.</p></div>
 
 <h4>4. Multiple slits</h4>
 <p>Now take N slits, each of width a, with centres a distance d apart. Two effects combine. Each slit on its own diffracts, giving the single-slit envelope. And the waves from different slits interfere, exactly as in Chapter 35, giving bright fringes where d sin θ = mλ. The pattern is the interference pattern multiplied by the diffraction envelope. With two slits, this is why real double-slit fringes fade toward the sides; if a bright fringe falls exactly on a dark fringe of the envelope, it is missing altogether.</p>
